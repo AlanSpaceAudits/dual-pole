@@ -279,7 +279,8 @@ Or stream the joined parts through <a href="scripts/stream_filter.py">scripts/st
 <p>Each file is the tar member's bytes, unchanged (the archive stores the records gzip-compressed under the name .json; here the name ends in .json.gz). Byte offset: position of the member's data in the joined tar (.aa then .ab).</p>
 <div class="tblwrap"><table><thead><tr><th class="l">File (data/raw/)</th><th class="l">Tar member</th><th>Byte offset</th><th>Bytes</th><th class="l">sha256 (file = tar member)</th></tr></thead><tbody>{file_rows}</tbody></table></div>
 <p>Airport coordinates: OurAirports airports.csv saved 2026-12-02, {src[1]['saved_copy_size_bytes']:,} bytes, sha256 <code>{src[1]['saved_copy_sha256']}</code>; the lines used are in <a href="data/airports_used.csv">data/airports_used.csv</a>. The publisher updates the file; a new download can differ. No timetable data enters the numbers of this page.</p>
-<p>Land outlines: Natural Earth 1:10m (public domain), as in the Pacific pair explorer.</p>
+<p>Land outlines and names: Natural Earth 1:10m admin-0 countries, minor islands and geography regions (public domain), built by <a href="scripts/build_land.py">scripts/build_land.py</a> into <a href="data/land.json">data/land.json</a> (rings over 150 points thinned to 0.01°). Island group labels sit at the centre of their Natural Earth outlines; airport labels at the OurAirports coordinates.</p>
+<p>Country borders: Natural Earth. (2022). <i>Admin 0 – Boundary lines, land</i> (ne_10m_admin_0_boundary_lines_land, version 5.1.0) [Data set]. https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-boundary-lines/ (public domain). Simplified to 0.02° (Douglas-Peucker) by <a href="scripts/build_borders.py">scripts/build_borders.py</a>; result: <a href="data/borders.json">data/borders.json</a>.</p>
 <div id="selftest"></div>
 </section>"""
 
@@ -287,10 +288,11 @@ Or stream the joined parts through <a href="scripts/stream_filter.py">scripts/st
 pg = json.load(open(DOSS / "doris_sim" / "data" / "presenter_grid.json"))
 r1 = lambda A: [[round(v, 1) for v in row] for row in A]
 pgrid = dict(x=r1(pg["x_km"]), y=r1(pg["y_km"]), x0s=[round(v, 1) for v in pg["x0s_km"]], y0s=[round(v, 1) for v in pg["y0s_km"]])
-land = (DOSS / "pair_explorer" / "data" / "land.json").read_text()
+land = (FL / "data" / "land.json").read_text()
+borders = (FL / "data" / "borders.json").read_text()
 data_text = (FL / "flights_adsb_data.json").read_text(encoding="utf-8")
 assert "</" not in data_text
-blocks = {"d-data": data_text, "d-pg": json.dumps(pgrid, separators=(",", ":")), "d-land": land,
+blocks = {"d-data": data_text, "d-pg": json.dumps(pgrid, separators=(",", ":")), "d-land": land, "d-borders": borders,
           "d-meta": json.dumps(META, ensure_ascii=False), "d-shots": json.dumps(shots)}
 blk = "".join(f'<script type="application/json" id="{k}">{v.replace("</", "<\\/")}</script>\n' for k, v in blocks.items())
 page = f"""<!DOCTYPE html>
@@ -308,11 +310,14 @@ page = f"""<!DOCTYPE html>
  <div class="hgrip" id="g-list" title="Drag to resize"></div>
  <div id="panes">
   <div class="pane" id="pg"><canvas id="gcv"></canvas><div class="cap" id="gcap"></div><div class="readout" id="gro"></div>
-   <div class="leg"><span class="sw" style="background:#5fb0ff"></span>fixes (steps up to 10 min)<span class="sw d" style="color:#8cc4ff"></span>step over 10 min (great circle)<span class="sw" style="background:#b58cff"></span>flown before the slider
-   <span class="sw" style="background:#ff6e6e"></span>equator<span class="sw d" style="color:#ffd84a"></span>180°<span class="sw" style="background:rgba(255,170,40,.6);height:7px"></span>equator 90° E to 90° W (selection band). Drag: turn; wheel: zoom.</div></div>
+   <div class="tip"></div><div class="leg"><span class="sw" style="background:#5fb0ff"></span>solid track: ADS-B fixes<span class="sw d" style="color:#8cc4ff"></span>dashed track: gap over 10 min joining two real fixes (great circle)<span class="sw" style="background:#b58cff"></span>flown before the slider
+   <span class="sw" style="background:#ff5050"></span>equator<span class="sw" style="background:rgba(255,170,40,.6);height:7px"></span>claim's zone (equator 90° E to 90° W through 180°, the area the presenter's claim covers)<span class="sw d" style="color:#ffd84a"></span>180° line
+   <span class="sw land"></span>land (hover: name)<span class="sw bord"></span>borders. Drag: turn; wheel: zoom.</div></div>
   <div class="vgrip" id="g-1" title="Drag to resize"></div>
   <div class="pane" id="ps"><canvas id="scv"></canvas><div class="cap" id="scap"></div><div class="readout" id="sro"></div>
-   <div class="leg">Same fixes at proj(lat, lon); straight lines between them (the lines the sheet distance adds up).<span class="sw" style="background:#ff6e6e"></span>equator (both sides of the tear)<span class="sw d" style="color:#ffd84a"></span>180°<span class="sw" style="background:rgba(255,170,40,.6);height:7px"></span>selection band. Drag: pan; wheel: zoom.</div></div>
+   <div class="tip"></div><div class="leg"><span class="sw" style="background:#5fb0ff"></span>solid track: ADS-B fixes<span class="sw d" style="color:#8cc4ff"></span>dashed track: gap over 10 min joining two real fixes<span class="sw" style="background:#b58cff"></span>flown before the slider
+   <span class="sw" style="background:#ff5050"></span>equator<span class="sw" style="background:rgba(255,170,40,.6);height:7px"></span>claim's zone (equator 90° E to 90° W through 180°, the area the presenter's claim covers)<span class="sw d" style="color:#ffd84a"></span>180° line
+   <span class="sw land"></span>land (hover: name)<span class="sw bord"></span>borders. Drag: pan; wheel: zoom.</div></div>
   <div class="vgrip" id="g-2" title="Drag to resize"></div>
   <div id="side"><div id="speedbox"><div id="speedhead"><b>Speed</b><span><span class="sw" style="background:#7fe0a8"></span>broadcast GS (measured)<span class="sw" style="background:#5fb0ff"></span>fix-to-fix, globe<span class="sw" style="background:#ff9b7a"></span>fix-to-fix, sheet</span><label><input type="checkbox" id="logtog" checked> log scale</label></div>
    <canvas id="speedcv"></canvas><div id="speedsum"></div></div>

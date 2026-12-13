@@ -39,6 +39,8 @@ Deep links:
 | `data/archive_members.json` | For each record: tar member name, byte offset in the joined tar, size and sha256. Also the sha256 of each downloaded release part. |
 | `data/archive_release_assets.json` | What GitHub publishes for the four releases: asset names, sizes, sha256 digests and URLs. |
 | `data/airports_used.csv` | The OurAirports `airports.csv` lines used, unchanged. |
+| `data/land.json` | Natural Earth 1:10m land outlines with names (admin-0 countries, minor islands, geography regions), built by `scripts/build_land.py`. |
+| `data/borders.json` | Natural Earth 1:10m country boundary lines on land (`ne_10m_admin_0_boundary_lines_land` 5.1.0), simplified to 0.02° by `scripts/build_borders.py`. |
 | `shots/` | Screenshots of the source pages and of the raw records that the page shows (`shots/web/` has the original captures). |
 
 ## How it was built
@@ -57,6 +59,8 @@ python3 -I scripts/fetch_release_meta.py
 python3 -I scripts/verify_archive.py <YYYY-MM-DD> hexes.json out.json   # one run for each day; merge into data/archive_members.json
 python3 -I scripts/build_data.py
 sh scripts/shots_sources.sh
+python3 -I scripts/build_land.py <folder with the Natural Earth GeoJSON files>
+python3 -I scripts/build_borders.py ne_10m_admin_0_boundary_lines_land.zip
 python3 -I scripts/build_page.py
 ```
 

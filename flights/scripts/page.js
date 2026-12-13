@@ -13,8 +13,22 @@ const hms = s => s ? s.slice(11, 19) : "";
 const sod = s => Date.parse(s) / 1000;
 
 /* ---------------- land ---------------- */
-const LAND = LANDJ.rings.map(([ni, e]) => { const pts = []; let x = e[0], y = e[1]; pts.push([y / 1000, x / 1000]);
-  for (let i = 2; i < e.length; i += 2) { x += e[i]; y += e[i + 1]; pts.push([y / 1000, x / 1000]); } return pts; });
+const dec = e => { const pts = []; let x = e[0], y = e[1]; pts.push([y / 1000, x / 1000]);
+  for (let i = 2; i < e.length; i += 2) { x += e[i]; y += e[i + 1]; pts.push([y / 1000, x / 1000]); } return pts; };
+const LAND = LANDJ.rings.map(([ni, e]) => dec(e)), LNAME = LANDJ.rings.map(([ni]) => LANDJ.names[ni]);
+const BORD = J("d-borders").lines.map(dec);
+/* label positions: island groups at the vertex-weighted centre of their Natural Earth rings (longitudes unwrapped), airports of the flight set */
+const GROUPS = [["Hawaii", /^(Hawai‘i|Maui|O‘ahu|Kaua‘i|Moloka‘i|Läna‘i|Ni‘ihau),/], ["Fiji", /(^Fiji$|, Fiji$)/], ["Samoa", /^(Savai‘i|Upolu), Samoa/],
+  ["Tonga", /^(Tonga|Tongatapu, Tonga)$/], ["Cook Islands", /^(Cook Islands, New Zealand|Aitutaki, Cook Islands|Mangaia, Cook Islands)$/],
+  ["French Polynesia", /(French Polynesia, France|, French Polynesia)$/], ["Kiribati (Kiritimati)", /^Kiritimati, Kiribati$/], ["Kiribati (Tarawa)", /^Tarawa, Kiribati$/],
+  ["New Caledonia", /^(New Caledonia, France|Île de Pins, New Caledonia|Îles Loyauté, New Caledonia)$/], ["New Zealand", /^New Zealand$/, [-48, -34, 165, 179]]];
+const LABELS = (() => { const out = [];
+  const seen = new Set(); for (const f of FL) for (const a of [f.airport_origin, f.airport_destination]) if (!seen.has(a.iata)) { seen.add(a.iata); out.push({t: a.iata, lat: a.lat, lon: a.lon, ap: true}); }
+  for (const [t, re, bb] of GROUPS) { let la = 0, lo = 0, n = 0, ref = null;
+    LAND.forEach((r, i) => { if (!re.test(LNAME[i])) return; for (const p of r) { if (bb && (p[0] < bb[0] || p[0] > bb[1] || p[1] < bb[2] || p[1] > bb[3])) continue;
+      if (ref === null) ref = p[1]; const l = ((p[1] - ref + 540) % 360) - 180 + ref; la += p[0]; lo += l; n++; } });
+    if (n) out.push({t, lat: la / n, lon: ((lo / n + 540) % 360) - 180, ap: false}); }
+  return out; })();
 
 /* ---------------- presenter's sheet (same bilinear lookup as presenter_proj.proj) ---------------- */
 function presKm(lat, lon) {
@@ -31,7 +45,7 @@ function presKm(lat, lon) {
   return [(1 - fi) * a + fi * b, (1 - fi) * c + fi * d];
 }
 const SHEET_EXT = (() => { let m = 0; for (const A of [PG.x, PG.y]) for (const r of A) for (const v of r) m = Math.max(m, Math.abs(v)); return m * 1.03; })();
-const LAND_SHEET = LAND.map(r => r.map(p => presKm(p[0], p[1])));
+const LAND_SHEET = LAND.map(r => r.map(p => presKm(p[0], p[1]))), BORD_SHEET = BORD.map(r => r.map(p => presKm(p[0], p[1])));
 
 /* ---------------- state ---------------- */
 const st = {f: null, t: 0, play: false, rate: 600, last: 0, log: true,
@@ -111,7 +125,7 @@ function selectFlight(id, push) {
   $("#scrub").min = t0; $("#scrub").max = t1; $("#scrub").step = 1;
   buildRaw(f); buildSpeedSummary(f);
   $("#gcap").innerHTML = `<b>Globe (orthographic view)</b>: ${esc(f.callsign)} ${f.route}, ${f.date_utc}. Every fix at its broadcast latitude and longitude.`;
-  $("#scap").innerHTML = `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet.`;
+  $("#scap").innerHTML = `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet (the lines the sheet distance adds up); the equator is drawn on both sides of the tear.`;
   setT(t0); draw();
 }
 function idxAt(f, t) { let lo = 0, hi = f.fixes.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (f.fixes[m][C.t_unix_s] <= t) lo = m; else hi = m - 1; } return lo; }
@@ -157,31 +171,70 @@ function line(c, pts, scr, style, tearPx) { c.beginPath(); let pen = false, prev
     if (pen) c.lineTo(s[0], s[1]); else { c.moveTo(s[0], s[1]); pen = true; } prev = s; }
   Object.assign(c, style); c.stroke(); }
 function drawGlobeBase() {
-  const z = SZ.globe, v = st.globe, key = [v.lam0, v.phi0, v.zoom, v.pan, z.w, z.h].join();
+  const z = SZ.globe, v = st.globe, key = [v.lam0, v.phi0, v.zoom, v.pan, z.w, z.h, st.f && st.f.id].join();
   const lc = landCv.globe; if (landCache.globe === key) return lc; landCache.globe = key;
   lc.width = z.w * z.dpr; lc.height = z.h * z.dpr; const c = lc.getContext("2d"); c.setTransform(z.dpr, 0, 0, z.dpr, 0, 0);
   const s = Math.min(z.w, z.h) * 0.46 / R * v.zoom; c.fillStyle = "#0c1a2c"; c.beginPath(); c.arc(z.w / 2 + v.pan[0], z.h / 2 + v.pan[1], R * s, 0, 7); c.fill();
   for (let la = -75; la <= 75; la += 15) { const p = []; for (let lo = -180; lo <= 180; lo += 2) p.push([la, lo]); if (la) line(c, p, gScr, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}); }
   for (let lo = -180; lo < 180; lo += 15) { const p = []; for (let la = -90; la <= 90; la += 2) p.push([la, lo]); line(c, p, gScr, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}); }
-  c.fillStyle = "#2b4a3a"; c.strokeStyle = "#5f9a78"; c.lineWidth = .7;
-  for (const r of LAND) { let ok = true; const S = []; for (const p of r) { const q = gScr(p[0], p[1]); if (!q[2]) { ok = false; break; } S.push(q); }
-    if (!ok) { line(c, r, gScr, {strokeStyle: "#5f9a78", lineWidth: .7}); continue; }
-    c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); c.stroke(); }
+  const lw = landLW(v.zoom); landScr.globe = [];
+  const cx = z.w / 2 + v.pan[0], cy = z.h / 2 + v.pan[1], Rp = R * s;
+  LAND.forEach((r, i) => { let vis = 0; const S = []; for (const p of r) { const q = gScr(p[0], p[1]); if (q[2]) vis++; else { const d = Math.hypot(q[0] - cx, q[1] - cy) || 1; q[0] = cx + (q[0] - cx) * Rp / d; q[1] = cy + (q[1] - cy) * Rp / d; } S.push(q); }
+    if (!vis) return; if (vis === r.length) { fillRing(c, S, i, "globe", lw); return; }
+    /* ring across the horizon: back-side points pushed out to the limb for the fill; coast drawn on the front side only */
+    c.fillStyle = LANDF; c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill();
+    line(c, r, gScr, {strokeStyle: COAST, lineWidth: lw}); });
+  for (const r of BORD) line(c, r, gScr, BSTYLE);
   drawMarks(c, (la, lo) => gScr(la, lo), "globe");
+  drawLabels(c, gScr, "globe");
   return lc; }
+/* land: fill, coast and a dot for rings under 3 px; screen rings kept for the hover name */
+const COAST = "#9fe0b8", LANDF = "#35604a", BSTYLE = {strokeStyle: "rgba(220,226,236,.6)", lineWidth: .8, lineCap: "round", lineJoin: "round"};
+const landScr = {globe: [], sheet: []};
+const landLW = zoom => 1.1 * Math.min(2, Math.max(1, Math.pow(zoom, 0.3)));
+function fillRing(c, S, i, which, lw) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const q of S) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
+  const z = SZ[which]; if (x1 < -10 || y1 < -10 || x0 > z.w + 10 || y0 > z.h + 10) return;
+  landScr[which].push({i, S, bb: [x0, y0, x1, y1]});
+  if (x1 - x0 < 3 && y1 - y0 < 3) { c.fillStyle = COAST; c.beginPath(); c.arc((x0 + x1) / 2, (y0 + y1) / 2, 1.7, 0, 7); c.fill(); return; }
+  c.fillStyle = LANDF; c.strokeStyle = COAST; c.lineWidth = lw; c.lineJoin = "round";
+  c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); c.stroke(); }
+function landAt(which, x, y) { let best = null, ba = 1e18;
+  for (const L of landScr[which]) { const [x0, y0, x1, y1] = L.bb, small = x1 - x0 < 8 && y1 - y0 < 8;
+    if (small) { const d = Math.hypot(x - (x0 + x1) / 2, y - (y0 + y1) / 2); if (d < 7 && d < ba) { best = L; ba = d; } continue; }
+    if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+    const S = L.S; let inn = false; for (let i = 0, j = S.length - 1; i < S.length; j = i++) { const yi = S[i][1], yj = S[j][1]; if ((yi > y) !== (yj > y) && x < (S[j][0] - S[i][0]) * (y - yi) / (yj - yi) + S[i][0]) inn = !inn; }
+    const area = (x1 - x0) * (y1 - y0) + 100; if (inn && area < ba) { best = L; ba = area; } }
+  return best ? LNAME[best.i] : null; }
+/* permanent labels; a label that would overlap one already placed is not drawn (airports first; the selected flight's airports are drawn with the track) */
+function drawLabels(c, scr, which) {
+  const z = SZ[which], placed = [], f = st.f, skip = f ? [f.airport_origin.iata, f.airport_destination.iata] : [];
+  for (const [a, b] of [[f.airport_origin, f.sheet_airports_xy_km[0]], [f.airport_destination, f.sheet_airports_xy_km[1]]]) {
+    const s = which === "globe" ? gScr(a.lat, a.lon) : sScr(b[0], b[1]); if (s[2]) placed.push([s[0] - 6, s[1] - 22, s[0] + 46, s[1] + 6]); }
+  c.textBaseline = "middle";
+  for (const L of LABELS) { if (L.ap && skip.includes(L.t)) continue; const s = scr(L.lat, L.lon); if (!s[2] || s[0] < 0 || s[1] < 0 || s[0] > z.w || s[1] > z.h) continue;
+    c.font = L.ap ? "bold 11px system-ui" : "italic 11.5px system-ui"; const w = c.measureText(L.t).width;
+    let x, y, bx = null; for (const [ox, oy] of L.ap ? [[6, -7]] : [[-w / 2, 0], [-w / 2, 18], [-w / 2, -18]]) { x = s[0] + ox; y = s[1] + oy; const b = [x - 2, y - 8, x + w + 2, y + 8];
+      if (!placed.some(p => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1])) { bx = b; break; } }
+    if (!bx) continue; placed.push(bx);
+    if (L.ap) { c.fillStyle = "#fff"; c.strokeStyle = "#000"; c.lineWidth = 1.5; c.beginPath(); c.arc(s[0], s[1], 2.6, 0, 7); c.fill(); c.stroke(); }
+    c.lineWidth = 3; c.strokeStyle = "rgba(0,0,0,.85)"; c.fillStyle = L.ap ? "#fff" : "#d8f3e2"; c.strokeText(L.t, x, y); c.fillText(L.t, x, y); }
+  c.textBaseline = "alphabetic"; }
 function drawSheetBase() {
-  const z = SZ.sheet, v = st.sheet, key = [v.zoom, v.pan, z.w, z.h].join();
+  const z = SZ.sheet, v = st.sheet, key = [v.zoom, v.pan, z.w, z.h, st.f && st.f.id].join();
   const lc = landCv.sheet; if (landCache.sheet === key) return lc; landCache.sheet = key;
   lc.width = z.w * z.dpr; lc.height = z.h * z.dpr; const c = lc.getContext("2d"); c.setTransform(z.dpr, 0, 0, z.dpr, 0, 0);
   const sp = (la, lo) => { const q = presKm(la, lo); return sScr(q[0], q[1]); }, tear = Math.max(z.w, z.h) * 0.08;
   for (let la = -75; la <= 75; la += 15) { if (!la) continue; const p = []; for (let lo = -180; lo <= 180; lo += 2) p.push([la, lo]); line(c, p, sp, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}, tear); }
   for (let lo = -165; lo < 180; lo += 15) { const p = []; for (let la = -89; la <= 89; la += 1) p.push([la, lo]); line(c, p, sp, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}, tear); }
-  c.fillStyle = "#2b4a3a"; c.strokeStyle = "#5f9a78"; c.lineWidth = .7;
-  for (const r of LAND_SHEET) { let ok = true, prev = null; const S = r.map(p => sScr(p[0], p[1]));
+  const lw = landLW(v.zoom); landScr.sheet = [];
+  LAND_SHEET.forEach((r, i) => { let ok = true, prev = null; const S = r.map(p => sScr(p[0], p[1]));
     for (const q of S) { if (prev && Math.hypot(q[0] - prev[0], q[1] - prev[1]) > tear) { ok = false; break; } prev = q; }
-    if (!ok) { c.beginPath(); let pv = null; for (const q of S) { if (pv && Math.hypot(q[0] - pv[0], q[1] - pv[1]) <= tear) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); pv = q; } c.stroke(); continue; }
-    c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); c.stroke(); }
+    if (!ok) { c.strokeStyle = COAST; c.lineWidth = lw; c.beginPath(); let pv = null; for (const q of S) { if (pv && Math.hypot(q[0] - pv[0], q[1] - pv[1]) <= tear) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); pv = q; } c.stroke(); return; }
+    fillRing(c, S, i, "sheet", lw); });
+  for (const r of BORD_SHEET) line(c, r, (x, y) => sScr(x, y), BSTYLE, tear);
   drawMarks(c, sp, "sheet");
+  drawLabels(c, sp, "sheet");
   return lc; }
 /* equator, 180 deg line and the selection band (equator between 90 E and 90 W, through 180) */
 function drawMarks(c, sp, which) {
@@ -219,7 +272,8 @@ function drawTrack(c, which) {
   const a = X[pos.i], ro = which === "globe"
     ? `fix lat ${fmt(a[C.lat_deg], 4)}  lon ${fmt(a[C.lon_deg], 4)}<br>${a[C.step_globe_km] == null ? "first fix of the flight" : `step from previous fix: ${fmt(a[C.step_globe_km], 1)} km in ${fmt(a[C.step_dt_s], 0)} s<br>step speed (globe): ${fmt(a[C.step_globe_kmh], 0)} km/h`}`
     : `sheet x ${fmt(a[C.sheet_x_km], 0)}  y ${fmt(a[C.sheet_y_km], 0)} km<br>${a[C.step_sheet_km] == null ? "first fix of the flight" : `step from previous fix: ${fmt(a[C.step_sheet_km], 1)} km in ${fmt(a[C.step_dt_s], 0)} s<br>step speed (sheet): ${fmt(a[C.step_sheet_kmh], 0)} km/h`}`;
-  $(which === "globe" ? "#gro" : "#sro").innerHTML = ro + `<br>broadcast GS: ${fmt(a[C.gs_kmh], 0)} km/h`;
+  const roEl = $(which === "globe" ? "#gro" : "#sro"); roEl.innerHTML = ro + `<br>broadcast GS: ${fmt(a[C.gs_kmh], 0)} km/h`;
+  roEl.style.bottom = (roEl.parentElement.querySelector(".leg").offsetHeight + 12) + "px";
 }
 function draw() {
   if (!st.f || !$("#v-flights").classList.contains("on")) return;
@@ -230,7 +284,11 @@ function draw() {
 /* pan / zoom / rotate */
 function dragView(which) { const cv = CV[which]; let d = null;
   cv.addEventListener("pointerdown", e => { d = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener("pointermove", e => { if (!d) return; const dx = e.clientX - d[0], dy = e.clientY - d[1]; d = [e.clientX, e.clientY];
+  const tip = cv.parentElement.querySelector(".tip");
+  cv.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+  cv.addEventListener("pointermove", e => { if (!d) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, n = landAt(which, x, y);
+      if (n) { tip.textContent = n; tip.style.display = "block"; tip.style.left = Math.min(r.width - tip.offsetWidth - 6, x + 14) + "px"; tip.style.top = (y + 16) + "px"; } else tip.style.display = "none"; return; }
+    tip.style.display = "none"; const dx = e.clientX - d[0], dy = e.clientY - d[1]; d = [e.clientX, e.clientY];
     if (which === "globe") { const z = SZ.globe, s = Math.min(z.w, z.h) * 0.46 * st.globe.zoom; st.globe.lam0 -= dx / s / DEG; st.globe.phi0 = Math.max(-89, Math.min(89, st.globe.phi0 + dy / s / DEG)); }
     else { st.sheet.pan[0] += dx; st.sheet.pan[1] += dy; } draw(); });
   cv.addEventListener("pointerup", () => { d = null; });
