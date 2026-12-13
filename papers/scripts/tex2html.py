@@ -381,7 +381,11 @@ class Conv:
             rows = re.sub(r"\\(rowcolor|cellcolor)(\[[^]]*\])?\{[^}]*\}", "", rows)
             rows = re.sub(r"\\multicolumn\{(\d+)\}\{([^{}]*(?:\{[^}]*\}[^{}]*)*)\}",
                           lambda m: "\\multicolumn{%s}{%s}" % (m.group(1), self.colspec(m.group(2))[:1] or "l"), rows)
-            return "\n\n\\begin{tabular}{%s}%s\\end{tabular}\n\n" % (self.colspec(spec), rows)
+            rows = re.sub(r"\\arrayrulecolor\{[^}]*\}", "", rows)
+            tab = "\n\n\\begin{tabular}{%s}%s\\end{tabular}\n\n" % (self.colspec(spec), rows)
+            if "|" in spec:  # full-grid table (sub-claims): rules on every cell
+                return self.block('<div class="gridtbl">') + tab + self.block("</div>")
+            return tab
         if env == "where":
             return (self.block('<div class="where">') + self.pclass("wh") + r"\emph{where}" + "\n\n\\begin{itemize}"
                     + self.ex(body, "text") + "\\end{itemize}" + self.block("</div>"))
@@ -508,6 +512,12 @@ class Conv:
         if s[j:j + 2] == "{}":
             j += 2
         return "H₀", j
+
+    def t_gridsetup(self, s, j, mode):
+        return "", j
+
+    def t_gridend(self, s, j, mode):
+        return "", j
 
     def t_HI(self, s, j, mode):
         if s[j:j + 2] == "{}":
@@ -830,7 +840,7 @@ figure{margin:1em 0;text-align:center} figure img{max-width:100%;height:auto} .r
 .row2 img{width:49%} .row3 img{width:32%;object-fit:contain}
 .figcap,.tcap{font-size:.9em;text-align:justify;margin:.3em 0} .cl{font-weight:700;margin-right:.25em}
 .mp{display:inline-block;vertical-align:top;margin:0 .25em} .mp img{max-width:100%}
-.tbl{margin:1em 0;overflow-x:auto} table{border-collapse:collapse;font-size:.86em;margin:.3em auto;border-top:1.5px solid #333;border-bottom:1.5px solid #333}
+.tbl{margin:1em 0;overflow-x:auto} .gridtbl table{font-size:.8em;border:1px solid #c8ccd2} .gridtbl td,.gridtbl th{border:1px solid #c8ccd2;padding:.3em .45em;vertical-align:top} .gridtbl thead th{background:#f3f4f6} .gridtbl .badge,.gridtbl span[class*=badge]{white-space:nowrap} table{border-collapse:collapse;font-size:.86em;margin:.3em auto;border-top:1.5px solid #333;border-bottom:1.5px solid #333}
 thead th{border-bottom:1px solid #333} th,td{padding:.18em .4em;vertical-align:top}
 .where p{margin:.2em 0} .where ul{list-style:none;margin:.1em 0;padding-left:1.4em}
 .boxkey{font-size:.92em}

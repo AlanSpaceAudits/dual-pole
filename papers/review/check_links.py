@@ -20,7 +20,12 @@ def ids(path):
 def hash_route(text, frag):
     """A page script that reads #<prefix>-<CODE> (for example the pair explorer's /^station-(...)$/ route) and knows the code."""
     prefix, _, code = frag.partition("-")
-    return bool(code) and re.search(r"\^" + re.escape(prefix) + r"-\(", text) is not None and f'"{code}"' in text
+    if not code:
+        return False
+    if re.search(r"\^" + re.escape(prefix) + r"-\(", text) and f'"{code}"' in text:
+        return True
+    # pages that route with main.startsWith("<prefix>-") and look the id up in their data
+    return f'startsWith("{prefix}-")' in text and (frag in text or all(c in text for c in code.split("-")))
 
 
 bad, n = [], 0

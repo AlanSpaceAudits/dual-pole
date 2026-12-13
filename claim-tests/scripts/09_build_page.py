@@ -174,170 +174,229 @@ def table(head, rows, cls="sum"):
         "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table></div>"
 
 
-# sub-claims, each with its own H1 and H0 (same text as the review paper's sub-claim tables)
+# sub-claims, each with its own H1 and H0: the cells of the review paper's sub-claim tables (tab:c1v ... tab:c5v)
 SUBS = {
- "claim1": [
-  {
-   "h1": "Satellites come through every 90 minutes (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2646s\">S13 44:06</a>).",
-   "h0": "Satellites do not all come through every 90 minutes.",
-   "outcome": "FALSE",
-   "reason": "Sentinel-6A: 112.4 min, measured. GPS: 718 min, computed. The ISS is near 90 min (NASA, 2024)."
-  },
-  {
-   "h1": "60 or 32 of them run on a circuit at an exact latitude (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2646s\">S13 44:06</a>).",
-   "h0": "Satellites do not hold one exact latitude.",
-   "outcome": "FALSE",
-   "reason": "Measured closest approaches move north and south: 28 northbound and 22 southbound GPS passes; Sentinel-6A reached beacons from 78° S to 79° N in one day."
-  },
-  {
-   "h1": "Each pass moves the next one 60° over (first said 15°) (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2453s\">S13 40:53</a>).",
-   "h0": "Successive passes are not 60° (or 15°) apart.",
-   "outcome": "FALSE",
-   "reason": "28.35° per orbit for Sentinel-6A (computed); the same beacon recurs after 111 to 121 min (measured)."
-  },
-  {
-   "h1": "The charge fixes the latitude a satellite circles at (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2312s\">S13 38:32</a>).",
-   "h0": "Satellites do not circle at a latitude fixed by a charge.",
-   "outcome": "FALSE",
-   "reason": "No satellite in the data holds one latitude. Every one crosses tens of degrees of latitude in one pass."
-  },
-  {
-   "h1": "Satellites move 62 miles above the surface (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2340s\">S13 39:00</a>).",
-   "h0": "Satellites are not 62 miles above the surface.",
-   "outcome": "FALSE",
-   "reason": "Laser: 1,361 km shortest range; 1,330 km height even on a flat plane. Laser on 20 satellites (A8): no range below 443 km. GPS: shortest measured range 20,056 km."
-  },
-  {
-   "h1": "Out at the edges nothing can hold a satellite (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=4101s\">S13 68:21</a>).",
-   "h0": "Satellites hold their paths at the outer points (high latitudes).",
-   "outcome": "FALSE",
-   "reason": "Sentinel-6A passed closest to Belgrano, Antarctica (77.9° S) and Ny-Alesund Ii, Norway (78.9° N) on the same day, at one steady ground speed of 5.75 to 5.76 km/s on the measured chains."
-  }
- ],
- "claim2": [
-  {
-   "h1": "After March 21 the Sun goes one degree south a day (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=374s\">S14 6:14</a>).",
-   "h0": "The Sun does not go one degree south a day after March 21.",
-   "outcome": "FALSE",
-   "reason": "Measured: 0.32° to 0.44° a day at the crossings, and northward after the March crossing."
-  },
-  {
-   "h1": "Then two, three, four, five degrees a day (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=374s\">S14 6:14</a>).",
-   "h0": "The daily change does not grow to two to five degrees a day.",
-   "outcome": "FALSE",
-   "reason": "Measured: the daily change falls to 0.26° a day or less at the solstices; it never grows."
-  },
-  {
-   "h1": "The crossing is exactly March 21 and September 21 every year (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=454s\">S14 7:34</a>).",
-   "h0": "The crossing is not fixed on March 21 and September 21.",
-   "outcome": "FALSE",
-   "reason": "Computed: March 20 and September 22 or 23 in every year 2016 to 2030. The measured day lengths place the crossings within a few days and cannot fix the date to one day."
-  }
- ],
- "claim3": [
-  {
-   "h1": "A compass works only when held level (<a class=ts href=\"https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=4601s\">S15 1:16:41</a>).",
-   "h0": "A compass also works when tilted far from level.",
-   "outcome": "TRUE",
-   "reason": "A standard compass reads the level part of the field, H. Tilted far from level the needle binds. This holds at every observatory."
-  },
-  {
-   "h1": "On a ball the needle would point at your feet, so a compass could not work (<a class=ts href=\"https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=4648s\">S15 1:17:28</a>).",
-   "h0": "On a ball a level compass would still work.",
-   "outcome": "FALSE",
-   "reason": "The measured field already dips into the ground, by up to 87°. Level compasses work at all 22 observatories because H is never zero."
-  },
-  {
-   "h1": "A compass only points north; reversed, it does not point south (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=88s\">S14 1:28</a>).",
-   "h0": "A compass needle lies along one line and points both north and south.",
-   "outcome": "FALSE",
-   "reason": "The measured horizontal field is one line; the two ends of a needle point both ways along it. The dip changes sign from north to south."
-  }
- ],
- "claim4": [
-  {
-   "h1": "1° N and 1° S are very far apart near the date line (<a class=ts href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2468s\">S17 41:08</a>).",
-   "h0": "1° N and 1° S are not very far apart near the date line.",
-   "outcome": "FALSE",
-   "reason": "Tarawa to Nauru: 700.1 km measured by survey and by three independent GNSS methods; sheet 39,853 km. On the globe 1° N to 1° S is 222 km; on the sheet 39,498 km."
-  },
-  {
-   "h1": "Showing they are not far apart falsifies the map (<a class=ts href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2493s\">S17 41:33</a>).",
-   "h0": "Showing they are not far apart does not falsify the map.",
-   "outcome": "TRUE",
-   "reason": "The presenter's own test; the measurements in this section apply it."
-  },
-  {
-   "h1": "The falsifiable data is near Tonga, French Polynesia, Jarvis and Kiribati (<a class=ts href=\"https://www.youtube.com/watch?v=UuCCfi7FeiY&amp;t=5582s\">S18 1:33:02</a>).",
-   "h0": "The falsifiable data is not in that zone.",
-   "outcome": "TRUE",
-   "reason": "The zone carries survey stations, DORIS beacons, flights, cables and pings. Every pair across the equator there measures 700 to 4,611 km, not the sheet's 37,000 to 40,000 km."
-  }
- ],
- "claim5": [
-  {
-   "h1": "North and south trails converge and diverge, whatever is done (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=10335s\">S19 2:52:15</a>).",
-   "h0": "North and south trails do not converge and diverge once the projection is removed.",
-   "outcome": "FALSE",
-   "reason": "One rotation lays the trails flat in 123 of 125 footage with a verdict; the median rotation miss is 0.69 px against 11.28 px for a drifting sky."
-  },
-  {
-   "h1": "Time-lapse footage shows two separate rotations (<a class=ts href=\"https://www.youtube.com/watch?v=ouXf0ftgeRE&amp;t=222s\">S2 3:42</a>).",
-   "h0": "Time-lapse footage shows one rotation.",
-   "outcome": "FALSE",
-   "reason": "Fitted from each hemisphere alone, the two axes are one line within 0.29° to 1.23° (five equator photos, table above); Crater Lake: mount axis and trail pole 2.84° apart, rate spread 1.3%."
-  },
-  {
-   "h1": "The southern sky turns as its own disc, apart from the northern one (<a class=ts href=\"https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=5571s\">S15 1:32:51</a>).",
-   "h0": "The southern sky does not turn as its own disc.",
-   "outcome": "FALSE",
-   "reason": "Measured southern footage turns about one pole at the site's latitude: within 2.0° in 7 of 9, all 9 on the fixed-sky side (table above)."
-  },
-  {
-   "h1": "Facing north and facing south the stars turn opposite ways (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=10773s\">S19 2:59:33</a>).",
-   "h0": "The stars do not turn opposite ways facing north and facing south.",
-   "outcome": "TRUE",
-   "reason": "Observed. It is one rotation seen from its two ends."
-  },
-  {
-   "h1": "The star wheels show the hemispheres separate completely (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=10773s\">S19 2:59:33</a>).",
-   "h0": "The star wheels do not show two separate hemispheres.",
-   "outcome": "FALSE",
-   "reason": "One hour-angle setting drives both sides; the southern scale mirrors the northern one."
-  },
-  {
-   "h1": "No rectilinear image shows north and south equator stars parallel (Dave, 12 December 2026) (<a class=ts href=\"https://www.youtube.com/watch?v=nvuEbv_QKaU&amp;t=2659s\">NP 44:19</a>).",
-   "h0": "A rectilinear image shows north and south equator stars parallel.",
-   "outcome": "FALSE",
-   "reason": "SDSS Stripe 82: 162 raw frames from a flat-field camera parked on the equator; round stars, no cross-scan drift over 287 s, one rate north and south (SDSS Stripe 82 page)."
-  },
-  {
-   "h1": "The cited paper supports divergence (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=11215s\">S19 3:06:55</a>).",
-   "h0": "The cited paper does not support divergence.",
-   "outcome": "FALSE",
-   "reason": "Hickson and Richardson derive the curve from one sphere about one pole (R = cot δ) and remove it with lenses, so the trails run in parallel straight lines."
-  }
- ]
+ "claim1": {
+  "caption": "Claim 1: sub-claims, each with its own H₁ and H₀.",
+  "rows": [
+   {
+    "n": "1",
+    "words": "\"These things are literally on a circuit that come through every 90 minutes\" (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2646s\">S13 44:06</a>)",
+    "h1": "Satellites come through every 90 minutes.",
+    "h0": "Satellites do not all come through every 90 minutes.",
+    "outcome": "FALSE",
+    "reason": "Sentinel-6A period 112.4 min (measured); GPS 718 min (computed)."
+   },
+   {
+    "n": "2",
+    "words": "\"These things are literally on a circuit that come through every 90 minutes and there's 60 of them, sometimes 32 of them on the circuit at an exact latitude.\" (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2646s\">S13 44:06</a>)",
+    "h1": "60 or 32 of them run on a circuit at an exact latitude.",
+    "h0": "Satellites do not hold one exact latitude.",
+    "outcome": "FALSE",
+    "reason": "28 northbound and 22 southbound GPS passes; Sentinel-6A beacons from 78° S to 79° N in one day."
+   },
+   {
+    "n": "3",
+    "words": "\"as it goes across every time that it goes across it moves 15° Oh, I'm sorry. No, that's wrong. It moves 60° over.\" (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2453s\">S13 40:53</a>)",
+    "h1": "Each pass moves the next one 60° over (first said 15°).",
+    "h0": "Successive passes are not 60° (or 15°) apart.",
+    "outcome": "FALSE",
+    "reason": "28.35° per orbit for Sentinel-6A (computed); one beacon recurs after 111 to 121 min."
+   },
+   {
+    "n": "4",
+    "words": "\"you're going to have all of these satellites that are at this exact latitude at 2500 amps charge on the outside.\" (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2312s\">S13 38:32</a>)",
+    "h1": "The charge fixes the latitude a satellite circles at.",
+    "h0": "Satellites do not circle at a latitude fixed by a charge.",
+    "outcome": "FALSE",
+    "reason": "Every satellite crosses tens of degrees of latitude in one pass."
+   },
+   {
+    "n": "5",
+    "words": "\"And it's actually moving up there at 62 62 mi above the surface of the plane of existence.\" (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=2340s\">S13 39:00</a>)",
+    "h1": "Satellites move 62 miles above the surface.",
+    "h0": "Satellites are not 62 miles above the surface.",
+    "outcome": "FALSE",
+    "reason": "Shortest laser range 443 km (20 satellites); shortest GPS range 20,056 km."
+   },
+   {
+    "n": "6",
+    "words": "\"when they get out to these points, they can't hold it. There's nothing there.\" (<a class=ts href=\"https://www.youtube.com/watch?v=CejUuLaoXmQ&amp;t=4101s\">S13 68:21</a>)",
+    "h1": "Out at the edges nothing can hold a satellite.",
+    "h0": "Satellites hold their paths at the outer points (high latitudes).",
+    "outcome": "FALSE",
+    "reason": "Sentinel-6A passed Belgrano (77.9° S) and Ny-Alesund (78.9° N) on one day at 5.75 to 5.76 km/s."
+   }
+  ]
+ },
+ "claim2": {
+  "caption": "Claim 2: sub-claims, each with its own H₁ and H₀.",
+  "rows": [
+   {
+    "n": "1",
+    "words": "\"But it'll be one degree south.\" (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=374s\">S14 6:14</a>)",
+    "h1": "After March 21 the Sun goes one degree south a day.",
+    "h0": "The Sun does not go one degree south a day after March 21.",
+    "outcome": "FALSE",
+    "reason": "Measured 0.32° to 0.44° a day at the crossings, northward after March."
+   },
+   {
+    "n": "2",
+    "words": "\"But it'll be one degree south. [...] Then it'll be like two degrees south, three, four, five.\" (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=374s\">S14 6:14</a>)",
+    "h1": "Then two, three, four, five degrees a day.",
+    "h0": "The daily change does not grow to two to five degrees a day.",
+    "outcome": "FALSE",
+    "reason": "Measured 0.26° a day or less at the solstices."
+   },
+   {
+    "n": "3",
+    "words": "\"It literally picks one way or the other and it does it exactly on the same day every single day from time of memorial March 21st and September 21st.\" (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=454s\">S14 7:34</a>)",
+    "h1": "The crossing is exactly March 21 and September 21 every year.",
+    "h0": "The crossing is not fixed on March 21 and September 21.",
+    "outcome": "FALSE",
+    "reason": "Computed March 20 and September 22 or 23 in every year 2016 to 2030."
+   }
+  ]
+ },
+ "claim3": {
+  "caption": "Claim 3: sub-claims, each with its own H₁ and H₀.",
+  "rows": [
+   {
+    "n": "1",
+    "words": "\"If you move your compass from level and you move it at any direction, where's it's got to be over, you know, 10° or so, your compass doesn't work.\" (<a class=ts href=\"https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=4614s\">S15 1:16:54</a>)",
+    "h1": "A compass works only when held level.",
+    "h0": "A compass also works when tilted far from level.",
+    "outcome": "TRUE",
+    "reason": "A level compass reads the level field H; tilted far from level the needle binds."
+   },
+   {
+    "n": "2",
+    "words": "\"as soon as you pull it down to the earth, it doesn't work right. [...] You' be pointing at your feet.\" (<a class=ts href=\"https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=4656s\">S15 1:17:36</a>)",
+    "h1": "On a ball the needle would point at your feet, so a compass could not work.",
+    "h0": "On a ball a level compass would still work.",
+    "outcome": "FALSE",
+    "reason": "H is never zero at the 22 observatories; dip up to 87°."
+   },
+   {
+    "n": "3",
+    "words": "\"your compass only goes to the north. There's it doesn't go to the south.\" (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=88s\">S14 1:28</a>)",
+    "h1": "A compass only points north; reversed, it does not point south.",
+    "h0": "A compass needle lies along one line and points both north and south.",
+    "outcome": "FALSE",
+    "reason": "One horizontal field line; the dip changes sign from north to south."
+   }
+  ]
+ },
+ "claim4": {
+  "caption": "Claim 4: sub-claims, each with its own H₁ and H₀.",
+  "rows": [
+   {
+    "n": "1",
+    "words": "\"Yes. [...] one north and one south, as you get to the international day, you're going to be very far away from each other.\" (<a class=ts href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2481s\">S17 41:21</a>)",
+    "h1": "1° N and 1° S are very far apart near the date line.",
+    "h0": "1° N and 1° S are not very far apart near the date line.",
+    "outcome": "FALSE",
+    "reason": "Tarawa to Nauru 700.1 km measured; sheet 39,853 km."
+   },
+   {
+    "n": "2",
+    "words": "\"Oh, yeah, for sure.\" (<a class=ts href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2503s\">S17 41:43</a>)",
+    "h1": "Showing they are not far apart falsifies the map.",
+    "h0": "Showing they are not far apart does not falsify the map.",
+    "outcome": "TRUE",
+    "reason": "The presenter's own test, applied in this section."
+   },
+   {
+    "n": "3",
+    "words": "\"the fossil viable uh data is going to be when you get to those positions like where um above let's say Tonga on the east [...] Jarvis and Kabati in those areas that's where it's going to be\" (<a class=ts href=\"https://www.youtube.com/watch?v=UuCCfi7FeiY&amp;t=5596s\">S18 1:33:16</a>)",
+    "h1": "The falsifiable data is near Tonga, French Polynesia, Jarvis and Kiribati.",
+    "h0": "The falsifiable data is not in that zone.",
+    "outcome": "TRUE",
+    "reason": "Zone pairs measure 700 to 4,611 km; sheet 37,000 to 40,000 km."
+   }
+  ]
+ },
+ "claim5": {
+  "caption": "Claim 5: sub-claims, each with its own H₁ and H₀.",
+  "rows": [
+   {
+    "n": "1",
+    "words": "\"No, they don't. Show me that. [...] They converge and diverge no matter what you do with star trails.\" (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=10335s\">S19 2:52:15</a>)",
+    "h1": "North and south trails converge and diverge, whatever is done.",
+    "h0": "North and south trails do not converge and diverge once the projection is removed.",
+    "outcome": "FALSE",
+    "reason": "One rotation lays 123 of 125 footage flat; miss 0.69 px against 11.28 px."
+   },
+   {
+    "n": "2",
+    "words": "\"well the problem is with that is you're on a ball and you're not on a flat pane with the two spheres spinning above you\" (<a class=ts href=\"https://www.youtube.com/watch?v=ouXf0ftgeRE&amp;t=222s\">S2 3:42</a>)",
+    "h1": "Time-lapse footage shows two separate rotations.",
+    "h0": "Time-lapse footage shows one rotation.",
+    "outcome": "FALSE",
+    "reason": "Axes from each hemisphere are one line within 0.29° to 1.23°."
+   },
+   {
+    "n": "3",
+    "words": "\"So you can't you can't say that you're going to look out at the sky and see that star from the s southern celestial uh disc come around and then meet up with another star that's from the northern.\" (<a class=ts href=\"https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=5571s\">S15 1:32:51</a>)",
+    "h1": "The southern sky turns as its own disc, apart from the northern one.",
+    "h0": "The southern sky does not turn as its own disc.",
+    "outcome": "FALSE",
+    "reason": "Southern footage turns about one pole within 2.0° of the site latitude in 7 of 9."
+   },
+   {
+    "n": "4",
+    "words": "\"the whole thing is corrected for with the Williams and PLA [...] The south actually literally is counterclockwise as opposed to clockwise.\" (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=10773s\">S19 2:59:33</a>)",
+    "h1": "Facing north and facing south the stars turn opposite ways.",
+    "h0": "The stars do not turn opposite ways facing north and facing south.",
+    "outcome": "TRUE",
+    "reason": "Observed: one rotation seen from its two ends."
+   },
+   {
+    "n": "5",
+    "words": "\"the whole thing is corrected for with the Williams and PLA [...] Williams and Pla has those star wheels the north on one side and the south on on the other. [...] they're separate completely\" (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=10773s\">S19 2:59:33</a>)",
+    "h1": "The star wheels show the hemispheres separate completely.",
+    "h0": "The star wheels do not show two separate hemispheres.",
+    "outcome": "FALSE",
+    "reason": "One hour-angle setting drives both sides of the wheels."
+   },
+   {
+    "n": "6",
+    "words": "\"So then where's your rectilinear lens at the equator showing them all parallel then?\" (<a class=ts href=\"https://www.youtube.com/watch?v=nvuEbv_QKaU&amp;t=2659s\">NP 44:19</a>)",
+    "h1": "No rectilinear image shows north and south equator stars parallel (Dave, 12 December 2026).",
+    "h0": "A rectilinear image shows north and south equator stars parallel.",
+    "outcome": "FALSE",
+    "reason": "162 SDSS raw frames: no cross-scan drift over 287 s."
+   },
+   {
+    "n": "7",
+    "words": "\"I found a paper on it.\" (<a class=ts href=\"https://www.youtube.com/watch?v=SOtjq61iKbo&amp;t=11215s\">S19 3:06:55</a>)",
+    "h1": "The cited paper supports divergence.",
+    "h0": "The cited paper does not support divergence.",
+    "outcome": "FALSE",
+    "reason": "The paper derives the curve from one pole (R = cot δ) and removes it with lenses."
+   }
+  ]
+ }
 }
+GRID_CSS = (".grid{border-collapse:collapse;font-size:.85em;margin:.6em 0}.grid th,.grid td{border:1px solid #8b95a3;padding:.25em .45em;vertical-align:top;text-align:left}"
+            ".grid th{background:#222b38}.grid .badge,.grid .b{white-space:nowrap;margin-left:0}")
 
 
-def _plain(s):
-    return re.sub(r"[^a-z0-9]+", " ", re.sub(r"<[^>]+>", "", html.unescape(s)).lower()).strip()
+def subgrid(sub):
+    """# | Presenter's words | H1 | H0 | Outcome | Reason, one row per sub-claim."""
+    head = "".join(f"<th>{h}</th>" for h in ("#", "Presenter's words", "H₁", "H₀", "Outcome", "Reason"))
+    body = "".join(f'<tr><td>{r["n"]}</td><td>{r["words"]}</td><td>{r["h1"]}</td><td>{r["h0"]}</td><td>{badge(r["outcome"])}</td><td>{r["reason"]}</td></tr>'
+                   for r in sub["rows"])
+    return f'<p><b>{sub["caption"]}</b></p><div class=tw><table class=grid><tr>{head}</tr>{body}</table></div>'
 
 
 def verdicts(rows, overall, why, key=None):
     if key in SUBS:
-        out = []
-        for s in SUBS[key]:
-            m = next(((a, v, r) for a, v, r in rows if _plain(s["h1"]).startswith(_plain(a)[:30])), None)
-            if m:
-                assert m[1] == s["outcome"], (key, m[0])
-            out.append((f'<b>H₁:</b> {s["h1"]}<br><b>H₀:</b> {s["h0"]}', badge(s["outcome"]), m[2] if m else s["reason"]))
-        n = key[-1]
-        t = f'<p><b>Claim {n}: sub-claims, each with its own H₁ and H₀.</b></p>' + table(["Sub-claim: H₁ and H₀", "Outcome", "Reason"], out)
+        t = subgrid(SUBS[key])
     else:
         t = table(["Sub-claim", "Outcome for H₀", "Reason"], [(E(a), badge(v), r) for a, v, r in rows])
     return f'<div class=concl><h3>Outcome {badge(overall)}</h3><p>{why}</p>{t}{outcome_line(key) if key else ""}</div>'
+
 
 
 n0 = lambda x, d=0: f"{x:,.{d}f}"
@@ -502,7 +561,7 @@ c1 = f"""
 
 <p><b>Every satellite, every direction.</b> The same laser method, run through Doppler Kit, covers {SLR["satellites"]} satellites from {SLR["stations"]} stations in both hemispheres: {SLR["passes"]:,} passes, {SLR["points"]:,} measured ranges. The shortest range of any satellite is <b class=gr>{SLR["min_all"]:,.0f} km</b>; the farthest satellites are never closer than {SLR["sat"][-1]["rmin"]:,.0f} km. The same satellites are measured at stations far south and far north of the equator minutes apart. The near satellites return to the same station after {min(r["rep_min"] for r in SLR["sat"] if r["rmin"] < 3000 and r["rep_n"] > 20):.1f} to {max(r["rep_min"] for r in SLR["sat"] if r["rmin"] < 3000 and r["rep_n"] > 20):.1f} min at the shortest (measured). See <a href="#a8">A8</a>.</p>
 <h4 id="c1-90">1.6 "Every 90 minutes" <span class=qs>({yt("S13", "44:06")})</span></h4>
-<p>NASA gives the ISS "orbiting Earth about every 90 minutes" (NASA, 2024). Other satellites have other periods: Sentinel-6A {DR["period"]["median_min"]:.1f} min (measured times), GPS {O["period_median"]:.0f} min (computed from the broadcast orbit). One repeat time for all satellites is not what the data show. In S12.1 the presenter said: "I wouldn't say I time out the satellites" ({yt("S12", "1:47:33")}).</p>
+<p>NASA gives the ISS "orbiting Earth about every 90 minutes" (NASA, 2024). Other satellites have other periods: Sentinel-6A {DR["period"]["median_min"]:.1f} min (measured times), GPS {O["period_median"]:.0f} min (computed from the broadcast orbit). One repeat time for all satellites is not what the data show. In S12.1 the presenter said: "I wouldn't say I time out the satellites" ({yt("S12", "1:48:03")}).</p>
 {verdicts([
     ("Satellites come through every 90 minutes", "FALSE", f"Sentinel-6A: {DR['period']['median_min']:.1f} min, measured. GPS: {O['period_median']:.0f} min, computed. The ISS is near 90 min (NASA, 2024)."),
     ("60 or 32 of them on a circuit at an exact latitude", "FALSE", f"Measured closest approaches move north and south: {GDIR['north']} northbound and {GDIR['south']} southbound GPS passes; Sentinel-6A reached beacons from {abs(DR['lat_min']):.0f}° S to {DR['lat_max']:.0f}° N in one day."),
@@ -592,10 +651,10 @@ c3 = f"""
 <section id="claim3"><h2>Claim 3. The compass: only level, it would point at your feet, and only north {badge("FALSE")}</h2>
 <h3>(a) The claim</h3>
 <blockquote>"A compass works only level; on a ball it would point at your feet; it points only north." <span class=qs>(dual-pole model summary, item S1.4; summary row 4)</span></blockquote>
-{q("S15", "1:16:41", "If you move your compass from level and you move it at any direction, where's it's got to be over, you know, 10° or so, your compass doesn't work.", "1:17:03")}
+{q("S15", "1:16:54", "If you move your compass from level and you move it at any direction, where's it's got to be over, you know, 10° or so, your compass doesn't work.", "1:17:03")}
 {q("S15", "1:17:28", "as soon as you pull it down to the earth, it doesn't work right. And if you that's what you would have to do if you were on a ball. It would continuously you would have you would be pointing at the earth. >> Yeah. You' be pointing at your feet.")}
 {q("S14", "1:28", "your compass only goes to the north. There's it doesn't go to the south. [...] if you reversed the compass, you should be pointing to the south and it doesn't work that way.")}
-<p class=m>Register: S1.4 (summary), S14.1 ({yt("S14", "0:30")} to {yt("S14", "2:27")}), S11.8. The S15 quote is from the stream transcript; "You'd be pointing at your feet" ({yt("S15", "1:17:28")}) is said by the other speaker and agreed. In S14 the speaker at 1:28 is unclear in the captions (dossier note).</p>
+<p class=m>Register: S1.4 (summary), S14.1 ({yt("S14", "0:30")} to {yt("S14", "2:27")}), S11.8. The S15 quote is from the stream transcript; "You'd be pointing at your feet" ({yt("S15", "1:17:47")}) is said by the other speaker and agreed. In S14 the speaker at 1:28 is unclear in the captions (dossier note).</p>
 
 {hyp_block("claim3")}
 <h3>(b) Measured data and evidence</h3>
@@ -669,9 +728,9 @@ dsum = gd
 c4 = f"""
 <section id="claim4"><h2>Claim 4. The named zone: 1° N and 1° S very far apart near the date line {badge("FALSE")}</h2>
 <h3>(a) The claim</h3>
-<blockquote>Caller: +1° and −1° latitude are close near Africa but far apart at the date line, is that accurate? Reply: "Yes. [...] one north and one south, as you get to the international day, you're going to be very far away from each other. Yes." <span class=qs>({yt("S17", "41:08")} to {yt("S17", "41:33")})</span> Caller: "And so if we could show that that's not the case, then that would falsify that map." <span class=qs>({yt("S17", "41:33")})</span> Reply: "Oh, yeah, for sure." <span class=qs>({yt("S17", "41:33")})</span></blockquote>
-{q("S18", "1:33:02", "the fossil viable uh data is going to be when you get to those positions like where um above let's say Tonga on the east and then on the west let's say uh French Polynesian up towards uh [...] Jarvis and Kabati in those areas that's where it's going to be")}
-<p class=m>Register: S17.1, S18.1. "fossil viable" ({yt("S18", "1:33:02")}) and "Kabati" ({yt("S18", "1:33:02")}) are caption errors for "falsifiable" and "Kiribati". The presenter also says the map's coordinates are the globe's: "It's exactly the same and we can put it all on the map to where um it will represent exactly the same coordinates or data points that they have." ({'<a class=ts href="https://www.youtube.com/watch?v=qYaNg4izRtc&amp;t=414s">S9 6:54</a>'})</p>
+<blockquote>Caller: +1° and −1° latitude are close near Africa but far apart at the date line, is that accurate? Reply: "Yes. [...] one north and one south, as you get to the international day, you're going to be very far away from each other. Yes." <span class=qs>({yt("S17", "41:21")} to {yt("S17", "41:33")})</span> Caller: "And so if we could show that that's not the case, then that would falsify that map." <span class=qs>({yt("S17", "41:37")})</span> Reply: "Oh, yeah, for sure." <span class=qs>({yt("S17", "41:43")})</span></blockquote>
+{q("S18", "1:33:16", "the fossil viable uh data is going to be when you get to those positions like where um above let's say Tonga on the east and then on the west let's say uh French Polynesian up towards uh [...] Jarvis and Kabati in those areas that's where it's going to be")}
+<p class=m>Register: S17.1, S18.1. "fossil viable" ({yt("S18", "1:33:02")}) and "Kabati" ({yt("S18", "1:33:02")}) are caption errors for "falsifiable" and "Kiribati". The presenter also says the map's coordinates are the globe's: "It's exactly the same and we can put it all on the map to where um it will represent exactly the same coordinates or data points that they have." ({'<a class=ts href="https://www.youtube.com/watch?v=qYaNg4izRtc&amp;t=424s">S9 7:04</a>'})</p>
 
 {hyp_block("claim4")}
 <h3>(b) Measured data and evidence</h3>
@@ -1084,10 +1143,10 @@ details{background:#141922;border:1px solid #273042;border-radius:6px;padding:.4
 .amend{border-left:3px solid #5fb4ff;padding-left:1em;margin:1.4em 0}ul.refs li{margin:.35em 0;font-size:.92em}math{font-size:1.1em}
 section{scroll-margin-top:1em}h2,h3,h4{scroll-margin-top:1em}"""
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dual-pole model: five claims tested against measured data</title><style>{CSS}{HYP_CSS}</style></head><body><main>
+<title>Dual-pole model: five claims tested against measured data</title><style>{CSS}{HYP_CSS}{GRID_CSS}</style></head><body><main>
 <h1>Dual-pole model: five claims tested against measured data</h1>
 <p class=m>Aether Cosmology Research Group. Built {ACC}. Each claim is quoted as spoken, with a link to the moment in the video. Each value below comes from a named data set or from a computation on it; values computed from a model, an orbit or an almanac say so.</p>
-<div class=key><p><b>The test.</b> The presenter of the dual-pole map makes claims about satellites, the Sun, the compass, the stars and distances near the 180° line. He names his own test: places either side of the equator near the date line, in the zone of Tonga, French Polynesia, Jarvis and Kiribati, are "very far away from each other" ({yt("S17", "41:33")}) on his map, and showing otherwise "would falsify that map. Oh, yeah, for sure." ({yt("S17", "41:33")}) Each claim below is set against what instruments measured. For the stars: one axis lays both hemispheres flat: the north and south poles are the two ends of one line, so the trails do not converge or diverge (<a href="#c5-split">claim 5</a>).</p></div>
+<div class=key><p><b>The test.</b> The presenter of the dual-pole map makes claims about satellites, the Sun, the compass, the stars and distances near the 180° line. He names his own test: places either side of the equator near the date line, in the zone of Tonga, French Polynesia, Jarvis and Kiribati, are "very far away from each other" ({yt("S17", "41:33")}) on his map, and showing otherwise "would falsify that map. Oh, yeah, for sure." ({yt("S17", "41:39")}) Each claim below is set against what instruments measured. For the stars: one axis lays both hemispheres flat: the north and south poles are the two ends of one line, so the trails do not converge or diverge (<a href="#c5-split">claim 5</a>).</p></div>
 <h2 id="summary">Summary</h2>{summary}{toc}
 {c1}{c2}{c3}{c4}{c5}
 <section id="amend"><h2>Amendments: supplemental evidence</h2>

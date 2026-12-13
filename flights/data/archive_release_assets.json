@@ -1,0 +1,86 @@
+{
+ "retrieved_utc": "2026-12-13",
+ "api": "https://api.github.com/repos/adsblol/globe_history_2026/releases/tags/<tag>",
+ "releases": [
+  {
+   "day": "2026-11-29",
+   "tag": "v2026.11.29-planes-readsb-prod-0",
+   "release_url": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.11.29-planes-readsb-prod-0",
+   "published_at": "2026-11-30T03:25:06Z",
+   "assets": [
+    {
+     "name": "v2026.11.29-planes-readsb-prod-0.tar.aa",
+     "size_bytes": 2000000000,
+     "sha256": "60b59ec5fc4cb7f442592bbc1f0ed13ea4240535296b8c795faf216c55dcc79c",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.11.29-planes-readsb-prod-0/v2026.11.29-planes-readsb-prod-0.tar.aa"
+    },
+    {
+     "name": "v2026.11.29-planes-readsb-prod-0.tar.ab",
+     "size_bytes": 1412696576,
+     "sha256": "c63f10afd3230e85b1962366fe4f86f9e48fb94601505e024c2a02752c85d6f5",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.11.29-planes-readsb-prod-0/v2026.11.29-planes-readsb-prod-0.tar.ab"
+    }
+   ]
+  },
+  {
+   "day": "2026-11-30",
+   "tag": "v2026.11.30-planes-readsb-prod-0",
+   "release_url": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.11.30-planes-readsb-prod-0",
+   "published_at": "2026-12-01T03:25:10Z",
+   "assets": [
+    {
+     "name": "v2026.11.30-planes-readsb-prod-0.tar.aa",
+     "size_bytes": 2000000000,
+     "sha256": "528e1f9080a08d447ac8bdbe3fb9bc6c7fb2fb3e46cc27e463d1adcf973be5b6",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.11.30-planes-readsb-prod-0/v2026.11.30-planes-readsb-prod-0.tar.aa"
+    },
+    {
+     "name": "v2026.11.30-planes-readsb-prod-0.tar.ab",
+     "size_bytes": 1476247552,
+     "sha256": "0a90fd4aaf680f714c243aeae4505492cccaa70e80c537d6f50bf7b62e0328d9",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.11.30-planes-readsb-prod-0/v2026.11.30-planes-readsb-prod-0.tar.ab"
+    }
+   ]
+  },
+  {
+   "day": "2026-12-01",
+   "tag": "v2026.12.01-planes-readsb-prod-0",
+   "release_url": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.12.01-planes-readsb-prod-0",
+   "published_at": "2026-12-02T03:25:24Z",
+   "assets": [
+    {
+     "name": "v2026.12.01-planes-readsb-prod-0.tar.aa",
+     "size_bytes": 2000000000,
+     "sha256": "85b0d5343008b1d5b8b2b0a235326fed46f66c5c10bbcba2186be810558a40ad",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.01-planes-readsb-prod-0/v2026.12.01-planes-readsb-prod-0.tar.aa"
+    },
+    {
+     "name": "v2026.12.01-planes-readsb-prod-0.tar.ab",
+     "size_bytes": 1519665152,
+     "sha256": "0a8ca9cfb292e3d636cabe35bd6404aaf79a121da96d4892ec8a3604b41b0dd0",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.01-planes-readsb-prod-0/v2026.12.01-planes-readsb-prod-0.tar.ab"
+    }
+   ]
+  },
+  {
+   "day": "2026-12-02",
+   "tag": "v2026.12.02-planes-readsb-prod-0",
+   "release_url": "https://github.com/adsblol/globe_history_2026/releases/tag/v2026.12.02-planes-readsb-prod-0",
+   "published_at": "2026-12-03T03:25:23Z",
+   "assets": [
+    {
+     "name": "v2026.12.02-planes-readsb-prod-0.tar.aa",
+     "size_bytes": 2000000000,
+     "sha256": "4ed897cb79908195f254fcb72b31e3f120c1dcda37130268025db6fb8af2f43b",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.02-planes-readsb-prod-0/v2026.12.02-planes-readsb-prod-0.tar.aa"
+    },
+    {
+     "name": "v2026.12.02-planes-readsb-prod-0.tar.ab",
+     "size_bytes": 1571304448,
+     "sha256": "b2c03584f270a2dd4a20c6ddff17aea882c2eb7e13c91e83f3419a29261b9178",
+     "download_url": "https://github.com/adsblol/globe_history_2026/releases/download/v2026.12.02-planes-readsb-prod-0/v2026.12.02-planes-readsb-prod-0.tar.ab"
+    }
+   ]
+  }
+ ]
+}

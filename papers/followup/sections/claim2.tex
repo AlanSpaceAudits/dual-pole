@@ -128,6 +128,17 @@ Acrux (Crux) & $-63.099°$ & 1.33 & \mo{7.08°} & below the 10-segment limit\\
 \end{tbl}
 The last column counts the runs whose southern limit lies south of the star's declination. Whether a given star was in the frame
 depends on the time of the exposure; the table states which declinations the measured trails cover.
+\ahead{2.4 The southern stars identified one by one}
+The \pg{starid/Hawaii_Southern_Stars_Identification.html}{star identification page} matches the star images of the Hawaii footage to the Yale Bright Star Catalogue. For each frame
+the camera and the local sidereal time are fitted to the stars, and each place is checked against Stellarium for the same site and
+sidereal time. Gemini North fulldome, 2006 (\pg{starid/Hawaii_Southern_Stars_Identification.html\#starid-MaunaKea_Hawaii_N19p8_Gemini_2006_fulldome}{frame}): 115 stars matched, RMS 1.42~px;
+102 of them south of the celestial equator; the southernmost is Rho Pavonis ($-61.53°$, \pg{starid/Hawaii_Southern_Stars_Identification.html\#star-MaunaKea_Hawaii_N19p8_Gemini_2006_fulldome-rho-pav}{star});
+\pg{starid/Hawaii_Southern_Stars_Identification.html\#star-MaunaKea_Hawaii_N19p8_Gemini_2006_fulldome-antares}{Antares} is matched, and \pg{starid/Hawaii_Southern_Stars_Identification.html\#star-MaunaKea_Hawaii_N19p8_Gemini_2006_fulldome-fomalhaut}{Fomalhaut} is measured next to its computed place at
+25.09° altitude. NOIRLab, 2024 (\pg{starid/Hawaii_Southern_Stars_Identification.html\#starid-MaunaKea_Hawaii_N19p8_NOIRLab_2024}{frame}): 41 stars matched, RMS
+2.23~px; 34 southern; the southernmost is Zeta Lupi ($-52.10°$, \pg{starid/Hawaii_Southern_Stars_Identification.html\#star-MaunaKea_Hawaii_N19p8_NOIRLab_2024-zet-lup}{star});
+\pg{starid/Hawaii_Southern_Stars_Identification.html\#star-MaunaKea_Hawaii_N19p8_NOIRLab_2024-antares}{Antares} is matched, and \pg{starid/Hawaii_Southern_Stars_Identification.html\#star-MaunaKea_Hawaii_N19p8_NOIRLab_2024-rigil-kentaurus}{Alpha Centauri} is measured at 0.34° altitude
+(computed 0.32°). Over the 87 stars compared in three frames, Stellarium's places agree with the computed places within
+0.0023°.
 \end{anabox}
 
 \begin{conclbox}{vfalse}
@@ -136,15 +147,12 @@ southern limit of $\mbx{-20°}$ to $\mbx{-50°}$. The measured range holds the d
 Sirius, Antares and Fomalhaut. The point overhead in Hawaii has a northern declination ($\cbx{+19.8°}$), so the literal \emph{above you}
 holds; it does not stop the southern stars from being seen.
 
-\begin{tbl}{Claim 2: sub-claims, each with its own \HI{} and \HO{}.}{tab:c2v}
-\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.42\linewidth}cL@{}}
-\toprule
-Sub-claim: \HI{} and \HO{} & Outcome & Reason\\
-\midrule
-\textbf{\HI{}:} No southern star passes overhead (\emph{above you}) in Hawaii (\yt{FN}{9718}{[2:41:58]}).\newline\textbf{\HO{}:} A southern star passes overhead in Hawaii. & \HZF & The zenith declination equals the latitude, +19.8° at Maunakea: a northern declination. This holds for any site north of the equator.\\
-\textbf{\HI{}:} You wouldn't see any southern stars from Hawaii (\yt{FN}{9314}{[2:35:14]}).\newline\textbf{\HO{}:} Southern stars are seen from Hawaii. & \FTF & 70 to 678 measured trail segments south of the celestial equator in each of six runs; southern limits $-20°$ to $-50°$.\\
-\bottomrule
-\end{tabularx}
+\begin{tbl}{Claim 2: sub-claims, each with its own \HI{} and \HO{}.}{tab:c2v}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Speaker's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``You shouldn't see any southern stars above you'' (\yt{FN}{9718}{[2:41:58]}) & No southern star passes overhead (\emph{above you}) in Hawaii. & A southern star passes overhead in Hawaii. & \HZF & Zenith declination +19.8° at Maunakea: a northern declination.\\ \hline
+2 & ``You wouldn't see any southern stars in Hawaii.'' (\yt{FN}{9314}{[2:35:14]}) & You wouldn't see any southern stars from Hawaii. & Southern stars are seen from Hawaii. & \FTF & 70 to 678 trail segments south of the celestial equator in each run.\\ \hline
+\end{tabularx}\gridend
 \end{tbl}
 \par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 2. None is met. \FTF
 \Hconc

@@ -76,8 +76,16 @@ def table(head, rows):
         "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table></div>"
 
 
+def grid(rows):
+    """# | Presenter's words | H1 | H0 | Outcome | Reason, one row per statement."""
+    head = "".join(f"<th>{h}</th>" for h in ("#", "Presenter's words", "H₁", "H₀", "Outcome", "Reason"))
+    body = "".join(f'<tr><td>{i}</td><td>{words(a)}</td><td>{E(HYP[a][0])}</td><td>{E(HYP[a][1])}</td><td>{badge(v)}</td><td>{r}</td></tr>'
+                   for i, (a, v, r) in enumerate(rows, 1))
+    return f'<div class=tw><table class=grid><tr>{head}</tr>{body}</table></div>'
+
+
 def concl(rows, text):
-    return f'<div class=concl><h4>Outcome</h4>{table(["Statement: H₁ and H₀", "Outcome", "Reason"], [(hpair(a), badge(v), r) for a, v, r in rows])}<p>{text}</p></div>'
+    return f'<div class=concl><h4>Outcome</h4>{grid(rows)}<p>{text}</p></div>'
 
 
 M = lambda x: f"{x / 1e6:,.2f} million km²"
@@ -96,6 +104,19 @@ HYP = {
          ["Sheet distances that match the measured GNSS, VLBI and survey distances across Australia and Africa, which lie outside the anomalous areas.",
           "One satellite speed on the sheet across each continent, equal to the measured speed."]),
 }
+
+
+# the presenter's words for each statement, with the caption time where they start
+WORDS_OF = {
+    S1: ("maybe the width is the same, but not the the actual square footage area size of it", 2520),
+    S2: ("of course. Yes, except for one little", 2550),
+    S3: ("the the measurements all work out perfectly as far as um if you're in the northern hemisphere and you're crossing over into the southern hemisphere, as long as you don't go into those anomalous areas", 2560),
+}
+
+
+def words(s):
+    q, after = WORDS_OF[s]
+    return f'"{E(q)}" {ts(start_of(q, after))}'
 
 
 def hpair(s):
@@ -160,7 +181,7 @@ lead = f"""
     ("A map with one fixed multiple k (his Line 1)", f"k² × {A['aus']:,.0f}", f"k² × {A['afr']:,.0f}", f"<b>{A['ratio']:.2f}</b>", "the same k for both"),
     ("His map as drawn (measured on his scan, line centre)", f"{DR['aus']['km2_centre']:,.0f} km²", f"{DR['afr']['km2_centre']:,.0f} km²", f"<b class=rd>{DR['ratio']['centre']:.2f}</b>", f"Australia {kA_draw:.2f}, Africa {kF_draw:.2f}"),
     ("Real outlines placed through his grid", f"{S['aus']:,.0f} km²", f"{S['afr']:,.0f} km²", f"<b class=rd>{S['ratio']:.2f}</b>", f"Australia {kA_area:.2f}, Africa {kF_area:.2f}")])}
-<p><b>Where the two continents lie.</b> His exception is the zone at the far west and far east of the equator on his map: the equator near the 180° line (Tonga, French Polynesia, Jarvis, Kiribati). Australia, with Tasmania, lies from {abs(BD['aus_main']['lat_max']):.1f}° S to {abs(BD['tas']['lat_min']):.1f}° S and from {BD['aus_main']['lon_min']:.1f}° E to {BD['aus_main']['lon_max']:.1f}° E (Natural Earth). It does not touch the equator, and its east coast is {180 - BD['aus_main']['lon_max']:.1f}° of longitude west of the 180° line. Africa lies from {abs(BD['afr']['lon_min']):.1f}° W to {BD['afr']['lon_max']:.1f}° E. It crosses the equator between about 9° E and 42° E, on the 0° side of his map, where he says north and south are "very close to each other" (the host's words, which he answers with "Yes" {ts(start_of("Yes. as far as the separation", 2470))}). Neither continent is in his anomalous areas, so his own rule says the fixed multiple must hold for both.</p>
+<p><b>Where the two continents lie.</b> His exception is the zone at the far west and far east of the equator on his map: the equator near the 180° line (Tonga, French Polynesia, Jarvis, Kiribati). Australia, with Tasmania, lies from {abs(BD['aus_main']['lat_max']):.1f}° S to {abs(BD['tas']['lat_min']):.1f}° S and from {BD['aus_main']['lon_min']:.1f}° E to {BD['aus_main']['lon_max']:.1f}° E (Natural Earth). It does not touch the equator, and its east coast is {180 - BD['aus_main']['lon_max']:.1f}° of longitude west of the 180° line. Africa lies from {abs(BD['afr']['lon_min']):.1f}° W to {BD['afr']['lon_max']:.1f}° E. It crosses the equator between about 9° E and 42° E, on the 0° side of his map, where he says north and south are "very close to each other" ({ts(start_of("very close to each other", 2455))}; the host's words, which he answers with "Yes" {ts(start_of("Yes. as far as the separation", 2470))}). Neither continent is in his anomalous areas, so his own rule says the fixed multiple must hold for both.</p>
 <p>The tests below measure the areas, the widths and the distances with instruments, and show the multiple is not one number.</p>
 </section>"""
 
@@ -360,7 +381,7 @@ summary = f"""
     ("4. DORIS and laser", f"one speed, {min(gk):.2f} to {max(gk):.2f} km/s", f"{min(sk):.2f} to {max(sk):.2f} km/s", f"{badge('FALSE')} fixed multiple"),
     ("5. Angle excess", f"sums {T5['aus_gnss']['sum']:.2f}° and {T5['afr_gnss']['sum']:.2f}°; R {min(v['R_km'] for v in T5.values()):,.0f} to {max(v['R_km'] for v in T5.values()):,.0f} km", "180° exactly", f"{badge('FALSE')} work out"),
     ("6. Survey and VLBI", "lengths to mm, loops to ppm", f"k {min(BL[k]['sheet_km']/BL[k]['geod_km'] for k in BL if 'sheet_km' in BL[k]):.2f} to {max(BL[k]['sheet_km']/BL[k]['geod_km'] for k in BL if 'sheet_km' in BL[k]):.2f}", f"{badge('FALSE')} fixed multiple")])}
-{table(["Statement: H₁ and H₀", "Conditions checked", "Outcome for H₀"], [(hpair(s), (f"1 to {len(HYP[s][2])}" if len(HYP[s][2]) > 1 else "1") + "; none is met", badge("FALSE")) for s in (S1, S2, S3)])}
+{grid([(s, "FALSE", "Conditions for falsifiability checked: " + (f"1 to {len(HYP[s][2])}" if len(HYP[s][2]) > 1 else "1") + "; none is met.") for s in (S1, S2, S3)])}
 <p class=outc><b>Failed to falsify H₀ · H₁ cannot be true.</b></p>
 </section>"""
 
@@ -431,7 +452,7 @@ details{background:#141922;border:1px solid #273042;border-radius:6px;padding:.4
 ul.refs li{margin:.35em 0;font-size:.92em}section{scroll-margin-top:1em}"""
 toc = '<div class=toc><b>Contents</b>: <a href="#statements">1. Statements</a> · <a href="#contradiction">2. The two answers side by side</a> · <a href="#t1">3. Areas and k</a> · <a href="#t2">4. GNSS widths</a> · <a href="#t3">5. Sun widths</a> · <a href="#t4">6. DORIS and laser</a> · <a href="#t5">7. Angle excess</a> · <a href="#t6">8. Surveys and VLBI</a> · <a href="#summary">Summary</a> · <a href="#sources">Sources</a></div>'
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Australia and Africa on the dual-pole map: size and width tested</title><style>{CSS}.hyp{{border:1px solid #6b7280;border-radius:8px;padding:.3em 1.1em .5em;margin:1em 0}}.hyp h4{{color:#f08a4b;margin:.5em 0 .2em}}</style></head><body><main>
+<title>Australia and Africa on the dual-pole map: size and width tested</title><style>{CSS}.hyp{{border:1px solid #6b7280;border-radius:8px;padding:.3em 1.1em .5em;margin:1em 0}}.hyp h4{{color:#f08a4b;margin:.5em 0 .2em}}.grid{{border-collapse:collapse;font-size:.85em;margin:.6em 0}}.grid th,.grid td{{border:1px solid #8b95a3;padding:.25em .45em;vertical-align:top;text-align:left}}.grid th{{background:#222b38}}.grid .badge{{white-space:nowrap}}</style></head><body><main>
 <h1>Australia and Africa on the dual-pole map: size and width tested</h1>
 <p class=m>Aether Cosmology Research Group. Built {ACC}. Every number comes from a named data set or a computation on it; computed values say so. Related page: <a href="../claim-tests/Dual_Pole_Claim_Tests.html#claim4">Dual-pole claim tests, claim 4</a>.</p>
 {toc}{quotes}{lead}{t1}{t2}{t3}{t4}{t5}{t6}{summary}{src_html}

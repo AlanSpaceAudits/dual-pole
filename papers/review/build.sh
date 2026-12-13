@@ -8,6 +8,8 @@ mkdir -p "$OUT"
 python3 check_quotes.py
 # every link to a repository page or anchor must exist in the repository copy (DUALPOLE_REPO; default: the repository this folder sits in)
 python3 check_links.py
+# repository-wide check: every quoted speaker carries a timestamp link that matches the caption cue (runs in the repository layout)
+if [ -f ../../scripts/check_quote_links.py ]; then python3 ../../scripts/check_quote_links.py; fi
 # figures are prepared from the working tree; skipped when its sources are not present
 if [ -z "${SKIP_PREP:-}" ]; then nice -n 19 python3 prep_figs.py; fi
 for i in 1 2 3 4; do

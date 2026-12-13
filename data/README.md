@@ -26,6 +26,8 @@ Every data set used by the pages in this repository: what it is, where it comes 
 | Natural Earth land and country outlines (1:10m, 1:110m) | https://www.naturalearthdata.com (public domain) | December 2026 | embedded in the pages; `pair-explorer/data/land.json`; raw in release assets |
 | OurAirports airports.csv | https://davidmegginson.github.io/ourairports-data/airports.csv (public domain) | 2 December 2026 | `doris-sim/data/rawfiles.js`; release asset `followup-raw.tar.zst` |
 | Follow-up review raw downloads (Nominatim lookups, adsb.lol extracts, saved flight-record pages, NGL tenv3 and steps file) | listed in the review's references | 2 to 13 December 2026 | release asset `followup-raw.tar.zst` (59 MB); derived data in `papers/` |
+| adsb.lol daily archives 29 November to 2 December 2026: 170 flights across the equator in the Pacific (trace files with tar member, offset and sha256) | https://github.com/adsblol/globe_history_2026 (ODbL 1.0) | December 2026 | `flights/data/raw/`; derived `flights/flights_adsb_data.json` |
+| Yale Bright Star Catalogue (5th rev. ed.) matches and Stellarium places for Maunakea star-trail frames | Hoffleit & Warren (1991); Stellarium | December 2026 | `starid/starid.json` |
 
 ## Notes
 

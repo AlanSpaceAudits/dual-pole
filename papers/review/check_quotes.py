@@ -93,9 +93,19 @@ if all(os.path.exists(p) for p in PAGES):
     links = set()
     for p in PAGES:
         links |= set(re.findall(r"https://www\.youtube\.com/watch\?v=([\w-]+)&t=(\d+)s", html.unescape(open(p).read())))
+    # a link the pages do not carry must be a caption cue start in the saved transcript of that video
+    TR = os.path.join(os.path.dirname(os.path.dirname(HERE)), "sources", "transcripts")
+    if not os.path.isdir(TR):
+        TR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "sources", "transcripts")
+    def cue_starts(vid):
+        out = set()
+        for v in glob.glob(os.path.join(TR, f"*{vid}*.vtt")):
+            for h, m_, s_ in re.findall(r"^(\d+):(\d\d):(\d\d)\.\d+ -->", open(v).read(), re.M):
+                out.add(str(int(h) * 3600 + int(m_) * 60 + int(s_)))
+        return out
     for code, s in set(yts):
-        if (vids[code], s) not in links:
-            bad.append(f"\\yt{{{code}}}{{{s}}}: https://www.youtube.com/watch?v={vids[code]}&t={s}s is not a link on the claim-tests page or the SDSS Stripe 82 page")
+        if (vids[code], s) not in links and s not in cue_starts(vids[code]):
+            bad.append(f"\\yt{{{code}}}{{{s}}}: https://www.youtube.com/watch?v={vids[code]}&t={s}s is not a link on the claim-tests page or the SDSS Stripe 82 page, nor a caption cue start")
 print(f"quotes with a timestamp link: {n_ok}; non-video quotes (listed): {n_nv}; distinct \\yt links: {len(set(yts))}")
 if bad:
     print("\n".join(bad)); sys.exit(1)

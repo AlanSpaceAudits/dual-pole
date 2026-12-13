@@ -355,7 +355,7 @@ satellites return to the same station after 93.5 to \qty{116.4}{min} at the shor
 \ahead{1.6 ``Every 90 minutes'' (\yt{S13}{2646}{S13 44:06})}
 NASA gives the ISS ``orbiting Earth about every 90 minutes'' (NASA, 2024). Other satellites have other periods: Sentinel-6A \qty{112.4}{min}
 (measured times), GPS \qty{718}{min} (computed from the broadcast orbit). The data show no one repeat time for all satellites. In S12.1 the
-presenter said: ``I wouldn't say I time out the satellites'' (\vsrc{S12}, \yt{S12}{6453}{1:47:33}).
+presenter said: ``I wouldn't say I time out the satellites'' (\vsrc{S12}, \yt{S12}{6483}{1:48:03}).
 \end{anabox}
 
 \begin{conclbox}{vfalse}
@@ -363,19 +363,16 @@ presenter said: ``I wouldn't say I time out the satellites'' (\vsrc{S12}, \yt{S1
 and south across the whole Pacific. The shortest GPS range is $\mbx{\qty{20056}{km}}$; the shortest Sentinel-6A laser range is $\mbx{\qty{1361}{km}}$; laser
 ranges to 20 satellites from 27 stations are never below $\mbx{\qty{443}{km}}$ (A8); the flat-plane laser height is $\mbx{\qty{1330}{km}}$; Sentinel-6A has a measured period of $\mbx{\qty{112.43}{min}}$. They do not circle at one latitude 62 miles up.
 
-\begin{tbl}{Claim 1: sub-claims, each with its own \HI{} and \HO{}.}{tab:c1v}
-\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.42\linewidth}cL@{}}
-\toprule
-Sub-claim: \HI{} and \HO{} & Outcome & Reason\\
-\midrule
-\textbf{\HI{}:} Satellites come through every 90 minutes (\yt{S13}{2646}{S13 44:06}).\newline\textbf{\HO{}:} Satellites do not all come through every 90 minutes. & \FTF & Sentinel-6A: 112.4 min, measured. GPS: 718 min, computed. The ISS is near 90 min (NASA, 2024).\\
-\textbf{\HI{}:} 60 or 32 of them run on a circuit at an exact latitude (\yt{S13}{2646}{S13 44:06}).\newline\textbf{\HO{}:} Satellites do not hold one exact latitude. & \FTF & Measured closest approaches move north and south: 28 northbound and 22 southbound GPS passes; Sentinel-6A reached beacons from 78°~S to 79°~N in one day.\\
-\textbf{\HI{}:} Each pass moves the next one 60° over (first said 15°) (\yt{S13}{2453}{S13 40:53}).\newline\textbf{\HO{}:} Successive passes are not 60° (or 15°) apart. & \FTF & 28.35° per orbit for Sentinel-6A (computed); the same beacon recurs after 111 to 121 min (measured).\\
-\textbf{\HI{}:} The charge fixes the latitude a satellite circles at (\yt{S13}{2312}{S13 38:32}).\newline\textbf{\HO{}:} Satellites do not circle at a latitude fixed by a charge. & \FTF & No satellite in the data holds one latitude. Every one crosses tens of degrees of latitude in one pass.\\
-\textbf{\HI{}:} Satellites move 62 miles above the surface (\yt{S13}{2340}{S13 39:00}).\newline\textbf{\HO{}:} Satellites are not 62 miles above the surface. & \FTF & Laser: 1,361 km shortest range; 1,330 km height even on a flat plane. Laser on 20 satellites (A8): no range below 443 km. GPS: shortest measured range 20,056 km.\\
-\textbf{\HI{}:} Out at the edges nothing can hold a satellite (\yt{S13}{4101}{S13 68:21}).\newline\textbf{\HO{}:} Satellites hold their paths at the outer points (high latitudes). & \FTF & Sentinel-6A passed closest to Belgrano, Antarctica (77.9°~S) and Ny-Alesund Ii, Norway (78.9°~N) on the same day, at one steady ground speed of 5.75 to 5.76 km/s on the measured chains.\\
-\bottomrule
-\end{tabularx}
+\begin{tbl}{Claim 1: sub-claims, each with its own \HI{} and \HO{}.}{tab:c1v}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Presenter's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``These things are literally on a circuit that come through every 90 minutes'' (\yt{S13}{2646}{S13 44:06}) & Satellites come through every 90 minutes. & Satellites do not all come through every 90 minutes. & \FTF & Sentinel-6A period 112.4~min (measured); GPS 718~min (computed).\\ \hline
+2 & ``These things are literally on a circuit that come through every 90 minutes and there's 60 of them, sometimes 32 of them on the circuit at an exact latitude.'' (\yt{S13}{2646}{S13 44:06}) & 60 or 32 of them run on a circuit at an exact latitude. & Satellites do not hold one exact latitude. & \FTF & 28 northbound and 22 southbound GPS passes; Sentinel-6A beacons from 78°~S to 79°~N in one day.\\ \hline
+3 & ``as it goes across every time that it goes across it moves 15° Oh, I'm sorry. No, that's wrong. It moves 60° over.'' (\yt{S13}{2453}{S13 40:53}) & Each pass moves the next one 60° over (first said 15°). & Successive passes are not 60° (or 15°) apart. & \FTF & 28.35° per orbit for Sentinel-6A (computed); one beacon recurs after 111 to 121~min.\\ \hline
+4 & ``you're going to have all of these satellites that are at this exact latitude at 2500 amps charge on the outside.'' (\yt{S13}{2312}{S13 38:32}) & The charge fixes the latitude a satellite circles at. & Satellites do not circle at a latitude fixed by a charge. & \FTF & Every satellite crosses tens of degrees of latitude in one pass.\\ \hline
+5 & ``And it's actually moving up there at 62 62 mi above the surface of the plane of existence.'' (\yt{S13}{2340}{S13 39:00}) & Satellites move 62 miles above the surface. & Satellites are not 62 miles above the surface. & \FTF & Shortest laser range 443~km (20 satellites); shortest GPS range 20,056~km.\\ \hline
+6 & ``when they get out to these points, they can't hold it. There's nothing there.'' (\yt{S13}{4101}{S13 68:21}) & Out at the edges nothing can hold a satellite. & Satellites hold their paths at the outer points (high latitudes). & \FTF & Sentinel-6A passed Belgrano (77.9°~S) and Ny-Alesund (78.9°~N) on one day at 5.75 to 5.76~km/s.\\ \hline
+\end{tabularx}\gridend
 \end{tbl}
 \par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 5. None is met. \FTF
 \Hconc

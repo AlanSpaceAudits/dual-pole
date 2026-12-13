@@ -18,13 +18,13 @@ iss = dict(obs=15106626, date="3 October 2026, 12:12 to 12:23 UTC", station="PE1
 
 Q = [
  (10, "you can never leave this line 180 and go this way."),
- (45, "it's got to be at zero when it crosses here so that it can cross the the ecliptic"),
+ (41, "it's got to be at zero when it crosses here so that it can cross the the ecliptic"),
  (71, "It can't pass 23.4° up in here as it goes around the top"),
  (129, "They understand that they can bounce it back up. If the charge isn't it bounces it back up."),
- (157, "All of this had to be oscillating or a potentiometer to where the outside of whatever it is, the satellite, the ISS, whatever is literally changing the entire time it's moving."),
+ (155, "All of this had to be oscillating or a potentiometer to where the outside of whatever it is, the satellite, the ISS, whatever is literally changing the entire time it's moving."),
  (289, "And this is all what I believe is happening. I don't know this for a fact, by the way."),
- (303, "it needs to be three microfarads with two 2.5 amps at this certain moment while it's going through a circuit"),
- (329, "That all has to do with the exact same thing that I have to deal with when I'm dealing with the stars, and that's amplitude or magnetic declination."),
+ (300, "it needs to be three microfarads with two 2.5 amps at this certain moment while it's going through a circuit"),
+ (316, "That all has to do with the exact same thing that I have to deal with when I'm dealing with the stars, and that's amplitude or magnetic declination."),
  (401, "It's the it's the exact same as whatever whatever they're using for latitude and longitude"),
  (426, "we can put it all on the map to where um it will represent exactly the same coordinates or data points that they have."),
 ]
@@ -49,9 +49,13 @@ HYP = {
 }
 
 
+SUMROWS = []
+
+
 def claim(n, title, qs, test, verdict, why):
     ql = " ".join(f"“{q}” {yt(s)}" for s, q in qs)
     h1, h0, conds = HYP[n]
+    SUMROWS.append((n, ql, h1, h0, verdict, why))
     hyp = f'<h3>Hypotheses</h3><p><b>H₁:</b> {h1}</p><p><b>H₀:</b> {h0}</p>'
     if conds:
         hyp += '<h3>Conditions for falsifiability of H₀</h3><p>H₀ is falsified if the measurements show:</p><ol>' + "".join(f"<li>{c}</li>" for c in conds) + "</ol>"
@@ -83,19 +87,28 @@ c4 = claim(4, "Same latitude and longitude, so the dual-pole map gives the same 
  """<p>The coordinates are the same; the distances between them are not. Tarawa to Nauru: 700.063 km by survey and by three independent GNSS methods; 39,853 km on the presenter's sheet between the same two coordinates (claim-tests page, claim 4). The same satellite timed at two places needs 5.76 km/s on the globe and 65.8 to 112.6 km/s on the sheet (DORIS), and 7.08 to 16.02 km/s against 5.83 to 7.12 km/s measured (laser, A8).</p>""",
  "FALSE", "Same coordinates give different distances on the presenter's sheet, and the measured timings fit the globe distances only.")
 
+SHORT = {1: "Passes 75° or more above the horizon at 36.1° N and 51.6° N; DORIS beacons at 78.9° N and 77.9° S.",
+         2: "No measured value is given for the charge.",
+         3: "No satellite calculation is given.",
+         4: "Tarawa to Nauru measures 700.063 km; the sheet gives 39,853 km between the same coordinates."}
+
+
+def summary_grid():
+    head = "".join(f"<th>{h}</th>" for h in ("#", "Presenter's words", "H₁", "H₀", "Outcome", "Reason"))
+    body = "".join(f'<tr><td><a href=#c{n}>{n}</a></td><td>{w}</td><td>{h1}</td><td>{h0}</td><td><span class="b {BADGE[v]}">{LABEL[v]}</span></td><td>{SHORT[n]}</td></tr>'
+                   for n, w, h1, h0, v, why in SUMROWS)
+    return f"<table class=grid><tr>{head}</tr>{body}</table>"
+
+
 html = f"""<!doctype html><html lang=en><head><meta charset=utf-8><title>Side analysis: E One on satellites and the ISS (New Perspective, 27 Oct 2026)</title>
 <style>body{{background:#0d1117;color:#dfe5ee;font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:auto;padding:24px}}h1{{font-size:26px}}h2{{font-size:20px;margin-top:34px}}h3{{font-size:15px;color:#9fb3c8;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}}
 a{{color:#7cc4ff}}a.ts{{font-family:monospace;font-size:13px;white-space:nowrap}}.box{{background:#151b24;border:1px solid #2a3442;border-radius:8px;padding:6px 18px 12px}}
 table{{border-collapse:collapse;margin:8px 0}}td,th{{border:1px solid #2a3442;padding:5px 10px;text-align:left}}th{{background:#1b2330}}
-.b{{font-size:13px;padding:2px 9px;border-radius:5px;margin-left:8px;vertical-align:middle}}.f{{background:#b3261e}}.t{{background:#1e7d3b}}.o{{background:#555}}li{{margin:6px 0}}.m{{color:#9fb3c8}}</style></head><body>
+.b{{font-size:13px;padding:2px 9px;border-radius:5px;margin-left:8px;vertical-align:middle}}.f{{background:#b3261e}}.t{{background:#1e7d3b}}.o{{background:#555}}li{{margin:6px 0}}.m{{color:#9fb3c8}}.grid{{font-size:.85em}}.grid th,.grid td{{border:1px solid #8b95a3;padding:.25em .45em;vertical-align:top}}.grid th{{background:#222b38}}.grid .b{{white-space:nowrap;margin-left:0}}</style></head><body>
 <h1>Side analysis: E One on satellites and the ISS over a dual-pole map</h1>
 <p class=m>Video: New Perspective (2026, October 27). <i>I talk with E One about satellites and the ISS transits over a dual pole FE</i> [Video, 10:33]. YouTube. https://www.youtube.com/watch?v={VID}. Transcript: YouTube captions. Aether Cosmology Research Group, 11 December 2026.</p>
 <h2>What is said</h2><ul>{quotes}</ul>
-<h2>Summary</h2><table><tr><th>#</th><th>Claim</th><th>Outcome for H₀</th></tr>
-<tr><td><a href=#c1>1</a></td><td>Satellites and the ISS cannot pass 23.4°</td><td><span class="b f">Failed to falsify H₀</span></td></tr>
-<tr><td><a href=#c2>2</a></td><td>A skin charge (microfarads, amps) holds and bounces satellites</td><td><span class="b o">No data given</span></td></tr>
-<tr><td><a href=#c3>3</a></td><td>Satellite tracks follow the magnetic declination formula</td><td><span class="b o">No data given</span></td></tr>
-<tr><td><a href=#c4>4</a></td><td>Same latitude and longitude, so the same distances and timings</td><td><span class="b f">Failed to falsify H₀</span></td></tr></table>
+<h2>Summary</h2>{summary_grid()}
 <p>The one number given in the answer, the 23.4° limit, does not match the measured passes. The mechanism (charge, capacitance, current, magnetic declination) comes with no numbers, and the presenter says at {yt(289)} that it is his belief and not a known fact.</p>
 {c1}{c2}{c3}{c4}
 <h2>Sources</h2><ul>

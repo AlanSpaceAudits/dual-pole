@@ -1,0 +1,330 @@
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const J = id => JSON.parse(document.getElementById(id).textContent);
+const DATA_TEXT = document.getElementById("d-data").textContent;
+const D = JSON.parse(DATA_TEXT), PG = J("d-pg"), LANDJ = J("d-land"), META = J("d-meta"), SHOTS = J("d-shots");
+const DEG = Math.PI / 180, R = 6371.0;
+const C = Object.fromEntries(D._fix_columns.map((c, i) => [c.name, i]));
+const FL = D.flights, FBYID = Object.fromEntries(FL.map(f => [f.id, f]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmt = (v, n = 1) => v == null || Number.isNaN(v) ? "" : Number(v).toLocaleString("en-US", {minimumFractionDigits: n, maximumFractionDigits: n});
+const utc = t => new Date(t * 1000).toISOString().slice(0, 19).replace("T", " ");
+const hms = s => s ? s.slice(11, 19) : "";
+const sod = s => Date.parse(s) / 1000;
+
+/* ---------------- land ---------------- */
+const LAND = LANDJ.rings.map(([ni, e]) => { const pts = []; let x = e[0], y = e[1]; pts.push([y / 1000, x / 1000]);
+  for (let i = 2; i < e.length; i += 2) { x += e[i]; y += e[i + 1]; pts.push([y / 1000, x / 1000]); } return pts; });
+
+/* ---------------- presenter's sheet (same bilinear lookup as presenter_proj.proj) ---------------- */
+function presKm(lat, lon) {
+  lon = ((lon + 180) % 360 + 360) % 360 - 180;
+  const i = lat + 90, j = lon + 180, X = PG.x, Y = PG.y;
+  const i0 = Math.min(Math.max(Math.floor(i), 0), 179), j0 = Math.min(Math.max(Math.floor(j), 0), 359), fi = i - i0, fj = j - j0;
+  if (lat > -1 && lat < 0) {
+    const x0 = (1 - fj) * X[i0][j0] + fj * X[i0][j0 + 1], y0 = (1 - fj) * Y[i0][j0] + fj * Y[i0][j0 + 1];
+    const x1 = (1 - fj) * PG.x0s[j0] + fj * PG.x0s[j0 + 1], y1 = (1 - fj) * PG.y0s[j0] + fj * PG.y0s[j0 + 1];
+    return [(1 - fi) * x0 + fi * x1, (1 - fi) * y0 + fi * y1];
+  }
+  const a = (1 - fj) * X[i0][j0] + fj * X[i0][j0 + 1], b = (1 - fj) * X[i0 + 1][j0] + fj * X[i0 + 1][j0 + 1];
+  const c = (1 - fj) * Y[i0][j0] + fj * Y[i0][j0 + 1], d = (1 - fj) * Y[i0 + 1][j0] + fj * Y[i0 + 1][j0 + 1];
+  return [(1 - fi) * a + fi * b, (1 - fi) * c + fi * d];
+}
+const SHEET_EXT = (() => { let m = 0; for (const A of [PG.x, PG.y]) for (const r of A) for (const v of r) m = Math.max(m, Math.abs(v)); return m * 1.03; })();
+const LAND_SHEET = LAND.map(r => r.map(p => presKm(p[0], p[1])));
+
+/* ---------------- state ---------------- */
+const st = {f: null, t: 0, play: false, rate: 600, last: 0, log: true,
+  globe: {lam0: -170, phi0: 0, zoom: 1.6, pan: [0, 0]}, sheet: {zoom: 1, pan: [0, 0]}, sort: {k: "date_utc", d: 1}};
+
+/* ---------------- tabs and hash ---------------- */
+const TABS = [["flights", "Flights"], ["routes", "Routes"], ["claim", "Claim 3 and outcome"], ["how", "How this was computed"], ["sources", "Data sources"]];
+function showTab(k) { for (const [id] of TABS) { $(`#v-${id}`).classList.toggle("on", id === k); $(`#tab-${id}`).classList.toggle("on", id === k); }
+  if (k === "flights") { resizeAll(); draw(); } }
+$("#tabs").innerHTML = TABS.map(([k, n]) => `<button id="tab-${k}" data-k="${k}">${n}</button>`).join("");
+$("#tabs").onclick = e => { const k = e.target.dataset.k; if (!k) return; history.replaceState(null, "", "#tab-" + k); showTab(k); };
+function hashParams() { const h = decodeURIComponent(location.hash.slice(1)); const [main, ...rest] = h.split("&");
+  const p = new URLSearchParams(rest.join("&")); return {main, p}; }
+function applyHash() {
+  const {main, p} = hashParams();
+  if (main.startsWith("flight-") && FBYID[main]) { showTab("flights"); selectFlight(main, false); }
+  else if (main.startsWith("route-")) { showTab("routes"); const r = document.getElementById(main); if (r) { $$("#routetab tr.sel").forEach(x => x.classList.remove("sel")); r.classList.add("sel"); r.scrollIntoView({block: "center"}); } }
+  else if (main.startsWith("tab-")) showTab(main.slice(4));
+  else { showTab("flights"); if (!st.f) selectFlight(META.default_flight, false); }
+  if (p.get("pos") && st.f) { const f = st.f, t0 = f.fixes[0][C.t_unix_s], t1 = f.fixes.at(-1)[C.t_unix_s]; setT(t0 + (t1 - t0) * +p.get("pos")); }
+  if (p.get("rate")) { st.rate = +p.get("rate"); $$("#rates button").forEach(b => b.classList.toggle("on", +b.dataset.r === st.rate)); }
+  if (p.get("play")) { st.play = true; st.last = performance.now(); $("#play").textContent = "\u23F8 Pause"; }
+  if (p.get("shot")) openShot(p.get("shot"));
+  if (p.get("scroll")) setTimeout(() => { const el = document.getElementById(p.get("scroll")); if (el) el.scrollIntoView(); }, 50);
+}
+window.addEventListener("hashchange", applyHash);
+
+/* ---------------- banner ---------------- */
+const q0 = META.quotes[1];
+$("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</q> (<a href="${q0.url}" target="_blank" rel="noopener">${q0.label}</a>)</span>
+  <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a>`;
+
+/* ---------------- flight list ---------------- */
+const COLS = [
+  ["callsign", "Callsign", "", "l", "me"], ["icao_hex", "Hex", "", "l", "me"], ["aircraft_type", "Type", "", "l", ""], ["route", "Route", "", "l", ""],
+  ["date_utc", "Date", "UTC", "l", ""], ["first_fix_utc", "First fix", "UTC", "", "me"], ["last_fix_utc", "Last fix", "UTC", "", "me"],
+  ["airborne_min", "Airborne", "min", "", "me"], ["equator_crossing_lon", "Equator lon", "deg", "", "co"], ["equator_crossing_utc", "Equator time", "UTC", "", "co"],
+  ["gs_mean_kmh", "GS mean", "km/h", "", "me"], ["gs_max_kmh", "GS max", "km/h", "", "me"], ["gs_cruise_median_kmh", "GS cruise median", "km/h", "", "me"],
+  ["globe_airports_km", "Globe dist.", "km", "", "co"], ["globe_airports_kmh", "Globe speed", "km/h", "", "co"],
+  ["sheet_airports_km", "Sheet dist.", "km", "", "sh"], ["sheet_airports_kmh", "Sheet speed", "km/h", "", "sh"],
+  ["globe_ratio", "Globe / GS", "", "", "co"], ["sheet_ratio", "Sheet / GS", "", "", "sh"]];
+const cell = (f, k) => {
+  const v = f[k];
+  if (k === "first_fix_utc" || k === "last_fix_utc" || k === "equator_crossing_utc") return hms(v);
+  if (k === "globe_ratio" || k === "sheet_ratio") return fmt(v, 3);
+  if (k === "equator_crossing_lon") return fmt(v, 2);
+  if (typeof v === "number") return fmt(v, 1);
+  return esc(v ?? "");
+};
+const routes = [...new Set(FL.map(f => f.route))].sort(), days = [...new Set(FL.map(f => f.date_utc))].sort();
+$("#froute").innerHTML = `<option value="">all (${routes.length})</option>` + routes.map(r => `<option>${r}</option>`).join("");
+$("#fdate").innerHTML = `<option value="">all</option>` + days.map(r => `<option>${r}</option>`).join("");
+$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}" data-k="${k}" title="${esc(D._fields[k] ? D._fields[k].definition : "")}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "globe" : "sheet"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
+$("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); };
+for (const id of ["#froute", "#fdate", "#fmin", "#fmax", "#ftext"]) $(id).oninput = renderList;
+$("#fnamed").onchange = renderList;
+function filtered() {
+  const r = $("#froute").value, d = $("#fdate").value, mn = parseFloat($("#fmin").value), mx = parseFloat($("#fmax").value), tx = $("#ftext").value.trim().toUpperCase();
+  return FL.filter(f => (!r || f.route === r) && (!d || f.date_utc === d) && (Number.isNaN(mn) || f.sheet_ratio >= mn) && (Number.isNaN(mx) || f.sheet_ratio <= mx)
+    && (!tx || (f.callsign + " " + f.icao_hex + " " + (f.registration || "")).toUpperCase().includes(tx)) && (!$("#fnamed").checked || f.named_in_followup_table));
+}
+function renderList() {
+  const {k, d} = st.sort, xs = filtered().sort((a, b) => { const A = a[k], B = b[k]; return (A > B ? 1 : A < B ? -1 : 0) * d || (a.first_fix_utc > b.first_fix_utc ? 1 : -1); });
+  $$("#fhead th").forEach(th => th.classList.remove("asc", "desc")); const th = $(`#fhead th[data-k="${k}"]`); if (th) th.classList.add(d > 0 ? "asc" : "desc");
+  $("#fbody").innerHTML = xs.map(f => `<tr class="click${st.f && st.f.id === f.id ? " sel" : ""}" id="row-${f.id}" data-id="${f.id}">` + COLS.map(([k, , , l, kd]) => `<td class="${l} ${kd}">${cell(f, k)}</td>`).join("") + "</tr>").join("");
+  $("#count").textContent = `${xs.length} of ${FL.length} flights shown`;
+}
+$("#fbody").onclick = e => { const tr = e.target.closest("tr"); if (tr) selectFlight(tr.dataset.id, true); };
+
+/* ---------------- flight selection ---------------- */
+function selectFlight(id, push) {
+  const f = FBYID[id]; if (!f) return; st.f = f; st.play = false; $("#play").textContent = "▶ Play";
+  if (push) history.replaceState(null, "", "#" + id);
+  $$("#fbody tr.sel").forEach(x => x.classList.remove("sel")); const row = document.getElementById("row-" + id); if (row) { row.classList.add("sel"); row.scrollIntoView({block: "nearest"}); }
+  const mid = slerp([f.airport_origin.lat, f.airport_origin.lon], [f.airport_destination.lat, f.airport_destination.lon], 0.5); st.globe.lam0 = mid[1]; st.globe.phi0 = mid[0]; st.globe.pan = [0, 0]; st.globe.zoom = 1.0; st.sheet.zoom = 1; st.sheet.pan = [0, 0];
+  const t0 = f.fixes[0][C.t_unix_s], t1 = f.fixes.at(-1)[C.t_unix_s];
+  $("#scrub").min = t0; $("#scrub").max = t1; $("#scrub").step = 1;
+  buildRaw(f); buildSpeedSummary(f);
+  $("#gcap").innerHTML = `<b>Globe (orthographic view)</b>: ${esc(f.callsign)} ${f.route}, ${f.date_utc}. Every fix at its broadcast latitude and longitude.`;
+  $("#scap").innerHTML = `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet.`;
+  setT(t0); draw();
+}
+function idxAt(f, t) { let lo = 0, hi = f.fixes.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (f.fixes[m][C.t_unix_s] <= t) lo = m; else hi = m - 1; } return lo; }
+function setT(t) { st.t = t; $("#scrub").value = t; const f = st.f, i = idxAt(f, t), x = f.fixes[i];
+  $("#clock").textContent = `${utc(t)} UTC · fix ${i + 1} of ${f.fixes.length} (trace[${x[C.trace_index]}])`;
+  markRaw(i); draw(); }
+$("#scrub").oninput = e => { st.play = false; $("#play").textContent = "▶ Play"; setT(+e.target.value); };
+$("#play").onclick = () => { st.play = !st.play; $("#play").textContent = st.play ? "⏸ Pause" : "▶ Play"; if (st.play && st.t >= +$("#scrub").max) setT(+$("#scrub").min); st.last = performance.now(); };
+$("#rates").innerHTML = [60, 600, 1800, 3600].map(r => `<button data-r="${r}" class="${r === st.rate ? "on" : ""}">×${r}</button>`).join("");
+$("#rates").onclick = e => { const r = e.target.dataset.r; if (!r) return; st.rate = +r; $$("#rates button").forEach(b => b.classList.toggle("on", +b.dataset.r === st.rate)); };
+function tick(now) { if (st.play && st.f) { const dt = (now - st.last) / 1000; let t = st.t + dt * st.rate; const t1 = +$("#scrub").max; if (t >= t1) { t = t1; st.play = false; $("#play").textContent = "▶ Play"; } setT(t); }
+  st.last = now; requestAnimationFrame(tick); }
+
+/* position at time t: between fix i and i+1, in proportion to time (globe: along the great circle; sheet: along the straight line) */
+function posAt(f, t) { const i = idxAt(f, t), a = f.fixes[i], b = f.fixes[Math.min(i + 1, f.fixes.length - 1)];
+  const dt = b[C.t_unix_s] - a[C.t_unix_s], u = dt > 0 ? Math.min(1, Math.max(0, (t - a[C.t_unix_s]) / dt)) : 0;
+  const g = slerp([a[C.lat_deg], a[C.lon_deg]], [b[C.lat_deg], b[C.lon_deg]], u);
+  const s = [a[C.sheet_x_km] + (b[C.sheet_x_km] - a[C.sheet_x_km]) * u, a[C.sheet_y_km] + (b[C.sheet_y_km] - a[C.sheet_y_km]) * u];
+  return {i, g, s, u}; }
+const vec = p => [Math.cos(p[0] * DEG) * Math.cos(p[1] * DEG), Math.cos(p[0] * DEG) * Math.sin(p[1] * DEG), Math.sin(p[0] * DEG)];
+function slerp(a, b, t) { const A = vec(a), B = vec(b), w = Math.acos(Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])));
+  const s1 = w > 1e-9 ? Math.sin((1 - t) * w) / Math.sin(w) : 1 - t, s2 = w > 1e-9 ? Math.sin(t * w) / Math.sin(w) : t;
+  const x = s1 * A[0] + s2 * B[0], y = s1 * A[1] + s2 * B[1], z = s1 * A[2] + s2 * B[2]; return [Math.atan2(z, Math.hypot(x, y)) / DEG, Math.atan2(y, x) / DEG]; }
+const gcPts = (a, b, n) => { const o = []; for (let k = 0; k <= n; k++) o.push(slerp(a, b, k / n)); return o; };
+
+/* ---------------- canvases ---------------- */
+const CV = {globe: $("#gcv"), sheet: $("#scv"), speed: $("#speedcv")};
+const SZ = {};
+function resizeAll() { const dpr = window.devicePixelRatio || 1; for (const k in CV) { const c = CV[k], r = c.getBoundingClientRect(); SZ[k] = {w: r.width, h: r.height, dpr};
+  c.width = Math.max(1, r.width * dpr); c.height = Math.max(1, r.height * dpr); c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0); } landCache.globe = landCache.sheet = ""; }
+window.addEventListener("resize", () => { resizeAll(); draw(); });
+const landCache = {globe: "", sheet: ""}, landCv = {globe: document.createElement("canvas"), sheet: document.createElement("canvas")};
+
+/* globe: orthographic */
+function gScr(lat, lon) { const v = st.globe, l0 = v.lam0 * DEG, f0 = v.phi0 * DEG, la = lat * DEG, dl = lon * DEG - l0;
+  const cosc = Math.sin(f0) * Math.sin(la) + Math.cos(f0) * Math.cos(la) * Math.cos(dl);
+  const x = R * Math.cos(la) * Math.sin(dl), y = R * (Math.cos(f0) * Math.sin(la) - Math.sin(f0) * Math.cos(la) * Math.cos(dl));
+  const z = SZ.globe, s = Math.min(z.w, z.h) * 0.46 / R * v.zoom; return [z.w / 2 + v.pan[0] + x * s, z.h / 2 + v.pan[1] - y * s, cosc > 0]; }
+function sScr(x, y) { const z = SZ.sheet, v = st.sheet, s = Math.min(z.w, z.h) * 0.48 / SHEET_EXT * v.zoom; return [z.w / 2 + v.pan[0] + x * s, z.h / 2 + v.pan[1] - y * s, true]; }
+function line(c, pts, scr, style, tearPx) { c.beginPath(); let pen = false, prev = null;
+  for (const p of pts) { const s = scr(p[0], p[1]); if (!s[2]) { pen = false; prev = null; continue; }
+    if (prev && tearPx && Math.hypot(s[0] - prev[0], s[1] - prev[1]) > tearPx) pen = false;
+    if (pen) c.lineTo(s[0], s[1]); else { c.moveTo(s[0], s[1]); pen = true; } prev = s; }
+  Object.assign(c, style); c.stroke(); }
+function drawGlobeBase() {
+  const z = SZ.globe, v = st.globe, key = [v.lam0, v.phi0, v.zoom, v.pan, z.w, z.h].join();
+  const lc = landCv.globe; if (landCache.globe === key) return lc; landCache.globe = key;
+  lc.width = z.w * z.dpr; lc.height = z.h * z.dpr; const c = lc.getContext("2d"); c.setTransform(z.dpr, 0, 0, z.dpr, 0, 0);
+  const s = Math.min(z.w, z.h) * 0.46 / R * v.zoom; c.fillStyle = "#0c1a2c"; c.beginPath(); c.arc(z.w / 2 + v.pan[0], z.h / 2 + v.pan[1], R * s, 0, 7); c.fill();
+  for (let la = -75; la <= 75; la += 15) { const p = []; for (let lo = -180; lo <= 180; lo += 2) p.push([la, lo]); if (la) line(c, p, gScr, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}); }
+  for (let lo = -180; lo < 180; lo += 15) { const p = []; for (let la = -90; la <= 90; la += 2) p.push([la, lo]); line(c, p, gScr, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}); }
+  c.fillStyle = "#2b4a3a"; c.strokeStyle = "#5f9a78"; c.lineWidth = .7;
+  for (const r of LAND) { let ok = true; const S = []; for (const p of r) { const q = gScr(p[0], p[1]); if (!q[2]) { ok = false; break; } S.push(q); }
+    if (!ok) { line(c, r, gScr, {strokeStyle: "#5f9a78", lineWidth: .7}); continue; }
+    c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); c.stroke(); }
+  drawMarks(c, (la, lo) => gScr(la, lo), "globe");
+  return lc; }
+function drawSheetBase() {
+  const z = SZ.sheet, v = st.sheet, key = [v.zoom, v.pan, z.w, z.h].join();
+  const lc = landCv.sheet; if (landCache.sheet === key) return lc; landCache.sheet = key;
+  lc.width = z.w * z.dpr; lc.height = z.h * z.dpr; const c = lc.getContext("2d"); c.setTransform(z.dpr, 0, 0, z.dpr, 0, 0);
+  const sp = (la, lo) => { const q = presKm(la, lo); return sScr(q[0], q[1]); }, tear = Math.max(z.w, z.h) * 0.08;
+  for (let la = -75; la <= 75; la += 15) { if (!la) continue; const p = []; for (let lo = -180; lo <= 180; lo += 2) p.push([la, lo]); line(c, p, sp, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}, tear); }
+  for (let lo = -165; lo < 180; lo += 15) { const p = []; for (let la = -89; la <= 89; la += 1) p.push([la, lo]); line(c, p, sp, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}, tear); }
+  c.fillStyle = "#2b4a3a"; c.strokeStyle = "#5f9a78"; c.lineWidth = .7;
+  for (const r of LAND_SHEET) { let ok = true, prev = null; const S = r.map(p => sScr(p[0], p[1]));
+    for (const q of S) { if (prev && Math.hypot(q[0] - prev[0], q[1] - prev[1]) > tear) { ok = false; break; } prev = q; }
+    if (!ok) { c.beginPath(); let pv = null; for (const q of S) { if (pv && Math.hypot(q[0] - pv[0], q[1] - pv[1]) <= tear) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); pv = q; } c.stroke(); continue; }
+    c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); c.stroke(); }
+  drawMarks(c, sp, "sheet");
+  return lc; }
+/* equator, 180 deg line and the selection band (equator between 90 E and 90 W, through 180) */
+function drawMarks(c, sp, which) {
+  const z = SZ[which], tear = Math.max(z.w, z.h) * 0.08;
+  const eqN = [], eqS = [], band = [], bandS = [], m180 = [];
+  for (let lo = -180; lo <= 180; lo += 1) { eqN.push([0, lo]); eqS.push([-0.0001, lo]); }
+  for (let lo = 90; lo <= 270; lo += 1) { band.push([0, lo > 180 ? lo - 360 : lo]); bandS.push([-0.0001, lo > 180 ? lo - 360 : lo]); }
+  for (let la = -89.5; la <= 89.5; la += 0.5) m180.push([la, 180]);
+  const B = {strokeStyle: "rgba(255,170,40,.38)", lineWidth: 9, lineCap: "round"};
+  line(c, band, sp, B, tear); if (which === "sheet") line(c, bandS, sp, B, tear);
+  line(c, eqN, sp, {strokeStyle: "#ff5050", lineWidth: 2.2, lineCap: "butt"}, tear); if (which === "sheet") line(c, eqS, sp, {strokeStyle: "#ff5050", lineWidth: 2.2}, tear);
+  c.setLineDash([7, 5]); line(c, m180, sp, {strokeStyle: "#ffd84a", lineWidth: 1.6}, tear); c.setLineDash([]);
+}
+function drawTrack(c, which) {
+  const f = st.f; if (!f) return; const X = f.fixes, z = SZ[which], tear = Math.max(z.w, z.h) * 0.08;
+  const scr = which === "globe" ? p => gScr(p[C.lat_deg], p[C.lon_deg]) : p => sScr(p[C.sheet_x_km], p[C.sheet_y_km]);
+  const pos = posAt(f, st.t);
+  for (let pass = 0; pass < 2; pass++) for (let i = 1; i < X.length; i++) {
+    const a = X[i - 1], b = X[i], gap = b[C.step_dt_s] > 600, done = i <= pos.i;
+    if ((pass === 0) !== gap) continue;
+    c.strokeStyle = done ? (gap ? "#c9a7ff" : "#b58cff") : (gap ? "rgba(140,196,255,.85)" : "#5fb0ff"); c.lineWidth = gap ? 1.4 : 2.2; c.setLineDash(gap ? [6, 5] : []);
+    if (which === "globe") { const pts = gap ? gcPts([a[C.lat_deg], a[C.lon_deg]], [b[C.lat_deg], b[C.lon_deg]], 48) : [[a[C.lat_deg], a[C.lon_deg]], [b[C.lat_deg], b[C.lon_deg]]]; line(c, pts, gScr, {}); }
+    else { const p = scr(a), q = scr(b); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); }
+  }
+  c.setLineDash([]);
+  if (z.w > 0) for (const p of X) { const s = scr(p); if (!s[2]) continue; c.fillStyle = "rgba(230,240,255,.75)"; c.fillRect(s[0] - 1, s[1] - 1, 2, 2); }
+  // airports
+  const ap = [[f.airport_origin, f.sheet_airports_xy_km[0]], [f.airport_destination, f.sheet_airports_xy_km[1]]];
+  for (const [a, xy] of ap) { const s = which === "globe" ? gScr(a.lat, a.lon) : sScr(xy[0], xy[1]); if (!s[2]) continue;
+    c.fillStyle = "#fff"; c.strokeStyle = "#111"; c.lineWidth = 2; c.beginPath(); c.arc(s[0], s[1], 5, 0, 7); c.fill(); c.stroke();
+    c.font = "bold 13px system-ui"; c.fillStyle = "#fff"; c.strokeStyle = "#000"; c.lineWidth = 3; c.strokeText(a.iata, s[0] + 8, s[1] - 6); c.fillText(a.iata, s[0] + 8, s[1] - 6); }
+  // aircraft
+  const s = which === "globe" ? gScr(pos.g[0], pos.g[1]) : sScr(pos.s[0], pos.s[1]);
+  if (s[2]) { c.fillStyle = "#ffc428"; c.strokeStyle = "#000"; c.lineWidth = 2; c.beginPath(); c.arc(s[0], s[1], 7, 0, 7); c.fill(); c.stroke(); }
+  const a = X[pos.i], ro = which === "globe"
+    ? `fix lat ${fmt(a[C.lat_deg], 4)}  lon ${fmt(a[C.lon_deg], 4)}<br>${a[C.step_globe_km] == null ? "first fix of the flight" : `step from previous fix: ${fmt(a[C.step_globe_km], 1)} km in ${fmt(a[C.step_dt_s], 0)} s<br>step speed (globe): ${fmt(a[C.step_globe_kmh], 0)} km/h`}`
+    : `sheet x ${fmt(a[C.sheet_x_km], 0)}  y ${fmt(a[C.sheet_y_km], 0)} km<br>${a[C.step_sheet_km] == null ? "first fix of the flight" : `step from previous fix: ${fmt(a[C.step_sheet_km], 1)} km in ${fmt(a[C.step_dt_s], 0)} s<br>step speed (sheet): ${fmt(a[C.step_sheet_kmh], 0)} km/h`}`;
+  $(which === "globe" ? "#gro" : "#sro").innerHTML = ro + `<br>broadcast GS: ${fmt(a[C.gs_kmh], 0)} km/h`;
+}
+function draw() {
+  if (!st.f || !$("#v-flights").classList.contains("on")) return;
+  for (const which of ["globe", "sheet"]) { const c = CV[which].getContext("2d"), z = SZ[which]; if (!z) continue; c.clearRect(0, 0, z.w, z.h);
+    const base = which === "globe" ? drawGlobeBase() : drawSheetBase(); c.drawImage(base, 0, 0, z.w, z.h); drawTrack(c, which); }
+  drawSpeed();
+}
+/* pan / zoom / rotate */
+function dragView(which) { const cv = CV[which]; let d = null;
+  cv.addEventListener("pointerdown", e => { d = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (!d) return; const dx = e.clientX - d[0], dy = e.clientY - d[1]; d = [e.clientX, e.clientY];
+    if (which === "globe") { const z = SZ.globe, s = Math.min(z.w, z.h) * 0.46 * st.globe.zoom; st.globe.lam0 -= dx / s / DEG; st.globe.phi0 = Math.max(-89, Math.min(89, st.globe.phi0 + dy / s / DEG)); }
+    else { st.sheet.pan[0] += dx; st.sheet.pan[1] += dy; } draw(); });
+  cv.addEventListener("pointerup", () => { d = null; });
+  cv.addEventListener("wheel", e => { e.preventDefault(); const k = e.deltaY < 0 ? 1.15 : 1 / 1.15; const v = st[which]; v.zoom = Math.max(0.5, Math.min(60, v.zoom * k));
+    if (which === "sheet") { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left - r.width / 2, my = e.clientY - r.top - r.height / 2; v.pan[0] = mx - (mx - v.pan[0]) * k; v.pan[1] = my - (my - v.pan[1]) * k; }
+    draw(); }, {passive: false});
+  cv.addEventListener("dblclick", () => { if (which === "globe") { const f = st.f, mid = slerp([f.airport_origin.lat, f.airport_origin.lon], [f.airport_destination.lat, f.airport_destination.lon], 0.5); st.globe.lam0 = mid[1]; st.globe.phi0 = mid[0]; st.globe.zoom = 1.0; } else { st.sheet.zoom = 1; st.sheet.pan = [0, 0]; } draw(); });
+}
+dragView("globe"); dragView("sheet");
+
+/* ---------------- speed panel ---------------- */
+$("#logtog").onchange = e => { st.log = e.target.checked; drawSpeed(); };
+function buildSpeedSummary(f) {
+  $("#speedsum").innerHTML = `Airborne <span class="me">${fmt(f.airborne_min, 1)} min</span> (measured). Over that time: globe airport-to-airport <span class="co">${fmt(f.globe_airports_km, 1)} km → ${fmt(f.globe_airports_kmh, 1)} km/h</span>; sheet <span class="sh">${fmt(f.sheet_airports_km, 1)} km → ${fmt(f.sheet_airports_kmh, 1)} km/h</span>. Broadcast GS: mean <span class="me">${fmt(f.gs_mean_kmh, 1)}</span>, cruise median <span class="me">${fmt(f.gs_cruise_median_kmh, 1)}</span>, max <span class="me">${fmt(f.gs_max_kmh, 1)} km/h</span>. Sheet speed / cruise GS = <span class="sh">${fmt(f.sheet_ratio, 3)}</span>; globe = <span class="co">${fmt(f.globe_ratio, 3)}</span>.`; }
+function drawSpeed() {
+  const f = st.f, z = SZ.speed; if (!f || !z) return; const c = CV.speed.getContext("2d"); c.clearRect(0, 0, z.w, z.h);
+  const X = f.fixes, t0 = X[0][C.t_unix_s], t1 = X.at(-1)[C.t_unix_s], L = 52, Rm = 10, T = 8, B = 22, W = z.w - L - Rm, H = z.h - T - B;
+  let ymax = 1000; for (const p of X) for (const k of [C.gs_kmh, C.step_globe_kmh, C.step_sheet_kmh]) if (p[k] != null && p[C.step_dt_s] !== 0) ymax = Math.max(ymax, p[k]);
+  const ymin = st.log ? 50 : 0; ymax = st.log ? Math.pow(10, Math.ceil(Math.log10(ymax))) : Math.ceil(ymax / 1000) * 1000;
+  const yv = v => st.log ? T + H - (Math.log10(Math.max(v, ymin)) - Math.log10(ymin)) / (Math.log10(ymax) - Math.log10(ymin)) * H : T + H - (v - ymin) / (ymax - ymin) * H;
+  const xv = t => L + (t - t0) / (t1 - t0) * W;
+  c.font = "11px system-ui"; c.fillStyle = "#8d99ab"; c.strokeStyle = "#1f2838"; c.lineWidth = 1;
+  const ticks = st.log ? [100, 1000, 10000, 100000, 1e6, 1e7].filter(v => v <= ymax && v >= ymin) : Array.from({length: 6}, (_, k) => ymin + (ymax - ymin) * k / 5);
+  for (const v of ticks) { const y = yv(v); c.beginPath(); c.moveTo(L, y); c.lineTo(L + W, y); c.stroke(); c.fillText(v.toLocaleString("en-US"), 2, y + 4); }
+  c.save(); c.translate(11, T + H / 2); c.rotate(-Math.PI / 2); c.restore();
+  const nh = Math.max(1, Math.round((t1 - t0) / 3600 / 8));
+  for (let h = Math.ceil(t0 / 3600) * 3600; h <= t1; h += 3600 * nh) { const x = xv(h); c.beginPath(); c.moveTo(x, T); c.lineTo(x, T + H); c.stroke(); c.fillText(utc(h).slice(11, 16), x - 14, T + H + 14); }
+  const ser = (k, col, dots) => { c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1.2; c.beginPath(); let pen = false;
+    for (let i = 0; i < X.length; i++) { const p = X[i], v = p[k]; if (v == null || p[C.step_dt_s] === 0) { pen = false; continue; }
+      if (k !== C.gs_kmh && p[C.step_dt_s] > 600) { // a step with no reports in between: one flat line over the step
+        const xa = xv(X[i - 1][C.t_unix_s]), xb = xv(p[C.t_unix_s]), y = yv(v); c.moveTo(xa, y); c.lineTo(xb, y); pen = false; continue; }
+      const x = xv(p[C.t_unix_s]), y = yv(v); if (dots) c.fillRect(x - 1, y - 1, 2, 2); if (pen) c.lineTo(x, y); else { c.moveTo(x, y); pen = true; } }
+    c.stroke(); };
+  ser(C.step_sheet_kmh, "#ff9b7a"); ser(C.step_globe_kmh, "#5fb0ff"); ser(C.gs_kmh, "#7fe0a8", true);
+  const x = xv(st.t); c.strokeStyle = "#ffc428"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, T); c.lineTo(x, T + H); c.stroke();
+  c.fillStyle = "#8d99ab"; c.fillText("km/h", L + 4, T + 11); c.fillText("UTC", L + W - 22, T + H + 14);
+}
+
+/* ---------------- raw data panel ---------------- */
+const RAWC = ["trace_index", "t_offset_s", "t_unix_s", "lat_deg", "lon_deg", "alt_baro_ft", "gs_kt", "track_deg", "flags", "vert_rate_fpm", "source_type", "alt_geom_ft", "callsign"];
+const RAWH = {trace_index: ["trace[i]", "index"], t_offset_s: ["[0] t offset", "s"], t_unix_s: ["time", "UTC"], lat_deg: ["[1] lat", "deg"], lon_deg: ["[2] lon", "deg"], alt_baro_ft: ["[3] alt", "ft"],
+  gs_kt: ["[4] gs", "kt"], track_deg: ["[5] track", "deg"], flags: ["[6] flags", ""], vert_rate_fpm: ["[7] v.rate", "ft/min"], source_type: ["[9] source", ""], alt_geom_ft: ["[10] geom alt", "ft"], callsign: ["[8].flight", ""]};
+function buildRaw(f) {
+  const day = f.date_utc, mem = f.archive_member;
+  const file = D._sources[0].files.find(x => x.path === f.raw_file) || {};
+  $("#rawhead").innerHTML = `<b>Raw ADS-B records</b> (measured, as stored by adsb.lol; one row per airborne fix; time = timestamp ${f.raw_trace_timestamp} + [0]).<br>
+    Archive: <a href="${f.archive_release}" target="_blank" rel="noopener">globe_history_2026 release of ${day}</a>, tar member <code>${esc(mem)}</code>${file.archive_member_offset_bytes != null ? ` at byte ${file.archive_member_offset_bytes.toLocaleString("en-US")} of the joined tar (.aa + .ab)` : ""}.
+    Copy: <a href="${f.raw_file}" download>${esc(f.raw_file)}</a> (${(file.size_bytes || 0).toLocaleString("en-US")} bytes, sha256 <code title="${f.raw_file_sha256}">${f.raw_file_sha256.slice(0, 16)}…</code>, same bytes as the tar member).`;
+  const rows = f.fixes.map((p, i) => "<tr id=\"rw" + i + "\" data-i=\"" + i + "\">" + RAWC.map(k => { const v = p[C[k]];
+    return `<td${k === "source_type" || k === "callsign" ? ' class="l"' : ""}>${k === "t_unix_s" ? utc(v).slice(11) : v == null ? "" : esc(v)}</td>`; }).join("") + "</tr>").join("");
+  $("#rawtab").innerHTML = "<thead><tr>" + RAWC.map(k => `<th class="${k === "source_type" || k === "callsign" ? "l" : ""}">${RAWH[k][0]}<span class="u">${RAWH[k][1] || "&nbsp;"}</span></th>`).join("") + "</tr></thead><tbody>" + rows + "</tbody>";
+  st.rawCur = -1;
+}
+function markRaw(i) { if (st.rawCur === i) return; const o = document.getElementById("rw" + st.rawCur); if (o) o.classList.remove("cur");
+  const n = document.getElementById("rw" + i); if (n) { n.classList.add("cur"); const w = $("#rawwrap"), top = n.offsetTop - w.clientHeight / 2; if (Math.abs(w.scrollTop - top) > w.clientHeight / 3) w.scrollTop = top; } st.rawCur = i; }
+$("#rawtab").onclick = e => { const tr = e.target.closest("tr[data-i]"); if (!tr) return; st.play = false; $("#play").textContent = "▶ Play"; setT(st.f.fixes[+tr.dataset.i][C.t_unix_s]); };
+
+/* ---------------- grips ---------------- */
+function grip(el, onMove) { el.addEventListener("pointerdown", e => { e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("act"); document.body.classList.add("dragging");
+  const mv = ev => { onMove(ev); }, up = () => { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.classList.remove("act"); document.body.classList.remove("dragging"); resizeAll(); draw(); };
+  el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); }); }
+grip($("#g-list"), e => { const r = $("#v-flights").getBoundingClientRect(); const h = Math.max(80, Math.min(r.height - 200, e.clientY - r.top)); $("#v-flights").style.setProperty("--th", h + "px"); resizeAll(); draw(); });
+const colsW = () => [$("#pg").getBoundingClientRect().width, $("#ps").getBoundingClientRect().width, $("#side").getBoundingClientRect().width];
+grip($("#g-1"), e => { const r = $("#panes").getBoundingClientRect(), w = colsW(), tot = w[0] + w[1]; const a = Math.max(120, Math.min(tot - 120, e.clientX - r.left)); setCols([a, tot - a, w[2]]); });
+grip($("#g-2"), e => { const r = $("#panes").getBoundingClientRect(), w = colsW(), tot = w[1] + w[2]; const a = Math.max(120, Math.min(tot - 160, e.clientX - r.left - w[0] - 10)); setCols([w[0], a, tot - a]); });
+function setCols(w) { const p = $("#panes"); p.style.setProperty("--c1", w[0] + "fr"); p.style.setProperty("--c2", w[1] + "fr"); p.style.setProperty("--c3", w[2] + "fr"); resizeAll(); draw(); }
+grip($("#g-side"), e => { const r = $("#side").getBoundingClientRect(); const h = Math.max(90, Math.min(r.height - 90, e.clientY - r.top)); $("#side").style.setProperty("--sp", h + "px"); resizeAll(); draw(); });
+
+/* ---------------- routes tab ---------------- */
+const rg = (a, n = 1) => a[0] === a[1] ? fmt(a[0], n) : `${fmt(a[0], n)} to ${fmt(a[1], n)}`;
+$("#routetab").innerHTML = `<thead><tr><th class="l">Route</th><th>Flights</th><th class="l">In follow-up table</th><th>Airborne<span class="u">min (measured)</span></th><th>GS cruise median<span class="u">km/h (measured)</span></th>
+  <th>Globe dist.<span class="u">km</span></th><th>Globe speed<span class="u">km/h</span></th><th>Sheet dist.<span class="u">km</span></th><th>Sheet speed<span class="u">km/h</span></th><th>Globe / GS</th><th>Sheet / GS</th><th>Equator lon<span class="u">deg</span></th><th class="l">Crosses 180</th></tr></thead><tbody>` +
+  D.routes.map(r => `<tr class="click" id="${r.id}" data-r="${r.route}"><td class="l"><a href="#${r.id}">${r.route}</a></td><td>${r.flights}</td><td class="l">${r.named_in_followup_table && r.representative ? esc(r.representative) : ""}</td>
+    <td class="me">${rg(r.airborne_min_range)}</td><td class="me">${rg(r.gs_cruise_median_kmh_range)}</td><td class="co">${fmt(r.globe_airports_km)}</td><td class="co">${rg(r.globe_airports_kmh_range)}</td>
+    <td class="sh">${fmt(r.sheet_airports_km)}</td><td class="sh">${rg(r.sheet_airports_kmh_range)}</td><td class="co">${rg(r.globe_ratio_range, 3)}</td><td class="sh">${rg(r.sheet_ratio_range, 3)}</td>
+    <td class="co">${rg(r.equator_crossing_lon_range)}</td><td class="l">${r.crosses_180.map(x => x ? "yes" : "no").join(", ")}</td></tr>`).join("") + "</tbody>";
+$("#routetab").onclick = e => { if (e.target.tagName === "A") return; const tr = e.target.closest("tr[data-r]"); if (!tr) return; $("#froute").value = tr.dataset.r; renderList();
+  const first = FL.find(f => f.route === tr.dataset.r); showTab("flights"); selectFlight(first.id, true); };
+
+/* ---------------- lightbox ---------------- */
+function openShot(id) { const s = SHOTS[id]; if (!s) return; $("#lbt").textContent = s.title; $("#lbimg").src = s.img; $("#lbc").innerHTML = s.caption; $("#lb").classList.add("on"); }
+const closeShot = () => { $("#lb").classList.remove("on"); $("#lbimg").removeAttribute("src"); };
+$("#lbx").onclick = closeShot; $("#lb").onclick = e => { if (e.target.id === "lb") closeShot(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeShot(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-shot]"); if (b) { e.preventDefault(); openShot(b.dataset.shot); } });
+
+/* ---------------- download ---------------- */
+$("#dljson").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([DATA_TEXT], {type: "application/json"})); a.download = "flights_adsb_data.json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+
+/* ---------------- self test ---------------- */
+function selftest() { const out = [];
+  const f = FBYID[META.worked.flight], p = f.fixes[META.worked.fix];
+  const xy = presKm(p[C.lat_deg], p[C.lon_deg]); out.push(`proj check ${Math.abs(xy[0] - p[C.sheet_x_km]) < 0.2 && Math.abs(xy[1] - p[C.sheet_y_km]) < 0.2 ? "ok" : "FAIL"}`);
+  out.push(`flights ${FL.length}, fixes ${FL.reduce((s, f) => s + f.fixes.length, 0)}, crossing 180: ${FL.filter(f => f.crosses_180).length}`);
+  $("#selftest").textContent = "Self-test: " + out.join("; "); document.body.dataset.selftest = out.join("; "); }
+
+renderList(); selftest(); resizeAll(); applyHash(); requestAnimationFrame(tick);

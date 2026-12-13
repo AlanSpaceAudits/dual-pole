@@ -19,7 +19,7 @@ BUILT, BUILD_ISO = "13 December 2026", "2026-12-13"
 c3 = CP[CP.index('<section id="claim3">'):]
 c3 = c3[:c3.index("</section>")]
 QUOTES = re.findall(r"<blockquote>.*?</blockquote>", c3, re.S)[:4]
-assert len(QUOTES) == 4 and "S15 1:16:41" in QUOTES[1] and "S14 1:28" in QUOTES[3]
+assert len(QUOTES) == 4 and "S15 1:16:54" in QUOTES[1] and "S14 1:28" in QUOTES[3]
 VREF = [m for m in re.findall(r"<li>[^<]*?(?:E One short prezie|E One joins us)[^<]*</li>", CP)]
 assert len(VREF) == 2
 IMREF = re.search(r"<li>INTERMAGNET\. \(2026\).*?</li>", CP).group(0)
@@ -96,9 +96,9 @@ side = f"""
 {QUOTES[3]}
 <div class=cmpbox><h3>What the measured needles say</h3>
 <ul>
-<li><b>"Works only level."</b> A level compass reads H. H is {fmtn(hmin["H"])} to {fmtn(hmax["H"])} nT and is not zero at any of the {len(obs)} observatories, so a level compass has a line to follow at every one.</li>
-<li><b>"On a ball it would point at your feet."</b> The measured free needle at {E(imax["nameT"])} points {imax["I"]:.1f}° below level, almost at the feet. A level compass still works there, on H = {fmtn(imax["H"])} nT. That steep dip near the pole is the shape a field around one body gives.</li>
-<li><b>"It only points north."</b> The needle has two ends on one line. In the north the north end dips; in the south the north end rises and the south end dips. At Scott Base the level north end points {BY["SBA"]["D"]:.0f}° east of geographic north.</li>
+<li><b>"Works only level."</b> (<a class=ts href="https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=4614s">S15 1:16:54</a>) A level compass reads H. H is {fmtn(hmin["H"])} to {fmtn(hmax["H"])} nT and is not zero at any of the {len(obs)} observatories, so a level compass has a line to follow at every one.</li>
+<li><b>"On a ball it would point at your feet."</b> (<a class=ts href="https://www.youtube.com/watch?v=-NaQcW4upnA&amp;t=4662s">S15 1:17:42</a>) The measured free needle at {E(imax["nameT"])} points {imax["I"]:.1f}° below level, almost at the feet. A level compass still works there, on H = {fmtn(imax["H"])} nT. That steep dip near the pole is the shape a field around one body gives.</li>
+<li><b>"It only points north."</b> (<a class=ts href="https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=88s">S14 1:28</a>) The needle has two ends on one line. In the north the north end dips; in the south the north end rises and the south end dips. At Scott Base the level north end points {BY["SBA"]["D"]:.0f}° east of geographic north.</li>
 </ul>
 <p><b>Outcome (claim-tests page, claim 3): Failed to falsify H₀ · H₁ cannot be true.</b> The measured field dips into the ground in the north, comes out of it in the south, and has a level part at all {len(obs)} observatories.</p></div>
 

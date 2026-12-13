@@ -157,7 +157,7 @@ page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class=key><p><b>The test.</b> Tarawa (Kiribati, {K[0]:.2f}° N, {K[1]:.2f}° E) and Nauru ({abs(N[0]):.2f}° S, {N[1]:.2f}° E) sit either side of the equator near the 180° line.
 On the presenter's hand-drawn dual-pole map, places north of the equator there are at the top of the sheet and places south of it at the bottom. Measured with the map's own grid, the two islands are <b class=rd>{SHEET:,.0f} km</b> apart (straight line on the sheet; {GAP:,.0f} km by the vertical gap alone).
 The survey stations on the two islands are <b class=gr>{GL:,.2f} km</b> apart.</p>
-<p>The presenter says the coordinates on the map are the same as the globe's: "It's exactly the same and we can put it all on the map to where um it will represent exactly the same coordinates or data points that they have." (<a href="https://www.youtube.com/watch?v=qYaNg4izRtc&amp;t=414s">satellites video, part 1, 6:54</a>). So the coordinates are not in dispute. The distance is the test.</p></div>
+<p>The presenter says the coordinates on the map are the same as the globe's: "It's exactly the same and we can put it all on the map to where um it will represent exactly the same coordinates or data points that they have." (<a href="https://www.youtube.com/watch?v=qYaNg4izRtc&amp;t=424s">satellites video, part 1, 7:04</a>). So the coordinates are not in dispute. The distance is the test.</p></div>
 <h2>1. Summary</h2>
 <p><a href="../pair_explorer/Pacific_Pair_Evidence_Explorer.html">Interactive explorer: GPS signals, shared satellites, Doppler, raw RINEX</a></p>
 <table class=sum><tr><th>Measurement</th><th>Measured</th><th>Globe</th><th>Presenter's map</th><th>What it tests</th></tr>{head_rows}</table>
