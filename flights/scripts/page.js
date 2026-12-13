@@ -11,6 +11,9 @@ const fmt = (v, n = 1) => v == null || Number.isNaN(v) ? "" : Number(v).toLocale
 const utc = t => new Date(t * 1000).toISOString().slice(0, 19).replace("T", " ");
 const hms = s => s ? s.slice(11, 19) : "";
 const sod = s => Date.parse(s) / 1000;
+const GAP = 600, REC = "#4fd1ff";
+const gapTxt = sec => { const m = Math.round(sec / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : `${m} min`; };
+const fdef = k => ((D._fields[k] || (Object.entries(D._fields).find(([n]) => n.split(" / ").includes(k)) || [])[1]) || {}).definition || "";
 
 /* ---------------- land ---------------- */
 const dec = e => { const pts = []; let x = e[0], y = e[1]; pts.push([y / 1000, x / 1000]);
@@ -23,7 +26,7 @@ const GROUPS = [["Hawaii", /^(Hawai‘i|Maui|O‘ahu|Kaua‘i|Moloka‘i|Läna�
   ["French Polynesia", /(French Polynesia, France|, French Polynesia)$/], ["Kiribati (Kiritimati)", /^Kiritimati, Kiribati$/], ["Kiribati (Tarawa)", /^Tarawa, Kiribati$/],
   ["New Caledonia", /^(New Caledonia, France|Île de Pins, New Caledonia|Îles Loyauté, New Caledonia)$/], ["New Zealand", /^New Zealand$/, [-48, -34, 165, 179]]];
 const LABELS = (() => { const out = [];
-  const seen = new Set(); for (const f of FL) for (const a of [f.airport_origin, f.airport_destination]) if (!seen.has(a.iata)) { seen.add(a.iata); out.push({t: a.iata, lat: a.lat, lon: a.lon, ap: true}); }
+  const seen = new Set(); for (const f of FL) for (const a of [f.airport_origin, f.airport_destination]) if (!seen.has(a.code)) { seen.add(a.code); out.push({t: a.code, lat: a.lat, lon: a.lon, ap: true}); }
   for (const [t, re, bb] of GROUPS) { let la = 0, lo = 0, n = 0, ref = null;
     LAND.forEach((r, i) => { if (!re.test(LNAME[i])) return; for (const p of r) { if (bb && (p[0] < bb[0] || p[0] > bb[1] || p[1] < bb[2] || p[1] > bb[3])) continue;
       if (ref === null) ref = p[1]; const l = ((p[1] - ref + 540) % 360) - 180 + ref; la += p[0]; lo += l; n++; } });
@@ -81,15 +84,23 @@ $("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</
 /* ---------------- flight list ---------------- */
 const COLS = [
   ["callsign", "Callsign", "", "l", "me"], ["icao_hex", "Hex", "", "l", "me"], ["aircraft_type", "Type", "", "l", ""], ["route", "Route", "", "l", ""],
-  ["date_utc", "Date", "UTC", "l", ""], ["first_fix_utc", "First fix", "UTC", "", "me"], ["last_fix_utc", "Last fix", "UTC", "", "me"],
-  ["airborne_min", "Airborne", "min", "", "me"], ["equator_crossing_lon", "Equator lon", "deg", "", "co"], ["equator_crossing_utc", "Equator time", "UTC", "", "co"],
+  ["date_utc", "Date", "UTC", "l", ""], ["origin_last_ground_report", "Last ground report (origin)", "UTC, km from origin", "", "me"],
+  ["first_fix_utc", "First airborne report", "UTC, km from origin", "", "me"], ["last_fix_utc", "Last airborne report", "UTC, km from destination", "", "me"],
+  ["destination_first_ground_report", "First ground report (destination)", "UTC, km from destination", "", "me"],
+  ["takeoff", "Takeoff", "UTC", "", ""], ["landing", "Landing", "UTC", "", ""],
+  ["airborne_min", "Airborne", "min", "", "me"], ["recorded_pct", "Recorded %", "of airborne time", "", "me"], ["longest_gap_min", "Longest gap", "no reports", "", "me"], ["equator_crossing_lon", "Equator lon", "deg", "", "co"], ["equator_crossing_utc", "Equator time", "UTC", "", "co"],
   ["gs_mean_kmh", "GS mean", "km/h", "", "me"], ["gs_max_kmh", "GS max", "km/h", "", "me"], ["gs_cruise_median_kmh", "GS cruise median", "km/h", "", "me"],
   ["globe_airports_km", "Globe dist.", "km", "", "co"], ["globe_airports_kmh", "Globe speed", "km/h", "", "co"],
   ["sheet_airports_km", "Sheet dist.", "km", "", "sh"], ["sheet_airports_kmh", "Sheet speed", "km/h", "", "sh"],
   ["globe_ratio", "Globe / GS", "", "", "co"], ["sheet_ratio", "Sheet / GS", "", "", "sh"]];
 const cell = (f, k) => {
   const v = f[k];
-  if (k === "first_fix_utc" || k === "last_fix_utc" || k === "equator_crossing_utc") return hms(v);
+  if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : `<span class="na">${notRec(f, k === "origin_last_ground_report")}</span>`;
+  if (k === "takeoff" || k === "landing") return v.kind === "report" ? hms(v.utc) : v.kind === "estimated" ? `${hms(v.utc)} <span class="est">estimated</span>` : `<span class="na">not estimated</span>`;
+  if (k === "first_fix_utc") return `${hms(v)} <span class="km">${fmt(f.first_fix_km_from_origin)} km</span>`;
+  if (k === "last_fix_utc") return `${hms(v)} <span class="km">${fmt(f.last_fix_km_from_destination)} km</span>`;
+  if (k === "longest_gap_min") return v ? gapTxt(v * 60) : "none";
+  if (k === "equator_crossing_utc") return hms(v);
   if (k === "globe_ratio" || k === "sheet_ratio") return fmt(v, 3);
   if (k === "equator_crossing_lon") return fmt(v, 2);
   if (typeof v === "number") return fmt(v, 1);
@@ -98,7 +109,7 @@ const cell = (f, k) => {
 const routes = [...new Set(FL.map(f => f.route))].sort(), days = [...new Set(FL.map(f => f.date_utc))].sort();
 $("#froute").innerHTML = `<option value="">all (${routes.length})</option>` + routes.map(r => `<option>${r}</option>`).join("");
 $("#fdate").innerHTML = `<option value="">all</option>` + days.map(r => `<option>${r}</option>`).join("");
-$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}" data-k="${k}" title="${esc(D._fields[k] ? D._fields[k].definition : "")}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "globe" : "sheet"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
+$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}" data-k="${k}" title="${esc(fdef(k))}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "globe" : "sheet"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
 $("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); };
 for (const id of ["#froute", "#fdate", "#fmin", "#fmax", "#ftext"]) $(id).oninput = renderList;
 $("#fnamed").onchange = renderList;
@@ -108,7 +119,7 @@ function filtered() {
     && (!tx || (f.callsign + " " + f.icao_hex + " " + (f.registration || "")).toUpperCase().includes(tx)) && (!$("#fnamed").checked || f.named_in_followup_table));
 }
 function renderList() {
-  const {k, d} = st.sort, xs = filtered().sort((a, b) => { const A = a[k], B = b[k]; return (A > B ? 1 : A < B ? -1 : 0) * d || (a.first_fix_utc > b.first_fix_utc ? 1 : -1); });
+  const {k, d} = st.sort, xs = filtered().sort((a, b) => { const sv = v => v && typeof v === "object" ? v.utc : v ?? "", A = sv(a[k]), B = sv(b[k]); return (A > B ? 1 : A < B ? -1 : 0) * d || (a.first_fix_utc > b.first_fix_utc ? 1 : -1); });
   $$("#fhead th").forEach(th => th.classList.remove("asc", "desc")); const th = $(`#fhead th[data-k="${k}"]`); if (th) th.classList.add(d > 0 ? "asc" : "desc");
   $("#fbody").innerHTML = xs.map(f => `<tr class="click${st.f && st.f.id === f.id ? " sel" : ""}" id="row-${f.id}" data-id="${f.id}">` + COLS.map(([k, , , l, kd]) => `<td class="${l} ${kd}">${cell(f, k)}</td>`).join("") + "</tr>").join("");
   $("#count").textContent = `${xs.length} of ${FL.length} flights shown`;
@@ -208,7 +219,7 @@ function landAt(which, x, y) { let best = null, ba = 1e18;
   return best ? LNAME[best.i] : null; }
 /* permanent labels; a label that would overlap one already placed is not drawn (airports first; the selected flight's airports are drawn with the track) */
 function drawLabels(c, scr, which) {
-  const z = SZ[which], placed = [], f = st.f, skip = f ? [f.airport_origin.iata, f.airport_destination.iata] : [];
+  const z = SZ[which], placed = [], f = st.f, skip = f ? [f.airport_origin.code, f.airport_destination.code] : [];
   for (const [a, b] of [[f.airport_origin, f.sheet_airports_xy_km[0]], [f.airport_destination, f.sheet_airports_xy_km[1]]]) {
     const s = which === "globe" ? gScr(a.lat, a.lon) : sScr(b[0], b[1]); if (s[2]) placed.push([s[0] - 6, s[1] - 22, s[0] + 46, s[1] + 6]); }
   c.textBaseline = "middle";
@@ -251,24 +262,42 @@ function drawMarks(c, sp, which) {
 function drawTrack(c, which) {
   const f = st.f; if (!f) return; const X = f.fixes, z = SZ[which], tear = Math.max(z.w, z.h) * 0.08;
   const scr = which === "globe" ? p => gScr(p[C.lat_deg], p[C.lon_deg]) : p => sScr(p[C.sheet_x_km], p[C.sheet_y_km]);
-  const pos = posAt(f, st.t);
-  for (let pass = 0; pass < 2; pass++) for (let i = 1; i < X.length; i++) {
-    const a = X[i - 1], b = X[i], gap = b[C.step_dt_s] > 600, done = i <= pos.i;
-    if ((pass === 0) !== gap) continue;
-    c.strokeStyle = done ? (gap ? "#c9a7ff" : "#b58cff") : (gap ? "rgba(140,196,255,.85)" : "#5fb0ff"); c.lineWidth = gap ? 1.4 : 2.2; c.setLineDash(gap ? [6, 5] : []);
-    if (which === "globe") { const pts = gap ? gcPts([a[C.lat_deg], a[C.lon_deg]], [b[C.lat_deg], b[C.lon_deg]], 48) : [[a[C.lat_deg], a[C.lon_deg]], [b[C.lat_deg], b[C.lon_deg]]]; line(c, pts, gScr, {}); }
-    else { const p = scr(a), q = scr(b); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); }
-  }
+  const pos = posAt(f, st.t), gl = which === "globe";
+  const pt = p => gl ? [p[C.lat_deg], p[C.lon_deg]] : [p[C.sheet_x_km], p[C.sheet_y_km]], sc = gl ? gScr : sScr;
+  /* recorded stretches: runs of fixes with steps of 600 s or less; gaps: steps over 600 s (no reports in between) */
+  const runs = [], gaps = []; let r0 = 0;
+  for (let i = 1; i <= X.length; i++) if (i === X.length || X[i][C.step_dt_s] > GAP) { if (i - 1 > r0) runs.push([r0, i - 1]); if (i < X.length) gaps.push(i); r0 = i; }
+  const sub = (a, b) => { const o = []; for (let k = a; k <= b; k++) o.push(pt(X[k])); return o; };
+  c.lineCap = "round"; c.lineJoin = "round";
+  for (const i of gaps) { const a = pt(X[i - 1]), b = pt(X[i]); c.setLineDash([5, 5]);
+    line(c, gl ? gcPts(a, b, 48) : [a, b], sc, {strokeStyle: i <= pos.i ? "rgba(185,166,214,.8)" : "rgba(170,178,190,.8)", lineWidth: 1.2}); }
   c.setLineDash([]);
+  for (const [a, b] of runs) line(c, sub(a, b), sc, {strokeStyle: "rgba(79,209,255,.22)", lineWidth: 11});
+  for (const [a, b] of runs) { if (pos.i > a) line(c, sub(a, Math.min(b, pos.i)), sc, {strokeStyle: "#b58cff", lineWidth: 2.6});
+    if (pos.i < b) line(c, sub(Math.max(a, pos.i), b), sc, {strokeStyle: REC, lineWidth: 2.6}); }
+  c.lineCap = "butt";
   if (z.w > 0) for (const p of X) { const s = scr(p); if (!s[2]) continue; c.fillStyle = "rgba(230,240,255,.75)"; c.fillRect(s[0] - 1, s[1] - 1, 2, 2); }
   // airports
   const ap = [[f.airport_origin, f.sheet_airports_xy_km[0]], [f.airport_destination, f.sheet_airports_xy_km[1]]];
   for (const [a, xy] of ap) { const s = which === "globe" ? gScr(a.lat, a.lon) : sScr(xy[0], xy[1]); if (!s[2]) continue;
     c.fillStyle = "#fff"; c.strokeStyle = "#111"; c.lineWidth = 2; c.beginPath(); c.arc(s[0], s[1], 5, 0, 7); c.fill(); c.stroke();
-    c.font = "bold 13px system-ui"; c.fillStyle = "#fff"; c.strokeStyle = "#000"; c.lineWidth = 3; c.strokeText(a.iata, s[0] + 8, s[1] - 6); c.fillText(a.iata, s[0] + 8, s[1] - 6); }
-  // aircraft
-  const s = which === "globe" ? gScr(pos.g[0], pos.g[1]) : sScr(pos.s[0], pos.s[1]);
-  if (s[2]) { c.fillStyle = "#ffc428"; c.strokeStyle = "#000"; c.lineWidth = 2; c.beginPath(); c.arc(s[0], s[1], 7, 0, 7); c.fill(); c.stroke(); }
+    c.font = "bold 13px system-ui"; c.fillStyle = "#fff"; c.strokeStyle = "#000"; c.lineWidth = 3; c.strokeText(a.code, s[0] + 8, s[1] - 6); c.fillText(a.code, s[0] + 8, s[1] - 6); }
+  // gap labels at the midpoint of each connector (skipped where they would overlap)
+  const inGap = pos.i < X.length - 1 && X[pos.i + 1][C.step_dt_s] > GAP;
+  const s = gl ? gScr(pos.g[0], pos.g[1]) : sScr(pos.s[0], pos.s[1]), ICT = "between reports (not recorded)";
+  c.font = "bold 12px system-ui"; const icw = c.measureText(ICT).width, icx = s[0] - icw / 2, icy = s[1] - 18;
+  c.font = "11.5px system-ui"; c.textBaseline = "middle"; const placed = inGap && s[2] ? [[icx - 4, icy - 9, icx + icw + 4, icy + 9], [s[0] - 10, s[1] - 10, s[0] + 10, s[1] + 10]] : [];
+  for (const i of gaps) { const a = X[i - 1], b = X[i], m = gl ? slerp(pt(a), pt(b), 0.5) : [(pt(a)[0] + pt(b)[0]) / 2, (pt(a)[1] + pt(b)[1]) / 2], q = sc(m[0], m[1]);
+    if (!q[2]) continue; const t = "no reports: " + gapTxt(b[C.step_dt_s]), w = c.measureText(t).width, bxs = [12, -12, 34, -34, 56, -56].flatMap(dy => [[q[0] + 6, q[1] + dy], [q[0] - w - 6, q[1] + dy]]).map(([x, y]) => [x - 2, y - 8, x + w + 2, y + 8]);
+    const bx = bxs.find(b => !placed.some(p => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1])), x = bx ? bx[0] + 2 : 0, y = bx ? bx[1] + 8 : 0;
+    if (!bx || placed.some(p => bx[0] < p[2] && bx[2] > p[0] && bx[1] < p[3] && bx[3] > p[1])) continue; placed.push(bx);
+    c.lineWidth = 3; c.strokeStyle = "rgba(0,0,0,.85)"; c.fillStyle = "#c8ced8"; c.strokeText(t, x, y); c.fillText(t, x, y); }
+  c.textBaseline = "alphabetic";
+  // aircraft: filled inside a recorded stretch, hollow grey between two reports
+  if (s[2] && !inGap) { c.fillStyle = "#ffc428"; c.strokeStyle = "#000"; c.lineWidth = 2; c.beginPath(); c.arc(s[0], s[1], 7, 0, 7); c.fill(); c.stroke(); }
+  if (s[2] && inGap) { c.fillStyle = "rgba(5,7,11,.55)"; c.strokeStyle = "#b8bec8"; c.lineWidth = 2.5; c.beginPath(); c.arc(s[0], s[1], 7, 0, 7); c.fill(); c.stroke();
+    c.font = "bold 12px system-ui"; c.textBaseline = "middle"; c.lineWidth = 3; c.strokeStyle = "rgba(0,0,0,.9)"; c.fillStyle = "#e3e7ee";
+    c.strokeText(ICT, icx, icy); c.fillText(ICT, icx, icy); c.textBaseline = "alphabetic"; }
   const a = X[pos.i], ro = which === "globe"
     ? `fix lat ${fmt(a[C.lat_deg], 4)}  lon ${fmt(a[C.lon_deg], 4)}<br>${a[C.step_globe_km] == null ? "first fix of the flight" : `step from previous fix: ${fmt(a[C.step_globe_km], 1)} km in ${fmt(a[C.step_dt_s], 0)} s<br>step speed (globe): ${fmt(a[C.step_globe_kmh], 0)} km/h`}`
     : `sheet x ${fmt(a[C.sheet_x_km], 0)}  y ${fmt(a[C.sheet_y_km], 0)} km<br>${a[C.step_sheet_km] == null ? "first fix of the flight" : `step from previous fix: ${fmt(a[C.step_sheet_km], 1)} km in ${fmt(a[C.step_dt_s], 0)} s<br>step speed (sheet): ${fmt(a[C.step_sheet_kmh], 0)} km/h`}`;
@@ -302,7 +331,18 @@ dragView("globe"); dragView("sheet");
 /* ---------------- speed panel ---------------- */
 $("#logtog").onchange = e => { st.log = e.target.checked; drawSpeed(); };
 function buildSpeedSummary(f) {
-  $("#speedsum").innerHTML = `Airborne <span class="me">${fmt(f.airborne_min, 1)} min</span> (measured). Over that time: globe airport-to-airport <span class="co">${fmt(f.globe_airports_km, 1)} km → ${fmt(f.globe_airports_kmh, 1)} km/h</span>; sheet <span class="sh">${fmt(f.sheet_airports_km, 1)} km → ${fmt(f.sheet_airports_kmh, 1)} km/h</span>. Broadcast GS: mean <span class="me">${fmt(f.gs_mean_kmh, 1)}</span>, cruise median <span class="me">${fmt(f.gs_cruise_median_kmh, 1)}</span>, max <span class="me">${fmt(f.gs_max_kmh, 1)} km/h</span>. Sheet speed / cruise GS = <span class="sh">${fmt(f.sheet_ratio, 3)}</span>; globe = <span class="co">${fmt(f.globe_ratio, 3)}</span>.`; }
+  $("#speedsum").innerHTML = `Airborne <span class="me">${fmt(f.airborne_min, 1)} min</span> (measured). Over that time: globe airport-to-airport <span class="co">${fmt(f.globe_airports_km, 1)} km → ${fmt(f.globe_airports_kmh, 1)} km/h</span>; sheet <span class="sh">${fmt(f.sheet_airports_km, 1)} km → ${fmt(f.sheet_airports_kmh, 1)} km/h</span>. Broadcast GS: mean <span class="me">${fmt(f.gs_mean_kmh, 1)}</span>, cruise median <span class="me">${fmt(f.gs_cruise_median_kmh, 1)}</span>, max <span class="me">${fmt(f.gs_max_kmh, 1)} km/h</span>. Sheet speed / cruise GS = <span class="sh">${fmt(f.sheet_ratio, 3)}</span>; globe = <span class="co">${fmt(f.globe_ratio, 3)}</span>.<br>
+  Coverage: recorded <span class="me">${fmt(f.recorded_min, 1)} min of ${fmt(f.airborne_min, 1)} min (${fmt(f.recorded_pct, 1)} %)</span>; ${f.gaps_over_10min} gap${f.gaps_over_10min === 1 ? "" : "s"} over 10 min; longest gap <span class="me">${f.longest_gap_min ? gapTxt(f.longest_gap_min * 60) : "none"}</span>.
+  ${est("Takeoff", f.takeoff)}; ${est("landing", f.landing)}.${f.airport_reassigned ? ` Airport set by the nearest aerodrome to the low-altitude report: ${Object.entries(f.airport_reassigned).filter(([k]) => k !== "c3_flights_values").map(([k, r]) => `${k} ${esc(r.nearest)} (${esc(r.nearest_name)}, ${fmt(r.km_from_low_report, 1)} km), listed ${esc(r.listed)} (${fmt(r.listed_km_from_low_report)} km)`).join("; ")}.` : ""}<br>
+  ${f.origin_last_ground_report ? gr("Last ground report (origin)", f.origin_last_ground_report, f.origin) : "Last ground report (origin): " + notRec(f, true)}; first airborne report ${hms(f.first_fix_utc)} UTC (${fmt(f.first_fix_km_from_origin)} km from ${f.origin}); last airborne report ${hms(f.last_fix_utc)} UTC (${fmt(f.last_fix_km_from_destination)} km from ${f.destination}); ${f.destination_first_ground_report ? gr("first ground report (destination)", f.destination_first_ground_report, f.destination) : "first ground report (destination): " + notRec(f, false)}.
+  Equator crossing (computed): ${fmt(f.equator_crossing_lon, 2)}°, ${hms(f.equator_crossing_utc)} UTC, ${f.equator_crossing_in_gap ? `inside a gap of ${gapTxt(f.equator_crossing_step_s)} between two reports` : `between two reports ${fmt(f.equator_crossing_step_s, 0)} s apart`}.`; }
+/* missing ground report: "not in archive", or, when the end airborne report is above 1,000 ft, the takeoff (landing) was not recorded */
+function notRec(f, o) { const e = o ? f.takeoff : f.landing; if (e.kind === "report") return "not in archive";
+  const t = sod(e.report_utc) % 86400, edge = o ? t < 60 : t > 86340;
+  return `${o ? "takeoff" : "landing"} not recorded; ${o ? "first" : "last"} report at ${fmt(o ? f.first_fix_km_from_origin : f.last_fix_km_from_destination)} km, ${(e.report_alt_ft ?? 0).toLocaleString("en-US")} ft${edge ? (o ? " (00:00 UTC, start of the archive day)" : " (end of the archive day)") : ""}`; }
+const est = (n, e) => e.kind === "report" ? `${n} ${hms(e.utc)} UTC (airborne report)` : e.kind === "estimated"
+  ? `${n} ${hms(e.utc)} UTC <span class="est">estimated</span> (report at ${e.report_alt_ft.toLocaleString("en-US")} ft, ${hms(e.report_utc)} UTC; ${e.vert_rate_median_fpm > 0 ? "climb" : "descent"} ${fmt(Math.abs(e.vert_rate_median_fpm), 0)} ft/min to the field elevation ${fmt(e.field_elevation_ft, 0)} ft)` : `${n}: not estimated`;
+const gr = (n, g, ap) => g ? `${n} ${hms(g.utc)} UTC (${fmt(g.km_from_airport)} km from ${ap})` : `${n}: not in archive`;
 function drawSpeed() {
   const f = st.f, z = SZ.speed; if (!f || !z) return; const c = CV.speed.getContext("2d"); c.clearRect(0, 0, z.w, z.h);
   const X = f.fixes, t0 = X[0][C.t_unix_s], t1 = X.at(-1)[C.t_unix_s], L = 52, Rm = 10, T = 8, B = 22, W = z.w - L - Rm, H = z.h - T - B;

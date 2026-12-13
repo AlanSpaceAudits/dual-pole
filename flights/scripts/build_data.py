@@ -93,6 +93,57 @@ def eq_cross(L):
     return None
 
 
+GAP_S = 600; GROUND_KM = 60; LOW_FT = 1000; NEAR_KM = 5; VR_WIN_S = 120; VR_MIN = 300
+AP_TYPES = ("large_airport", "medium_airport", "small_airport")
+APF = DOSS / "measurements" / "raw" / "ourairports_airports.csv"
+_rdr = csv.reader(io.StringIO(APF.read_bytes().decode("utf-8"))); _rows = [(0, next(_rdr))] + [(_rdr.line_num, r) for r in _rdr]
+_h = _rows[0][1]; _ix = {k: _h.index(k) for k in ("ident", "type", "name", "latitude_deg", "longitude_deg", "elevation_ft", "iata_code")}
+AERO = [dict(line=n, code=r[_ix["iata_code"]] or r[_ix["ident"]], iata=r[_ix["iata_code"]] or None, ident=r[_ix["ident"]], name=r[_ix["name"]],
+             type=r[_ix["type"]], lat=float(r[_ix["latitude_deg"]]), lon=float(r[_ix["longitude_deg"]]),
+             elev_ft=float(r[_ix["elevation_ft"]]) if r[_ix["elevation_ft"]] else None)
+        for n, r in _rows if n and len(r) == len(_h) and r[_ix["type"]] in AP_TYPES]
+_alat = np.array([a["lat"] for a in AERO]); _alon = np.array([a["lon"] for a in AERO])
+APROW = {}                                                   # code -> first aerodrome row with that code (as c3_flights.py)
+for a in AERO:
+    APROW.setdefault(a["code"], a)
+
+
+def nearest_aero(lat, lon):
+    dd = G.inv(_alon, _alat, np.full(len(AERO), lon), np.full(len(AERO), lat))[2] / 1000.0
+    i = int(np.argmin(dd)); return AERO[i], float(dd[i])
+
+
+def ground_report(d, k, step):
+    """Nearest report with a position before (step -1) or after (step +1) trace index k, if its altitude field is 'ground'."""
+    tr = d["trace"]; t0 = float(d["timestamp"]); k += step
+    while 0 <= k < len(tr):
+        p = tr[k]
+        if p[1] is not None and p[2] is not None:
+            return dict(utc=iso(t0 + p[0]), trace_index=k, lat=p[1], lon=p[2]) if p[3] == "ground" else None
+        k += step
+    return None
+
+
+def end_estimate(L, end, ground, elev):
+    """Takeoff (end 0) or landing (end -1) time. With a ground report next to the flight, or a first (last) airborne report at
+    or below LOW_FT: the airborne report time, kind 'report'. Otherwise the report is extrapolated to the field elevation with
+    the median broadcast vertical rate of the airborne reports in the first (last) VR_WIN_S s: kind 'estimated'; no estimate if
+    that rate is under VR_MIN ft/min or missing."""
+    p = L[end]; alt = p["alt"] if isinstance(p["alt"], (int, float)) else None
+    base = dict(report_utc=iso(p["t"]), report_alt_ft=alt)
+    if ground is not None or alt is None or alt <= LOW_FT:
+        return dict(base, kind="report", utc=iso(p["t"]))
+    sgn = 1 if end == 0 else -1
+    win = [q for q in L if abs(q["t"] - p["t"]) <= VR_WIN_S]
+    vr = [sgn * q["raw"][7] for q in win if len(q["raw"]) > 7 and isinstance(q["raw"][7], (int, float))]
+    rate = float(np.median(vr)) if vr else None
+    out = dict(base, field_elevation_ft=elev, vert_rate_median_fpm=None if rate is None else round(sgn * rate, 1), vert_rate_reports=len(vr))
+    if rate is None or rate < VR_MIN or elev is None:
+        return dict(out, kind="not estimated", utc=None)
+    dt_s = (alt - elev) / rate * 60
+    return dict(out, kind="estimated", utc=iso(p["t"] - sgn * dt_s), extrapolated_s=round(dt_s, 1))
+
+
 sha = lambda b: hashlib.sha256(b).hexdigest()
 r1 = lambda x, n=1: None if x is None else round(x, n)
 ap_used = set(); flights = []; raw_files = {}
@@ -108,7 +159,6 @@ for F in C3["flights"]:
     L = next(L for L in legs(d) if iso(L[0]["t"]) == F["measured"]["first_airborne_report"]["utc"]
              and iso(L[-1]["t"]) == F["measured"]["last_airborne_report"]["utc"])
     A, B = F["route"].split("-"); PA, PB = F["computed"]["airports"][A], F["computed"]["airports"][B]
-    ap_used |= {A, B}
     lats = np.array([p["lat"] for p in L]); lons = np.array([p["lon"] for p in L]); ts = np.array([p["t"] for p in L])
     sg = G.inv(lons[:-1], lats[:-1], lons[1:], lats[1:])[2] / 1000.0
     xy = [proj(p["lat"], p["lon"]) for p in L]
@@ -126,6 +176,29 @@ for F in C3["flights"]:
     for a, b in chk:
         assert a == b, (F["route"], day, F["callsign"], a, b)
     eq = eq_cross(L)
+    # aerodrome nearest the low-altitude report at each end (ground report, else the end airborne report at or below LOW_FT)
+    g_o = ground_report(d, L[0]["k"], -1); g_d = ground_report(d, L[-1]["k"], 1)
+    reassigned = {}
+    for side, g, p, code in (("origin", g_o, L[0], A), ("destination", g_d, L[-1], B)):
+        low = (g["lat"], g["lon"]) if g else ((p["lat"], p["lon"]) if isinstance(p["alt"], (int, float)) and p["alt"] <= LOW_FT else None)
+        if low is None:
+            continue
+        a, km = nearest_aero(*low)
+        if km <= NEAR_KM and a["code"] != code:
+            reassigned[side] = dict(listed=code, nearest=a["code"], nearest_name=a["name"], nearest_ident=a["ident"], km_from_low_report=round(km, 2),
+                                    low_report="ground report" if g else "airborne report", listed_km_from_low_report=round(geo(low, (APROW[code]["lat"], APROW[code]["lon"])), 1))
+    A2 = reassigned.get("origin", {}).get("nearest", A); B2 = reassigned.get("destination", {}).get("nearest", B)
+    QA, QB = APROW[A2], APROW[B2]; PA2, PB2 = (QA["lat"], QA["lon"]), (QB["lat"], QB["lon"])
+    ap_used |= {A2, B2}
+    for g, P in ((g_o, PA2), (g_d, PB2)):
+        if g:
+            g["km_from_airport"] = round(geo((g["lat"], g["lon"]), P), 1)
+    g_o = g_o if g_o and g_o["km_from_airport"] <= GROUND_KM else None
+    g_d = g_d if g_d and g_d["km_from_airport"] <= GROUND_KM else None
+    tk = end_estimate(L, 0, g_o, QA["elev_ft"]); ld = end_estimate(L, -1, g_d, QB["elev_ft"])
+    rec_s = float(dts[dts <= GAP_S].sum()); ngap = int((dts > GAP_S).sum())
+    lg = round(float(dts[dts > GAP_S].max()) / 60, 1) if ngap else 0.0
+    assert lg == m["longest_gap_without_reports_min"], (F["route"], lg)
     assert eq["lon"] == c["equator_crossing_lon"], (eq, c["equator_crossing_lon"])
     sx, sy = proj(*PA), proj(*PB)
     sheet_ap = math.hypot(sx[0] - sy[0], sx[1] - sy[1])
@@ -157,7 +230,9 @@ for F in C3["flights"]:
         gs_mean_kmh=round(statistics.fmean(gs_all) * KT, 1), gs_cruise_median_kmh=m["ground_speed_cruise_median_kmh"],
         gs_cruise_reports=m["cruise_reports_at_or_above_25000ft"], gs_max_kmh=m["ground_speed_max_kmh"],
         equator_crossing_lon=eq["lon"], equator_crossing_utc=eq["utc"], equator_crossing_between_fixes=[eq["before_fix"], eq["after_fix"]],
-        equator_crossing_step_s=eq["step_s"], crosses_180=c["crosses_180"],
+        equator_crossing_step_s=eq["step_s"], equator_crossing_in_gap=eq["step_s"] > GAP_S,
+        recorded_min=round(rec_s / 60, 1), recorded_pct=round(100 * rec_s / (ts[-1] - ts[0]), 1), gaps_over_10min=ngap,
+        origin_last_ground_report=g_o, destination_first_ground_report=g_d, takeoff=tk, landing=ld, crosses_180=c["crosses_180"],
         airport_origin=dict(iata=A, lat=PA[0], lon=PA[1]), airport_destination=dict(iata=B, lat=PB[0], lon=PB[1]),
         first_fix_km_from_origin=c["first_airborne_report_km_from_origin"], last_fix_km_from_destination=c["last_airborne_report_km_from_destination"],
         globe_airports_km=c["geodesic_airports_km"], globe_airports_kmh=c["geodesic_airports_needed_kmh"],
@@ -169,6 +244,29 @@ for F in C3["flights"]:
         raw_trace_timestamp=d["timestamp"], raw_file=rel, raw_file_sha256=sha(rawb),
         archive_release=F["source_url"], archive_member=raw_files[rel]["archive_member"],
         fixes=fixes))
+    if reassigned:
+        fl = flights[-1]; hr = dur_h
+        gs_med = float(np.median(gsc)) * KT
+        old = {k: fl[k] for k in ("route", "globe_airports_km", "globe_airports_kmh", "sheet_airports_km", "sheet_airports_kmh", "globe_ratio", "sheet_ratio",
+                                   "first_fix_km_from_origin", "last_fix_km_from_destination", "oceanic_fixes")}
+        gk = geo(PA2, PB2); s1, s2 = proj(*PA2), proj(*PB2); sk = math.hypot(s1[0] - s2[0], s1[1] - s2[1])
+        fl.update(route=f"{A2}-{B2}", origin=A2, destination=B2,
+                  airport_origin=dict(iata=QA["iata"], code=A2, ident=QA["ident"], name=QA["name"], lat=PA2[0], lon=PA2[1]),
+                  airport_destination=dict(iata=QB["iata"], code=B2, ident=QB["ident"], name=QB["name"], lat=PB2[0], lon=PB2[1]),
+                  globe_airports_km=round(gk, 1), globe_airports_kmh=round(gk / hr, 1), sheet_airports_km=round(sk, 1), sheet_airports_kmh=round(sk / hr, 1),
+                  globe_ratio=round(gk / hr / gs_med, 3), sheet_ratio=round(sk / hr / gs_med, 3),
+                  first_fix_km_from_origin=round(geo((L[0]["lat"], L[0]["lon"]), PA2), 1), last_fix_km_from_destination=round(geo((L[-1]["lat"], L[-1]["lon"]), PB2), 1),
+                  sheet_airports_xy_km=[[round(s1[0], 1), round(s1[1], 1)], [round(s2[0], 1), round(s2[1], 1)]])
+        for fx, p in zip(fl["fixes"], L):
+            fx[16] = round(geo((p["lat"], p["lon"]), PA2), 1); fx[17] = round(geo((p["lat"], p["lon"]), PB2), 1)
+        fl["oceanic_fixes"] = sum(1 for p in L if geo((p["lat"], p["lon"]), PA2) > AREA_KM and geo((p["lat"], p["lon"]), PB2) > AREA_KM)
+        fl["airport_reassigned"] = dict(reassigned, c3_flights_values=old)
+        print("REASSIGNED", fl["id"], old["route"], "->", fl["route"], {k: (old[k], fl[k]) for k in old}, flush=True)
+    else:
+        for k, P in (("airport_origin", PA), ("airport_destination", PB)):
+            q = APROW[flights[-1][k]["iata"]]; assert (q["lat"], q["lon"]) == tuple(P), k
+            flights[-1][k].update(code=q["code"], ident=q["ident"], name=q["name"])
+        flights[-1]["airport_reassigned"] = None
     print(anchor, len(L), flush=True) if len(flights) % 40 == 0 else None
 
 ids = [f["id"] for f in flights]
@@ -177,29 +275,36 @@ for f in flights:  # two flights with one callsign on one day: suffix with the h
     if f["id"] in dup:
         f["id"] += "-" + f["icao_hex"]
 routes = []
-for rs in C3["route_summary"]:
-    xs = [f for f in flights if f["route"] == rs["route"]]
-    routes.append(dict(id=f"route-{rs['route']}", route=rs["route"], flights=rs["flights"], named_in_followup_table=rs["named_by_reviewer"],
-                       representative=rs["representative"], airborne_min_range=rs["elapsed_airborne_min_range"],
-                       gs_cruise_median_kmh_range=rs["ground_speed_cruise_median_kmh_range"],
-                       globe_airports_km=rs["geodesic_airports_km"], sheet_airports_km=rs["sheet_airports_km"],
-                       globe_airports_kmh_range=rs["geodesic_airports_needed_kmh_range"], sheet_airports_kmh_range=rs["sheet_airports_needed_kmh_range"],
-                       globe_ratio_range=[min(x["globe_ratio"] for x in xs), max(x["globe_ratio"] for x in xs)],
-                       sheet_ratio_range=[min(x["sheet_ratio"] for x in xs), max(x["sheet_ratio"] for x in xs)],
-                       equator_crossing_lon_range=rs["equator_crossing_lon_range"], crosses_180=rs["crosses_180"],
-                       flight_ids=[x["id"] for x in xs]))
+RS = {rs["route"]: rs for rs in C3["route_summary"]}
+rng = lambda v: [round(min(v), 1), round(max(v), 1)]
+for rt in sorted({f["route"] for f in flights}):
+    xs = [f for f in flights if f["route"] == rt]; rep_f = next((x for x in xs if x["representative"]), None)
+    r = dict(id=f"route-{rt}", route=rt, flights=len(xs), named_in_followup_table=bool(rep_f and rep_f["named_in_followup_table"]),
+             representative=f"{rep_f['date_utc']} {rep_f['callsign']}" if rep_f else None, airborne_min_range=rng([x["airborne_min"] for x in xs]),
+             gs_cruise_median_kmh_range=rng([x["gs_cruise_median_kmh"] for x in xs]),
+             globe_airports_km=xs[0]["globe_airports_km"], sheet_airports_km=xs[0]["sheet_airports_km"],
+             globe_airports_kmh_range=rng([x["globe_airports_kmh"] for x in xs]), sheet_airports_kmh_range=rng([x["sheet_airports_kmh"] for x in xs]),
+             globe_ratio_range=[min(x["globe_ratio"] for x in xs), max(x["globe_ratio"] for x in xs)],
+             sheet_ratio_range=[min(x["sheet_ratio"] for x in xs), max(x["sheet_ratio"] for x in xs)],
+             equator_crossing_lon_range=rng([x["equator_crossing_lon"] for x in xs]), crosses_180=sorted({x["crosses_180"] for x in xs}),
+             flight_ids=[x["id"] for x in xs])
+    rs = RS.get(rt)
+    if rs and rs["flights"] == len(xs):   # route unchanged: same numbers as c3_flights.json
+        for a, b in (("airborne_min_range", "elapsed_airborne_min_range"), ("gs_cruise_median_kmh_range", "ground_speed_cruise_median_kmh_range"),
+                     ("globe_airports_km", "geodesic_airports_km"), ("sheet_airports_km", "sheet_airports_km"), ("globe_airports_kmh_range", "geodesic_airports_needed_kmh_range"),
+                     ("sheet_airports_kmh_range", "sheet_airports_needed_kmh_range"), ("equator_crossing_lon_range", "equator_crossing_lon_range"), ("crosses_180", "crosses_180")):
+            assert r[a] == rs[b], (rt, a, r[a], rs[b])
+        assert r["representative"] == rs["representative"] and r["named_in_followup_table"] == (rs["named_by_reviewer"] and rs["representative"] is not None), rt
+    else:
+        print("ROUTE CHANGED", rt, len(xs), "flights; c3:", rs and rs["flights"])
+    routes.append(r)
 
 # airports: the OurAirports lines used, unchanged
-apf = DOSS / "measurements" / "raw" / "ourairports_airports.csv"; apb = apf.read_bytes()
-lines = apb.decode("utf-8").split("\n"); first = {}
-rdr = csv.reader(io.StringIO(apb.decode("utf-8")))
-hdr = next(rdr); ii, it = hdr.index("iata_code"), hdr.index("type")
-for row in rdr:
-    if row[ii] in ap_used and row[it] in ("large_airport", "medium_airport", "small_airport") and row[ii] not in first:
-        first[row[ii]] = rdr.line_num
+apf = APF; apb = apf.read_bytes()
+lines = apb.decode("utf-8").split("\n")
+assert all(lines[APROW[k]["line"] - 1].split(",")[1].strip('"') == APROW[k]["ident"] for k in ap_used)
 open(OUTD / "airports_used.csv", "w", encoding="utf-8", newline="").write(
-    "\n".join([lines[0]] + [lines[first[k] - 1] for k in sorted(first)]) + "\n")
-assert set(first) == ap_used
+    "\n".join([lines[0]] + [lines[APROW[k]["line"] - 1] for k in sorted(ap_used)]) + "\n")
 
 # one tar of the raw files (sorted, fixed metadata so the tar is reproducible)
 tpath = OUTD / "flights_adsb_raw.tar"
@@ -237,7 +342,7 @@ FIX_COLS = [
 M, Cm = "measured (ADS-B archive)", "computed"
 FIELDS = {
     "id": ("", "", "Anchor of the flight on the page: flight-<callsign>-<yyyymmdd> (callsign of the first broadcast callsign; -<hex> added if two flights share it)."),
-    "route": ("", "", "Origin IATA code - destination IATA code: the airports within 60 km of the first and last airborne fix (dossier flight records)."),
+    "route": ("", "", f"Origin code - destination code: the airports within 60 km of the first and last airborne fix (dossier flight records); replaced by the aerodrome nearest the low-altitude report at that end where airport_reassigned says so."),
     "date_utc": ("", "UTC", "Day of the adsb.lol daily archive that holds the record."),
     "callsign": (M, "", "Callsign(s) broadcast during the flight (trace[i][8].flight), space separated."),
     "icao_hex": (M, "", "24-bit ICAO aircraft address in hex as in the archive file name (a leading ~ marks a non-ICAO address in readsb)."),
@@ -250,7 +355,13 @@ FIELDS = {
     "fixes_count": (M, "", "Number of airborne position reports in the flight."),
     "mlat_fixes": (M, "", "Fixes with source_type mlat."),
     "oceanic_fixes": (M, "", f"Fixes more than {AREA_KM} km (WGS84 geodesic) from both airports."),
-    "longest_gap_min": (M, "min", "Longest time between consecutive fixes, counting only steps over 600 s."),
+    "longest_gap_min": (M, "min", "Longest time between consecutive fixes, counting only steps over 600 s (0 if none)."),
+    "recorded_min": (M, "min", "Sum of the steps between consecutive fixes of 600 s or less: the time covered by ADS-B reports."),
+    "recorded_pct": (M, "%", "recorded_min / airborne_min x 100."),
+    "gaps_over_10min": (M, "", "Number of steps between consecutive fixes over 600 s (no reports in between)."),
+    "origin_last_ground_report / destination_first_ground_report": (M, "", f"The report with a position just before the first fix (just after the last fix) in the archive record, kept when its altitude field is 'ground' and it is within {GROUND_KM} km of the origin (destination) airport: utc, trace_index, lat, lon, km_from_airport (WGS84 geodesic). null: no such report in the archive record."),
+    "takeoff / landing": ("measured or computed (see kind)", "UTC", f"kind 'report': utc is the first (last) airborne fix time (a ground report is next to the flight, or that fix is at or below {LOW_FT} ft). kind 'estimated': no ground report and the fix is above {LOW_FT} ft; utc = fix time -/+ (report_alt_ft - field_elevation_ft) / vert_rate_median_fpm, with the median of the broadcast vertical rate (trace[i][7]) of the airborne fixes within {VR_WIN_S} s of that fix; barometric altitude against the OurAirports field elevation. kind 'not estimated': that rate is missing or under {VR_MIN} ft/min. report_utc and report_alt_ft: the first (last) airborne fix."),
+    "airport_reassigned": (Cm, "", f"null if the airports are those of c3_flights.json. Otherwise, per end: the listed airport, the aerodrome (OurAirports large, medium or small airport) nearest the low-altitude report at that end (the ground report, else the first or last airborne fix at or below {LOW_FT} ft) when it is within {NEAR_KM} km and differs from the listed one, and the c3_flights.json values that the new airport replaces (c3_flights_values)."),
     "gs_mean_kmh": (M, "km/h", "Mean of gs_kt over all fixes of the flight that carry a ground speed, x 1.852."),
     "gs_cruise_median_kmh": (M, "km/h", "Median of gs_kt over fixes at or above 25,000 ft barometric altitude, x 1.852. The ratio denominator."),
     "gs_cruise_reports": (M, "", "Number of fixes in gs_cruise_median_kmh."),
@@ -259,8 +370,9 @@ FIELDS = {
     "equator_crossing_utc": (Cm, "UTC", "Time of the equator crossing: the two fixes' times interpolated in proportion to the arc from the first of the two fixes."),
     "equator_crossing_between_fixes": (Cm, "", "Indices (in fixes) of the two fixes either side of the equator."),
     "equator_crossing_step_s": (M, "s", "Time between those two fixes."),
+    "equator_crossing_in_gap": (Cm, "", "True if equator_crossing_step_s is over 600 s (the crossing lies in a stretch with no reports)."),
     "crosses_180": (Cm, "", "True if two consecutive fixes lie on opposite sides of the 180 deg meridian (one lon > 90, the other < -90)."),
-    "airport_origin / airport_destination": ("OurAirports airports.csv", "deg", "IATA code, latitude and longitude of the airport (first large, medium or small airport row with that IATA code)."),
+    "airport_origin / airport_destination": ("OurAirports airports.csv", "deg", "iata (null if none), code (IATA code, else the OurAirports ident), ident, name, latitude and longitude of the aerodrome (first large, medium or small airport row with that code)."),
     "first_fix_km_from_origin / last_fix_km_from_destination": (Cm, "km", "WGS84 geodesic from the first (last) fix to the origin (destination) airport."),
     "globe_airports_km": (Cm, "km", "WGS84 geodesic between the two airports (pyproj.Geod(ellps='WGS84').inv)."),
     "globe_airports_kmh": (Cm, "km/h", "globe_airports_km / (airborne_min / 60)."),
@@ -315,7 +427,7 @@ out = dict(
                  "adsb.lol archive, the airborne time, the broadcast ground speed, the WGS84 geodesic distance between the "
                  "airports and the straight-line distance between the same airports on the presenter's sheet, and the average "
                  "speed each distance gives over the airborne time."),
-        selection=C3["method"]["selection"] + "; both ends within 60 km of a named airport (dossier flown-flight records).",
+        selection=C3["method"]["selection"] + f"; both ends within 60 km of a named airport (dossier flown-flight records). Each end is then checked against the aerodrome nearest its low-altitude report (within {NEAR_KM} km); see airport_reassigned.",
         flight_split="A trace is split into flights at a ground report, a callsign change, a gap over 14 h, or a gap over 30 min whose implied speed is under 400 km/h.",
         units="km, km/h, UTC; raw fields keep the archive units (ft, kt, deg).",
         kinds="Each field is marked raw (as in the archive record), measured (from the archive values) or computed (from a model: WGS84 geodesic or the presenter's sheet).",

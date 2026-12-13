@@ -2,8 +2,12 @@
 network). Reads ../flights_adsb_data.json (build_data.py), ../data/archive_members.json (verify_archive.py), the web page
 screenshots in ../shots/web/ (shots_sources.sh), the presenter's grid and land outlines of the dossier, and the two review PDFs
 for page images. Renders the raw-record views with headless Chromium into ../shots/. Run with: python3 -I build_page.py"""
-import base64, gzip, html, io, json, math, os, pathlib, shutil, subprocess, sys, tempfile
+import base64, collections, gzip, html, io, json, math, os, pathlib, shutil, site, statistics, subprocess, sys, tempfile
+sys.path.append(site.getusersitepackages())
 from PIL import Image
+import numpy as np
+from matplotlib.path import Path as MPath
+from scipy.spatial import cKDTree
 
 H = pathlib.Path(__file__).resolve().parent
 FL = H.parent; FU = FL.parent; DOSS = FU.parent.parent
@@ -179,13 +183,67 @@ The island round trips are not part of this flight set (follow-up review, claim 
 <p>Review pages: <button class="btn view" data-shot="pdf_followup_p15">View p. 15</button><button class="btn view" data-shot="pdf_followup_p16">View p. 16</button><button class="btn view" data-shot="pdf_followup_p18">View p. 18</button></p></div>
 </section>"""
 
+# ---------------------------------------------------------------- coverage numbers (all from the flight data)
+FS = D["flights"]; NF = len(FS)
+smed = lambda a: statistics.median(a)
+hm = lambda mins: f"{int(round(mins)) // 60} h {int(round(mins)) % 60:02d} min"
+fo = [f["first_fix_km_from_origin"] for f in FS]; ld = [f["last_fix_km_from_destination"] for f in FS]
+n_go = sum(f["origin_last_ground_report"] is not None for f in FS); n_gd = sum(f["destination_first_ground_report"] is not None for f in FS)
+go_km = [f["origin_last_ground_report"]["km_from_airport"] for f in FS if f["origin_last_ground_report"]]
+gd_km = [f["destination_first_ground_report"]["km_from_airport"] for f in FS if f["destination_first_ground_report"]]
+n_eqgap = sum(f["equator_crossing_in_gap"] for f in FS); eqstep = [f["equator_crossing_step_s"] / 60 for f in FS]
+recp = [f["recorded_pct"] for f in FS]; lgap = [f["longest_gap_min"] for f in FS]
+n_fix = sum(len(f["fixes"]) for f in FS); n_mlat = sum(f["mlat_fixes"] for f in FS); n_ocean = sum(f["oceanic_fixes"] for f in FS)
+n_tk_est = sum(f["takeoff"]["kind"] == "estimated" for f in FS); n_ld_est = sum(f["landing"]["kind"] == "estimated" for f in FS)
+REAS = [f for f in FS if f["airport_reassigned"]]
+# radio horizon (computed): d = sqrt(2 k a h1) + sqrt(2 k a h2), a = 6,371 km
+HOR = {k: (math.sqrt(2 * k * 6371000 * 11000) + math.sqrt(2 * k * 6371000 * 10)) / 1000 for k in (1, 4 / 3)}
+# fixes more than 500 km from both airports: over land (inside a Natural Earth outline) or over sea (nearest land outline)
+_L = json.loads((FL / "data" / "land.json").read_text()); _rings = []; _pts = []; _nm = []
+for ni, enc in _L["rings"]:
+    x, y = enc[0], enc[1]; r = [(x / 1000, y / 1000)]
+    for i in range(2, len(enc), 2):
+        x += enc[i]; y += enc[i + 1]; r.append((x / 1000, y / 1000))
+    a = np.array(r); _rings.append((ni, MPath(a), a[:, 0].min(), a[:, 0].max(), a[:, 1].min(), a[:, 1].max()))
+    _pts += [(la, lo) for lo, la in r]; _nm += [ni] * len(r)
+COLF = {c["name"]: i for i, c in enumerate(D["_fix_columns"])}
+from pyproj import Geod
+_G = Geod(ellps="WGS84")
+def _ocean(f):
+    X = np.array([(p[COLF["lat_deg"]], p[COLF["lon_deg"]]) for p in f["fixes"]]); A, B = f["airport_origin"], f["airport_destination"]
+    dA = _G.inv(X[:, 1], X[:, 0], np.full(len(X), A["lon"]), np.full(len(X), A["lat"]))[2] / 1000; dB = _G.inv(X[:, 1], X[:, 0], np.full(len(X), B["lon"]), np.full(len(X), B["lat"]))[2] / 1000
+    return X[(dA > 500) & (dB > 500)][:, ::-1]
+oc = np.concatenate([_ocean(f) for f in FS])
+assert len(oc) == n_ocean
+onl = np.zeros(len(oc), bool)
+for ni, _rp, x0, x1, y0, y1 in _rings:
+    m = (oc[:, 0] >= x0) & (oc[:, 0] <= x1) & (oc[:, 1] >= y0) & (oc[:, 1] <= y1) & ~onl
+    if m.any():
+        k = np.where(m)[0]; onl[k[_rp.contains_points(oc[k])]] = True
+uv = lambda la, lo: np.c_[np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)]
+_P = np.radians(np.array(_pts)); sea = oc[~onl]; _Q = np.radians(sea)
+dd, ii = cKDTree(uv(_P[:, 0], _P[:, 1])).query(uv(_Q[:, 1], _Q[:, 0])); sea_km = 2 * np.arcsin(dd / 2) * 6371
+GROUPS = [("the Hawaiian Islands", r"^(Hawai‘i|O‘ahu|Kaua‘i|Ni‘ihau|Moloka‘i|Läna‘i|Maui|Nihoa|Kaho‘olawe),"), ("the Channel Islands of California", r"^Channel Islands, United States"),
+          ("Fraser Island", r"^Fraser I\.,"), ("the Coral Sea Islands", r"^Coral Sea Islands"), ("New Caledonia", r"New Caledonia"), ("the Kermadec Islands", r"^Kermadec Islands"),
+          ("the Australian mainland", r"^Australia$"), ("the New Zealand mainland", r"^New Zealand$"), ("the North American mainland", r"^(United States of America|Mexico|Canada)$")]
+import re
+gcount = collections.Counter()
+for j in ii:
+    n = _L["names"][_nm[j]]; g = next((t for t, rx in GROUPS if re.search(rx, n)), n); gcount[g] += 1
+isl_txt = ", ".join(f"{g} ({c:,})" for g, c in gcount.most_common())
+
 # ---------------------------------------------------------------- how this was computed
 hr = wf["airborne_min"] / 60
 how_html = f"""<section>
 <h2>How this was computed</h2>
 <p>Colour and labels: <span class="me">measured</span> values come from the ADS-B archive records; <span class="co">globe</span> values are computed on the WGS84 ellipsoid; <span class="sh">sheet</span> values are computed on the presenter's sheet.</p>
 <h3>1. Flights and fixes</h3>
-<p>A fix is one airborne position report in the archive record (trace entry) of one aircraft. The record is split into flights at a ground report, a callsign change, a gap over 14 h, or a gap over 30 min whose implied speed is under 400 km/h. A flight is kept when its first and last airborne fixes are within 60 km of two named airports on opposite sides of the equator, and the line through its fixes (gaps joined by a great circle) crosses the equator between 90° E and 90° W. The airborne time is the last fix time minus the first fix time.</p>
+<p>A fix is one airborne position report in the archive record (trace entry) of one aircraft. The record is split into flights at a ground report, a callsign change, a gap over 14 h, or a gap over 30 min whose implied speed is under 400 km/h. A flight is kept when its first and last airborne fixes are within 60 km of two named airports on opposite sides of the equator, and the line through its fixes (gaps joined by a great circle) crosses the equator between 90° E and 90° W. The airborne time is the last airborne report time minus the first airborne report time.</p>
+<p>These two reports are not the gate times and not always the wheels-off and touchdown times. The first airborne report is at a median {smed(fo)} km (max {max(fo)} km) from the origin airport, the last airborne report at a median {smed(ld)} km (max {max(ld)} km) from the destination. Gate (scheduled) departure and arrival times are not part of the ADS-B data and are not used.</p>
+<p>Ground reports: the report just before the first airborne report is kept as the last ground report at the origin when its altitude field is "ground" and it is within 60 km of the origin ({n_go} of {NF} flights; median {smed(go_km)} km, max {max(go_km)} km from the airport). The report just after the last airborne report is kept the same way as the first ground report at the destination ({n_gd} of {NF}; median {smed(gd_km)} km, max {max(gd_km)} km). Where no such report is in the archive record, the table says "not in archive", or "takeoff (landing) not recorded" with the distance and altitude of the first (last) airborne report when that report is above 1,000 ft.</p>
+<p>Takeoff and landing columns: the first (last) airborne report time when a ground report is next to it or it is at or below 1,000 ft. Otherwise <b>estimated</b>: t = t<sub>report</sub> − (h<sub>report</sub> − h<sub>field</sub>) / v<sub>z</sub> for takeoff (+ for landing), with h<sub>report</sub> the barometric altitude of the report (ft), h<sub>field</sub> the OurAirports field elevation (ft) and v<sub>z</sub> the median broadcast vertical rate (trace entry [7], ft/min) of the airborne reports within 120 s of that report; no estimate if v<sub>z</sub> is under 300 ft/min. Estimated: {n_tk_est} takeoffs, {n_ld_est} landings. Airborne time and every speed use the airborne reports, not these estimates.</p>
+<p>Airport at each end: the airport of the flight record is checked against the aerodrome (OurAirports large, medium or small airport) nearest the low-altitude report at that end: the ground report, else the first (last) airborne report at or below 1,000 ft. Where that aerodrome is within 5 km and differs, it replaces the listed airport, and the airport distances, speeds and ratios of the flight are computed again ({len(REAS)} flight{"s" if len(REAS) != 1 else ""}: {"; ".join(f"{e(f['callsign'])} {f['date_utc']}, {f['airport_reassigned']['c3_flights_values']['route']} to {f['route']}" for f in REAS)}; the replaced values are in the JSON field airport_reassigned).</p>
+<p>Recorded and not recorded: two consecutive airborne reports 10 min (600 s) apart or less form a recorded stretch; a longer step is a gap with no reports in between. Recorded % = sum of the steps of 600 s or less / airborne time × 100 (range {min(recp)} to {max(recp)} %, median {smed(recp)} %). On the maps the recorded stretches are the bright bands; a gap is a thin dashed connector between the two real reports either side, labelled with its duration. The connector is not data. During playback the aircraft icon inside a gap is placed along the connector in proportion to time, for display only.</p>
 <h3>2. Geodesic distance on the WGS84 ellipsoid</h3>
 <div class="eq">d<sub>globe</sub> = s<sub>12</sub>(φ<sub>1</sub>, λ<sub>1</sub>, φ<sub>2</sub>, λ<sub>2</sub>; a, f)</div>
 <ul class="vars"><li>d<sub>globe</sub>: length of the shortest path on the ellipsoid between the two points, km.</li>
@@ -211,9 +269,9 @@ The presenter on the coordinates of the map: {qhtml(SHEETQ, "Speaker: the presen
 <li>r: ratio of the speed a distance needs to the aircraft's broadcast cruise ground speed (globe / GS and sheet / GS in the tables).</li>
 <li>GS mean: mean of gs<sub>kt</sub> over all fixes with a ground speed, × 1.852. GS max: largest gs<sub>kt</sub>, × 1.852.</li></ul>
 <h3>6. Equator crossing</h3>
-<p>For the two consecutive fixes either side of the equator, p = (φ<sub>1</sub>, λ<sub>1</sub>) and q = (φ<sub>2</sub>, λ<sub>2</sub>), with unit vectors v<sub>1</sub>, v<sub>2</sub>: k = z<sub>1</sub> / (z<sub>1</sub> − z<sub>2</sub>), v = v<sub>1</sub> + k(v<sub>2</sub> − v<sub>1</sub>), longitude = atan2(v<sub>y</sub>, v<sub>x</sub>). The crossing time is t<sub>1</sub> + (t<sub>2</sub> − t<sub>1</sub>) × angle(v<sub>1</sub>, v) / angle(v<sub>1</sub>, v<sub>2</sub>). Over open ocean the two fixes can be hours apart (no receiver in between); the JSON gives that step for each flight (equator_crossing_step_s).</p>
+<p>For the two consecutive fixes either side of the equator, p = (φ<sub>1</sub>, λ<sub>1</sub>) and q = (φ<sub>2</sub>, λ<sub>2</sub>), with unit vectors v<sub>1</sub>, v<sub>2</sub>: k = z<sub>1</sub> / (z<sub>1</sub> − z<sub>2</sub>), v = v<sub>1</sub> + k(v<sub>2</sub> − v<sub>1</sub>), longitude = atan2(v<sub>y</sub>, v<sub>x</sub>). The crossing time is t<sub>1</sub> + (t<sub>2</sub> − t<sub>1</sub>) × angle(v<sub>1</sub>, v) / angle(v<sub>1</sub>, v<sub>2</sub>). This longitude and time are <b>computed</b>: they assume the aircraft followed the great circle between the two reports at a constant rate. For {n_eqgap} of {NF} flights the two reports are more than 10 min apart, so the crossing lies inside a gap with no reports (step median {hm(smed(eqstep))}, range {hm(min(eqstep))} to {hm(max(eqstep))}); the JSON gives the step for each flight (equator_crossing_step_s, equator_crossing_in_gap).</p>
 <h3 id="worked1">7. Worked example 1: one flight, airport to airport</h3>
-<p>{e(wf['callsign'])} ({wf['icao_hex']}, {e(wf['registration'] or '')}), {wf['route']}, {wf['date_utc']}: first fix {wf['first_fix_utc']}, last fix {wf['last_fix_utc']}; airborne <span class="me">{f1(wf['airborne_min'])} min</span> = {hr:.3f} h (measured).</p>
+<p>{e(wf['callsign'])} ({wf['icao_hex']}, {e(wf['registration'] or '')}), {wf['route']}, {wf['date_utc']}: first airborne report {wf['first_fix_utc']}, last airborne report {wf['last_fix_utc']}; airborne <span class="me">{f1(wf['airborne_min'])} min</span> = {hr:.3f} h (measured).</p>
 <div class="eq">globe: v = {f1(wf['globe_airports_km'])} km / {hr:.3f} h = {f1(wf['globe_airports_km'] / hr)} km/h<br>sheet: v = {f1(wf['sheet_airports_km'])} km / {hr:.3f} h = {f1(wf['sheet_airports_km'] / hr)} km/h<br>
 broadcast cruise GS = {f1(wf['gs_cruise_median_kmh'])} km/h (median of {wf['gs_cruise_reports']} fixes, measured); r<sub>globe</sub> = {wf['globe_ratio']:.3f}, r<sub>sheet</sub> = {wf['sheet_ratio']:.3f}</div>
 <p>Airports (OurAirports): {wf['airport_origin']['iata']} {wf['airport_origin']['lat']}, {wf['airport_origin']['lon']}; {wf['airport_destination']['iata']} {wf['airport_destination']['lat']}, {wf['airport_destination']['lon']}. Sheet points: {wf['sheet_airports_xy_km'][0]} and {wf['sheet_airports_xy_km'][1]} km.</p>
@@ -245,6 +303,7 @@ REF = [
     ("OurAirports. (2026). <i>airports.csv</i> [Data set]. Public domain. <a href='https://davidmegginson.github.io/ourairports-data/airports.csv'>https://davidmegginson.github.io/ourairports-data/airports.csv</a> (accessed 2 December 2026)", ["ourairports", "airports_lines"]),
     ("Karney, C. F. F. (2013). Algorithms for geodesics. <i>Journal of Geodesy, 87</i>(1), 43–55. <a href='https://doi.org/10.1007/s00190-012-0578-z'>https://doi.org/10.1007/s00190-012-0578-z</a>", ["karney"]),
     (e(src[2]["citation"][1]).replace("https://pyproj4.github.io/pyproj/", "<a href='https://pyproj4.github.io/pyproj/'>https://pyproj4.github.io/pyproj/</a>"), ["pyproj_geod"]),
+    ("ITU-R. (2017). <i>Recommendation ITU-R P.834-9: Effects of tropospheric refraction on radiowave propagation</i>. International Telecommunication Union. <a href='https://www.itu.int/rec/R-REC-P.834'>https://www.itu.int/rec/R-REC-P.834</a>", []),
     ("National Imagery and Mapping Agency. (2000). <i>Department of Defense World Geodetic System 1984: Its definition and relationships with local geodetic systems</i> (NIMA TR8350.2, 3rd ed., amendment 1). <a href='https://earth-info.nga.mil/'>https://earth-info.nga.mil/</a>", []),
     ("Aether Cosmology Research Group. (2026). <i>A measurement review of the dual-pole flat Earth model's key claims</i> [Review, 11 December 2026], section 1.4, Distances on the presenter's sheet. <a href='https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Review.pdf'>https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Review.pdf</a>", ["pdf_main_p4", "presenter_map_scan", "presenter_sheet_review_fig"]),
     ("Aether Cosmology Research Group. (2026). <i>Dual-pole model: Follow-up claim tests</i> [Review], claim 3. <a href='https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Followup.pdf'>https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Followup.pdf</a>", ["pdf_followup_p15", "pdf_followup_p16", "pdf_followup_p18"]),
@@ -258,8 +317,15 @@ LABEL = {"adsblol_repo": "repository", "release_2026.11.29": "release 29 Nov", "
          "pdf_followup_p15": "PDF p. 15 (claim, H)", "pdf_followup_p16": "PDF p. 16 (tables)", "pdf_followup_p18": "PDF p. 18 (outcome)",
          "youtube_s9": "video at 7:04", "youtube_fn": "video at 1:12:21"}
 ref_html = "".join(f"<li>{t} {''.join(f'<button class=\"btn view\" data-shot=\"{s}\">View {LABEL[s]}</button>' for s in sh)}</li>" for t, sh in REF)
+pre_html = f"""<div class="box"><h3>Where the data comes from and what is recorded</h3>
+<p><b>Source.</b> The data comes from adsb.lol, a community network of volunteer receivers. Each receiver is a 1090 MHz antenna and a software-defined radio receiver, often on a small computer. The receivers share what they receive. adsb.lol is not an official aviation-authority or airline data set. adsb.lol publishes the data of each day as an open archive on GitHub under the Open Database License (ODbL) 1.0 (adsb.lol, 2026). The {NF} flights on this page come from the archives of 29 November to 2 December 2026. The sha256 value of each archive part was checked against the value that GitHub publishes (table below).</p>
+<p><b>What is recorded.</b> Each aircraft broadcasts its own position: its GNSS latitude and longitude, barometric and geometric altitude, ground speed, track and callsign, about once per second. The receivers record these broadcasts. Positions computed by ground receivers from arrival times (multilateration): {n_mlat:,} of the {n_fix:,} fixes.</p>
+<p><b>Where reports stop.</b> Reception needs a line of sight from the aircraft to a receiver. Line-of-sight distance (computed): d = √(2kah<sub>1</sub>) + √(2kah<sub>2</sub>), with a = 6,371 km and the heights h in metres. With k = 1 this is d ≈ 3.57(√h<sub>1</sub> + √h<sub>2</sub>) km; with the effective Earth radius factor k = 4/3 of the standard atmosphere (ITU-R, 2017) it is d ≈ 4.12(√h<sub>1</sub> + √h<sub>2</sub>) km. For an aircraft at 11,000 m and a ground antenna at 10 m: <b>{HOR[1]:,.0f} km</b> (k = 1) and <b>{HOR[4/3]:,.0f} km</b> (k = 4/3). Over open ocean with no receiver in range there are no reports. Longest gap per flight: median {hm(smed(lgap))} (range {hm(min(lgap))} to {hm(max(lgap))}).</p>
+<p>Fixes more than 500 km from both airports of their flight: {n_ocean:,}. Of these, {int(onl.sum()):,} are over land (inside a Natural Earth land outline) and {len(sea):,} are over sea. Nearest land to the fixes over sea (Natural Earth outlines; fixes per land): {isl_txt}. Distance from these fixes to the nearest land: median {smed(sea_km.tolist()):,.0f} km, max {sea_km.max():,.0f} km (computed). The archive does not give the receiver of each report.</p>
+<p><b>What is computed and what is drawn.</b> Every distance, time and speed in the tables comes from recorded reports. The equator crossing longitude and time are computed: the great circle between the last report on one side of the equator and the first report on the other side meets latitude 0 at the crossing longitude, and the time is interpolated along that arc in proportion to its length (How this was computed, 6). On the maps the dashed connector joins two recorded reports and is not data. The moving aircraft icon inside a gap is placed along that connector in proportion to time, for display only.</p></div>"""
 src_html = f"""<section>
 <h2>Data sources</h2>
+{pre_html}
 <p><button class="btn dl" id="dljson">Download data (JSON)</button> flights_adsb_data.json, {(FL / 'flights_adsb_data.json').stat().st_size / 1e6:.1f} MB, sha256 <code>{json_sha}</code>. Fields: _about, _fields, _fix_columns, _sources, _reproduce, routes, flights (every fix).
 Also next to this page: <a href="flights_adsb_data.json" download>flights_adsb_data.json</a>.</p>
 <p><a class="btn dl" href="data/flights_adsb_raw.tar" download>Download raw data (tar)</a> flights_adsb_raw.tar, {tar.stat().st_size / 1e6:.1f} MB, sha256 <code>{tar_sha}</code>: the {len(A['files'])} archive records used, unchanged (gzip JSON), in the folder <a href="data/raw/">data/raw/</a>.</p>
@@ -310,12 +376,12 @@ page = f"""<!DOCTYPE html>
  <div class="hgrip" id="g-list" title="Drag to resize"></div>
  <div id="panes">
   <div class="pane" id="pg"><canvas id="gcv"></canvas><div class="cap" id="gcap"></div><div class="readout" id="gro"></div>
-   <div class="tip"></div><div class="leg"><span class="sw" style="background:#5fb0ff"></span>solid track: ADS-B fixes<span class="sw d" style="color:#8cc4ff"></span>dashed track: gap over 10 min joining two real fixes (great circle)<span class="sw" style="background:#b58cff"></span>flown before the slider
+   <div class="tip"></div><div class="leg"><span class="sw rec"></span>recorded (ADS-B reports)<span class="sw d" style="color:#aab2be"></span>no reports (connector between two real reports; not data, great circle)<span class="sw" style="background:#b58cff"></span>recorded, before the slider<span class="sw ac"></span>aircraft at a report stretch<span class="sw acg"></span>aircraft between reports (not recorded)
    <span class="sw" style="background:#ff5050"></span>equator<span class="sw" style="background:rgba(255,170,40,.6);height:7px"></span>claim's zone (equator 90° E to 90° W through 180°, the area the presenter's claim covers)<span class="sw d" style="color:#ffd84a"></span>180° line
    <span class="sw land"></span>land (hover: name)<span class="sw bord"></span>borders. Drag: turn; wheel: zoom.</div></div>
   <div class="vgrip" id="g-1" title="Drag to resize"></div>
   <div class="pane" id="ps"><canvas id="scv"></canvas><div class="cap" id="scap"></div><div class="readout" id="sro"></div>
-   <div class="tip"></div><div class="leg"><span class="sw" style="background:#5fb0ff"></span>solid track: ADS-B fixes<span class="sw d" style="color:#8cc4ff"></span>dashed track: gap over 10 min joining two real fixes<span class="sw" style="background:#b58cff"></span>flown before the slider
+   <div class="tip"></div><div class="leg"><span class="sw rec"></span>recorded (ADS-B reports)<span class="sw d" style="color:#aab2be"></span>no reports (connector between two real reports; not data, straight on the sheet)<span class="sw" style="background:#b58cff"></span>recorded, before the slider<span class="sw ac"></span>aircraft at a report stretch<span class="sw acg"></span>aircraft between reports (not recorded)
    <span class="sw" style="background:#ff5050"></span>equator<span class="sw" style="background:rgba(255,170,40,.6);height:7px"></span>claim's zone (equator 90° E to 90° W through 180°, the area the presenter's claim covers)<span class="sw d" style="color:#ffd84a"></span>180° line
    <span class="sw land"></span>land (hover: name)<span class="sw bord"></span>borders. Drag: pan; wheel: zoom.</div></div>
   <div class="vgrip" id="g-2" title="Drag to resize"></div>
