@@ -1,0 +1,42 @@
+[
+ {
+  "island": "PPG",
+  "callsigns": "ASA865/ASA866",
+  "hex": "a45233",
+  "out_last": [
+   "2026-12-01T03:18:43",
+   18.2538,
+   -159.3608
+  ],
+  "back_first": [
+   "2026-12-01T15:13:38",
+   18.2422,
+   -159.7604
+  ],
+  "hours": 11.915,
+  "globe_km": 7611.0,
+  "sheet_km": 74180.7,
+  "globe_kmh_lower_bound": 638.8,
+  "sheet_kmh_lower_bound": 6225.7
+ },
+ {
+  "island": "PPT",
+  "callsigns": "ASA881/ASA882",
+  "hex": "a4470e",
+  "out_last": [
+   "2026-11-29T02:11:33",
+   18.0899,
+   -155.7107
+  ],
+  "back_first": [
+   "2026-11-29T14:17:30",
+   16.5631,
+   -157.7954
+  ],
+  "hours": 12.099,
+  "globe_km": 7877.6,
+  "sheet_km": 72722.5,
+  "globe_kmh_lower_bound": 651.1,
+  "sheet_kmh_lower_bound": 6010.5
+ }
+]

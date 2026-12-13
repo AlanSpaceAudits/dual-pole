@@ -1,0 +1,112 @@
+% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{8mm}
+\includegraphics[width=42mm]{figs/ac_logo.png}\par
+\vspace{10mm}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont Dual-Pole Model:\\[2pt] Follow-up Claim Tests\par}
+\vspace{6mm}
+{\sffamily\Large An Aether Cosmology Research Group Review\par}
+\vspace{4mm}
+{\large \builddate\par}
+\vspace{10mm}
+\begin{minipage}{0.86\textwidth}
+\begin{tcolorbox}[enhanced,colback=boxgrey,colframe=claimframe,boxrule=0.6pt,arc=1.5pt,left=9pt,right=9pt,top=7pt,bottom=7pt,
+  title={Abstract},fonttitle=\sffamily\bfseries]
+\small\justifying
+A live stream on the New Perspective channel, uploaded on 13 December 2026, makes five new claims about the dual-pole map that data can check. Each claim is tested in a classical Popperian form: \HI{}, the dual-pole claim is true; \HO{}, the dual-pole claim is false.
+\textbf{Claim 1}: no star trails can be found past 90° east or west.
+\textbf{Claim 2}: from Hawaii no southern stars are seen.
+\textbf{Claim 3}: no flight crosses the Pacific kitty corner, north to south past the equator across the 180° line.
+\textbf{Claim 4}: a north-to-south flight around both poles has never been made.
+\textbf{Claim 5}: GPS does not line up in the south.
+
+The data are the Star Trails \pg{gallery/Star_Trails_Before_After_Gallery.html}{before-and-after gallery} run through the \gh{apps/}{Star Trails app}, open ADS-B position reports from adsb.lol,
+published records of two flights over both poles, and Nevada Geodetic Laboratory daily GNSS positions with raw GNSS observation files.
+
+The \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery} holds 62 footage cards from 21 sites more than 90° from the 0° meridian; 43 of the 44 with a verdict measure as one
+rotation. Six Hawaii runs show 70 to 678 trail segments south of the celestial equator, to declinations of $-20°$ to $-50°$. In four
+days, 170 flown flights cross the equator in the Pacific between the two quadrants, 162 of them across the 180° line, at speeds that fit
+the globe distance. The FAI lists 10 records for speed around the world over both poles, 1965 to 2019; Pan Am Flight 50 (1977) crossed the equator at 154.18°~W from Auckland to San Francisco, and its 42,414.6~km route over the published 54~h 7~min 12~s gives 783.7~km/h against the ratified 784.31~km/h. Southern GNSS stations scatter 1.43/1.46/5.14~mm from day to day (north, east, up) against
+1.40/1.44/5.51~mm for northern stations.
+\textbf{Outcome:} for all five claims the tests failed to falsify \HO{}. \HI{} cannot be true.
+Data, scripts and pages: Aether Cosmology Research Group (2026), \emph{dual-pole} [Data and software repository], GitHub, \url{https://github.com/AlanSpaceAudits/dual-pole}; pages at \url{https://alanspaceaudits.github.io/dual-pole/}.
+\end{tcolorbox}
+\end{minipage}
+\vfill
+{\small Aether Cosmology Research Group\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- summary
+\section*{Summary of claims and outcomes}
+\addcontentsline{toc}{section}{Summary of claims and outcomes}
+Each claim is quoted as spoken, with a link to the moment in the stream. Each value comes from a named data set, a fetched source or a
+script. Values computed from coordinates or a map say so. Measured values are in \me{green}; distances and speeds on the presenter's
+sheet are in \sh{red}; values from coordinates alone are in \mo{blue}.
+
+\begin{tbl}{The five claims, the outcome for \HO{} (the claim is false) and the main evidence. The last column links to the section.}{tab:summary}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.31\linewidth}cLc@{}}
+\toprule
+Claim & Outcome for \HO{} & Main evidence & Page\\
+\midrule
+\hyperref[sec:c1]{1. No star trails can be found past 90° east or west} & \FTF & 62 \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery} cards from 21 sites at $|\lambda| > 90°$, 14 of them in Hawaii; 43 of 44 with a verdict measure as one rotation. & \pageref{sec:c1}\\
+\hyperref[sec:c2]{2. From Hawaii no southern stars are seen} & \FTF & 70 to 678 measured trail segments south of the celestial equator in each of six Hawaii runs, to $-20°$ to $-50°$; Orion's belt, Rigel, Sirius, Antares and Fomalhaut lie in that range. & \pageref{sec:c2}\\
+\hyperref[sec:c3]{3. No flight crosses the kitty-corner zone} & \FTF & 170 flown flights in 4 days across the equator in the Pacific between the two quadrants, 162 across the 180° line; globe distance fits the aircraft's own ground speed, the sheet needs 1.7 to 4.8 times it. & \pageref{sec:c3}\\
+\hyperref[sec:c4]{4. No north-to-south flight around both poles} & \FTF & 10 FAI records for speed around the world over both poles, 1965 to 2019. Pan Am Flight 50 (1977) flew Auckland to San Francisco across the equator at 154.18°~W; its route over the published time gives 783.7~km/h (FAI: 784.31~km/h). One More Orbit (2019): 860.96~km/h (FAI: 860.73~km/h). & \pageref{sec:c4}\\
+\hyperref[sec:c5]{5. GPS does not line up in the south} & \FTF & Daily GNSS scatter (north, east, up): northern stations 1.40, 1.44 and 5.51~mm, southern stations 1.43, 1.46 and 5.14~mm; baselines across the equator agree to 1.86~ppm. & \pageref{sec:c5}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+{\small\tableofcontents}
+
+% ---------------------------------------------------------------- methods
+\section{Methods and data}
+\label{sec:methods}
+\subsection{The test framework}
+Each claim is set out in the classical Popperian form, as in the main review. \HI{} is the dual-pole claim, stated in the claim's own terms:
+the claim is true. \HO{} is its opposite: the claim is false. \HI{} is printed first and \HO{} second. Under the heading ``Conditions for
+falsifiability of \HO{}'' each section lists, numbered, the measurement results that would falsify \HO{}, that is, what the data would have to
+show for the claim to be true. The test and the analysis of the data follow. The outcome is ``\HO{} falsified'' if the data show one of those
+results, and ``Failed to falsify \HO{}'' if they do not. When the tests fail to falsify \HO{}, \HI{} cannot be true. Sub-claims are scored in the
+same way in the outcome table of each section.
+
+\subsection{The stream}
+All five claims come from one live stream on the New Perspective channel (Table~\ref{tab:videos}). The captions are the platform's
+automatic captions; they do not name the speakers. The stream's host is New Perspective, addressed in the stream as Dave. A quote is
+given to him only where the conversation names him, and then it says \emph{speaker inferred from the conversation}; otherwise the speaker
+is \emph{a participant}. Every quote links to the caption cue where its words start, written [h:mm:ss]; the build checks each link
+against the caption file. The map's author is called the presenter.
+
+\begin{tbl}{The stream tested. Title as shown by the platform, with the emoji left out.}{tab:videos}
+\begin{tabularx}{\linewidth}{@{}lLl@{}}
+\toprule
+Code & Title & Upload date\\
+\midrule
+FN & \vtitle{FN} (New Perspective, 6:01:18) & \vdate{FN}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\subsection{Data and tools}
+\begin{itemize}
+\item \textbf{Star Trails \pg{gallery/Star_Trails_Before_After_Gallery.html}{before-and-after gallery} and the \gh{apps/}{Star Trails app}.} 169 footage cards run through the \gh{apps/}{Star Trails app} v0.2.7
+  (\gh{apps/}{Star Trails app}, v0.2.7, 2026), as in the main review (Aether Cosmology Research Group, 2026). Site coordinates from the \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}'s
+  source lists; OpenStreetMap (2026) and Natural Earth (2026b) where no longitude is listed.
+\item \textbf{Yale Bright Star Catalogue}, 5th revised edition, J2000 (Hoffleit \& Warren, 1991).
+\item \textbf{adsb.lol.} Daily ADS-B archives of 29~November to 2~December 2026 (adsb.lol, 2026); FlightConnections (2026) block
+  times; OurAirports (2026) airport coordinates.
+\item \textbf{Flights over both poles.} The published records cited in claim~4.
+\item \textbf{GNSS.} Nevada Geodetic Laboratory IGS20 daily positions (Blewitt et al., 2018; Nevada Geodetic Laboratory, 2026a, 2026b) and
+  raw RINEX observation files of 1~November 2026 (Geoscience Australia, 2026).
+\end{itemize}
+
+\subsection{Distances on the presenter's sheet}
+Distances on the sheet use the digitised grid of the presenter's own map scan, as in the main review: each latitude and longitude goes to
+a point on the sheet in km, and the distance is the straight line between the two points. Globe distances are WGS84 geodesics
+(pyproj). Every speed divides a distance by a measured or published time (equation~\ref{eq:v}).
+
+\subsection{Result boxes}
+Every final value of a worked example, and every derived value a conclusion uses, is boxed, as in the main review.
+\boxkey

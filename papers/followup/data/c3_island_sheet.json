@@ -1,0 +1,98 @@
+[
+ {
+  "route": "AKL-HNL",
+  "airline": "Air New Zealand",
+  "flight": "NZ 10",
+  "block_min": 510.0,
+  "geodesic_km": 7063.4,
+  "sheet_km": 33972.2,
+  "globe_kmh": 831.0,
+  "sheet_kmh": 3996.7,
+  "source": "https://www.flightconnections.com/flights-from-akl-to-hnl",
+  "accessed": "2026-12-02"
+ },
+ {
+  "route": "HNL-AKL",
+  "airline": "Air New Zealand",
+  "flight": "NZ 9",
+  "block_min": 535.0,
+  "geodesic_km": 7063.4,
+  "sheet_km": 33972.2,
+  "globe_kmh": 792.2,
+  "sheet_kmh": 3810.0,
+  "source": "https://www.flightconnections.com/flights-from-hnl-to-akl",
+  "accessed": "2026-12-02"
+ },
+ {
+  "route": "HNL-NAN",
+  "airline": "Fiji Airways",
+  "flight": "FJ 821",
+  "block_min": 410.0,
+  "geodesic_km": 5090.0,
+  "sheet_km": 36378.9,
+  "globe_kmh": 744.9,
+  "sheet_kmh": 5323.7,
+  "source": "https://www.flightconnections.com/flights-from-hnl-to-nan",
+  "accessed": "2026-12-02"
+ },
+ {
+  "route": "HNL-PPG",
+  "airline": "Alaska",
+  "flight": "AS 865",
+  "block_min": 345.0,
+  "geodesic_km": 4183.5,
+  "sheet_km": 36754.1,
+  "globe_kmh": 727.6,
+  "sheet_kmh": 6392.0,
+  "source": "https://www.flightconnections.com/flights-from-hnl-to-ppg",
+  "accessed": "2026-12-02"
+ },
+ {
+  "route": "HNL-PPT",
+  "airline": "Alaska",
+  "flight": "AS 881",
+  "block_min": 355.0,
+  "geodesic_km": 4394.6,
+  "sheet_km": 36037.4,
+  "globe_kmh": 742.8,
+  "sheet_kmh": 6090.8,
+  "source": "https://www.flightconnections.com/flights-from-hnl-to-ppt",
+  "accessed": "2026-12-02"
+ },
+ {
+  "route": "NAN-HNL",
+  "airline": "Fiji Airways",
+  "flight": "FJ 820",
+  "block_min": 395.0,
+  "geodesic_km": 5090.0,
+  "sheet_km": 36378.9,
+  "globe_kmh": 773.2,
+  "sheet_kmh": 5525.9,
+  "source": "https://www.flightconnections.com/flights-from-nan-to-hnl",
+  "accessed": "2026-12-02"
+ },
+ {
+  "route": "PPG-HNL",
+  "airline": "Alaska",
+  "flight": "AS 866",
+  "block_min": 335.0,
+  "geodesic_km": 4183.5,
+  "sheet_km": 36754.1,
+  "globe_kmh": 749.3,
+  "sheet_kmh": 6582.8,
+  "source": "https://www.flightconnections.com/flights-from-ppg-to-hnl",
+  "accessed": "2026-12-02"
+ },
+ {
+  "route": "PPT-HNL",
+  "airline": "Alaska",
+  "flight": "AS 882",
+  "block_min": 355.0,
+  "geodesic_km": 4394.6,
+  "sheet_km": 36037.4,
+  "globe_kmh": 742.8,
+  "sheet_kmh": 6090.8,
+  "source": "https://www.flightconnections.com/flights-from-ppt-to-hnl",
+  "accessed": "2026-12-02"
+ }
+]

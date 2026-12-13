@@ -1,0 +1,84 @@
+"""Side analysis: 'I Talk With E One About Satellites And The ISS Transits Over A Dual Pole FE' (New Perspective, 27 Oct 2026)."""
+import csv, json, os
+H = os.path.dirname(os.path.abspath(__file__))
+D = os.path.dirname(H)
+VID = "qYaNg4izRtc"
+yt = lambda s: f'<a class=ts href="https://www.youtube.com/watch?v={VID}&t={s}s">[{s // 60}:{s % 60:02d}]</a>'
+
+slr = list(csv.DictReader(open(os.path.join(D, "claim_tests/data/slr_passes.csv"))))
+def overhead(sat):
+    rs = [r for r in slr if r["satellite"] == sat and r["max_measured_elevation_deg"] and float(r["max_measured_elevation_deg"]) >= 75]
+    return max(rs, key=lambda r: float(r["station_lat"])) if rs else None
+north = max((float(r["station_lat"]), r["station"]) for r in slr)
+ov = [(s, overhead(s)) for s in ("Stella", "LARES", "LARES-2", "Starlette", "LAGEOS-1")]
+ov_rows = "".join(f'<tr><td>{s}</td><td>{r["station"]}</td><td>{float(r["station_lat"]):.1f}° N</td><td>{r["start_utc"][:16].replace("T", " ")}</td>'
+                  f'<td>{float(r["max_measured_elevation_deg"]):.1f}°</td><td>{float(r["shortest_range_km"]):,.1f}</td></tr>' for s, r in ov if r)
+n_sat = len({r["satellite"] for r in slr}); n_st = len({r["station"] for r in slr}); n_pass = len(slr)
+iss = dict(obs=15106626, date="3 October 2026, 12:12 to 12:23 UTC", station="PE1RXU, the Netherlands", lat=51.6, maxel=83.0, v=7.074, d=423.8)
+
+Q = [
+ (10, "you can never leave this line 180 and go this way."),
+ (45, "it's got to be at zero when it crosses here so that it can cross the the ecliptic"),
+ (71, "It can't pass 23.4° up in here as it goes around the top"),
+ (129, "They understand that they can bounce it back up. If the charge isn't it bounces it back up."),
+ (157, "All of this had to be oscillating or a potentiometer to where the outside of whatever it is, the satellite, the ISS, whatever is literally changing the entire time it's moving."),
+ (289, "And this is all what I believe is happening. I don't know this for a fact, by the way."),
+ (303, "it needs to be three microfarads with two 2.5 amps at this certain moment while it's going through a circuit"),
+ (329, "That all has to do with the exact same thing that I have to deal with when I'm dealing with the stars, and that's amplitude or magnetic declination."),
+ (401, "It's the it's the exact same as whatever whatever they're using for latitude and longitude"),
+ (426, "we can put it all on the map to where um it will represent exactly the same coordinates or data points that they have."),
+]
+quotes = "".join(f"<li>“{q}” {yt(s)}</li>" for s, q in Q)
+
+BADGE = {"FALSE": "f", "TRUE": "t", "NO DATA GIVEN": "o"}
+def claim(n, title, qs, test, verdict, why):
+    ql = " ".join(f"“{q}” {yt(s)}" for s, q in qs)
+    return (f'<section id=c{n}><h2>{n}. {title} <span class="b {BADGE[verdict]}">{verdict}</span></h2>'
+            f'<div class=box><h3>Claim</h3><p>{ql}</p><h3>Test</h3>{test}<h3>Conclusion</h3><p><b>{verdict}.</b> {why}</p></div></section>')
+
+c1 = claim(1, "Satellites and the ISS cannot pass 23.4° from the celestial equator", [Q[2], Q[1]],
+ f"""<p><b>ISS, measured by Doppler only.</b> SatNOGS observation {iss['obs']}, {iss['date']}, station {iss['station']} at {iss['lat']}° N. The station logged a maximum elevation of {iss['maxel']:.0f}°. Doppler Kit, from the received frequency alone, gives a closest distance of {iss['d']} km and a speed of {iss['v']} km/s. A closest distance of 424 km from a station at 51.6° N with the ISS {iss['maxel']:.0f}° up means the ISS was almost straight over that station: far north of 23.4°.</p>
+<p><b>Laser ranging, measured.</b> {n_pass:,} passes of {n_sat} satellites at {n_st} ILRS stations, 1 to 10 December 2026 (and Sentinel-6A from 23 November). Stations reach {north[0]:.1f}° N ({north[1]}). Satellites that passed 75° or more above the horizon at a northern station, by the telescope's own measured elevation:</p>
+<table><tr><th>Satellite</th><th>Station</th><th>Latitude</th><th>Pass (UTC)</th><th>Highest elevation</th><th>Shortest range (km)</th></tr>{ov_rows}</table>
+<p><b>DORIS, measured.</b> Sentinel-6A was timed at its closest approach to ground beacons from 77.9° S to 78.9° N on one day (claim-tests page, claim 1).</p>""",
+ "FALSE", "Satellites and the ISS pass nearly overhead at 36° N and 51.6° N, and Sentinel-6A reaches beacons at 78.9° N and 77.9° S. None of them stays inside 23.4°.")
+
+c2 = claim(2, "A charge on the satellite's skin (microfarads, amps) holds it on its circuit and bounces it back", [Q[3], Q[4], Q[6], Q[5]],
+ """<p>No measurement, document or data is given for the charge, the capacitance or the current. The presenter states in the same answer that this is his belief and not a known fact.</p>
+<p>What is measured: the laser ranges put every satellite in the set hundreds to tens of thousands of kilometres away (shortest 443 km, Swarm A; Etalon 19,280 km; Galileo 23,392 km), and each comes back over the same station after 93.5 to 116.4 minutes (claim-tests page, amendment A8).</p>""",
+ "NO DATA GIVEN", "The mechanism is stated as a belief, with no measurement behind it. The measured distances and repeat times are listed above.")
+
+c3 = claim(3, "Satellite tracks follow the magnetic declination formula used for the stars", [Q[7]],
+ """<p>No formula, numbers or worked track are given for a satellite. The measured tracks above cross from the far south to the far north within one orbit (176 north-south laser pairs, e.g. Sentinel-6A at Wuhan, 30.5° N, then Yarragadee, 29.0° S, 11.9 minutes later; claim-tests page, A8).</p>""",
+ "NO DATA GIVEN", "No satellite calculation is shown. The measured tracks run from the far south to the far north in minutes.")
+
+c4 = claim(4, "Same latitude and longitude, so the dual-pole map gives the same distances and timings", [Q[8], Q[9]],
+ """<p>The coordinates are the same; the distances between them are not. Tarawa to Nauru: 700.063 km by survey and by three independent GNSS methods; 39,853 km on the presenter's sheet between the same two coordinates (claim-tests page, claim 4). The same satellite timed at two places needs 5.76 km/s on the globe and 65.8 to 112.6 km/s on the sheet (DORIS), and 7.08 to 16.02 km/s against 5.83 to 7.12 km/s measured (laser, A8).</p>""",
+ "FALSE", "Same coordinates give different distances on his sheet, and the measured timings fit the globe distances only.")
+
+html = f"""<!doctype html><html lang=en><head><meta charset=utf-8><title>Side analysis: E One on satellites and the ISS (New Perspective, 27 Oct 2026)</title>
+<style>body{{background:#0d1117;color:#dfe5ee;font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:auto;padding:24px}}h1{{font-size:26px}}h2{{font-size:20px;margin-top:34px}}h3{{font-size:15px;color:#9fb3c8;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}}
+a{{color:#7cc4ff}}a.ts{{font-family:monospace;font-size:13px;white-space:nowrap}}.box{{background:#151b24;border:1px solid #2a3442;border-radius:8px;padding:6px 18px 12px}}
+table{{border-collapse:collapse;margin:8px 0}}td,th{{border:1px solid #2a3442;padding:5px 10px;text-align:left}}th{{background:#1b2330}}
+.b{{font-size:13px;padding:2px 9px;border-radius:5px;margin-left:8px;vertical-align:middle}}.f{{background:#b3261e}}.t{{background:#1e7d3b}}.o{{background:#555}}li{{margin:6px 0}}.m{{color:#9fb3c8}}</style></head><body>
+<h1>Side analysis: E One on satellites and the ISS over a dual-pole map</h1>
+<p class=m>Video: New Perspective (2026, October 27). <i>I talk with E One about satellites and the ISS transits over a dual pole FE</i> [Video, 10:33]. YouTube. https://www.youtube.com/watch?v={VID}. Transcript: YouTube captions. Aether Cosmology Research Group, 11 December 2026.</p>
+<h2>What is said</h2><ul>{quotes}</ul>
+<h2>Summary</h2><table><tr><th>#</th><th>Claim</th><th>Verdict</th></tr>
+<tr><td><a href=#c1>1</a></td><td>Satellites and the ISS cannot pass 23.4°</td><td><span class="b f">FALSE</span></td></tr>
+<tr><td><a href=#c2>2</a></td><td>A skin charge (microfarads, amps) holds and bounces satellites</td><td><span class="b o">NO DATA GIVEN</span></td></tr>
+<tr><td><a href=#c3>3</a></td><td>Satellite tracks follow the magnetic declination formula</td><td><span class="b o">NO DATA GIVEN</span></td></tr>
+<tr><td><a href=#c4>4</a></td><td>Same latitude and longitude, so the same distances and timings</td><td><span class="b f">FALSE</span></td></tr></table>
+<p>The one number given in the answer, the 23.4° limit, does not match the measured passes. The mechanism (charge, capacitance, current, magnetic declination) comes with no numbers, and the presenter says at {yt(289)} that it is his belief and not a known fact.</p>
+{c1}{c2}{c3}{c4}
+<h2>Sources</h2><ul>
+<li>New Perspective. (2026, October 27). <i>I talk with E One about satellites and the ISS transits over a dual pole FE</i> [Video]. YouTube. https://www.youtube.com/watch?v={VID}</li>
+<li>SatNOGS Network. (2026). <i>Observation 15106626</i> (ISS, NORAD 25544, station PE1RXU). Libre Space Foundation. https://network.satnogs.org/observations/15106626/ (accessed 11 December 2026)</li>
+<li>Pearlman, M. R., Noll, C. E., Pavlis, E. C., et al. (2019). The ILRS: approaching 20 years and planning for the future. <i>Journal of Geodesy, 93</i>, 2161–2180. https://doi.org/10.1007/s00190-019-01241-1</li>
+<li>EUROLAS Data Center. (2026). <i>SLR normal points, CRD v2</i>. DGFI-TUM. https://edc.dgfi.tum.de/ (accessed December 2026)</li>
+<li>Aether Cosmology Research Group. (2026). <i>Dual-pole claim tests</i> (claims 1 and 4, amendment A8). <a href="../claim-tests/Dual_Pole_Claim_Tests.html">https://alanspaceaudits.github.io/dual-pole/claim-tests/Dual_Pole_Claim_Tests.html</a></li>
+</ul></body></html>"""
+out = os.path.join(H, "Side_Analysis_E_One_Satellites_ISS.html")
+open(out, "w").write(html)
+assert "—" not in html and "load-bearing" not in html.lower() and "honest" not in html.lower() and "/ho" + "me/" not in html
+print(out, len(html))

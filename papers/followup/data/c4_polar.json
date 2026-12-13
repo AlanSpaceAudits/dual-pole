@@ -1,0 +1,1033 @@
+{
+ "description": "Claim 4: flights over both geographic poles. Per-leg sourced figures (quoted, with source keys), WGS84 geodesic distance, presenter's sheet distance, speeds, equator crossings. Sourced values carry the exact quoted text; values not found in any fetched source are marked missing.",
+ "method": {
+  "geodesic": "pyproj.Geod(ellps='WGS84').inv; a leg via a pole is the sum of the geodesic to the pole point and the geodesic from it",
+  "sheet": "doris_sim/scripts/presenter_proj.py proj(lat, lon) -> (x, y) km; straight line between projected end points; a leg via a pole is the sum through the projected pole point",
+  "pole_points_on_sheet_km": {
+   "north": [
+    0.0,
+    10010.5
+   ],
+   "south": [
+    0.0,
+    -10506.9
+   ],
+   "note": "presenter_proj returns the same point for every longitude at lat +90 and at lat -90"
+  },
+  "equator_crossing": "longitude where the sampled geodesic (pyproj Geod.npts, 720 points per geodesic) changes sign in latitude",
+  "in_zone": "equator crossing at |lon| >= 90 (Pacific, between 90 E and 90 W through 180)",
+  "implied_time": "geodesic km / FAI leg speed; a derived value, not a sourced time",
+  "coordinates": "OurAirports airports.csv (KSFO, EGLL, FACT, NZAA, KTTS, UACC, FIMP, SCCI); poles at +/-90",
+  "units": "1 statute mile = 1.609344 km; 1 nautical mile = 1.852 km"
+ },
+ "airports": {
+  "EGLL": {
+   "ident": "EGLL",
+   "iata": "LHR",
+   "name": "London Heathrow Airport",
+   "lat": 51.470748,
+   "lon": -0.459909
+  },
+  "FACT": {
+   "ident": "FACT",
+   "iata": "CPT",
+   "name": "Cape Town International Airport",
+   "lat": -33.97403,
+   "lon": 18.604333
+  },
+  "FIMP": {
+   "ident": "FIMP",
+   "iata": "MRU",
+   "name": "Sir Seewoosagur Ramgoolam International Airport",
+   "lat": -20.430201,
+   "lon": 57.683601
+  },
+  "KSFO": {
+   "ident": "KSFO",
+   "iata": "SFO",
+   "name": "San Francisco International Airport",
+   "lat": 37.619806,
+   "lon": -122.374821
+  },
+  "KTTS": {
+   "ident": "KTTS",
+   "iata": "TTS",
+   "name": "Space Florida Launch and Landing Facility",
+   "lat": 28.615,
+   "lon": -80.694504
+  },
+  "NZAA": {
+   "ident": "NZAA",
+   "iata": "AKL",
+   "name": "Auckland International Airport",
+   "lat": -37.01199,
+   "lon": 174.786331
+  },
+  "SCCI": {
+   "ident": "SCCI",
+   "iata": "PUQ",
+   "name": "President Carlos Ibáñez International Airport",
+   "lat": -53.002602,
+   "lon": -70.854599
+  },
+  "UACC": {
+   "ident": "UACC",
+   "iata": "NQZ",
+   "name": "Nursultan Nazarbayev International Airport",
+   "lat": 51.027035,
+   "lon": 71.467094
+  },
+  "NP": {
+   "ident": "NP",
+   "iata": "",
+   "name": "Geographic North Pole",
+   "lat": 90.0,
+   "lon": 0.0
+  },
+  "SP": {
+   "ident": "SP",
+   "iata": "",
+   "name": "Geographic South Pole",
+   "lat": -90.0,
+   "lon": 0.0
+  }
+ },
+ "flights": {
+  "panam50": {
+   "name": "Pan Am Flight 50, Boeing 747SP-21 N533PA 'Clipper New Horizons'",
+   "dates": "28-30 October 1977 (FAI record 3796 date 28 Oct 1977; thisdayinaviation gives 29-31 October 1977)",
+   "legs": [
+    {
+     "id": "PA1",
+     "frm": {
+      "ident": "KSFO",
+      "iata": "SFO",
+      "name": "San Francisco International Airport",
+      "lat": 37.619806,
+      "lon": -122.374821
+     },
+     "to": {
+      "ident": "EGLL",
+      "iata": "LHR",
+      "name": "London Heathrow Airport",
+      "lat": 51.470748,
+      "lon": -0.459909
+     },
+     "via": "NP",
+     "sourced_time": {
+      "hours": null,
+      "status": "missing: no fetched source gives this leg time"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 898.26,
+      "record": 16236,
+      "source": "fai_16236",
+      "quote": "Performance 898,26 km/h"
+     },
+     "geodesic_km": 10134.2,
+     "sheet_km": 10708.4,
+     "sheet_over_geodesic": 1.057,
+     "equator_crossing_lon": [],
+     "in_zone": false,
+     "implied_time_h_from_fai_speed": 11.282,
+     "sheet_speed_at_fai_implied_time_kmh": 949.2
+    },
+    {
+     "id": "PA2",
+     "frm": {
+      "ident": "EGLL",
+      "iata": "LHR",
+      "name": "London Heathrow Airport",
+      "lat": 51.470748,
+      "lon": -0.459909
+     },
+     "to": {
+      "ident": "FACT",
+      "iata": "CPT",
+      "name": "Cape Town International Airport",
+      "lat": -33.97403,
+      "lon": 18.604333
+     },
+     "via": null,
+     "sourced_time": {
+      "hours": null,
+      "status": "missing: no fetched source gives this leg time"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 873.1,
+      "record": 1280,
+      "source": "fai_1280",
+      "quote": "Performance 873,10 km/h"
+     },
+     "geodesic_km": 9647.4,
+     "sheet_km": 9979.4,
+     "sheet_over_geodesic": 1.034,
+     "equator_crossing_lon": [
+      11.97
+     ],
+     "in_zone": false,
+     "implied_time_h_from_fai_speed": 11.05,
+     "sheet_speed_at_fai_implied_time_kmh": 903.1
+    },
+    {
+     "id": "PA3",
+     "frm": {
+      "ident": "FACT",
+      "iata": "CPT",
+      "name": "Cape Town International Airport",
+      "lat": -33.97403,
+      "lon": 18.604333
+     },
+     "to": {
+      "ident": "NZAA",
+      "iata": "AKL",
+      "name": "Auckland International Airport",
+      "lat": -37.01199,
+      "lon": 174.786331
+     },
+     "via": "SP",
+     "sourced_time": {
+      "hours": null,
+      "status": "missing: no fetched source gives this leg time"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 860.09,
+      "record": 16237,
+      "source": "fai_16237",
+      "quote": "Performance 860,09 km/h"
+     },
+     "geodesic_km": 12145.3,
+     "sheet_km": 13943.4,
+     "sheet_over_geodesic": 1.148,
+     "equator_crossing_lon": [],
+     "in_zone": false,
+     "implied_time_h_from_fai_speed": 14.121,
+     "sheet_speed_at_fai_implied_time_kmh": 987.4
+    },
+    {
+     "id": "PA4",
+     "frm": {
+      "ident": "NZAA",
+      "iata": "AKL",
+      "name": "Auckland International Airport",
+      "lat": -37.01199,
+      "lon": 174.786331
+     },
+     "to": {
+      "ident": "KSFO",
+      "iata": "SFO",
+      "name": "San Francisco International Airport",
+      "lat": 37.619806,
+      "lon": -122.374821
+     },
+     "via": null,
+     "sourced_time": {
+      "hours": null,
+      "status": "missing: no fetched source gives this leg time"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 907.69,
+      "record": 5608,
+      "source": "fai_5608",
+      "quote": "Performance 907,69 km/h"
+     },
+     "geodesic_km": 10487.7,
+     "sheet_km": 31939.4,
+     "sheet_over_geodesic": 3.045,
+     "equator_crossing_lon": [
+      -154.18
+     ],
+     "in_zone": true,
+     "implied_time_h_from_fai_speed": 11.554,
+     "sheet_speed_at_fai_implied_time_kmh": 2764.3
+    }
+   ],
+   "totals": {
+    "route": [
+     "KSFO",
+     "NP",
+     "EGLL",
+     "FACT",
+     "SP",
+     "NZAA",
+     "KSFO"
+    ],
+    "geodesic_km": 42414.6,
+    "sheet_km": 66570.6,
+    "sourced_total_time": [
+     {
+      "hours": 54.12,
+      "source": "cnn_2018",
+      "quote": "Total time: 54 hours, seven minutes and 12 seconds."
+     },
+     {
+      "hours": 54.12,
+      "source": "aussieairliners",
+      "quote": "The elapsed time was 54 hours, 7 minutes and 12 seconds"
+     },
+     {
+      "hours": 54.12,
+      "source": "thisdayinaviation",
+      "quote": "with a total flight time of 54 hours, 7 minutes, 12 seconds."
+     },
+     {
+      "hours": 54.11666666666667,
+      "source": "omo_press",
+      "quote": "in 54 hours and 7 minutes, at an average speed of 423 knots (or 486 mph or 783 km/h)."
+     }
+    ],
+    "sourced_total_distance": [
+     {
+      "km": 42213.093120000005,
+      "value": "26,230 statute miles",
+      "source": "aussieairliners",
+      "quote": "had flown the 26,230 mile route"
+     },
+     {
+      "km": 42979.140864,
+      "value": "26,706 statute miles",
+      "source": "jpb_panam",
+      "quote": "covered 26,706 miles."
+     }
+    ],
+    "fai_record": {
+     "record": 3796,
+     "kmh": 784.31,
+     "source": "fai_3796",
+     "quote": "Speed around the world over both the Earth's poles Performance 784,31 km/h Date 28 Oct 1977"
+    },
+    "fai_speed_times_total_time_km": 42446.9,
+    "equator_crossings_lon": [
+     11.97,
+     -154.18
+    ],
+    "equator_crossings_separation_deg": 166.15,
+    "sourced_flying_time": [
+     {
+      "hours": 48.05,
+      "source": "aussieairliners",
+      "quote": "in the actual flying time of 48 hours 3 minutes"
+     }
+    ],
+    "speeds_over_total_time": [
+     {
+      "hours": 54.1167,
+      "geodesic_kmh": 783.76,
+      "sheet_kmh": 1230.13,
+      "sourced_distance_kmh": {
+       "26,230 statute miles": 780.04,
+       "26,706 statute miles": 794.19
+      }
+     },
+     {
+      "hours": 54.12,
+      "geodesic_kmh": 783.71,
+      "sheet_kmh": 1230.06,
+      "sourced_distance_kmh": {
+       "26,230 statute miles": 779.99,
+       "26,706 statute miles": 794.15
+      }
+     }
+    ]
+   },
+   "fai_sub_course_records": [
+    {
+     "course": "NP-SP",
+     "via_stops": [
+      "EGLL",
+      "FACT"
+     ],
+     "fai_speed": {
+      "kmh": 732.77,
+      "record": 3797,
+      "source": "fai_3797",
+      "quote": "Performance 732,77 km/h"
+     },
+     "geodesic_km": 20186.1,
+     "sheet_km": 21093.4,
+     "implied_time_h_from_fai_speed": 27.548,
+     "sheet_speed_at_fai_implied_time_kmh": 765.7
+    }
+   ]
+  },
+  "omo": {
+   "name": "One More Orbit, Gulfstream G650ER A7-CGD (Qatar Executive)",
+   "dates": "9-11 July 2019 (departed 09:32 EDT 9 July, landed 12:12:23 UTC 11 July)",
+   "legs": [
+    {
+     "id": "OMO1",
+     "frm": {
+      "ident": "KTTS",
+      "iata": "TTS",
+      "name": "Space Florida Launch and Landing Facility",
+      "lat": 28.615,
+      "lon": -80.694504
+     },
+     "to": {
+      "ident": "UACC",
+      "iata": "NQZ",
+      "name": "Nursultan Nazarbayev International Airport",
+      "lat": 51.027035,
+      "lon": 71.467094
+     },
+     "via": "NP",
+     "sourced_time": {
+      "hours": 12.2,
+      "source": "collectspace_2019",
+      "quote": "KSC to North Pole to Nur-Sultan was 12 hours, 12 minutes"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 879.0,
+      "record": 18992,
+      "source": "fai_18992",
+      "quote": "Performance 879,0 km/h"
+     },
+     "geodesic_km": 11182.2,
+     "sheet_km": 19524.6,
+     "sheet_over_geodesic": 1.746,
+     "equator_crossing_lon": [],
+     "in_zone": false,
+     "implied_time_h_from_fai_speed": 12.722,
+     "sheet_speed_at_fai_implied_time_kmh": 1534.8,
+     "speed_geodesic_over_sourced_time_kmh": 916.6,
+     "speed_sheet_over_sourced_time_kmh": 1600.4
+    },
+    {
+     "id": "OMO2",
+     "frm": {
+      "ident": "UACC",
+      "iata": "NQZ",
+      "name": "Nursultan Nazarbayev International Airport",
+      "lat": 51.027035,
+      "lon": 71.467094
+     },
+     "to": {
+      "ident": "FIMP",
+      "iata": "MRU",
+      "name": "Sir Seewoosagur Ramgoolam International Airport",
+      "lat": -20.430201,
+      "lon": 57.683601
+     },
+     "via": null,
+     "sourced_time": {
+      "hours": 8.683333333333334,
+      "note": "source says 'over 8 hours, 41 minutes'",
+      "source": "omo_press",
+      "quote": "Nursultan to Mauritius (fastest sector at an average speed of 574 mph, over 8 hours, 41 minutes)"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 923.97,
+      "record": 18996,
+      "source": "fai_18996",
+      "quote": "Performance 923,97 km/h"
+     },
+     "geodesic_km": 8029.6,
+     "sheet_km": 12170.3,
+     "sheet_over_geodesic": 1.516,
+     "equator_crossing_lon": [
+      60.86
+     ],
+     "in_zone": false,
+     "implied_time_h_from_fai_speed": 8.69,
+     "sheet_speed_at_fai_implied_time_kmh": 1400.4,
+     "other_sourced_speed": {
+      "kmh": 923.8,
+      "source": "omo_press",
+      "quote": "average speed of 574 mph"
+     },
+     "speed_geodesic_over_sourced_time_kmh": 924.7,
+     "speed_sheet_over_sourced_time_kmh": 1401.6
+    },
+    {
+     "id": "OMO3",
+     "frm": {
+      "ident": "FIMP",
+      "iata": "MRU",
+      "name": "Sir Seewoosagur Ramgoolam International Airport",
+      "lat": -20.430201,
+      "lon": 57.683601
+     },
+     "to": {
+      "ident": "SCCI",
+      "iata": "PUQ",
+      "name": "President Carlos Ibáñez International Airport",
+      "lat": -53.002602,
+      "lon": -70.854599
+     },
+     "via": "SP",
+     "sourced_time": {
+      "hours": null,
+      "status": "missing: no fetched source gives this leg time"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 785.29,
+      "record": 18999,
+      "source": "fai_18999",
+      "quote": "Performance 785,29 km/h"
+     },
+     "geodesic_km": 11869.0,
+     "sheet_km": 19767.9,
+     "sheet_over_geodesic": 1.666,
+     "equator_crossing_lon": [],
+     "in_zone": false,
+     "implied_time_h_from_fai_speed": 15.114,
+     "sheet_speed_at_fai_implied_time_kmh": 1307.9
+    },
+    {
+     "id": "OMO4",
+     "frm": {
+      "ident": "SCCI",
+      "iata": "PUQ",
+      "name": "President Carlos Ibáñez International Airport",
+      "lat": -53.002602,
+      "lon": -70.854599
+     },
+     "to": {
+      "ident": "KTTS",
+      "iata": "TTS",
+      "name": "Space Florida Launch and Landing Facility",
+      "lat": 28.615,
+      "lon": -80.694504
+     },
+     "via": null,
+     "sourced_time": {
+      "hours": null,
+      "status": "missing: no fetched source gives this leg time"
+     },
+     "sourced_distance": {
+      "km": null,
+      "status": "missing: no fetched source gives this leg distance"
+     },
+     "fai_leg_speed": {
+      "kmh": 900.41,
+      "record": 19002,
+      "source": "fai_19002",
+      "quote": "Performance 900,41 km/h"
+     },
+     "geodesic_km": 9091.9,
+     "sheet_km": 17311.8,
+     "sheet_over_geodesic": 1.904,
+     "equator_crossing_lon": [
+      -77.83
+     ],
+     "in_zone": false,
+     "implied_time_h_from_fai_speed": 10.097,
+     "sheet_speed_at_fai_implied_time_kmh": 1714.5
+    }
+   ],
+   "totals": {
+    "route": [
+     "KTTS",
+     "NP",
+     "UACC",
+     "FIMP",
+     "SP",
+     "SCCI",
+     "KTTS"
+    ],
+    "geodesic_km": 40172.7,
+    "sheet_km": 68774.6,
+    "sourced_total_time": [
+     {
+      "hours": 46.660555555555554,
+      "source": "omo_press",
+      "quote": "The mission's record flight time is 46 hours, 39 minutes and 38 seconds."
+     },
+     {
+      "hours": 46.660555555555554,
+      "source": "fai_news_2019",
+      "quote": "took 46 hours, 39 minutes and 38 seconds."
+     },
+     {
+      "hours": 46.660555555555554,
+      "source": "ain_2019",
+      "quote": "accomplishing the flight in 46 hours, 39 minutes, and 38 seconds."
+     },
+     {
+      "hours": 46.660555555555554,
+      "source": "avweb_2019",
+      "quote": "they completed the 22,422-NM trip in 46 hours 39 minutes and 38 seconds"
+     },
+     {
+      "hours": 46.672777777777775,
+      "source": "omo_home",
+      "quote": "The fastest circumnavigation of Earth via both the geographic poles by aeroplane is 46 hrs 40 mins 22 secs"
+     },
+     {
+      "hours": 46.672777777777775,
+      "source": "omo_wayback_2019",
+      "quote": "Final Flight Time: 46:40:22"
+     },
+     {
+      "hours": 46.672777777777775,
+      "source": "sps_2019",
+      "quote": "the flight completed the circumnavigation in 46 hours, 40 minutes and 22 seconds"
+     }
+    ],
+    "sourced_total_distance": [
+     {
+      "km": 40172,
+      "value": "40,172 km; 21,691 nm (great circle)",
+      "source": "sps_2019",
+      "quote": "the average speed over the course is calculated based on the Great Circle distance of our route which is 21,691 nautical miles (40,172 km)."
+     },
+     {
+      "km": 40172,
+      "value": "21,691 nm",
+      "source": "ain_2019",
+      "quote": "The Qatar Executive G650ER covered the 21,691 nm route in 46 hours and 40 minutes"
+     },
+     {
+      "km": 40172,
+      "value": "24,962 miles (40,172 km)",
+      "source": "omo_press",
+      "quote": "The total distance covered was 24,962 miles (or 40,172 km)."
+     },
+     {
+      "km": 41525.544,
+      "value": "22,422 NM (stated with 40,172 km; 22,422 nm = 41,526 km)",
+      "source": "omo_stats",
+      "quote": "Total Distance Traveled: 22 422 NM (40 172 KM)"
+     },
+     {
+      "km": 41351,
+      "value": "22,328 nm (41,351 km), flight-planned route before departure",
+      "source": "sps_2019",
+      "quote": "ours is currently 22,328 nautical miles (41,351 km)."
+     }
+    ],
+    "fai_record": {
+     "record": 18990,
+     "kmh": 860.73,
+     "source": "fai_18990",
+     "quote": "Speed around the world over both the Earth's poles Performance 860,73 km/h Date 11 Jul 2019 Course / Location Titusville, FL (USA)"
+    },
+    "fai_speed_times_total_time_km": 40162.1,
+    "equator_crossings_lon": [
+     60.86,
+     -77.83
+    ],
+    "equator_crossings_separation_deg": 138.69,
+    "speeds_over_total_time": [
+     {
+      "hours": 46.6606,
+      "geodesic_kmh": 860.96,
+      "sheet_kmh": 1473.93,
+      "sourced_distance_kmh": {
+       "40,172 km; 21,691 nm (great circle)": 860.94,
+       "21,691 nm": 860.94,
+       "24,962 miles (40,172 km)": 860.94,
+       "22,422 NM (stated with 40,172 km; 22,422 nm = 41,526 km)": 889.95,
+       "22,328 nm (41,351 km), flight-planned route before departure": 886.21
+      }
+     },
+     {
+      "hours": 46.6728,
+      "geodesic_kmh": 860.73,
+      "sheet_kmh": 1473.55,
+      "sourced_distance_kmh": {
+       "40,172 km; 21,691 nm (great circle)": 860.72,
+       "21,691 nm": 860.72,
+       "24,962 miles (40,172 km)": 860.72,
+       "22,422 NM (stated with 40,172 km; 22,422 nm = 41,526 km)": 889.72,
+       "22,328 nm (41,351 km), flight-planned route before departure": 885.98
+      }
+     }
+    ]
+   },
+   "fai_sub_course_records": [
+    {
+     "course": "KTTS-NP",
+     "via_stops": [],
+     "fai_speed": {
+      "kmh": 894.58,
+      "record": 18991,
+      "source": "fai_18991",
+      "quote": "Performance 894,58 km/h"
+     },
+     "geodesic_km": 6835.4,
+     "sheet_km": 12470.5,
+     "implied_time_h_from_fai_speed": 7.641,
+     "sheet_speed_at_fai_implied_time_kmh": 1632.1
+    },
+    {
+     "course": "NP-UACC",
+     "via_stops": [],
+     "fai_speed": {
+      "kmh": 942.58,
+      "record": 18993,
+      "source": "fai_18993",
+      "quote": "Performance 942,58 km/h"
+     },
+     "geodesic_km": 4346.9,
+     "sheet_km": 7054.1,
+     "implied_time_h_from_fai_speed": 4.612,
+     "sheet_speed_at_fai_implied_time_kmh": 1529.6
+    },
+    {
+     "course": "NP-FIMP",
+     "via_stops": [
+      "UACC"
+     ],
+     "fai_speed": {
+      "kmh": 872.94,
+      "record": 18994,
+      "source": "fai_18994",
+      "quote": "Performance 872,94 km/h"
+     },
+     "geodesic_km": 12376.5,
+     "sheet_km": 19224.4,
+     "implied_time_h_from_fai_speed": 14.178,
+     "sheet_speed_at_fai_implied_time_kmh": 1355.9
+    },
+    {
+     "course": "NP-SP",
+     "via_stops": [
+      "UACC",
+      "FIMP"
+     ],
+     "fai_speed": {
+      "kmh": 851.15,
+      "record": 18995,
+      "source": "fai_18995",
+      "quote": "Performance 851,15 km/h"
+     },
+     "geodesic_km": 20118.5,
+     "sheet_km": 32053.6,
+     "implied_time_h_from_fai_speed": 23.637,
+     "sheet_speed_at_fai_implied_time_kmh": 1356.1,
+     "sourced_time": {
+      "hours": 23.5,
+      "source": "omo_press",
+      "quote": "including the fastest time ever achieved from the North Pole to South Pole, which took 23 hours and 30 minutes."
+     },
+     "speed_geodesic_over_sourced_time_kmh": 856.1,
+     "speed_sheet_over_sourced_time_kmh": 1364.0
+    },
+    {
+     "course": "UACC-SP",
+     "via_stops": [
+      "FIMP"
+     ],
+     "fai_speed": {
+      "kmh": 862.84,
+      "record": 18997,
+      "source": "fai_18997",
+      "quote": "Performance 862,84 km/h"
+     },
+     "geodesic_km": 15771.6,
+     "sheet_km": 24999.5,
+     "implied_time_h_from_fai_speed": 18.279,
+     "sheet_speed_at_fai_implied_time_kmh": 1367.7
+    },
+    {
+     "course": "FIMP-SP",
+     "via_stops": [],
+     "fai_speed": {
+      "kmh": 890.25,
+      "record": 18998,
+      "source": "fai_18998",
+      "quote": "Performance 890,25 km/h"
+     },
+     "geodesic_km": 7742.0,
+     "sheet_km": 12829.3,
+     "implied_time_h_from_fai_speed": 8.696,
+     "sheet_speed_at_fai_implied_time_kmh": 1475.2
+    },
+    {
+     "course": "SP-SCCI",
+     "via_stops": [],
+     "fai_speed": {
+      "kmh": 885.9,
+      "record": 19000,
+      "source": "fai_19000",
+      "quote": "Performance 885,90 km/h"
+     },
+     "geodesic_km": 4127.1,
+     "sheet_km": 6938.6,
+     "implied_time_h_from_fai_speed": 4.659,
+     "sheet_speed_at_fai_implied_time_kmh": 1489.4
+    },
+    {
+     "course": "SP-KTTS",
+     "via_stops": [
+      "SCCI"
+     ],
+     "fai_speed": {
+      "kmh": 847.96,
+      "record": 19001,
+      "source": "fai_19001",
+      "quote": "Performance 847,96 km/h"
+     },
+     "geodesic_km": 13218.9,
+     "sheet_km": 24250.4,
+     "implied_time_h_from_fai_speed": 15.589,
+     "sheet_speed_at_fai_implied_time_kmh": 1555.6
+    }
+   ]
+  }
+ },
+ "fai_polar_records": [
+  {
+   "record": 3796,
+   "source": "fai_3796",
+   "status": "ratified - current record",
+   "sub_class": "C-1t (Landplanes: take off weight 300 000 kg to 400 000 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "784,31 km/h",
+   "date": "28 Oct 1977",
+   "course": "San Francisco, CA (USA) and return (via Geographical North Pole, London, Cape Town, South Geographic Pole, Auckland)",
+   "claimant": "Walter H. Mullikin (USA)",
+   "crew": "Albert A. FRINK (Co-Captain), W. BECKETT, Jr (First Officer)",
+   "aircraft": "747 SP",
+   "engine": "JT9D",
+   "manufacturer": "Boeing"
+  },
+  {
+   "record": 15200,
+   "source": "fai_15200",
+   "status": "ratified - current record",
+   "sub_class": "C-1l (Landplanes: take off weight 35 000 to 45 000 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "822,8 km/h",
+   "date": "23 Nov 2008",
+   "course": "Farnborough (United Kingdom) - North Pole - South Pole - Farnborough (United Kingdom)",
+   "claimant": "Aziz Ojjeh (SUI)",
+   "crew": "Lloyd John Holter (Switzerland), Michael Muller (Canada), Emil St. Hilaire (Canada), Diego Ulrich (Switzerland)",
+   "aircraft": "BD 700 Global Express",
+   "engine": "BR 710",
+   "manufacturer": "Bombardier"
+  },
+  {
+   "record": 18990,
+   "source": "fai_18990",
+   "status": "ratified - current record",
+   "sub_class": "C-1m (Landplanes: take off weight 45 000 to 60 000 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "860,73 km/h",
+   "date": "11 Jul 2019",
+   "course": "Titusville, FL (USA)",
+   "claimant": "Hamish Harding (GBR)",
+   "crew": "Jeremy Ascough (United Kingdom), Jacob Bech (United Kingdom), Yevgen Vasylenko (United Kingdom)",
+   "aircraft": "G-650 ER",
+   "engine": "BR 725",
+   "manufacturer": "Gulfstream"
+  },
+  {
+   "record": 15717,
+   "source": "fai_15717",
+   "status": "ratified - current record",
+   "sub_class": "C-1k (Landplanes: take off weight 25 000 to 35 000 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "538,83 km/h",
+   "date": "18 Nov 1983",
+   "course": "Los Angeles-Honolulu-Pago Pago-Christchurch-Punta Arenas-Recife-Tenerife-Trondheim-Fairbanks-Los Angeles",
+   "claimant": "Brooke Knapp (USA)",
+   "crew": null,
+   "aircraft": "G-III",
+   "engine": "Spey RB163",
+   "manufacturer": "Gulfstream"
+  },
+  {
+   "record": 15837,
+   "source": "fai_15837",
+   "status": "ratified - retired by changes of the sporting code",
+   "sub_class": "C-1 (Landplanes)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "677,15 km",
+   "date": "17 Nov 1965",
+   "course": "Honolulu - London - Lisboa - Buenos Aires - Christ Church - Honolulu",
+   "claimant": "Jack L. Martin (USA)",
+   "crew": "Fred L. Austin (USA), Robert N. Buck (USA), Harrison Finch (USA), James R. Gannett (USA)",
+   "aircraft": "707",
+   "engine": "JT-3D",
+   "manufacturer": "Boeing"
+  },
+  {
+   "record": 2186,
+   "source": "fai_2186",
+   "status": "ratified - current record",
+   "sub_class": "C-1e (Landplanes: take off weight 3 000 to 6 000 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "93,05 km/h",
+   "date": "03 Dec 1971",
+   "course": "San Francisco, CA (USA) and return (via Fairbanks, Pt. Barrow, North Pole, Tromso, Stockholm, London, Accra, Equator, Recife, Rio de Janeiro, Punta Arenas, South Pole, McMurdo, Sydney, Nandi, Equator, Wake Island, Tokyo, Wake Island, Honolulu)",
+   "claimant": "Elgen M. Long (USA)",
+   "crew": null,
+   "aircraft": "PA-31 Navajo",
+   "engine": "TIO-540",
+   "manufacturer": "Piper"
+  },
+  {
+   "record": 2006,
+   "source": "fai_2006",
+   "status": "ratified - superseded since approved",
+   "sub_class": "C-1d (Landplanes: take off weight 1750 to 3000 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "14,04 km/h",
+   "date": "15 Jun 1987",
+   "course": "Paris (France) and return (via Dakar, Rio de Janeiro, Comodoro Rivadavia, Rio Grande, Marambio, South Pole, Teniente Marsh, Rio Grande, Santiago, Easter Island, Tahiti, Honolulu, Fairbanks, Mould Bay, North Pole, Spitzbergen, Oslo)",
+   "claimant": "Richard Norton (USA)",
+   "crew": "Calin ROSETTI",
+   "aircraft": "PA-46 Malibu Mirage",
+   "engine": "IO-520",
+   "manufacturer": "Piper"
+  },
+  {
+   "record": 14671,
+   "source": "fai_14671",
+   "status": "ratified - retired by changes of the sporting code",
+   "sub_class": "E-1 (Helicopters) Category General",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "13,51 km/h",
+   "date": "23 May 2007",
+   "course": "Fort Worth, TX (USA) - Sout Pole - American Continents - North Pole - Fort Worth, TX (USA)",
+   "claimant": "Jennifer Murray (GBR)",
+   "crew": "Colin BODILL (UK)",
+   "aircraft": "407",
+   "engine": "250",
+   "manufacturer": "Bell"
+  },
+  {
+   "record": 17406,
+   "source": "fai_17406",
+   "status": "ratified - current record",
+   "sub_class": "C-1d (Landplanes: take off weight 1750 to 3000 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "70,29 km/h",
+   "date": "21 Jan 2015",
+   "course": "Kinston, NC (USA)",
+   "claimant": "William C. Harrelson (USA)",
+   "crew": null,
+   "aircraft": "Lancair IV",
+   "engine": "IO-550",
+   "manufacturer": "Homebuilt"
+  },
+  {
+   "record": 18103,
+   "source": "fai_18103",
+   "status": "ratified - current record",
+   "sub_class": "C-1c (Landplanes: take off weight 1000 to 1750 kg)",
+   "type_of_record": "Speed around the world over both the Earth's poles",
+   "performance": "9,6 km/h",
+   "date": "15 Dec 2016",
+   "course": "Madrid (Spain)",
+   "claimant": "Miguel Angel Gordillo Urquia (ESP)",
+   "crew": null,
+   "aircraft": "RV-8",
+   "engine": "XP-IO360",
+   "manufacturer": "Van's"
+  },
+  {
+   "record": 3797,
+   "source": "fai_3797",
+   "status": "ratified - retired by changes of the sporting code",
+   "sub_class": "C-1t (Landplanes: take off weight 300 000 kg to 400 000 kg)",
+   "type_of_record": "Speed between the Earth's Poles",
+   "performance": "732,77 km/h",
+   "date": "29 Oct 1977",
+   "course": "North Pole - South Pole",
+   "claimant": "Walter H. Mullikin (USA)",
+   "crew": "Albert A. FRINK (Co-Captain), W. BECKETT, (First Officer)",
+   "aircraft": "747 SP",
+   "engine": "JT9D",
+   "manufacturer": "Boeing"
+  },
+  {
+   "record": 17087,
+   "source": "fai_17087",
+   "status": "ratified - retired by changes of the sporting code",
+   "sub_class": "C-1e (Landplanes: take off weight 3 000 to 6 000 kg)",
+   "type_of_record": "Speed between the Earth's Poles",
+   "performance": "59,709 km/h",
+   "date": "22 Nov 1971",
+   "course": "San Francisco, CA (USA) and return (via Fairbanks, Pt. Barrow, North Pole, Tromso, Stockholm, London, Accra, Equator, Recife, Rio de Janeiro, Punta Arenas, South Pole, McMurdo, Sydney, Nandi, Equator, Wake Island, Tokyo, Wake Island, Honolulu)",
+   "claimant": "Elgen M. Long (USA)",
+   "crew": null,
+   "aircraft": "PA-31 Navajo",
+   "engine": "TIO-540",
+   "manufacturer": "Piper"
+  },
+  {
+   "record": 3798,
+   "source": "fai_3798",
+   "status": "ratified - retired by changes of the sporting code",
+   "sub_class": "C-1t (Landplanes: take off weight 300 000 kg to 400 000 kg)",
+   "type_of_record": "Speed between two points of the Equator over a Pole",
+   "performance": "762,71 km/h",
+   "date": "29 Oct 1977",
+   "course": "Dachau (Germany) - Reichelsheim (Germany)",
+   "claimant": "Walter H. Mullikin (USA)",
+   "crew": "Albert A. FRINK (Co-Captain), W. BECKETT, (First Officer)",
+   "aircraft": "747 SP",
+   "engine": "JT9D",
+   "manufacturer": "Boeing"
+  },
+  {
+   "record": 17088,
+   "source": "fai_17088",
+   "status": "ratified - retired by changes of the sporting code",
+   "sub_class": "C-1e (Landplanes: take off weight 3 000 to 6 000 kg)",
+   "type_of_record": "Speed between two points of the Equator over a Pole",
+   "performance": "65,328 km/h",
+   "date": "28 Nov 1971",
+   "course": "San Francisco, CA (USA) and return (via Fairbanks, Pt. Barrow, North Pole, Tromso, Stockholm, London, Accra, Equator, Recife, Rio de Janeiro, Punta Arenas, South Pole, McMurdo, Sydney, Nandi, Equator, Wake Island, Tokyo, Wake Island, Honolulu)",
+   "claimant": "Elgen M. Long (USA)",
+   "crew": null,
+   "aircraft": "PA-31 Navajo",
+   "engine": "TIO-540",
+   "manufacturer": "Piper"
+  }
+ ],
+ "fai_category_counts": {
+  "source": "fai_list_376",
+  "quote": "Speed around the world over both the Earth's poles (10)"
+ },
+ "fai_route_rule": {
+  "source": "avweb_2019",
+  "quote": "The requirements for the record included starting and finishing at the same point on the earth, crossing directly over the north and south poles, and passing over the equator twice at between 120 and 180 degrees of longitude apart."
+ },
+ "disagreements": [
+  "Pan Am 50 dates: 28-30 October 1977 (aussieairliners, airways_2024, FAI 3796 date 28 Oct 1977) and 29-31 October 1977 (thisdayinaviation).",
+  "Pan Am 50 total distance: 26,230 statute miles (aussieairliners) and 26,706 statute miles (jpb_panam).",
+  "Pan Am 50 total time: 54 h 7 min 12 s (cnn_2018, aussieairliners, thisdayinaviation); 54 h 7 min (omo_press, citing Guinness).",
+  "One More Orbit total time: 46 h 39 min 38 s (omo_press 11 Jul 2019, fai_news_2019, ain_2019, avweb_2019, australianaviation_2019) and 46 h 40 min 22 s (omo_home quoting Guinness, omo_wayback_2019, sps_2019).",
+  "One More Orbit total distance: 21,691 nm = 40,172 km (sps_2019, ain_2019, omo_press) and '22,422 NM (40,172 KM)' (omo_home, omo_stats, omo_wayback_2019, avweb_2019, australianaviation_2019); 22,422 nm is 41,526 km.",
+  "Previous record (Ojjeh 2008) elapsed time: 49 h 36 min (fai_news_2019), 52 h 32 min (omo_press, sps_2019), 52 h 31 min 48 s (omo_home), 53 h 32 min (australianaviation_2019)."
+ ],
+ "missing": [
+  "Pan Am 50 leg times (SFO-NP-LHR, LHR-CPT, CPT-SP-AKL, AKL-SFO): not in any fetched source.",
+  "Pan Am 50 leg distances: not in any fetched source.",
+  "One More Orbit leg times for Mauritius-SP-Punta Arenas and Punta Arenas-Kennedy: not in any fetched source.",
+  "One More Orbit leg distances: not in any fetched source.",
+  "FAI record pages give speeds only (no times or distances) for the per-leg recognised-course records."
+ ]
+}

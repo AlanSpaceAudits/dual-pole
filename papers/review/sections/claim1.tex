@@ -1,0 +1,382 @@
+% ================================================================ CLAIM 1
+\clearpage
+\section{Claim 1. Satellites: a 90-minute circuit at one latitude, 62 miles up \FTF}
+\label{sec:c1}
+
+\begin{claimbox}
+\q{``These things are literally on a circuit that come through every 90 minutes and there's 60 of them, sometimes 32 of them on the circuit at an exact latitude.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{2646}{44:06}}
+\q{``as it goes across every time that it goes across it moves 15° Oh, I'm sorry. No, that's wrong. It moves 60° over. So, the next wave will either be 60° past it this way or 60° pass over this way.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{2453}{40:53}}
+\q{``you're going to have all of these satellites that are at this exact latitude at 2500 amps charge on the outside.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{2312}{38:32}}
+\q{``And it's actually moving up there at 62 62 mi above the surface of the plane of existence.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{2340}{39:00}}
+\q{``when they get out to these points, they can't hold it. There's nothing there.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{4101}{68:21}}
+\par\smallskip{\small\textbf{Register:} S13.9 (\yt{S13}{2619}{43:39} to \yt{S13}{2672}{44:32}), S13.10 (\yt{S13}{2424}{40:24} to \yt{S13}{2453}{40:53}),
+S13.11 (\yt{S13}{2285}{38:05} to \yt{S13}{2369}{39:29}; \yt{S13}{2699}{44:59} to \yt{S13}{2727}{45:27}; \yt{S13}{4101}{68:21} to \yt{S13}{4131}{68:51}).\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{Satellites run on a circuit that comes through every 90 minutes, 60 or 32 of them at one exact latitude, 62 miles (\qty{100}{km}) above the surface; each pass moves the next one 60° over, and at the outer points nothing holds them.}
+\Hzero{Satellites do not run on a 90-minute circuit at one exact latitude 62 miles (\qty{100}{km}) above the surface.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item Measured GPS pseudoranges and laser ranges near \qty{100}{km} for satellites high in the sky, and no measured range far above it.
+\item The closest approaches of each satellite (Doppler zero crossings) at one latitude only, with no satellite passing closest to stations north and south of it on one pass.
+\item One repeat time of about 90 minutes for every satellite, and one beacon passed every 90 minutes.
+\item Successive passes shifted by 15° or 60°.
+\item No measured passes over beacons at high northern and southern latitudes.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} The distance to GPS satellites, their direction of travel, and the period and height of one low satellite (Sentinel-6A).
+
+\textbf{Instruments and archives.}
+\begin{itemize}
+\item GNSS stations \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} (Betio, Tarawa) and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} (Yaren, Nauru), plus 19 more Pacific stations (21 in all): raw RINEX observation files of
+  1~November 2026, 30-second epochs, and the broadcast navigation file, from the Geoscience Australia GNSS data archive.
+\item Sentinel-6A DORIS receiver: Doppler of 57 ground beacons on 1~December 2026, IDS/IGN data centre; CelesTrak element set for sub-points.
+\item ILRS laser stations: Sentinel-6A normal points from 19 stations, 23~November to 2~December 2026.
+\item \gh{apps/}{Doppler Kit} and the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{pair explorer}, run on the same raw files.
+\end{itemize}
+
+\textbf{Method.}
+\begin{enumerate}
+\item Read every GPS C1C pseudorange at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}, every 5 minutes, over the whole day (equation~\ref{eq:pr}).
+\item Apply the satellite and receiver clock terms (equations~\ref{eq:pr} and \ref{eq:pif}) and compare the ranges with 100~km (62 miles).
+\item Turn the measured Doppler of one pass (G29) into range rate (equation~\ref{eq:rdot}) and sum it over the pass (equation~\ref{eq:dr}). Check it against the pseudorange change.
+\item At 21 stations, find the moment the Doppler crosses zero (closest approach, equation~\ref{eq:tca}). Order the stations by these times to get the direction of travel.
+\item For Sentinel-6A, find the closest approach to each DORIS beacon. Form the time between beacons and the time between passes of one beacon.
+\item From the laser time of flight, form the range and, with the measured telescope elevation, the height (equation~\ref{eq:slr}).
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{1.1 How far away the GPS satellites are: measured ranges at Tarawa and Nauru}
+The permanent GNSS stations \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} log the signal travel time of every satellite in view every 30 seconds. Travel time multiplied
+by the speed of light is the pseudorange. We read every GPS pseudorange of 1~November 2026, every 5 minutes, at both stations.
+
+\fig{sat_pseudoranges.png}{0.92}{Every measured GPS pseudorange at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} on 1 November 2026, against the elevation of the satellite (computed from the broadcast orbit). The red line is 100~km, the height the presenter gives. No measured range comes near it. Source: Geoscience Australia RINEX; \gh{claim-tests/scripts/01_satellites.py}{claim-test script 01}.}{fig:c1pr}
+
+\fig{pe_rinex_table.jpg}{1.0}{Raw RINEX at 09:00:00 GPS time (08:59:42 UTC), 1 November 2026, as the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{pair explorer} shows it: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} (top) and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} (bottom). Teal: C1C pseudorange in metres. Gold: the D1C Doppler in hertz. Numbers exactly as in the file, with thousands separators added. Source: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{pair explorer} screenshot.}{fig:c1rinex}
+
+\begin{tbl}{Measured pseudoranges at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}, 1 November 2026. Elevations are computed from the broadcast orbit; the ranges are measured.}{tab:c1pr}
+\begin{tabularx}{\linewidth}{@{}LRR@{}}
+\toprule
+Quantity & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} (Tarawa) & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} (Nauru)\\
+\midrule
+Measured C1C pseudoranges used & 2,859 & 2,919\\
+GPS satellites in these ranges & 32 & 32\\
+Shortest measured pseudorange & \me{20,142.7 km} (G09, 78.0° high) & \me{20,055.6 km} (G09, 85.6° high)\\
+Shortest range after the satellite and receiver clock terms & 20,204.8 km & 20,194.3 km\\
+Measured ranges with the satellite more than 85° high & 20,320 to 20,350 km & 20,056 to 20,423 km\\
+Longest measured pseudorange (low satellite) & 25,235 km at 11° & 25,202 km at 11°\\
+Receiver clock term over the day & $-16$ to 90 m & $-15$ to 88 m\\
+Satellites logged in the raw file over the day & BeiDou 37, GPS 32, Galileo 30, GLONASS 25, QZSS 5 & BeiDou 37, GPS 32, Galileo 30, GLONASS 25, QZSS 5\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+The shortest measured range is \qty{20056}{km}, with the satellite almost straight up. The receiver clock term is tens of metres, so it
+cannot move a \qty{20000}{km} range to \qty{100}{km}.
+
+\bhead{The pseudorange (standard definition used)}
+\begin{equation}\label{eq:pr}
+P = \rho + c\,(\mathit{dt}_r - \mathit{dt}_s) + I + T + \varepsilon,\qquad
+\rho = \sqrt{(X_s-X)^2+(Y_s-Y)^2+(Z_s-Z)^2}
+\end{equation}
+\begin{where}
+\item $P$: measured pseudorange (RINEX C1C or its ionosphere-free form), m.
+\item $\rho$: true range from the antenna to the satellite, m.
+\item $c$: speed of light, \qty{299792458}{m/s}.
+\item $\mathit{dt}_r$: receiver clock error, s (solved for). $\mathit{dt}_s$: satellite clock error, s (from the navigation message).
+\item $I$: ionosphere delay, m. $T$: troposphere delay, m (not modelled in this code-only solution). $\varepsilon$: noise, m.
+\item $X_s,Y_s,Z_s$: satellite position at transmission, from the broadcast orbit, m. $X,Y,Z$: antenna position, m.
+\end{where}
+Equation~\ref{eq:pr} links the measured travel time to the true distance. For this claim it shows how far the satellite is: the clock
+terms are metres, so a measured \qty{20000}{km} pseudorange is a \qty{20000}{km} distance.
+\boxkey
+\worked G28 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}, 07:20:00 GPS time. Ionosphere-free $P_\text{IF} = \qty{20331581.325}{m}$; $c\,\mathit{dt}_s = \qty{-111071.159}{m}$;
+$c\,\mathit{dt}_r = \qty{23.068}{m}$. The measured range is
+\begin{align*}
+P_\text{IF} - c\,\mathit{dt}_r + c\,\mathit{dt}_s &= \num{20331581.325} - \num{23.068} - \num{111071.159}\\
+&= \mbx{\qty{20220487.098}{m}}.
+\end{align*}
+Range from the broadcast orbit to the solved position:
+\[\rho = \cbx{\qty{20220485.852}{m}}.\]
+The difference, $\cbxmc{\qty{1.245}{m}}$, holds $T$ and $\varepsilon$.
+
+\bhead{The ionosphere-free combination (standard definition used)}
+\begin{equation}\label{eq:pif}
+P_\text{IF} = \frac{f_1^2 P_1 - f_2^2 P_2}{f_1^2 - f_2^2}
+\end{equation}
+\begin{where}
+\item $P_1$, $P_2$: pseudoranges on L1 (C1C) and L2 (C2W), m.
+\item $f_1 = \qty{1575.42}{MHz}$, $f_2 = \qty{1227.60}{MHz}$: GPS L1 and L2 frequencies.
+\end{where}
+The ionosphere delay scales as $1/f^2$, so this combination of the two frequencies removes it. It is the range used in every position
+fit in this review.
+\worked G28 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}, 07:20:00 GPS time: $P_1 = \qty{20331582.181}{m}$, $P_2 = \qty{20331582.735}{m}$, $f_2^2/(f_1^2-f_2^2) = \num{1.54573}$.
+$P_\text{IF} = P_1 - (P_2 - P_1)\,f_2^2/(f_1^2-f_2^2) = \num{20331582.181} - \num{0.554}\times\num{1.54573} = \mbx{\qty{20331581.325}{m}}$.
+
+\bhead{Elevation of a satellite (standard definition used)}
+\begin{equation}\label{eq:el}
+e = \arcsin\!\left(\frac{(\mathbf{S}-\mathbf{X})\cdot\mathbf{X}}{\lvert\mathbf{S}-\mathbf{X}\rvert\,\lvert\mathbf{X}\rvert}\right)
+\end{equation}
+\begin{where}
+\item $e$: elevation of the satellite above the station's level plane, degrees.
+\item $\mathbf{S}$: satellite position from the broadcast orbit, m. $\mathbf{X}$: station position, m; $\mathbf{X}/\lvert\mathbf{X}\rvert$ is the local up direction.
+\end{where}
+The elevation sorts the ranges: a satellite near 90° is straight up, so its range is its height above the station.
+\worked G28 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}, 07:20:00 GPS time: the unit vector to the satellite and the up direction give a dot product of \num{0.99488},
+so $e = \arcsin(\num{0.99488}) = \cbx{\ang{84.2}}$ (computed from the orbit and the station position).
+
+\ahead{1.2 Range change from Doppler alone, with no orbit and no model}
+The measured Doppler shift gives the range rate. The sum of the range rate over the pass is the change of distance. No orbit and no
+coordinates enter. The pseudorange change is a separate measurement and serves as a check.
+
+\bhead{Range rate from Doppler (standard definition used)}
+\begin{equation}\label{eq:rdot}
+\dot r = -\frac{c}{f_0}\,D = -\lambda D
+\end{equation}
+\begin{where}
+\item $\dot r$: range rate, m/s; positive when the distance grows.
+\item $D$: measured Doppler shift (RINEX D1C), Hz; positive when the satellite comes nearer.
+\item $f_0 = \qty{1575.42}{MHz}$: GPS L1 frequency. $\lambda = c/f_0 = \qty{0.190294}{m}$: L1 wavelength.
+\end{where}
+Equation~\ref{eq:rdot} turns each received frequency into a speed along the line of sight, from the signal alone.
+\worked G10 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}, 09:00:00 GPS time (Figure~\ref{fig:c1rinex}): $D = \qty{236.324}{Hz}$, so
+$\dot r = -\num{0.190294}\times\num{236.324} = \mbx{\qty{-44.971}{m/s}}$: the satellite comes nearer at about \qty{45}{m/s}.
+
+\bhead{Integrated range change (standard definition used)}
+\begin{equation}\label{eq:dr}
+\Delta r(t) = \int_{t_c}^{t} \dot r(t')\,\mathrm{d}t'
+\end{equation}
+\begin{where}
+\item $\Delta r(t)$: change of distance since the closest approach, m. $t_c$: time of closest approach, s.
+\end{where}
+The sum of the measured range rate over the pass gives how far the satellite came in and went out. The measured pseudorange change checks it.
+\worked G29 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}: from the first point to the closest approach the distance shrank by $\mbx{\qty{5099.9}{km}}$ (Doppler) and $\mbx{\qty{5100.0}{km}}$
+(pseudorange); after it the distance grew by $\mbx{\qty{5269.2}{km}}$ (Doppler) and $\mbx{\qty{5269.0}{km}}$ (pseudorange). At the closest approach the
+pseudorange was $\mbx{\qty{20341.2}{km}}$.
+
+\begin{tbl}{Range change of G29 on 1 November 2026: measured Doppler (equation~\ref{eq:dr}) against the measured pseudorange change.}{tab:c1g29}
+\begin{tabularx}{\linewidth}{@{}LRRRR@{}}
+\toprule
+Station & Shrank to closest approach (Doppler) & Grew after (Doppler) & Pseudorange change (check) & Pseudorange at closest approach\\
+\midrule
+\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} (Tarawa) & \me{5,099.9 km} & \me{5,269.2 km} & 5,100.0 / 5,269.0 km & 20,341.2 km\\
+\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} (Nauru) & \me{5,203.8 km} & \me{4,863.8 km} & 5,203.9 / 4,863.7 km & 20,364.8 km\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+Two independent measurements, the frequency of the signal and its travel time, agree to within \qty{0.3}{km} on a change of about
+\qty{5100}{km}. At its closest the satellite was still \qty{20341}{km} from Tarawa. A satellite \qty{100}{km} up cannot move \qty{5100}{km}
+closer to a station and stay \qty{20300}{km} away.
+
+\fig{dk_G29_KIRI_range.jpg}{0.78}{\gh{apps/}{Doppler Kit}, G29 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}, 1 November 2026, range-change page (plot panel). Top: range change from the received frequency alone (blue) and the measured pseudorange change (orange, comparison only). Middle: range rate. Bottom: the difference between the two, in metres. Time from the closest approach (s). Source: \gh{apps/}{Doppler Kit} render of the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} RINEX file.}{fig:c1dkrange}
+
+\fig{pe_range_change_G29.jpg}{0.95}{\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{Pair explorer}, G29 range change at both stations. Top: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}, distance shrank and grew, from Doppler (gold) and from C1C pseudorange (green dots). Bottom: from 00:32 to 06:52 GPS time $r_\text{KIRI}-r_\text{NAUR}$ changed by \qty{-1003824}{m} from Doppler alone and by \qty{-1003779}{m} from the measured C1C single difference; largest gap over 96 common 4-minute epochs \qty{81}{m}. Source: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{pair explorer} screenshot.}{fig:c1perc}
+
+\noindent\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/dk_G28_KIRI_scurve.jpg}
+\captionof{figure}{\gh{apps/}{Doppler Kit}, G28 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}: S-curve page. Measured Doppler (blue), the plateaus, the half-plateau points and the full straight-pass fit (red). Source: \gh{apps/}{Doppler Kit} render.}\label{fig:c1dks}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/dk_G06_KIRI_waterfall.jpg}
+\captionof{figure}{\gh{apps/}{Doppler Kit}, G06 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}: waterfall drawn from the measured Doppler of every satellite on 1575.42~MHz over the day; cyan: the measured trace of this pass. RINEX holds no spectrum. Source: \gh{apps/}{Doppler Kit} render.}\label{fig:c1dkw}
+\end{minipage}
+\par\addvspace{6pt}
+
+\ahead{1.3 Which way the GPS satellites move: north and south, measured}
+The Doppler crosses zero when a satellite is closest to a station. Before that moment the Doppler is positive (the satellite comes nearer,
+it rises); after it the Doppler is negative (it goes away, it sets). We read that moment at 21 Pacific stations, 813 closest approaches in
+all. The order in which stations at different latitudes see the closest approach shows the direction of travel. Only station positions
+(surveyed) and measured times enter.
+
+\bhead{Closest approach (standard definition used)}
+\begin{equation}\label{eq:tca}
+\dot r(t_c) = 0 \quad\Longleftrightarrow\quad (\mathbf{S}(t_c)-\mathbf{X})\cdot\mathbf{V}(t_c) = 0
+\end{equation}
+\begin{where}
+\item $t_c$: time of closest approach at the station, s. $\mathbf{S}(t)$, $\mathbf{V}(t)$: satellite position (m) and velocity (m/s).
+\item $\mathbf{X}$: station position, m. $\dot r$: range rate from equation~\ref{eq:rdot}, m/s.
+\end{where}
+The measured Doppler, through equation~\ref{eq:rdot}, gives $\dot r$; its zero crossing is the measured time of closest approach. No orbit
+enters the measured time. The right-hand form is the condition the orbit predicts, used only as a comparison.
+\worked G09 at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} (\gh{apps/}{Doppler Kit} results page): the fitted closest approach is $\mbx{\text{15:45:09.527 UTC}}$ on 1 November 2026. Before it the
+Doppler is positive; after it, negative. Figure~\ref{fig:c1chain} shows G09 crossing zero at nine stations in turn.
+
+\fig{sat_gps_direction.png}{0.92}{Measured closest approaches of ten GPS satellites, 1 November 2026. Each line is one satellite; each dot is one station, at its surveyed latitude. Lines that go down move south; lines that go up move north. Source: Geoscience Australia RINEX; \gh{claim-tests/scripts/01_satellites.py}{claim-test script 01}.}{fig:c1dir}
+
+\begin{tbl}{Direction of travel from the measured order of closest approaches (first six satellites of the day).}{tab:c1dir}
+\begin{tabularx}{\linewidth}{@{}lLLcL@{}}
+\toprule
+Satellite & First station (latitude) and time & Last station (latitude) and time & Stations & Direction from the measured order\\
+\midrule
+G01 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MKEA}{MKEA} (+19.8°) at 15:49 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-AUCK}{AUCK} ($-36.6$°) at 18:07 & 15 & south, 20.9° of latitude an hour\\
+G02 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MKEA}{MKEA} (+19.8°) at 15:04 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-AUCK}{AUCK} ($-36.6$°) at 17:30 & 15 & south, 20.2° of latitude an hour\\
+G03 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MKEA}{MKEA} (+19.8°) at 17:13 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-LORD}{LORD} ($-31.5$°) at 20:28 & 10 & south, 16.8° of latitude an hour\\
+G04 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-LORD}{LORD} ($-31.5$°) at 13:18 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MKEA}{MKEA} (+19.8°) at 16:00 & 19 & north, 21.6° of latitude an hour\\
+G06 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MKEA}{MKEA} (+19.8°) at 19:03 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-THTI}{THTI} ($-17.6$°) at 21:33 & 19 & south, 19.1° of latitude an hour\\
+G08 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MKEA}{MKEA} (+19.8°) at 13:09 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-AUCK}{AUCK} ($-36.6$°) at 15:24 & 17 & south, 21.4° of latitude an hour\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+Of 50 passes that cross 20° or more of station latitude, \me{28 move north and 22 move south}. 18 satellites do both on the same day. One
+pass spans 56.4° of station latitude, from Mauna Kea (19.8°~N) to Auckland (36.6°~S). A satellite on a circuit at one latitude cannot do
+this. The presenter's own night-vision clip shows the same thing: ``just the position it's going that's going from south to north''
+(\vsrc{S13}, \yt{S13}{2699}{44:59}).
+
+\fig{gps_doppler_chain.png}{0.95}{One GPS satellite (G09): the measured range rate at nine stations, each crossing zero at that station's closest approach (left), and the chain of sub-points (right). Source: Geoscience Australia RINEX; measurement script output.}{fig:c1chain}
+
+Computed from the broadcast orbit for all 32 GPS satellites: height \qtyrange{20183}{20195}{km} above a \qty{6371}{km} sphere; sub-points
+reach $-57.1$° to +57.1° of latitude; period \qty{718.0}{min} (\qty{11.97}{h}), not \qty{90}{min}.
+
+\ahead{1.4 Sentinel-6A timed at 57 DORIS beacons in one day}
+DORIS beacons on the ground send a steady radio tone. The receiver on Sentinel-6A logs the Doppler of each beacon. The Doppler crosses zero
+at the moment of closest approach to that beacon (equation~\ref{eq:tca}). Those moments are measured, to about \qty{0.013}{s} (median).
+
+\fig{sat_doris_day.png}{0.92}{All 319 measured closest approaches of 1 December 2026, plotted at the surveyed latitude of each beacon. The satellite reaches beacons from 77.9°~S to 78.9°~N, every orbit, north and south. Chains A and B are drawn as lines. Source: IDS/IGN DORIS data; \gh{claim-tests/scripts/01_satellites.py}{claim-test script 01}.}{fig:c1doris}
+
+\begin{tbl}{Sentinel-6A on 1 December 2026: measured and computed quantities.}{tab:c1doris}
+\begin{tabularx}{\linewidth}{@{}LLl@{}}
+\toprule
+Quantity & Value & Kind\\
+\midrule
+Beacons in the network / beacons with a measured pass & 57 / 56 & measured\\
+Southernmost and northernmost beacon with a measured closest approach & Belgrano, Antarctica ($-77.87$°); Ny-Alesund Ii, Norway (+78.94°) & measured times, surveyed beacons\\
+Consecutive closest approaches, beacon to beacon, moving north / moving south & 155 / 153 & measured times, surveyed beacons\\
+Time until the same beacon is passed again one orbit later & 111.5 to 121.4 min (median 115.9 min, 210 cases) & measured\\
+Orbit period from the measured closest approaches (sub-points from the element set) & \me{112.43 min} & measured times\\
+Orbit period from the element set & 112.42 min & computed\\
+Inclination of the orbit (element set); sub-point latitude reach & 66.04°; $-66.1$° to +66.1° & computed\\
+Shift of the equator crossing from one orbit to the next & 28.35° west, every orbit & computed\\
+Satellite height at the closest approaches & 1,340 to 1,356 km & computed\\
+Element set against the measured closest approaches & 0.013 s (median difference) & check\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+Two chains run across the Pacific, in opposite directions on the same day. Chain A runs north from the Chatham Islands to Kauai; chain B
+runs south from Guam to the Chatham Islands, twelve hours earlier.
+
+\bhead{Ground speed between beacons (standard definition used)}
+\begin{equation}\label{eq:v}
+v = \frac{d}{\Delta t}
+\end{equation}
+\begin{where}
+\item $v$: speed, km/s. $d$: ground distance between the two sub-points, km (globe, or the presenter's sheet in claim~4).
+\item $\Delta t$: measured time between the two closest approaches, s.
+\end{where}
+One satellite on one orbit keeps one speed. Equation~\ref{eq:v} tests whether a distance fits the measured time.
+\worked Chain A, \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB}: $d = \qty{1299.9}{km}$, $\Delta t = \qty{225.64}{s}$, so $v = \num{1299.9}/\num{225.64} = \hbx{\qty{5.761}{km/s}}$ (measured time; the distance uses sub-points from the orbit).
+
+\begin{tbl}{Chain A, northbound. Closest-approach times are measured; ground distances use sub-points from the orbit.}{tab:c1chA}
+\begin{tabularx}{\linewidth}{@{}lLrlrrrrr@{}}
+\toprule
+Beacon & Place & Lat. & Closest approach (UTC) & $\sigma$ (s) & $\Delta t$ (s) & km & km/s & Height (km)\\
+\midrule
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-OWGC}{OWGC} & Owenga, New Zealand & $-44.02$° & 16:55:45.50 & 0.008 & & & & 1,347.2\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} & Futuna, Wallis and Futuna & $-14.31$° & 17:04:49.78 & 0.021 & 544.28 & 3,132.7 & \me{5.756} & 1,340.6\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} & Betio, Kiribati & +1.35° & 17:08:35.42 & 0.020 & 225.64 & 1,299.9 & \me{5.761} & 1,339.6\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-KOLB}{KOLB} & Kauai, USA & +22.12° & 17:18:01.53 & 0.013 & 566.11 & 3,260.8 & \me{5.760} & 1,342.9\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{Chain B, southbound, twelve hours earlier.}{tab:c1chB}
+\begin{tabularx}{\linewidth}{@{}lLrlrrrrr@{}}
+\toprule
+Beacon & Place & Lat. & Closest approach (UTC) & $\sigma$ (s) & $\Delta t$ (s) & km & km/s & Height (km)\\
+\midrule
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-MLAC}{MLAC} & Mangilao, Guam & +13.43° & 04:48:29.51 & 0.007 & & & & 1,343.3\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-KOLB}{KOLB} & Kauai, USA & +22.12° & 04:52:49.77 & 0.005 & 260.26 & 1,498.7 & \me{5.758} & 1,340.8\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} & Betio, Kiribati & +1.35° & 04:56:29.69 & 0.018 & 219.92 & 1,266.9 & \me{5.761} & 1,339.8\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} & Futuna, Wallis and Futuna & $-14.31$° & 05:02:12.78 & 0.029 & 343.09 & 1,976.5 & \me{5.761} & 1,340.7\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-NOXC}{NOXC} & Noumea, New Caledonia & $-22.23$° & 05:03:20.20 & 0.008 & 67.42 & 388.3 & \me{5.760} & 1,341.3\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-PAUB}{PAUB} & Papeete, Tahiti & $-17.58$° & 05:06:45.74 & 0.020 & 205.54 & 1,183.4 & \me{5.758} & 1,343.5\\
+\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-OWGC}{OWGC} & Owenga, New Zealand & $-44.02$° & 05:11:27.97 & 0.028 & 282.22 & 1,623.6 & \me{5.753} & 1,347.5\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+Every segment of both chains gives 5.753 to \qty{5.761}{km/s} on the ground. The same satellite crosses the equator northbound and
+southbound in one day and passes beacons at both 78°~S and 79°~N. The time from one orbit to the next is about 112 minutes, not 90; the
+track moves 28.3° per orbit, not 15° or 60°.
+
+\fig{doris_doppler_chain.png}{0.85}{The measured DORIS range rate at each beacon of the two chains. Each curve crosses zero at that beacon's closest approach. Top: the chain map with sub-points. Bottom: chain A (left) and chain B (right). Source: IDS/IGN DORIS data; measurement script output.}{fig:c1dorischain}
+
+\ahead{1.5 Laser ranging: the height measured with light}
+Laser stations of the International Laser Ranging Service fire short pulses at Sentinel-6A and time the echo from its reflectors.
+
+\bhead{Laser range and height (standard definition used)}
+\begin{equation}\label{eq:slr}
+r = \frac{c\,\Delta t_\text{rt}}{2},\qquad h_\text{flat} = r \sin e
+\end{equation}
+\begin{where}
+\item $r$: one-way range, km. $\Delta t_\text{rt}$: measured round-trip time of the pulse, s. $c$: speed of light.
+\item $e$: elevation of the telescope, measured by its encoders, degrees. $h_\text{flat}$: height above the tangent plane at the station (the level plane square to the station's vertical, the 0° elevation plane), measured along the vertical, km.
+\end{where}
+Half the round-trip time multiplied by the speed of light is the range: a direct measurement of distance. With the measured pointing
+angle it gives a height that does not depend on any shape of the Earth.
+\worked Station TKBL, 2026-11-27 07:03 UTC: $r = \qty{1417.6}{km}$ at $e = \ang{69.8}$, so $h_\text{flat} = \num{1417.6}\times\sin\ang{69.8} = \mbx{\qty{1330.5}{km}}$
+($\cbx{\qty{1346.0}{km}}$ on the globe). The shortest range of all, $\mbx{\qty{1360.7}{km}}$ at Yarragadee, is a round trip of $\mbx{\qty{9.078}{ms}}$.
+
+\begin{tbl}{Laser ranges to Sentinel-6A, 23 November to 2 December 2026.}{tab:c1slr}
+\begin{tabularx}{\linewidth}{@{}LL@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Laser passes & 135 passes from 19 stations\\
+Shortest measured range of all & \me{1,360.7 km}, Yarragadee, Australia, 2026-11-27 11:11 UTC\\
+Station TKBL: range with the pointing angle measured by the telescope encoders & 1,417.6 km at 69.8° elevation, 2026-11-27 07:03 UTC\\
+Height from that range and angle & 1,330.5 km on a flat plane (range $\times$ sin elevation); 1,346.0 km on the globe\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+Even on a flat plane the measured height is \qty{1330}{km}. 62 miles is \qty{100}{km}. The presenter's figure is short by a factor of about 13.
+
+\textbf{Every satellite, every direction.} The same laser method, run through \gh{apps/}{Doppler Kit}, covers 20 satellites from 27 stations in both
+hemispheres: 1,441 passes, 17,274 measured ranges. The shortest range of any satellite is \me{443 km}; the farthest satellites are never
+closer than \qty{23392}{km}. The same satellites are measured at stations far south and far north of the equator minutes apart. The near
+satellites return to the same station after 93.5 to \qty{116.4}{min} at the shortest (measured). See \hyperref[sec:a8]{A8}.
+
+\ahead{1.6 ``Every 90 minutes'' (\yt{S13}{2646}{S13 44:06})}
+NASA gives the ISS ``orbiting Earth about every 90 minutes'' (NASA, 2024). Other satellites have other periods: Sentinel-6A \qty{112.4}{min}
+(measured times), GPS \qty{718}{min} (computed from the broadcast orbit). The data show no one repeat time for all satellites. In S12.1 the
+presenter said: ``I wouldn't say I time out the satellites'' (\vsrc{S12}, \yt{S12}{6453}{1:47:33}).
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad Measured ranges, Doppler and laser times put the satellites \qty{443}{km} to \qty{23392}{km} and more away, moving north
+and south across the whole Pacific. The shortest GPS range is $\mbx{\qty{20056}{km}}$; the shortest Sentinel-6A laser range is $\mbx{\qty{1361}{km}}$; laser
+ranges to 20 satellites from 27 stations are never below $\mbx{\qty{443}{km}}$ (A8); the flat-plane laser height is $\mbx{\qty{1330}{km}}$; Sentinel-6A has a measured period of $\mbx{\qty{112.43}{min}}$. They do not circle at one latitude 62 miles up.
+
+\begin{tbl}{Claim 1: sub-claim outcomes for \HO{}.}{tab:c1v}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.3\linewidth}cL@{}}
+\toprule
+Sub-claim & Outcome for \HO{} & Reason\\
+\midrule
+Satellites come through every 90 minutes & \FTF & Sentinel-6A: 112.4 min, measured. GPS: 718 min, computed. The ISS is near 90 min (NASA, 2024).\\
+60 or 32 of them on a circuit at an exact latitude & \FTF & Measured closest approaches move north and south: 28 northbound and 22 southbound GPS passes; Sentinel-6A reached beacons from 78°~S to 79°~N in one day.\\
+Each pass moves the next over 15°, corrected to 60° & \FTF & 28.35° per orbit for Sentinel-6A (computed); the same beacon recurs after 111 to 121 min (measured).\\
+The charge fixes the latitude a satellite circles at & \FTF & No satellite in the data holds one latitude. Every one crosses tens of degrees of latitude in one pass.\\
+62 miles up & \FTF & Laser: 1,361 km shortest range; 1,330 km height even on a flat plane. Laser on 20 satellites (A8): no range below 443 km. GPS: shortest measured range 20,056 km.\\
+Out at the edges nothing can hold it & \FTF & Sentinel-6A passed closest to Belgrano, Antarctica (77.9°~S) and Ny-Alesund Ii, Norway (78.9°~N) on the same day, at one steady ground speed of 5.75 to 5.76 km/s on the measured chains.\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 5. None is met. \FTF
+\Hconc
+\end{conclbox}

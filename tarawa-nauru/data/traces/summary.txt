@@ -1,0 +1,554 @@
+===== [address removed]
+-- Dededo Village GU 395400 finished
+   1 [address removed] _gateway asn=[395400] avg=0.5 min=0.418 loss=0
+   2 [address removed] xe-0-0-1-br1.uog.edu asn=[395400] avg=4.5 min=0.411 loss=0
+   3 [address removed] [address removed].guam.net asn=[3605] avg=5.8 min=0.769 loss=0
+   4 [address removed] [address removed].guam.net asn=[3605] avg=29.8 min=29.626 loss=0
+   5 [address removed] [address removed].guam.net asn=[3605] avg=29.8 min=29.732 loss=0
+   6 [address removed]  asn=[] avg=30.4 min=30.31 loss=0
+   7 [address removed] tky009bb11.IIJ.Net asn=[2497] avg=32.2 min=32.208 loss=83.3
+   8 None  asn=[] avg=None min=None loss=100
+   9 [address removed]  asn=[6453] avg=31 min=30.721 loss=0
+  10 [address removed]  asn=[6453] avg=63.3 min=63.281 loss=83.3
+  11 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=62.7 min=61.976 loss=0
+  12 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=62.9 min=62.757 loss=33.3
+  13 [address removed]  asn=[6453] avg=104.3 min=104.285 loss=0
+  14 None  asn=[] avg=None min=None loss=100
+  15 [address removed]  asn=[132486] avg=105.5 min=105.491 loss=0
+-- Honiara SB 132468 finished
+   1 [address removed] _gateway asn=[] avg=0.5 min=0.276 loss=0
+   2 [address removed]  asn=[] avg=0.7 min=0.309 loss=0
+   3 [address removed]  asn=[139609] avg=0.8 min=0.485 loss=0
+   4 [address removed] unknown.telstraglobal.net asn=[4637] avg=59.3 min=37.954 loss=0
+   5 [address removed] i-91.sydp-core04.telstraglobal.net asn=[4637] avg=175.2 min=173.773 loss=0
+   6 [address removed] i-20802.eqnx-core02.telstraglobal.net asn=[4637] avg=174.8 min=172.811 loss=16.7
+   7 None  asn=[] avg=None min=None loss=100
+   8 None  asn=[] avg=None min=None loss=100
+   9 [address removed]  asn=[6453] avg=232.8 min=232.731 loss=66.7
+  10 None  asn=[] avg=None min=None loss=100
+  11 [address removed] if-ae-44-2.tcore2.lvw-losangeles.as6453.ne asn=[6453] avg=233.5 min=233.054 loss=0
+  12 [address removed] if-ae-15-2.tcore3.lvw-losangeles.as6453.ne asn=[6453] avg=239.6 min=238.362 loss=0
+  13 [address removed] if-bundle-41-2.qhar2.pv4-piti.as6453.net asn=[6453] avg=239 min=238.326 loss=0
+  14 [address removed] if-bundle-12-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=232.3 min=231.628 loss=0
+  15 [address removed]  asn=[6453] avg=273.3 min=272.871 loss=0
+  16 None  asn=[] avg=None min=None loss=100
+  17 [address removed]  asn=[132486] avg=273.4 min=272.914 loss=16.7
+-- Noumea NC 45345 finished
+   1 [address removed] _gateway asn=[45345] avg=0.4 min=0.307 loss=0
+   2 [address removed]  asn=[] avg=0.5 min=0.272 loss=0
+   3 [address removed]  asn=[18200] avg=0.8 min=0.624 loss=0
+   4 [address removed]  asn=[18200] avg=1.6 min=1.372 loss=0
+   5 [address removed] Bundle-Ether42.2001.bdr03-ipt-4edenpar-syd asn=[38195] avg=25.3 min=24.397 loss=16.7
+   6 [address removed]  asn=[] avg=122.2 min=122.018 loss=0
+   7 [address removed] hu0-0-0-13.ccr81.tyo01.atlas.cogentco.com asn=[174] avg=143.9 min=142.858 loss=0
+   8 [address removed] tata.tyo01.atlas.cogentco.com asn=[174] avg=230.3 min=230.211 loss=50
+   9 [address removed] if-bundle-16-2.qcore1.tv2-tokyo.as6453.net asn=[6453] avg=245.7 min=245.425 loss=66.7
+  10 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=245.4 min=244.973 loss=0
+  11 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=245.2 min=244.845 loss=33.3
+  12 None  asn=[] avg=None min=None loss=100
+  13 None  asn=[] avg=None min=None loss=100
+  14 [address removed]  asn=[132486] avg=128.6 min=128.527 loss=0
+-- Papeete PF 9471 finished
+   1 [address removed] _gateway asn=[] avg=0.8 min=0.465 loss=0
+   2 [address removed]  asn=[] avg=1.1 min=0.816 loss=0
+   3 [address removed]  asn=[] avg=5.7 min=4.604 loss=0
+   4 [address removed]  asn=[] avg=5.8 min=3.223 loss=0
+   5 [address removed]  asn=[] avg=4.2 min=2.662 loss=0
+   6 [address removed] et-0-0-25.cr8-lax2.ip4.gtt.net asn=[3257] avg=100.2 min=99.134 loss=0
+   7 [address removed] ae3.cr10-lax2.ip4.gtt.net asn=[3257] avg=96.2 min=95.149 loss=0
+   8 [address removed] ix-bundle-23.qcore2.lvw-losangeles.as6453. asn=[6453] avg=96.3 min=96.328 loss=83.3
+   9 [address removed] if-ae-34-2.tcore2.lvw-losangeles.as6453.ne asn=[6453] avg=209.1 min=207.739 loss=0
+  10 [address removed] if-ae-15-2.tcore3.lvw-losangeles.as6453.ne asn=[6453] avg=206.8 min=204.998 loss=0
+  11 [address removed] if-bundle-41-2.qhar2.pv4-piti.as6453.net asn=[6453] avg=207.4 min=206.23 loss=0
+  12 [address removed] if-bundle-12-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=207.9 min=206.695 loss=0
+  13 [address removed]  asn=[6453] avg=250 min=247.888 loss=0
+  14 None  asn=[] avg=None min=None loss=100
+  15 [address removed]  asn=[132486] avg=249.8 min=247.923 loss=0
+-- Honolulu US 20473 finished
+   1 [address removed] _gateway asn=[] avg=0.2 min=0.135 loss=16.7
+   2 [address removed]  asn=[] avg=0.3 min=0.241 loss=0
+   3 None  asn=[] avg=None min=None loss=100
+   4 [address removed]  asn=[] avg=5.5 min=0.466 loss=0
+   5 [address removed] ae1-602.cr2-hon1.ip4.gtt.net asn=[3257] avg=0.5 min=0.369 loss=0
+   6 [address removed] ae2.cr4-sjc1.ip4.gtt.net asn=[3257] avg=47.8 min=47.352 loss=0
+   7 [address removed] ip4.gtt.net asn=[3257] avg=47.3 min=47.29 loss=83.3
+   8 None  asn=[] avg=None min=None loss=100
+   9 [address removed]  asn=[6453] avg=169.9 min=169.867 loss=83.3
+  10 [address removed]  asn=[6453] avg=167.2 min=166.887 loss=50
+  11 None  asn=[] avg=None min=None loss=100
+  12 [address removed] if-ae-44-2.tcore2.lvw-losangeles.as6453.ne asn=[6453] avg=170.4 min=167.257 loss=0
+  13 [address removed] if-ae-15-2.tcore3.lvw-losangeles.as6453.ne asn=[6453] avg=166 min=165.521 loss=0
+  14 [address removed] if-bundle-41-2.qhar2.pv4-piti.as6453.net asn=[6453] avg=167.3 min=166.95 loss=0
+  15 [address removed] if-bundle-12-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=168.9 min=168.682 loss=16.7
+  16 [address removed]  asn=[6453] avg=210.3 min=210.286 loss=0
+  17 None  asn=[] avg=None min=None loss=100
+  18 [address removed]  asn=[132486] avg=210.6 min=210.608 loss=0
+-- Auckland NZ 61138 finished
+   1 [address removed] _gateway asn=[61138] avg=0.5 min=0.386 loss=0
+   2 [address removed]  asn=[] avg=0.4 min=0.319 loss=0
+   3 [address removed] ip-116-251-187-226.as55850.net asn=[55850] avg=0.9 min=0.772 loss=0
+   4 [address removed] et-0-2-8-0.atc-p-3.as55850.net asn=[55850] avg=24.3 min=24.105 loss=0
+   5 [address removed] et-0-0-3.esy3-br-3.as55850.net asn=[55850] avg=24.1 min=23.98 loss=0
+   6 [address removed]  asn=[3356] avg=24.5 min=24.068 loss=0
+   7 [address removed]  asn=[3356] avg=39.2 min=29.433 loss=0
+   8 [address removed] ae2.3605.edge3.Singapore3.level3.net asn=[3356] avg=121.9 min=120.683 loss=0
+   9 [address removed] ix-be-33.ecore3.esin4-singapore.as6453.net asn=[6453] avg=233.9 min=233.272 loss=0
+  10 None  asn=[] avg=None min=None loss=100
+  11 None  asn=[] avg=None min=None loss=100
+  12 None  asn=[] avg=None min=None loss=100
+  13 [address removed] if-bundle-2-2.qcore1.kv8-chiba.as6453.net asn=[6453] avg=238.5 min=238.504 loss=83.3
+  14 None  asn=[] avg=None min=None loss=100
+  15 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=238.3 min=238.032 loss=0
+  16 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=238.2 min=237.637 loss=0
+  17 None  asn=[] avg=None min=None loss=100
+  18 None  asn=[] avg=None min=None loss=100
+  19 [address removed]  asn=[132486] avg=161.5 min=161.382 loss=0
+-- Sydney AU 31898 finished
+   1 [address removed] _gateway asn=[31898] avg=0.3 min=0.214 loss=0
+   2 [address removed]  asn=[174] avg=1.1 min=0.963 loss=0
+   3 None  asn=[] avg=None min=None loss=100
+   4 [address removed] be9049.ccr81.sin01.atlas.cogentco.com asn=[174] avg=94.4 min=93.971 loss=50
+   5 None  asn=[] avg=None min=None loss=100
+   6 None  asn=[] avg=None min=None loss=100
+   7 [address removed] if-bundle-53-2.qcore1.tv2-tokyo.as6453.net asn=[6453] avg=171.9 min=171.838 loss=66.7
+   8 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=164.7 min=164.372 loss=0
+   9 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[] avg=169.1 min=168.54 loss=0
+  10 None  asn=[] avg=None min=None loss=100
+  11 None  asn=[] avg=None min=None loss=100
+  12 [address removed]  asn=[] avg=136.3 min=136.225 loss=0
+-- Brisbane AU 151660 finished
+   1 [address removed] _gateway asn=[] avg=0.7 min=0.63 loss=16.7
+   2 [address removed] lo0.pe1.b2.bne.neptune.net.au asn=[151660] avg=2.3 min=2.05 loss=0
+   3 [address removed]  asn=[] avg=3 min=2.333 loss=0
+   4 [address removed] as14593.brisbane.megaport.com asn=[] avg=1.9 min=1.638 loss=0
+   5 [address removed] 203-188-128-222.ip.vocus.network asn=[4826] avg=2.7 min=2.244 loss=0
+   6 [address removed] be154.cor03.bne11.qld.vocus.network asn=[4826] avg=106.3 min=105.867 loss=0
+   7 None  asn=[] avg=None min=None loss=100
+   8 None  asn=[] avg=None min=None loss=100
+   9 None  asn=[] avg=None min=None loss=100
+  10 None  asn=[] avg=None min=None loss=100
+  11 [address removed] be200.bdr02.sin01.sin.vocus.network asn=[4826] avg=106.4 min=106.019 loss=0
+  12 [address removed] be10083.ccr81.sin01.atlas.cogentco.com asn=[174] avg=137 min=136.211 loss=33.3
+  13 [address removed] tata.sin01.atlas.cogentco.com asn=[174] avg=136.1 min=136.106 loss=83.3
+  14 [address removed] if-bundle-4-2.qcore2.svq-singapore.as6453. asn=[6453] avg=175.6 min=175.328 loss=66.7
+  15 [address removed] if-bundle-53-2.qcore1.tv2-tokyo.as6453.net asn=[6453] avg=173.8 min=173.723 loss=66.7
+  16 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=175.5 min=174.997 loss=0
+  17 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=175.2 min=174.584 loss=0
+  18 None  asn=[] avg=None min=None loss=100
+  19 None  asn=[] avg=None min=None loss=100
+  20 [address removed]  asn=[132486] avg=151.1 min=150.9 loss=0
+===== [address removed]
+-- Dededo Village GU 395400 finished
+   1 [address removed] _gateway asn=[395400] avg=0.6 min=0.464 loss=0
+   2 [address removed] xe-0-0-1-br1.uog.edu asn=[395400] avg=14.4 min=0.404 loss=0
+   3 None  asn=[] avg=None min=None loss=100
+   4 [address removed]  asn=[7578] avg=30 min=29.895 loss=0
+   5 [address removed] e49.guam-rti-cr1.globalsecurelayer.com asn=[7578] avg=58.5 min=58.354 loss=0
+   6 [address removed] e4-35.syd-eqxsy5-bb3.globalsecurelayer.com asn=[7578] avg=128.2 min=128.108 loss=0
+   7 [address removed] e30.syd-ndcs1-cr14.globalsecurelayer.com asn=[7578] avg=128.5 min=128.38 loss=0
+   8 [address removed] unknown.globalsecurelayer.com asn=[137409] avg=128.5 min=128.45 loss=0
+   9 [address removed]  asn=[14593] avg=132.5 min=128.603 loss=0
+  10 [address removed]  asn=[14593] avg=128.5 min=128.407 loss=0
+  11 None  asn=[] avg=None min=None loss=100
+  12 None  asn=[] avg=None min=None loss=100
+  13 [address removed]  asn=[14593] avg=169.9 min=169.808 loss=0
+  14 None  asn=[] avg=None min=None loss=100
+  15 [address removed]  asn=[154100] avg=172.2 min=170.906 loss=0
+  16 [address removed]  asn=[134783] avg=207.8 min=205.53 loss=0
+-- Honiara SB 132468 finished
+   1 [address removed] _gateway asn=[] avg=0.8 min=0.245 loss=0
+   2 [address removed]  asn=[] avg=0.5 min=0.352 loss=0
+   3 [address removed]  asn=[139609] avg=1 min=0.448 loss=0
+   4 None  asn=[] avg=None min=None loss=100
+   5 [address removed] e30.syd-ndcs1-cr14.globalsecurelayer.com asn=[7578] avg=38.5 min=37.925 loss=0
+   6 [address removed] unknown.globalsecurelayer.com asn=[137409] avg=39.2 min=37.921 loss=0
+   7 [address removed]  asn=[14593] avg=42.5 min=38.332 loss=0
+   8 [address removed]  asn=[14593] avg=38.5 min=37.952 loss=0
+   9 None  asn=[] avg=None min=None loss=100
+  10 None  asn=[] avg=None min=None loss=100
+  11 [address removed]  asn=[14593] avg=144.5 min=143.362 loss=0
+  12 None  asn=[] avg=None min=None loss=100
+  13 [address removed]  asn=[154100] avg=156.6 min=153.041 loss=0
+  14 [address removed]  asn=[134783] avg=114.5 min=111.042 loss=0
+-- Noumea NC 45345 finished
+   1 [address removed] _gateway asn=[45345] avg=1.6 min=0.353 loss=0
+   2 [address removed]  asn=[18200] avg=0.6 min=0.383 loss=0
+   3 [address removed]  asn=[18200] avg=1.5 min=1.284 loss=0
+   4 None  asn=[] avg=None min=None loss=100
+   5 None  asn=[] avg=None min=None loss=100
+   6 [address removed] e30.syd-ndcs1-cr14.globalsecurelayer.com asn=[7578] avg=22.8 min=22.642 loss=0
+   7 [address removed] unknown.globalsecurelayer.com asn=[137409] avg=23.2 min=23.132 loss=0
+   8 [address removed]  asn=[14593] avg=52.6 min=23.597 loss=0
+   9 [address removed]  asn=[14593] avg=23.3 min=23.115 loss=0
+  10 None  asn=[] avg=None min=None loss=100
+  11 None  asn=[] avg=None min=None loss=100
+  12 None  asn=[] avg=None min=None loss=100
+  13 None  asn=[] avg=None min=None loss=100
+  14 [address removed]  asn=[154100] avg=68.6 min=64.362 loss=0
+  15 [address removed]  asn=[134783] avg=67.8 min=66.057 loss=0
+-- Papeete PF 9471 finished
+   1 [address removed] _gateway asn=[] avg=1 min=0.474 loss=33.3
+   2 [address removed]  asn=[] avg=1.2 min=0.937 loss=33.3
+   3 [address removed]  asn=[] avg=3.4 min=2.446 loss=0
+   4 [address removed]  asn=[] avg=4.1 min=2.555 loss=0
+   5 [address removed]  asn=[] avg=4.3 min=2.606 loss=0
+   6 [address removed]  asn=[] avg=4.7 min=3.101 loss=0
+   7 [address removed] port-channel4.core2.hnl1.he.net asn=[6939] avg=98.2 min=97.429 loss=0
+   8 None  asn=[] avg=None min=None loss=100
+   9 [address removed] be48.core3.lax1.he.net asn=[6939] avg=252.5 min=249.885 loss=0
+  10 [address removed] be1.core1.sjc2.he.net asn=[6939] avg=257.5 min=257.467 loss=83.3
+  11 [address removed] be2.core1.sjc1.he.net asn=[6939] avg=251.3 min=249.16 loss=0
+  12 [address removed] 100ge0-0-0-4.core3.syd1.he.net asn=[6939] avg=252.3 min=251.594 loss=33.3
+  13 [address removed] as14593.syd.edgeix.net.au asn=[] avg=240.8 min=239.12 loss=0
+  14 [address removed]  asn=[14593] avg=469 min=269.769 loss=0
+  15 [address removed]  asn=[14593] avg=240.4 min=238.312 loss=0
+  16 None  asn=[] avg=None min=None loss=100
+  17 None  asn=[] avg=None min=None loss=100
+  18 [address removed]  asn=[14593] avg=270.2 min=269.467 loss=0
+  19 None  asn=[] avg=None min=None loss=100
+  20 [address removed]  asn=[154100] avg=281.1 min=268.938 loss=0
+  21 [address removed]  asn=[134783] avg=284.2 min=279.726 loss=0
+-- Honolulu US 20473 finished
+   1 [address removed] _gateway asn=[] avg=0.2 min=0.144 loss=16.7
+   2 [address removed]  asn=[] avg=0.3 min=0.293 loss=0
+   3 None  asn=[] avg=None min=None loss=100
+   4 [address removed]  asn=[] avg=0.5 min=0.384 loss=16.7
+   5 None  asn=[] avg=None min=None loss=100
+   6 [address removed] be2935.ccr41.lax04.atlas.cogentco.com asn=[174] avg=46.5 min=46.327 loss=0
+   7 [address removed] hu0-15-0-2.2354.ccr41.lax04.atlas.cogentco asn=[174] avg=46.2 min=45.987 loss=0
+   8 None  asn=[] avg=None min=None loss=100
+   9 [address removed] be202.cor01.syd14.nsw.vocus.network asn=[4826] avg=198.4 min=197.633 loss=0
+  10 [address removed] be2.bdr01.syd07.nsw.vocus.network asn=[4826] avg=204.2 min=198.171 loss=0
+  11 [address removed] 124-254-71-10.sta.ip.vocus.au asn=[4826] avg=194.3 min=194.274 loss=0
+  12 [address removed]  asn=[14593] avg=216.9 min=194.409 loss=0
+  13 [address removed]  asn=[14593] avg=194.4 min=194.304 loss=0
+  14 None  asn=[] avg=None min=None loss=100
+  15 None  asn=[] avg=None min=None loss=100
+  16 [address removed]  asn=[14593] avg=223.1 min=222.542 loss=0
+  17 None  asn=[] avg=None min=None loss=100
+  18 [address removed]  asn=[154100] avg=226 min=225.061 loss=0
+  19 [address removed]  asn=[134783] avg=237.9 min=234.475 loss=0
+-- Auckland NZ 61138 finished
+   1 [address removed] _gateway asn=[61138] avg=0.4 min=0.367 loss=0
+   2 [address removed]  asn=[] avg=0.3 min=0.124 loss=0
+   3 [address removed] as14593.akl.ix.nz asn=[] avg=0.5 min=0.416 loss=0
+   4 [address removed]  asn=[14593] avg=24.4 min=24.269 loss=0
+   5 [address removed]  asn=[14593] avg=25.6 min=25.431 loss=0
+   6 [address removed]  asn=[14593] avg=25.5 min=25.277 loss=0
+   7 [address removed]  asn=[14593] avg=47.3 min=25.53 loss=0
+   8 [address removed]  asn=[14593] avg=25.4 min=25.328 loss=0
+   9 None  asn=[] avg=None min=None loss=100
+  10 None  asn=[] avg=None min=None loss=100
+  11 None  asn=[] avg=None min=None loss=100
+  12 None  asn=[] avg=None min=None loss=100
+  13 [address removed]  asn=[154100] avg=132.8 min=132.074 loss=0
+  14 [address removed]  asn=[134783] avg=132.2 min=131.894 loss=0
+-- Sydney AU 31898 finished
+   1 [address removed] _gateway asn=[] avg=0.1 min=0.056 loss=0
+   2 [address removed]  asn=[31898] avg=0.3 min=0.23 loss=0
+   3 [address removed] 31898-sy4-ix.equinix.com asn=[] avg=8.9 min=1.212 loss=0
+   4 [address removed] 55850.syd.equinix.com asn=[] avg=1.3 min=1.204 loss=0
+   5 [address removed] et-0-2-5-0.atc-p-3.as55850.net asn=[55850] avg=24.6 min=24.582 loss=0
+   6 [address removed] ae0-0.220-br-3.as55850.net asn=[55850] avg=24.5 min=24.359 loss=0
+   7 [address removed] starlink.as55850.net asn=[55850] avg=25.8 min=25.746 loss=0
+   8 [address removed]  asn=[14593] avg=26 min=25.901 loss=0
+   9 [address removed]  asn=[14593] avg=26.4 min=26.083 loss=0
+  10 [address removed]  asn=[14593] avg=25.9 min=25.768 loss=0
+  11 [address removed]  asn=[14593] avg=38.8 min=25.85 loss=0
+  12 [address removed]  asn=[14593] avg=25.7 min=25.628 loss=0
+  13 None  asn=[] avg=None min=None loss=100
+  14 None  asn=[] avg=None min=None loss=100
+  15 None  asn=[] avg=None min=None loss=100
+  16 None  asn=[] avg=None min=None loss=100
+  17 [address removed]  asn=[154100] avg=73 min=71.947 loss=0
+  18 [address removed]  asn=[134783] avg=69.2 min=68.826 loss=0
+-- Brisbane AU 151660 finished
+   1 [address removed] _gateway asn=[] avg=0.7 min=0.608 loss=0
+   2 [address removed] lo0.pe1.b2.bne.neptune.net.au asn=[151660] avg=2.4 min=1.586 loss=0
+   3 [address removed]  asn=[] avg=3.8 min=2.449 loss=0
+   4 [address removed] as14593.brisbane.megaport.com asn=[] avg=2.5 min=1.721 loss=0
+   5 [address removed]  asn=[14593] avg=14.9 min=14.482 loss=0
+   6 [address removed]  asn=[14593] avg=16.5 min=16.002 loss=0
+   7 [address removed]  asn=[] avg=16.4 min=16.198 loss=0
+   8 [address removed]  asn=[14593] avg=23.1 min=16.301 loss=0
+   9 [address removed]  asn=[14593] avg=16.3 min=16.076 loss=0
+  10 None  asn=[] avg=None min=None loss=100
+  11 None  asn=[] avg=None min=None loss=100
+  12 None  asn=[] avg=None min=None loss=100
+  13 None  asn=[] avg=None min=None loss=100
+  14 [address removed]  asn=[154100] avg=57.7 min=57.326 loss=0
+  15 [address removed]  asn=[134783] avg=59.6 min=58.97 loss=0
+===== [address removed]
+-- Dededo Village GU 152735 finished
+   1 [address removed] _gateway asn=[152735] avg=0.3 min=0.235 loss=0
+   2 [address removed]  asn=[7131] avg=0.3 min=0.244 loss=0
+   3 [address removed] 10ge0-5.core1.gum1.he.net asn=[6939] avg=1.4 min=1.313 loss=0
+   4 [address removed] 100ge0-0-0-2.core1.hnl1.he.net asn=[6939] avg=134 min=133.008 loss=0
+   5 None  asn=[] avg=None min=None loss=100
+   6 None  asn=[] avg=None min=None loss=100
+   7 [address removed] be48.core3.lax1.he.net asn=[6939] avg=124.9 min=124.155 loss=16.7
+   8 [address removed] ix-be-40.ecore1.eql-losangeles.as6453.net asn=[6453] avg=115.6 min=115.299 loss=0
+   9 [address removed] if-bundle-56-2.qcore1.eql-losangeles.as645 asn=[6453] avg=226.2 min=226.024 loss=50
+  10 None  asn=[] avg=None min=None loss=100
+  11 [address removed] if-ae-34-2.tcore2.lvw-losangeles.as6453.ne asn=[6453] avg=224.7 min=224.484 loss=0
+  12 [address removed] if-ae-15-2.tcore3.lvw-losangeles.as6453.ne asn=[6453] avg=226.7 min=225.806 loss=0
+  13 [address removed] if-bundle-41-2.qhar2.pv4-piti.as6453.net asn=[6453] avg=227.6 min=227.43 loss=0
+  14 [address removed] if-bundle-12-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=226.2 min=225.671 loss=0
+  15 [address removed]  asn=[6453] avg=267.5 min=267.451 loss=0
+  16 [address removed]  asn=[] avg=267.6 min=267.525 loss=0
+  17 [address removed]  asn=[154100] avg=272 min=271.661 loss=0
+  18 None  asn=[] avg=None min=None loss=100
+  19 None  asn=[] avg=None min=None loss=100
+  20 None  asn=[] avg=None min=None loss=100
+  21 None  asn=[] avg=None min=None loss=100
+  22 [address removed]  asn=[134783] avg=268.8 min=268.579 loss=0
+-- Honiara SB 132468 finished
+   1 [address removed] _gateway asn=[] avg=0.4 min=0.259 loss=0
+   2 [address removed]  asn=[] avg=0.7 min=0.297 loss=0
+   3 [address removed]  asn=[139609] avg=0.6 min=0.414 loss=16.7
+   4 [address removed] unknown.telstraglobal.net asn=[4637] avg=39.1 min=38.266 loss=16.7
+   5 [address removed] i-91.sydp-core04.telstraglobal.net asn=[4637] avg=174.6 min=173.451 loss=16.7
+   6 [address removed] i-20802.eqnx-core02.telstraglobal.net asn=[4637] avg=174.5 min=174.242 loss=0
+   7 None  asn=[] avg=None min=None loss=100
+   8 None  asn=[] avg=None min=None loss=100
+   9 [address removed] if-ae-34-2.tcore2.lvw-losangeles.as6453.ne asn=[6453] avg=231.7 min=230.166 loss=0
+  10 [address removed] if-ae-15-2.tcore3.lvw-losangeles.as6453.ne asn=[6453] avg=238.1 min=236.457 loss=0
+  11 [address removed] if-bundle-41-2.qhar2.pv4-piti.as6453.net asn=[6453] avg=237.8 min=237.065 loss=0
+  12 [address removed] if-bundle-12-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=232.1 min=231.383 loss=0
+  13 [address removed]  asn=[6453] avg=272.8 min=272.176 loss=0
+  14 None  asn=[] avg=None min=None loss=100
+  15 [address removed]  asn=[154100] avg=282 min=280.791 loss=0
+  16 None  asn=[] avg=None min=None loss=100
+  17 None  asn=[] avg=None min=None loss=100
+  18 None  asn=[] avg=None min=None loss=100
+  19 None  asn=[] avg=None min=None loss=100
+  20 [address removed]  asn=[134783] avg=279.8 min=279.542 loss=16.7
+-- Noumea NC 45345 finished
+   1 [address removed] _gateway asn=[45345] avg=0.3 min=0.215 loss=0
+   2 [address removed]  asn=[] avg=1.9 min=0.308 loss=0
+   3 [address removed]  asn=[18200] avg=0.7 min=0.612 loss=0
+   4 [address removed]  asn=[18200] avg=1.5 min=1.362 loss=0
+   5 [address removed] Bundle-Ether42.2001.bdr03-ipt-4edenpar-syd asn=[38195] avg=26.1 min=24.945 loss=16.7
+   6 [address removed]  asn=[] avg=122.1 min=122.014 loss=0
+   7 [address removed] hu0-0-0-13.ccr81.tyo01.atlas.cogentco.com asn=[174] avg=143.9 min=143.023 loss=0
+   8 [address removed] tata.tyo01.atlas.cogentco.com asn=[174] avg=230.5 min=230.542 loss=83.3
+   9 [address removed] if-bundle-16-2.qcore1.tv2-tokyo.as6453.net asn=[6453] avg=246 min=246.029 loss=83.3
+  10 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=245.5 min=245.063 loss=0
+  11 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=245.2 min=244.713 loss=16.7
+  12 None  asn=[] avg=None min=None loss=100
+  13 None  asn=[] avg=None min=None loss=100
+  14 [address removed]  asn=[154100] avg=131.5 min=131.135 loss=0
+  15 None  asn=[] avg=None min=None loss=100
+  16 None  asn=[] avg=None min=None loss=100
+  17 None  asn=[] avg=None min=None loss=100
+  18 None  asn=[] avg=None min=None loss=100
+  19 [address removed]  asn=[134783] avg=129.5 min=129.27 loss=0
+-- Papeete PF 9471 finished
+   1 [address removed] _gateway asn=[] avg=0.8 min=0.722 loss=16.7
+   2 [address removed]  asn=[] avg=1.1 min=0.967 loss=16.7
+   3 [address removed]  asn=[] avg=4.1 min=1.877 loss=0
+   4 [address removed]  asn=[] avg=3.9 min=2.504 loss=0
+   5 [address removed]  asn=[] avg=4.2 min=2.95 loss=0
+   6 [address removed]  asn=[] avg=5.7 min=3.657 loss=0
+   7 [address removed] port-channel4.core2.hnl1.he.net asn=[6939] avg=99.5 min=97.5 loss=0
+   8 None  asn=[] avg=None min=None loss=100
+   9 [address removed] be48.core3.lax1.he.net asn=[6939] avg=102.5 min=100.445 loss=0
+  10 [address removed] ix-be-40.ecore1.eql-losangeles.as6453.net asn=[6453] avg=100.1 min=98.067 loss=0
+  11 [address removed] if-bundle-56-2.qcore1.eql-losangeles.as645 asn=[6453] avg=208.9 min=207.715 loss=66.7
+  12 [address removed]  asn=[6453] avg=207.8 min=207.803 loss=83.3
+  13 [address removed] if-ae-34-2.tcore2.lvw-losangeles.as6453.ne asn=[6453] avg=211.1 min=209.574 loss=0
+  14 [address removed] if-ae-15-2.tcore3.lvw-losangeles.as6453.ne asn=[6453] avg=208.9 min=206.459 loss=0
+  15 [address removed] if-bundle-41-2.qhar2.pv4-piti.as6453.net asn=[6453] avg=209.9 min=208.186 loss=0
+  16 [address removed] if-bundle-12-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=212.2 min=209.997 loss=0
+  17 [address removed]  asn=[6453] avg=254.3 min=253.197 loss=0
+  18 None  asn=[] avg=None min=None loss=100
+  19 [address removed]  asn=[154100] avg=255.2 min=253.035 loss=0
+  20 None  asn=[] avg=None min=None loss=100
+  21 None  asn=[] avg=None min=None loss=100
+  22 None  asn=[] avg=None min=None loss=100
+  23 None  asn=[] avg=None min=None loss=100
+  24 [address removed]  asn=[134783] avg=254.2 min=252.61 loss=0
+-- Honolulu US 20473 finished
+   1 [address removed] _gateway asn=[] avg=0.2 min=0.133 loss=66.7
+   2 [address removed]  asn=[] avg=0.3 min=0.263 loss=0
+   3 None  asn=[] avg=None min=None loss=100
+   4 [address removed]  asn=[] avg=0.4 min=0.324 loss=33.3
+   5 [address removed] ae1-602.cr2-hon1.ip4.gtt.net asn=[3257] avg=0.4 min=0.395 loss=0
+   6 [address removed] ae2.cr4-sjc1.ip4.gtt.net asn=[3257] avg=49.3 min=46.989 loss=0
+   7 None  asn=[] avg=None min=None loss=100
+   8 None  asn=[] avg=None min=None loss=100
+   9 None  asn=[] avg=None min=None loss=100
+  10 [address removed] if-ae-34-2.tcore2.lvw-losangeles.as6453.ne asn=[6453] avg=165.2 min=165.03 loss=0
+  11 [address removed] if-ae-15-2.tcore3.lvw-losangeles.as6453.ne asn=[6453] avg=164.3 min=163.128 loss=0
+  12 [address removed] if-bundle-41-2.qhar2.pv4-piti.as6453.net asn=[6453] avg=163.5 min=163.021 loss=0
+  13 [address removed] if-bundle-12-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=164.8 min=164.502 loss=16.7
+  14 [address removed]  asn=[6453] avg=206.4 min=206.347 loss=0
+  15 None  asn=[] avg=None min=None loss=100
+  16 [address removed]  asn=[154100] avg=207.6 min=207.438 loss=0
+  17 None  asn=[] avg=None min=None loss=100
+  18 None  asn=[] avg=None min=None loss=100
+  19 None  asn=[] avg=None min=None loss=100
+  20 None  asn=[] avg=None min=None loss=100
+  21 [address removed]  asn=[134783] avg=207.6 min=207.458 loss=0
+-- Auckland NZ 61138 finished
+   1 [address removed] _gateway asn=[61138] avg=0.4 min=0.272 loss=0
+   2 [address removed]  asn=[] avg=0.3 min=0.206 loss=0
+   3 [address removed] ip-116-251-187-226.as55850.net asn=[55850] avg=0.7 min=0.565 loss=0
+   4 [address removed] et-0-2-8-0.atc-p-3.as55850.net asn=[55850] avg=24.2 min=24.043 loss=0
+   5 [address removed] et-0-0-3.esy3-br-3.as55850.net asn=[55850] avg=24.4 min=23.817 loss=0
+   6 [address removed]  asn=[3356] avg=24.1 min=23.916 loss=0
+   7 [address removed]  asn=[3356] avg=32.1 min=29.235 loss=0
+   8 [address removed] ae2.3605.edge3.Singapore3.level3.net asn=[3356] avg=121.2 min=120.75 loss=33.3
+   9 [address removed] ix-be-33.ecore3.esin4-singapore.as6453.net asn=[6453] avg=234 min=233.016 loss=0
+  10 None  asn=[] avg=None min=None loss=100
+  11 None  asn=[] avg=None min=None loss=100
+  12 None  asn=[] avg=None min=None loss=100
+  13 [address removed] if-bundle-2-2.qcore1.kv8-chiba.as6453.net asn=[6453] avg=238.2 min=238.058 loss=66.7
+  14 [address removed] if-bundle-18-2.qcore1.tv2-tokyo.as6453.net asn=[6453] avg=238.2 min=238.015 loss=66.7
+  15 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=239.2 min=237.93 loss=0
+  16 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=237.8 min=237.557 loss=0
+  17 None  asn=[] avg=None min=None loss=100
+  18 None  asn=[] avg=None min=None loss=100
+  19 [address removed]  asn=[154100] avg=164 min=163.446 loss=0
+  20 None  asn=[] avg=None min=None loss=100
+  21 None  asn=[] avg=None min=None loss=100
+  22 None  asn=[] avg=None min=None loss=100
+  23 None  asn=[] avg=None min=None loss=100
+  24 [address removed]  asn=[134783] avg=162.3 min=162.117 loss=0
+-- Sydney AU 31898 finished
+   1 [address removed] _gateway asn=[31898] avg=0.3 min=0.207 loss=0
+   2 [address removed]  asn=[174] avg=1.2 min=1.061 loss=0
+   3 None  asn=[] avg=None min=None loss=100
+   4 None  asn=[] avg=None min=None loss=100
+   5 None  asn=[] avg=None min=None loss=100
+   6 [address removed] if-bundle-4-2.qcore2.svq-singapore.as6453. asn=[6453] avg=171.8 min=171.801 loss=83.3
+   7 [address removed] if-bundle-53-2.qcore1.tv2-tokyo.as6453.net asn=[6453] avg=162.3 min=162.316 loss=83.3
+   8 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=164 min=162.834 loss=0
+   9 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=169.9 min=169.66 loss=16.7
+  10 None  asn=[] avg=None min=None loss=100
+  11 None  asn=[] avg=None min=None loss=100
+  12 [address removed]  asn=[154100] avg=142.6 min=142.351 loss=0
+  13 None  asn=[] avg=None min=None loss=100
+  14 None  asn=[] avg=None min=None loss=100
+  15 None  asn=[] avg=None min=None loss=100
+  16 None  asn=[] avg=None min=None loss=100
+  17 [address removed]  asn=[134783] avg=142 min=140.665 loss=0
+-- Brisbane AU 4764 finished
+   1 [address removed] _gateway asn=[] avg=0.2 min=0.146 loss=33.3
+   2 [address removed] loop1446960.bng.qld.ThankYouPeteForAllYouH asn=[4764] avg=11.6 min=9.624 loss=0
+   3 [address removed] be21.ier1.26aye.sin.ThankYouPeteForAllYouH asn=[4764] avg=113.8 min=113.172 loss=0
+   4 [address removed]  asn=[3356] avg=114.3 min=112.747 loss=33.3
+   5 [address removed] ix-be-33.ecore3.esin4-singapore.as6453.net asn=[6453] avg=113 min=110.846 loss=0
+   6 [address removed] if-be-47-2.ecore2.esin4-singapore.as6453.n asn=[6453] avg=220.3 min=220.344 loss=83.3
+   7 None  asn=[] avg=None min=None loss=100
+   8 None  asn=[] avg=None min=None loss=100
+   9 None  asn=[] avg=None min=None loss=100
+  10 None  asn=[] avg=None min=None loss=100
+  11 [address removed] if-ae-51-2.tcore1.tv2-tokyo.as6453.net asn=[6453] avg=212.3 min=211.034 loss=0
+  12 [address removed] if-bundle-3-2.qhar1.pv4-piti.as6453.net asn=[6453] avg=217.5 min=216.622 loss=0
+  13 None  asn=[] avg=None min=None loss=100
+  14 None  asn=[] avg=None min=None loss=100
+  15 [address removed]  asn=[154100] avg=161.1 min=157.842 loss=0
+  16 None  asn=[] avg=None min=None loss=100
+  17 None  asn=[] avg=None min=None loss=100
+  18 None  asn=[] avg=None min=None loss=100
+  19 None  asn=[] avg=None min=None loss=100
+  20 [address removed]  asn=[134783] avg=157.9 min=155.833 loss=0
+===== [address removed]
+-- Dededo Village GU 152735 finished
+   1 [address removed] _gateway asn=[152735] avg=6.1 min=0.195 loss=0
+   2 [address removed]  asn=[] avg=35.7 min=35.637 loss=0
+   3 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=35.7 min=35.68 loss=0
+-- Honiara SB 132468 finished
+   1 [address removed] _gateway asn=[] avg=1.2 min=0.273 loss=0
+   2 [address removed]  asn=[] avg=0.7 min=0.332 loss=0
+   3 [address removed]  asn=[139609] avg=1.4 min=0.444 loss=0
+   4 [address removed] as6939.nsw.ix.asn.au asn=[] avg=40.7 min=40.316 loss=66.7
+   5 None  asn=[] avg=None min=None loss=100
+   6 None  asn=[] avg=None min=None loss=100
+   7 [address removed] be7.core1.tyo1.he.net asn=[6939] avg=197.6 min=197.566 loss=50
+   8 [address removed] be46.core4.tyo1.he.net asn=[6939] avg=225.4 min=199.608 loss=0
+   9 [address removed]  asn=[6939] avg=197.4 min=196.553 loss=0
+  10 [address removed]  asn=[7131] avg=177 min=176.285 loss=0
+  11 [address removed]  asn=[7131] avg=211.9 min=211.713 loss=0
+  12 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=211.9 min=211.747 loss=0
+-- Noumea NC 45345 finished
+   1 [address removed] _gateway asn=[45345] avg=0.5 min=0.399 loss=0
+   2 [address removed]  asn=[18200] avg=0.6 min=0.431 loss=0
+   3 [address removed]  asn=[18200] avg=1.5 min=1.379 loss=0
+   4 [address removed] as6939.equinix-sydney.core1.syd1.he.net asn=[] avg=25.5 min=25.534 loss=66.7
+   5 None  asn=[] avg=None min=None loss=100
+   6 [address removed] 100ge0-0-0-16.core4.sin1.he.net asn=[6939] avg=181.4 min=181.081 loss=66.7
+   7 [address removed] be7.core1.tyo1.he.net asn=[6939] avg=183 min=182.55 loss=66.7
+   8 [address removed] be46.core4.tyo1.he.net asn=[6939] avg=180.3 min=179.539 loss=0
+   9 [address removed]  asn=[6939] avg=150 min=149.827 loss=0
+  10 [address removed]  asn=[7131] avg=256.7 min=256.604 loss=0
+  11 [address removed]  asn=[7131] avg=292.2 min=292.069 loss=0
+  12 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=292.2 min=292.14 loss=0
+-- Papeete PF 9471 finished
+   1 [address removed] _gateway asn=[] avg=0.7 min=0.43 loss=16.7
+   2 [address removed]  asn=[] avg=1.3 min=0.888 loss=16.7
+   3 [address removed]  asn=[] avg=3.8 min=1.739 loss=0
+   4 [address removed]  asn=[] avg=4.5 min=3.064 loss=0
+   5 [address removed]  asn=[] avg=4.8 min=2.678 loss=0
+   6 [address removed]  asn=[] avg=7.2 min=3.326 loss=0
+   7 [address removed] port-channel4.core2.hnl1.he.net asn=[6939] avg=99.4 min=97.656 loss=0
+   8 [address removed] be47.core1.hnl1.he.net asn=[6939] avg=101.6 min=100.685 loss=0
+   9 None  asn=[] avg=None min=None loss=100
+  10 None  asn=[] avg=None min=None loss=100
+  11 [address removed] be15.core1.tyo1.he.net asn=[6939] avg=207.5 min=206.212 loss=50
+  12 [address removed] be46.core4.tyo1.he.net asn=[6939] avg=206.5 min=204.447 loss=0
+  13 [address removed]  asn=[6939] avg=231.4 min=225.894 loss=0
+  14 [address removed]  asn=[7131] avg=223.6 min=216.188 loss=0
+  15 [address removed]  asn=[7131] avg=253.6 min=251.941 loss=0
+  16 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=254.3 min=252.346 loss=0
+-- Honolulu US 20473 finished
+   1 [address removed] _gateway asn=[] avg=0.2 min=0.127 loss=33.3
+   2 [address removed]  asn=[] avg=0.3 min=0.284 loss=33.3
+   3 None  asn=[] avg=None min=None loss=100
+   4 [address removed]  asn=[] avg=3.3 min=0.324 loss=0
+   5 None  asn=[] avg=None min=None loss=100
+   6 [address removed] be2935.ccr41.lax04.atlas.cogentco.com asn=[174] avg=46.4 min=46.326 loss=0
+   7 [address removed] lax-b22-link.ip.twelve99.net asn=[1299] avg=45.9 min=45.864 loss=0
+   8 [address removed] lax-bb2-link.ip.twelve99.net asn=[1299] avg=45.9 min=45.818 loss=0
+   9 None  asn=[] avg=None min=None loss=100
+  10 [address removed] ite-ic-375570.ip.twelve99-cust.net asn=[1299] avg=46 min=45.848 loss=0
+  11 [address removed]  asn=[7131] avg=156.8 min=156.727 loss=0
+  12 [address removed]  asn=[7131] avg=192.2 min=192.159 loss=0
+  13 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=191.1 min=191.091 loss=0
+-- Auckland NZ 61138 finished
+   1 [address removed] _gateway asn=[61138] avg=0.2 min=0.177 loss=0
+   2 [address removed]  asn=[] avg=0.2 min=0.127 loss=0
+   3 [address removed] as6939.akl.ix.nz asn=[] avg=1.3 min=1.025 loss=33.3
+   4 [address removed] 100ge0-0-0-16.core3.syd1.he.net asn=[6939] avg=36.4 min=35.601 loss=0
+   5 None  asn=[] avg=None min=None loss=100
+   6 [address removed] 100ge0-0-0-16.core4.sin1.he.net asn=[6939] avg=194.3 min=194.312 loss=83.3
+   7 [address removed] be7.core1.tyo1.he.net asn=[6939] avg=204.6 min=193.181 loss=66.7
+   8 [address removed] be46.core4.tyo1.he.net asn=[6939] avg=195.2 min=194.013 loss=0
+   9 [address removed]  asn=[6939] avg=213 min=203.302 loss=0
+  10 [address removed]  asn=[7131] avg=253.3 min=253.221 loss=0
+  11 [address removed]  asn=[7131] avg=288.7 min=288.67 loss=0
+  12 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=288.7 min=288.701 loss=0
+-- Sydney AU 31898 finished
+   1 [address removed] _gateway asn=[31898] avg=0.3 min=0.235 loss=0
+   2 [address removed] 43-241-189-30.sta.ip.vocus.au asn=[4826] avg=1.2 min=1.116 loss=0
+   3 [address removed] 43-241-189-29.sta.ip.vocus.au asn=[4826] avg=1.7 min=1.531 loss=0
+   4 [address removed] be151.cor01.syd11.nsw.vocus.network asn=[4826] avg=147.7 min=147.164 loss=0
+   5 [address removed] be202.bdr04.sjc01.ca.us.vocus.network asn=[4826] avg=143.5 min=143.443 loss=0
+   6 [address removed] sjo-b23-link.ip.twelve99.net asn=[] avg=145.6 min=145.508 loss=0
+   7 [address removed] palo-bb4-link.ip.twelve99.net asn=[] avg=149.7 min=148.84 loss=0
+   8 [address removed] lax-bb2-link.ip.twelve99.net asn=[1299] avg=157.4 min=157.131 loss=33.3
+   9 [address removed] lax-b3-link.ip.twelve99.net asn=[1299] avg=157 min=157.02 loss=83.3
+  10 [address removed] ite-ic-375570.ip.twelve99-cust.net asn=[] avg=157.2 min=157.078 loss=0
+  11 [address removed]  asn=[7131] avg=169.3 min=169.194 loss=0
+  12 [address removed]  asn=[] avg=204.6 min=204.496 loss=0
+  13 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=204.7 min=204.636 loss=0
+-- Brisbane AU 4764 finished
+   1 [address removed] _gateway asn=[] avg=0.2 min=0.154 loss=0
+   2 [address removed] loop1446960.bng.qld.ThankYouPeteForAllYouH asn=[4764] avg=11.5 min=9.802 loss=0
+   3 [address removed]  asn=[] avg=25.6 min=22.75 loss=0
+   4 [address removed] as140627.syd.edgeix.net.au asn=[] avg=22 min=20.275 loss=0
+   5 [address removed] au-gssyd-rt1-----Vlan780.gu-gnc-rt1.oneqod asn=[140627] avg=90.4 min=87.533 loss=0
+   6 [address removed] 103-112-0-227.oneqode.net asn=[140627] avg=95.6 min=93.001 loss=0
+   7 [address removed]  asn=[7131] avg=126.6 min=123.592 loss=0
+   8 [address removed] sys.ge0-0-5.cr2.core.cenpac.net.nr asn=[55722] avg=128.4 min=125.145 loss=0

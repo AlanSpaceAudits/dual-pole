@@ -1,0 +1,373 @@
+% ================================================================ CLAIM 5
+\clearpage
+\section{Claim 5. Star trails: north and south converge and diverge, two separate rotations \FTF}
+\label{sec:c5}
+
+\begin{tcolorbox}[enhanced,colback=meas!8,colframe=meas,boxrule=1.2pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  title={Key finding},fonttitle=\sffamily\bfseries,before skip=4pt,after skip=8pt]
+\textbf{One axis lays both hemispheres flat: the north and south poles are the two ends of one line, so the trails do not converge or diverge.}
+At the equator one photo holds the trails of both hemispheres. The \gh{apps/}{Star Trails app} fits one axis from all trails at once, north and
+south together, and every trail of both hemispheres lands on its own flat row of declination, from $-90°$ to $+90°$. Fitted from each
+hemisphere alone, the two axes are one line within $\mbx{\ang{0.29}}$ to $\mbx{\ang{1.23}}$ in five equator photos
+(Table~\ref{tab:c5split}). If the two hemispheres turned about two different axes, the one-axis fit would leave one half curved: a
+second axis only \ang{5} off misses that half by up to $\hbx{\ang{4.4}}$, and the drifting sky by $\hbx{\ang{14}}$ to $\hbx{\ang{19}}$.
+Section~5.2 gives the method, the numbers and the figures.
+\end{tcolorbox}
+
+\begin{claimbox}
+\q{``well the problem is with that is you're on a ball and you're not on a flat pane with the two spheres spinning above you are two discs spinning above you you would have these lines would be completely straight you could not get it curved lines completely opposite directions from you''}
+  {Speaker: the presenter}{\vsrc{S2}, \yt{S2}{222}{3:42} to \yt{S2}{247}{4:07}}
+\q{``when they move to the West they diverge away from each other and then if you go to the other side ... they converge right here''}
+  {Speaker: the presenter}{\vsrc{S2}, \yt{S2}{204}{3:24} to \yt{S2}{222}{3:42}}
+\q{``So you can't you can't say that you're going to look out at the sky and see that star from the s southern celestial uh disc come around and then meet up with another star that's from the northern. It's not going to do that.''}
+  {Speaker: the presenter}{\vsrc{S15}, \yt{S15}{5571}{1:32:51}}
+\q{``No, they don't. Show me that. Show me the the north and the south of stars staying parallel around a 360 degree ball. They converge and diverge no matter what you do with star trails.''}
+  {Speakers: the stream's speakers arguing for the model (Tayler and Dave), not the presenter; the captions do not name the speaker}{\vsrc{S19}, \yt{S19}{10335}{2:52:15}}
+\q{``the whole thing is corrected for with the Williams and PLA official company that's does the nautical suppliers that they're not just some kind of like pseudocience company. Williams and Pla has those star wheels the north on one side and the south on on the other. The south actually literally is counterclockwise as opposed to clockwise. They literally go the opposite direction and they're separate completely and they do converge and diverge unless you can show me any different.''}
+  {Speakers: the stream's speakers arguing for the model (Tayler and Dave), not the presenter}{\vsrc{S19}, \yt{S19}{10773}{2:59:33}}
+\q{``I found a paper on it.''}
+  {Speakers: the stream's speakers arguing for the model (Tayler and Dave), not the presenter}{\vsrc{S19}, \yt{S19}{11215}{3:06:55}}
+\q{Summary rows: ``A bent current-carrying wire gives two opposite toroidal fields, seen as two sky discs.'' (row 2); ``Two star discs that converge and diverge across the celestial equator.'' (row 7).}
+  {Source: dual-pole model summary, S1.2 and S1.7}{Screenshots supplied to the authors, November 2026}
+\par\smallskip{\small\textbf{Register:} S2.1, S2.3, S19.1 (\yt{S19}{10307}{2:51:47} to \yt{S19}{10362}{2:52:42}; \yt{S19}{10773}{2:59:33} to
+\yt{S19}{10801}{3:00:01}), S19.2, S19.3, rows 2 and 7. ``Williams and PLA'' (\yt{S19}{10773}{S19 2:59:33}) is the caption for Weems \& Plath. The paper posted at
+\yt{S19}{11215}{3:06:55} is Hickson and Richardson (1998).\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{Northern and southern star trails converge and diverge because the stars turn as two separate rotations (two discs), and the cited paper supports this.}
+\Hzero{Northern and southern star trails do not converge and diverge as two separate rotations, and the cited paper does not support this.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item Footage in which no single rotation lays the trails flat: a rotation miss for the fixed sky as large as, or larger than, the miss for a drifting sky.
+\item Axes fitted from each hemisphere alone that are not one line, or turn rates that differ between the two hemispheres.
+\item Southern footage that turns about a pole not at the site's latitude.
+\item A cited paper that derives a change in the separation of the stars, not the projection of one rotation onto a flat focal plane.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} Whether star trails in footage fit one rotation about one axis (a fixed sky) or stars that move apart (a
+drifting sky); and what the paper cited for divergence derives.
+
+\textbf{Footage, tools and sources.} 169 footage in the Star Trails \pg{gallery/Star_Trails_Before_After_Gallery.html}{before-and-after gallery}, north, south and on the equator, including
+fisheye, all-sky and 360 footage; the Crater Lake sky-stabilized time lapse (Brummel, 2020); the Delicate Arch 360 footage (Brady, 2017);
+the \gh{apps/}{Star Trails app} v0.2.7; Hickson and Richardson (1998); the Weems \& Plath 2102-D star wheel (dossier notes N1.1, N1.2).
+
+\textbf{Method.}
+\begin{enumerate}
+\item The app finds one rotation from the footage alone and redraws the image about that rotation's pole (the declination layout).
+\item Rotation test: how far one rotation misses each star after the longest frame gap, against a drifting sky drawn from the same footage
+  (stars that move 0.25° away from the celestial equator for each degree turned).
+\item Slope test: how much the trails tilt in the declination layout, against the drifting sky's slope.
+\item For tracked footage, measure the camera's turn in every frame from the ground, undo it, and compare the mount axis with the pole of the trails.
+\item Read the cited paper for its model of the sky and for what its lenses do to the trails.
+\item On equator photos with trails of both hemispheres, fit the axis from each hemisphere alone and from both, and compare the axes.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\begin{tcolorbox}[enhanced,colback=boxgrey,colframe=boxgrey,borderline west={3pt}{0pt}{testframe},boxrule=0pt,left=8pt,before skip=2pt,after skip=6pt]
+\small\textbf{How to read a star-trail image.} A star-trail image is a flat picture of a rotation in three dimensions. The trails converge
+and diverge because of the projection from the sky, through the lens, onto a flat image (a print, or a computer or phone screen). The lens
+and the flat image cause this pattern, not the sky.
+
+Start from the footage, a 360 frame or a normal star-trail shot. Find the one axis the stars turn about, and redraw the image about that
+axis, with the pole at the centre of the grid. Every trail then lies flat on its own row of fixed declination. That is what one rotation
+about one axis predicts, and it is the globe's prediction. The pole's height also gives the site's latitude.
+
+The dual-pole model reads the look of ``magnetic field lines'' (\yt{S14}{261}{S14 4:21}) as two separate rotations. One rotation removes that look completely, so it is
+not physical. It comes from the projection of the sky, through a lens, onto a flat image.
+
+For contrast, the drifting-sky pictures in the Star Trails \pg{gallery/Star_Trails_Before_After_Gallery.html}{before-and-after gallery} draw the same footage as if the stars really moved
+apart, 0.25° per degree turned. No single rotation lays those trails flat: they stay chevrons and cross the circles of fixed declination.
+\end{tcolorbox}
+
+\ahead{5.1 The footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}: 169 footage through the \gh{apps/}{Star Trails app}}
+\begin{tbl}{App verdicts over the whole \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}.}{tab:c5gal}
+\begin{tabularx}{0.8\linewidth}{@{}Lr@{}}
+\toprule
+App verdict & Footage\\
+\midrule
+The trails measure like the fixed sky & \me{32}\\
+The trail slope is closer to the fixed sky than to the drifting sky & \me{91}\\
+The trail slope is closer to the drifting sky than to the fixed sky & \sh{2}\\
+No verdict: the fit is not good enough (pole at the frame edge, lens not known, streak directions disagree) & 44\\
+All footage & \textbf{169}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{itemize}
+\item Rotation test, 116 videos with both values: one rotation misses by a median of \me{0.69 px} on the footage; the drifting sky drawn
+  from the same footage misses by 11.28~px. The footage fits one rotation better in 109 of 116.
+\item Slope test, 169 footage: median trail slope in the declination layout \me{0.0150°/°} on the footage, against 0.2382°/° for the drifting sky.
+\item The 2 drift-like results: Bromo, Indonesia, 2020 (one stacked photo, slope 0.1395°/°, latitude not measurable) and ESO Roque de los
+  Muchachos fulldome, 2015 (slope 0.3246°/°, above the drifting sky's own 0.2481°/°; latitude not measurable). A slope above the drifting
+  control's own value does not match a drifting sky either.
+\end{itemize}
+
+\triple{gal_Quilotoa_Ecuador_S0p9_Patrier_2013_before.jpg}{gal_Quilotoa_Ecuador_S0p9_Patrier_2013_dec_real.jpg}{gal_Quilotoa_Ecuador_S0p9_Patrier_2013_dec_drift.jpg}{Equator: Quilotoa, Ecuador (0.9°~S). Left: before, the stacked photo (Patrier, 2013). Centre: after, the declination layout about the one fitted pole: flat rows. Right: drifting sky from the same photo: chevrons that cross the rows. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-quilotoa-ecuador-s0-9-patrier-2013}{card 31}.}{fig:c5quil}
+\spherepair{Quilotoa_Ecuador_S0p9_Patrier_2013}{ Photo: Patrier (2013).}{fig:c5quilsph}
+
+\triple{gal_Equator_Ecuador_0p0_Guisard_2010_TWAN_poletopole_allsky_before.jpg}{gal_Equator_Ecuador_0p0_Guisard_2010_TWAN_poletopole_allsky_dec_real.jpg}{gal_Equator_Ecuador_0p0_Guisard_2010_TWAN_poletopole_allsky_dec_drift.jpg}{Equator, both poles in one frame: all-sky at 0.0°, Ecuador. Left: before, both celestial poles in one frame (Guisard, 2010, TWAN). Centre: after, one rotation about one axis lays every trail of both halves flat. Right: drifting sky: chevrons. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-equator-ecuador-0-0-guisard-2010-twan-poletopole-allsky}{card 25}.}{fig:c5guis}
+\spherepair{Equator_Ecuador_0p0_Guisard_2010_TWAN_poletopole_allsky}{ Photo: Guisard (2010), TWAN.}{fig:c5guissph}
+
+\triple{gal_Paranal_Chile_S24p6_Heyer_ESO_twopole_before.jpg}{gal_Paranal_Chile_S24p6_Heyer_ESO_twopole_dec_real.jpg}{gal_Paranal_Chile_S24p6_Heyer_ESO_twopole_dec_drift.jpg}{South: Paranal, Chile (24.6°~S), two poles. Left: before, trails about both poles (Heyer, ESO). Centre: after, flat rows about one axis. Right: drifting sky: chevrons. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-paranal-chile-s24-6-heyer-eso-twopole}{card 150}.}{fig:c5heyer}
+\spherepair{Paranal_Chile_S24p6_Heyer_ESO_twopole}{ Photo: Heyer, ESO.}{fig:c5heyersph}
+
+\triple{gal_ARCHES_203_1110_orig.jpg}{gal_ARCHES_203_1110_dec_real.jpg}{gal_ARCHES_203_1110_dec_drift.jpg}{North: Delicate Arch, Utah (38.7°~N), 360 footage. Left: original 360 frame (footage: Brady, 2017). Centre: after, declination layout, flat rows. Right: drifting sky: chevrons. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-arches-203-1110}{card 126}.}{fig:c5arches}
+\spherepair{ARCHES_203_1110}{ Footage: Brady (2017).}{fig:c5archessph}
+
+\triple{gal_VERITAS_20261127_orig.jpg}{gal_VERITAS_20261127_dec_real.jpg}{gal_VERITAS_20261127_dec_drift.jpg}{North: VERITAS, Arizona (31.7°~N), all-sky camera. Left: original frame. Credit: VERITAS all-sky camera, Fred Lawrence Whipple Observatory basecamp, Arizona, 27 November 2026, \url{https://veritas.sao.arizona.edu}. Used for non-commercial scientific review. Centre: after, flat rows; latitude from the stars 29.82°~N. Right: drifting sky: chevrons. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-veritas-20261127}{card 141}.}{fig:c5veritas}
+\spherepair{VERITAS_20261127}{ Credit: VERITAS all-sky camera, Fred Lawrence Whipple Observatory basecamp, Arizona, 27 November 2026, \url{https://veritas.sao.arizona.edu}. Used for non-commercial scientific review.}{fig:c5veritassph}
+
+\ahead{5.2 One axis for both hemispheres, measured}
+At the equator both celestial poles stand on the horizon, and one photo holds the trails of both hemispheres. The dual-pole model has the
+two hemispheres turn about two separate axes. If that were so, an axis fitted from the northern trails alone and an axis fitted from the
+southern trails alone would point in different directions, and one axis fitted from all trails would leave one hemisphere curved. The
+test fits the axis three times on each photo: from one hemisphere, from the other, and from both.
+
+\textbf{Photos and tool.} The equator stacked photos of the \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery} that show trails on both sides of the celestial equator; the Star
+Trails app (photo mode: the pole from the direction of the trails), run again on each photo with the current build.
+
+\textbf{Method.}
+\begin{enumerate}
+\item The app measures the direction of the trail at 20,000 points of the photo and fits the lens rule and one axis to all of them
+  (equation~\ref{eq:c5axis}).
+\item The points are split by the fitted celestial equator: the trails of one hemisphere on one side, the other hemisphere on the other.
+\item With the lens held, the axis is fitted again from each hemisphere alone.
+\item The angle between the two one-hemisphere axes is taken as lines (equation~\ref{eq:c5ang}); 30 resamples of the points give its spread.
+\item Each hemisphere's median miss (equation~\ref{eq:c5miss}) is computed under the common axis, under its own axis, under a second axis
+  \ang{5} and \ang{20} off, and under the drifting sky.
+\end{enumerate}
+
+\bhead{Axis fitted to the trail directions (standard definition used)}
+\begin{equation}\label{eq:c5axis}
+\hat{\mathbf{s}} = \arg\min_{\mathbf{s}} \sum_{i} \rho\big(\sin(\phi_i - \psi_i(\mathbf{s}))\big),\qquad \psi_i(\mathbf{s}) = \text{direction in the image of } \mathbf{s}\times\mathbf{v}_i
+\end{equation}
+\begin{where}
+\item $\hat{\mathbf{s}}$: fitted axis, a unit vector in the camera frame. $\mathbf{s}$: trial axis.
+\item $\phi_i$: measured direction of the trail at point $i$ in the image, degrees (from the structure of the image).
+\item $\mathbf{v}_i$: direction on the sky of the pixel of point $i$, a unit vector, from the fitted lens rule.
+\item $\psi_i(\mathbf{s})$: direction in the image that a turn about $\mathbf{s}$ gives at point $i$, degrees.
+\item $\rho$: soft-L1 loss (scale 0.1): it limits the weight of stray points (ground lights, a meteor).
+\end{where}
+Equation~\ref{eq:c5axis} finds the one axis whose turn draws the measured trail directions. It is used on all points, and on each
+hemisphere alone.
+
+\bhead{Angle between two axes (standard definition used)}
+\begin{equation}\label{eq:c5ang}
+\theta = \arccos\,\lvert \hat{\mathbf{s}}_1\cdot\hat{\mathbf{s}}_2 \rvert
+\end{equation}
+\begin{where}
+\item $\hat{\mathbf{s}}_1$, $\hat{\mathbf{s}}_2$: axes fitted from hemisphere 1 alone and hemisphere 2 alone, unit vectors.
+\item $\theta$: angle between the two axes as lines, degrees. $\theta = 0$: one line; the north pole of one and the south pole of the
+  other are then $180°$ apart.
+\end{where}
+\worked Paranal (two poles; Heyer, ESO):
+\[\hat{\mathbf{s}}_1 = (-0.8975,\ 0.4398,\ -0.0344),\qquad \hat{\mathbf{s}}_2 = (-0.8981,\ 0.4387,\ -0.0296).\]
+$\hat{\mathbf{s}}_1\cdot\hat{\mathbf{s}}_2 = 0.999987$, so $\theta = \arccos 0.999987 = \mbx{\ang{0.29}}$: the two hemispheres turn about one line.
+
+\bhead{Median miss of a hemisphere under an axis (standard definition used)}
+\begin{equation}\label{eq:c5miss}
+m(\mathbf{s}) = \operatorname{median}_i \big\lvert \arcsin \sin(\phi_i - \psi_i(\mathbf{s})) \big\rvert
+\end{equation}
+\begin{where}
+\item $m(\mathbf{s})$: median angle between the measured trail direction and the direction that the axis $\mathbf{s}$ gives, over the
+  points of one hemisphere, degrees.
+\item Drifting sky: $\psi_i$ is replaced by the direction of a star whose declination moves \ang{0.25} away from the celestial equator
+  for each degree turned (the control of the \gh{apps/}{Star Trails app}).
+\end{where}
+\boxkey
+\worked Quilotoa, hemisphere 2: $m = \mbx{\ang{0.39}}$ under the common axis and $\mbx{\ang{0.39}}$ under its own axis; under a second
+axis \ang{5} off, $\hbx{\ang{2.7}}$; under the drifting sky, $\hbx{\ang{15.7}}$.
+
+\begin{tbl}{One axis for both hemispheres: the axis from each hemisphere alone, and the median miss of each hemisphere (hemisphere 1 / hemisphere 2, degrees).}{tab:c5split}
+\small
+\begin{tabularx}{\linewidth}{@{}Lrrrrrrr@{}}
+\toprule
+Photo & Points & Angle $\theta$ & Common axis & Own axis & Axis \ang{5} off & Axis \ang{20} off & Drifting sky\\
+\midrule
+Paranal, Chile (two poles; Heyer, ESO) & 9,081 / 10,919 & $\mbx{\ang{0.29}}$ $\pm$ 0.10 & 1.34 / 1.32 & 1.34 / 1.31 & $\hbx{2.6 / 2.6}$ & $\hbx{10.0 / 7.6}$ & $\hbx{15.9 / 15.7}$\\
+Kenya (0°; Zimmerman, 2002) & 5,383 / 14,617 & $\mbx{\ang{0.57}}$ $\pm$ 0.21 & 0.34 / 0.52 & 0.32 / 0.52 & $\hbx{1.6 / 1.4}$ & $\hbx{6.4 / 4.9}$ & $\hbx{14.4 / 15.4}$\\
+Quilotoa, Ecuador (0.9°~S; Patrier, 2013) & 4,796 / 15,204 & $\mbx{\ang{0.85}}$ $\pm$ 0.10 & 0.40 / 0.39 & 0.42 / 0.39 & $\hbx{2.5 / 2.7}$ & $\hbx{10.7 / 9.9}$ & $\hbx{14.4 / 15.7}$\\
+Tatacoa, Colombia (3.2°~N; Toro, 2024) & 17,487 / 2,513 & $\mbx{\ang{1.23}}$ $\pm$ 0.09 & 0.81 / 0.50 & 0.80 / 0.50 & $\hbx{2.3 / 1.2}$ & $\hbx{10.9 / 4.2}$ & $\hbx{16.3 / 14.0}$\\
+Ecuador, pole to pole (0.0°; Guisard, 2010), lens fitted & 10,496 / 9,504 & $\mbx{\ang{0.37}}$ $\pm$ 0.04 & 0.36 / 0.47 & 0.37 / 0.41 & & & \\
+\quad same, image circle taken as 90° & & 3.68 $\pm$ 0.05 & 0.59 / 0.90 & 0.58 / 0.59 & $\hbx{4.4 / 2.1}$ & $\hbx{20.3 / 10.3}$ & $\hbx{19.4 / 18.7}$\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+In all five photos the axis from the northern trails alone and the axis from the southern trails alone are one line within
+$\mbx{\ang{0.29}}$ to $\mbx{\ang{1.23}}$. The common axis misses each hemisphere by at most \ang{0.06} more than that hemisphere's own
+axis, with the lens fitted. A second axis \ang{5} off misses by $\hbx{\ang{1.2}}$ to $\hbx{\ang{4.4}}$, one \ang{20} off by
+$\hbx{\ang{4.2}}$ to $\hbx{\ang{20.3}}$, and the drifting sky by $\hbx{\ang{14.0}}$ to $\hbx{\ang{19.4}}$.
+
+On the pole-to-pole all-sky photo (Guisard, 2010) both poles sit at the edge of the image circle. With the circle taken as \ang{90} from
+the lens axis, the two hemisphere axes come out \ang{3.68} apart. With the lens scale and centre fitted from the trails (scale 1.093
+times, centre moved 35~px), the median miss of all points falls from \ang{0.74} to \ang{0.41} and the two axes are $\mbx{\ang{0.37}}$
+apart: the \ang{3.68} came from the assumed lens field, not from the sky. Two more equator photos are left out of the table: in one
+hemisphere their trail directions miss the fit by a median of \ang{3.4} (Lembeh, Indonesia) and \ang{11.0} (Paranal, Wesson, 2014), too
+scattered to fix an axis to under a degree.
+
+\fig{split_guisard.png}{0.78}{Pole-to-pole all-sky photo at the equator (Guisard, 2010, TWAN), declination layout about the one fitted axis. Top: measured; every trail of both hemispheres lies on its own flat row, from the pole at the bottom to the other pole at the top. Middle and bottom: where the upper hemisphere's trails would run if that hemisphere turned about a second axis \ang{5} or \ang{20} off (red). Source: \gh{apps/}{Star Trails app}.}{fig:c5splitg}
+
+\fig{split_quilotoa.png}{0.78}{Quilotoa, Ecuador (0.9°~S; Patrier, 2013), as Figure~\ref{fig:c5splitg}: measured, both hemispheres flat about one axis (top); a second axis \ang{5} or \ang{20} off for the upper hemisphere (red, middle and bottom). Source: \gh{apps/}{Star Trails app}.}{fig:c5splitq}
+
+\ahead{5.3 The southern sky: one pole at the site's latitude}
+Southern footage from the \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}: ESO La Silla and Paranal, Chile, and the Greendale Observatory all-sky camera, New Zealand. The height of
+the visible pole above the horizon is the site's latitude; Table~\ref{tab:c5south} compares it with the listed latitude.
+
+\begin{tbl}{Southern footage with a measured latitude: listed latitude against the latitude from the stars (height of the fitted pole).}{tab:c5south}
+\begin{tabularx}{\linewidth}{@{}rlrrrL@{}}
+\toprule
+Card & Footage & Listed & From the stars & Difference & App verdict\\
+\midrule
+154 & ESO-PARANAL\_paranal\_cm\_2014 & $-24.63$° & $-23.73$° & +0.90° & The trails measure like the fixed sky\\
+155 & ESO-PARANAL\_vltfisheyetimelapse & $-24.63$° & $-24.45$° & +0.18° & The trails measure like the fixed sky\\
+156 & ESO La Silla fisheye (4K) & $-29.26$° & $-28.64$° & +0.62° & The trails measure like the fixed sky\\
+157 & ESO-LASILLA\_bt\_lasilla\_fd & $-29.26$° & $-29.00$° & +0.26° & The trails measure like the fixed sky\\
+159 & ESO-LASILLA\_santerne\_2016-01-18\_fd & $-29.26$° & $-14.25$° & +15.01° & The trail slope is closer to the fixed sky than to the drifting sky\\
+160 & ESO-LASILLA\_uhd\_bt\_lasilla\_fisheye & $-29.26$° & $-35.08$° & $-5.82$° & The trails measure like the fixed sky\\
+166 & ASK056\_20261011 & $-44.00$° & $-42.06$° & +1.94° & The trails measure like the fixed sky\\
+167 & ASK056\_20261111 & $-44.00$° & $-42.67$° & +1.33° & The trails measure like the fixed sky\\
+168 & ASK056\_20261128 & $-44.00$° & $-42.76$° & +1.24° & The trails measure like the fixed sky\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\triple{gal_ESO4K_orig.jpg}{gal_ESO4K_dec_real.jpg}{gal_ESO4K_dec_drift.jpg}{ESO La Silla, Chile (29.26°~S), fisheye. Left: original frame (footage: ESO). Centre: declination layout about the one fitted pole: flat rows; latitude from the stars 28.64°~S. Right: drifting sky drawn from the same footage: chevrons. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-eso4k}{card 156}.}{fig:c5eso}
+\spherepair{ESO4K}{ Footage: ESO.}{fig:c5esosph}
+
+\triple{gal_ESO-PARANAL_vltfisheyetimelapse_orig.jpg}{gal_ESO-PARANAL_vltfisheyetimelapse_dec_real.jpg}{gal_ESO-PARANAL_vltfisheyetimelapse_dec_drift.jpg}{Paranal, Chile (24.63°~S), fisheye. Left: original frame (footage: ESO/J.~F. Salgado). Centre: declination layout: flat rows; latitude from the stars 24.45°~S. Right: drifting sky: chevrons. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-eso-paranal-vltfisheyetimelapse}{card 155}.}{fig:c5vlt}
+\spherepair{ESO-PARANAL_vltfisheyetimelapse}{ Footage: ESO/J.~F. Salgado.}{fig:c5vltsph}
+
+\triple{gal_ASK056_20261128_orig.jpg}{gal_ASK056_20261128_dec_real.jpg}{gal_ASK056_20261128_dec_drift.jpg}{Greendale Observatory, New Zealand (44.0°~S), all-sky camera. Left: original frame. Credit: Greendale Observatory, AllSkyKamera camera ASK056, Greendale, New Zealand, 28 November 2026, \url{https://www.allskykamera.space/kamera.php?k=ASK056}. Used for non-commercial scientific review. Centre: declination layout: flat rows; latitude from the stars 42.76°~S. Right: drifting sky: chevrons. Source: \gh{apps/}{Star Trails app}, footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-ask056-20261128}{card 168}.}{fig:c5ask}
+\spherepair{ASK056_20261128}{ Credit: Greendale Observatory, AllSkyKamera camera ASK056, Greendale, New Zealand, 28 November 2026, \url{https://www.allskykamera.space/kamera.php?k=ASK056}. Used for non-commercial scientific review.}{fig:c5asksph}
+
+In 7 of 9 southern footage with a measured latitude, the pole of the one rotation stands within 2.0° of the site's listed latitude. The
+other 2 miss by 15.01° (ESO-LASILLA\_\allowbreak santerne\_\allowbreak 2016-01-18\_\allowbreak fd) and 5.82° (ESO-LASILLA\_\allowbreak uhd\_\allowbreak bt\_\allowbreak lasilla\_\allowbreak fisheye). In all 9 the app verdict
+is the fixed sky, or closer to the fixed sky than to the drifting sky: the trails lie on rows of fixed declination about one south
+celestial pole.
+
+\ahead{5.4 Tracked footage turned back to a fixed camera: Crater Lake}
+A sky-stabilized time lapse holds the stars still in the frame and lets the ground turn in the frame, as a tracking mount does. The app
+measures the camera's turn in every frame from the ground, undoes it, and so rebuilds the view of a fixed camera (Brummel, 2020; 578 frames).
+
+\fig{t1_crater_side_by_side.jpg}{1.0}{Crater Lake. Left: the published tracked footage (Brummel, 2020). Right: the same frame turned back to a fixed camera by the \gh{apps/}{Star Trails app}.}{fig:c5crater}
+\fig{t1_crater_declination.jpg}{0.7}{The turned-back Crater Lake trails laid out by declination about one pole: each trail is a level row. Source: \gh{apps/}{Star Trails app}.}{fig:c5craterdec}
+
+\begin{tbl}{Crater Lake: the camera's turn measured from the ground.}{tab:c5crater}
+\begin{tabularx}{0.85\linewidth}{@{}Ll@{}}
+\toprule
+Measured from the ground & Value\\
+\midrule
+Ground pairs that fit one rotation per frame & 97.8\%\\
+Turn per frame, and in all & 0.12257° per frame; 70.72° in all\\
+Miss of one rotation about one fixed axis & rms 0.144°; largest 0.428°\\
+Spread of the rate between keyframes & \me{1.3\%}\\
+Mount axis (from the ground) against the pole of the trails (from the stars) & \me{2.844° apart}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+In the tracked footage the ground turns about one fixed axis at one steady rate: the motion of a polar-aligned mount. Two independent
+measurements, the camera's turn from the ground and the turn of the stars, give axes 2.8° apart. The curved look of the trails comes and
+goes with the camera's motion and the lens; the sky's one rotation is the same in both views.
+
+\ahead{5.5 The presenter's own scene: Delicate Arch 360}
+The S2 video uses a 360° image of Delicate Arch, Utah (Brady, 2014). The same photographer's 2017 footage of the scene, run through the
+app as a 360 frame: one rotation about one axis predicts each star 90 frames later to \me{3.06 px} (a drifting control sky misses by
+18.52~px); trail slope in the declination layout 0.0085°/° (fixed sky 0.0002°/°, drifting sky 0.2383°/°). The publisher of the image gives
+the cause of the look: ``The space warp occurs because the picture is actually a full 360 degree panorama, horizontally compressed to fit
+your browser.'' (Nemiroff \& Bonnell, 2014)
+
+\noindent\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/apod_arches.jpg}
+\captionof{figure}{Delicate Arch 360° panorama (Brady, 2014; APOD 2014 March 17), the image used in S2.}\label{fig:c5apod}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/arches_run_77.jpg}
+\captionof{figure}{Declination layout of the Delicate Arch footage (Brady, 2017): flat, parallel rows. Source: \gh{apps/}{Star Trails app}.}\label{fig:c5archesrun}
+\end{minipage}
+\par\addvspace{6pt}
+
+\ahead{5.6 The paper cited for divergence: Hickson and Richardson (1998)}
+The paper concerns the Large Zenith Telescope, a 6~m liquid-mirror telescope that points straight up and cannot track. The stars drift
+across its camera and their trails curve. The paper derives that curve and removes it.
+
+\q{``The circle represents the celestial sphere, which for convenience we take to have unit radius. Its center is the origin of a three-dimensional Cartesian coordinate system (x, y, z). The z-axis is aligned with the North Celestial Pole (NCP) hence the x-y plane intersects the sphere at the celestial equator.''}{Hickson \& Richardson, 1998, p.~3}{\href{https://arxiv.org/abs/astro-ph/9806303}{arXiv:astro-ph/9806303}}
+\q{``As the Earth rotates, the line of sight to the star sweeps out a cone, indicated in Figure 1 by the ‘*’ symbol. The intersection of this cone with the tangent plane defines the track of the star’s image on the focal plane. This track is by definition a conic section, which is an ellipse, parabola or hyperbola depending on whether the declination δ is greater than, equal to, or less than the co-angle π − δ0 (for a zenith telescope, the co-latitude).''}{Hickson \& Richardson, 1998, p.~4}{\href{https://arxiv.org/abs/astro-ph/9806303}{arXiv:astro-ph/9806303}}
+\q{``Note that this curvature depends only on the declination of the object, and is independent of the pointing direction or location of the telescope.''}{Hickson \& Richardson, 1998, p.~4}{\href{https://arxiv.org/abs/astro-ph/9806303}{arXiv:astro-ph/9806303}}
+\q{``By offsetting and tilting the lenses of a suitably-designed corrector, one can introduce an asymmetric field distortion which compensates for the nonlinear motion of the images. As a result, the images track in parallel straight lines at a common constant rate with high accuracy.''}{Hickson \& Richardson, 1998, p.~3}{\href{https://arxiv.org/abs/astro-ph/9806303}{arXiv:astro-ph/9806303}}
+\q{``It can be seen from the table that the distortion errors are typically a few tens of milliarcsec, the maximum error being 0.074′′. Since these residuals are much less than the seeing diameter, the corrector effectively eliminates star-trail curvature and rate differentials as a source of image degradation.''}{Hickson \& Richardson, 1998, p.~7}{\href{https://arxiv.org/abs/astro-ph/9806303}{arXiv:astro-ph/9806303}}
+
+\bhead{Radius of curvature of a star trail (Hickson \& Richardson, 1998, equation~6)}
+\begin{equation}\label{eq:cot}
+R = \cot\delta
+\end{equation}
+\begin{where}
+\item $R$: local radius of curvature of the trail at the centre of its track on the focal plane, in units of the celestial-sphere radius (unit radius); in physical units $F\cot\delta$.
+\item $\delta$: declination of the star, degrees. $F$: focal length of the telescope, m.
+\end{where}
+The curve of a trail is the projection of the star's circle of fixed declination onto the flat focal plane. It depends only on the
+star's declination, from one sphere turning about one pole. This is the curvature the stream calls divergence.
+\boxkey
+\worked For a zenith-pointing telescope $\delta_0$ equals the latitude; the paper optimises its corrector for the +49°17′ latitude of
+the LZT. A star at $\delta = +49°17′$ (\ang{49.283}) gives $R = \cot\ang{49.283} = \cbx{\num{0.861}}$ of the sphere's radius (declination is a sky coordinate). On the celestial
+equator ($\delta = 0$) $R$ is infinite: the trail is straight.
+
+\begin{itemize}
+\item The paper's sky is one celestial sphere turning about one pole at one rate. It has no second pole, no field and no refraction term.
+\item Lenses remove the curve to within 0.074″: the trails become parallel straight lines at one rate. A lens can change how a fixed pattern
+  of stars is drawn. It cannot undo a real change in the distances between the stars.
+\end{itemize}
+
+\begin{tbl}{What was said in the stream against what the cited paper says.}{tab:c5paper}
+\begin{tabularx}{\linewidth}{@{}LL@{}}
+\toprule
+Said in the stream & What the cited paper says\\
+\midrule
+North and south trails ``converge and diverge no matter what you do'' (\yt{S19}{10335}{S19 2:52:15}) & The curvature and rate differences are removed by a lens design; trails run ``in parallel straight lines at a common constant rate'' (p.~3), error at most 0.074″ (p.~7)\\
+Two separate hemispheres turning opposite ways (\yt{S19}{10773}{S19 2:59:33}) & One celestial sphere, one pole, one constant rate (pp.~3, 5); the Southern Hemisphere is the mirror case of the same geometry (p.~5)\\
+Stars separate further as the observer moves west or east (\yt{S19}{10665}{S19 2:57:45}) & Curvature ``independent of the pointing direction or location of the telescope'' (p.~4)\\
+``It's from atmospheric refraction'' (\yt{S19}{10801}{S19 3:00:01}) & No refraction term; the curve is the cone of each star's circle meeting the flat focal plane (p.~4)\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+The Weems \& Plath star wheel (2102-D) has a northern side and a southern side. They are one celestial sphere seen from its two poles: one
+setting of the local hour angle of Aries drives both sides, and the southern scale is the northern one mirrored (dossier N1.1, N1.2).
+Facing north the stars turn counterclockwise; facing south, clockwise. One wheel seen from its two sides gives both senses.
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad One axis lays both hemispheres flat: the north and south poles are the two ends of one line, so the trails do not converge or diverge. Fitted from each hemisphere alone, the axes of five equator photos are one line within $\mbx{\ang{0.29}}$ to $\mbx{\ang{1.23}}$. Star-trail curvature is the projection of one rotation onto a flat image. One rotation lays the trails flat in $\mbx{\text{123 of 125}}$
+footage with a verdict (median miss $\mbx{\qty{0.69}{px}}$ against $\mbx{\qty{11.28}{px}}$ for a drifting sky); Crater Lake's mount axis and trail pole stand $\mbx{\ang{2.84}}$ apart;
+the paper cited for divergence derives the curve from one sphere about one pole ($R = \cot\delta$) and removes it with lenses.
+Drift scans at the celestial equator (SDSS Stripe 82, section~\ref{sec:c5sdss}) show north and south stars crossing a fixed telescope in
+parallel straight lines at one rate: measured $\kappa = \mbx{(-1.0\pm2.6)\times10^{-5}}$ per degree turned, against $\cbx{507\times10^{-5}}$ on the presenter's sheet.
+
+\begin{tbl}{Claim 5: sub-claim outcomes for \HO{}.}{tab:c5v}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.3\linewidth}cL@{}}
+\toprule
+Sub-claim & Outcome for \HO{} & Reason\\
+\midrule
+North and south trails converge and diverge, whatever is done & \FTF & One rotation lays the trails flat in 123 of 125 footage with a verdict; the median rotation miss is 0.69 px against 11.28 px for a drifting sky.\\
+Time-lapse footage shows two separate rotations & \FTF & Fitted from each hemisphere alone, the two axes are one line within 0.29° to 1.23° (five equator photos, Table~\ref{tab:c5split}); Crater Lake: mount axis and trail pole 2.84° apart, rate spread 1.3\%.\\
+The southern sky turns as its own disc, apart from the northern one & \FTF & Measured southern footage turns about one pole at the site's latitude: within 2.0° in 7 of 9, all 9 on the fixed-sky side (Table~\ref{tab:c5south}).\\
+Facing north and facing south the stars turn opposite ways & \HZF & Observed. It is one rotation seen from its two ends.\\
+The star wheels show the hemispheres separate completely & \FTF & One hour-angle setting drives both sides; the southern scale mirrors the northern one.\\
+No rectilinear image shows north and south equator stars parallel (Dave, 12 December 2026) & \FTF & SDSS Stripe 82: 162 raw frames from a flat-field camera parked on the equator; round stars, no cross-scan drift over 287 s, one rate north and south (section~\ref{sec:c5sdss}).\\
+The cited paper supports divergence & \FTF & Hickson and Richardson derive the curve from one sphere about one pole ($R = \cot\delta$) and remove it with lenses, so the trails run in parallel straight lines.\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 4. None is met. \FTF
+\Hconc
+\end{conclbox}

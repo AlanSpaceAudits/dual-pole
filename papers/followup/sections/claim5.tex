@@ -1,0 +1,131 @@
+% ================================================================ CLAIM 5
+\clearpage
+\section{Claim 5. GPS does not line up in the south \FTF}
+\label{sec:c5}
+
+\begin{claimbox}
+\q{``the GPS doesn't line up and there's supposedly reported cases of GPS being way off in the south compared to the north.'' (\yt{FN}{17623}{[4:53:43]})}
+  {Speaker: a participant}{\vsrc{FN}}
+\par\smallskip{\small\textbf{Reading of the claim.} GNSS positions are worse south of the equator than north of it.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{GPS does not line up in the south: GNSS positions south of the equator are way off compared with the north.}
+\Hzero{GNSS positions south of the equator are not worse than north of it.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item A daily position scatter (north, east, up) at southern stations more than twice the northern values of 1.40, 1.44 and 5.51~mm.
+\item Single-point position residuals or offsets in the south more than twice those in the north.
+\item Baselines across the equator that disagree with the millimetre solutions by more than the baselines within one hemisphere.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} The quality of GNSS positions north and south of the equator, at three levels: millimetre daily positions
+(their day-to-day scatter), metre-level single-point positions from raw pseudoranges, and baselines between stations from shared
+satellites.
+
+\textbf{Instruments and archives.}
+\begin{itemize}
+\item Nevada Geodetic Laboratory (NGL) IGS20 daily positions (tenv3 files) and the NGL steps file (Blewitt et al., 2018; Nevada Geodetic
+  Laboratory, 2026a, 2026b), accessed 13~December 2026.
+\item Raw RINEX observation files of 1~November 2026 and the broadcast navigation file (Geoscience Australia, 2026), as used by the
+  main review's \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{pair explorer}: single-point positions and single-difference baselines.
+\end{itemize}
+
+\textbf{Stations, fixed before any statistic was computed.} (a) The Pacific set: every station of the main review's GNSS table and pair
+explorer, 31 stations. (b) Ten long-running IGS stations north and ten south, in pairs at similar $|$latitude$|$: NYAL/MCM4, TRO1/DAV1,
+KIRU/MAW1, FAIR/OHI3, YELL/CAS1, POTS/RIO2, BRUX/FALK, WTZR/MQZG, ALGO/OUS2, GRAS/HOB2. A station is used if it has at least 300 daily
+solutions in its window; its hemisphere is the sign of its latitude. \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MAJU}{MAJU} is left out of (a): the NGL file of that name is a different
+site near 40.7°~N with 46 days.
+
+\textbf{Method.}
+\begin{enumerate}
+\item For each station, three years of daily positions (1~November 2023 to 31~October 2026; for stations that stopped earlier, their
+  last three years). Per component (north, east, up), fit an offset, a linear trend, annual and semiannual terms and an offset at each
+  date in the NGL steps file; take the scatter of the residuals (equation~\ref{eq:mad}) and the RMS.
+\item Single-point positions every 5 minutes on 1~November 2026 from ionosphere-free pseudoranges and the broadcast orbits: the
+  pseudorange residuals, and the offset of each solved position from the station's NGL position of that day.
+\item Single-difference baselines between all station pairs with shared satellites (at least 5): length error against the NGL baseline.
+\item Compare the medians of the northern and southern stations.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{5.1 Robust scatter and relative error (standard definitions used)}
+\begin{equation}\label{eq:mad}
+\sigma_\text{MAD} = 1.4826\ \mathrm{median}\left(|r_i - \mathrm{median}(r)|\right),\qquad
+\epsilon = \frac{\ell_\text{GNSS} - \ell_\text{NGL}}{\ell_\text{NGL}}\times 10^{6}
+\end{equation}
+\begin{where}
+\item $\sigma_\text{MAD}$: robust day-to-day scatter of one position component, mm. $r_i$: residual of day $i$ after the fitted trend, seasonal terms and steps, mm. The factor 1.4826 makes $\sigma_\text{MAD}$ equal to the standard deviation for normal noise.
+\item $\epsilon$: relative error of a baseline, parts per million (ppm). $\ell_\text{GNSS}$: baseline length from the single differences, m. $\ell_\text{NGL}$: the same baseline from the NGL daily positions, m.
+\end{where}
+Equation~\ref{eq:mad} gives how much a station's daily position moves from day to day, and how far a code-only baseline is from the
+millimetre one.
+\boxkey
+\worked Tarawa (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}, north) to Nauru (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}, south), 1~November 2026, 288 epochs: single differences give a median of
+$\ell_\text{GNSS} = \qty{699717.638}{m}$; NGL gives $\ell_\text{NGL} = \qty{699715.56}{m}$. With Nauru held at its NGL position,
+the median length error is $\hbx{\qty{2.071}{m}}$, so $\epsilon = 2.071/\num{699715.56}\times 10^6 = \hbx{\qty{2.96}{ppm}}$.
+
+\ahead{5.2 North against south}
+\begin{tbl}{GNSS quality north and south of the equator. Daily scatter: $\sigma_\text{MAD}$ of the NGL daily positions, median over the stations of each hemisphere, north/east/up in mm. Source: \gh{papers/followup/scripts/c5_gnss_ns.py}{script c5}\_gnss\_ns.}{tab:c5ns}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+Measure & North & South\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{NGL daily positions, three years}}\\
+All stations: count & 18 & 32\\
+\quad median scatter N / E / U, mm & $\hbx{\text{1.40 / 1.44 / 5.51}}$ & $\hbx{\text{1.43 / 1.46 / 5.14}}$\\
+\quad median RMS N / E / U, mm & 1.63 / 1.82 / 5.88 & 1.59 / 1.64 / 5.48\\
+\quad median formal sigma N / E / U, mm & 0.91 / 0.95 / 3.93 & 0.84 / 0.85 / 3.43\\
+Pacific set: count; median scatter N / E / U, mm & 8; 1.44 / 1.56 / 5.08 & 22; 1.42 / 1.47 / 5.04\\
+Mid/high-latitude IGS pairs: count; median scatter N / E / U, mm & 10; 1.28 / 1.27 / 5.64 & 10; 1.64 / 1.45 / 5.79\\
+Common window only (2023-11 to 2026-10): count; median scatter, mm & 16; 1.34 / 1.34 / 5.30 & 27; 1.39 / 1.46 / 5.15\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Single-point positions, 1 November 2026, every 5 min}}\\
+Stations & 5 & 16\\
+\quad median of the median $|$pseudorange residual$|$, m & $\hbx{\text{0.95}}$ & $\hbx{\text{1.02}}$\\
+\quad median of the median 3D offset from NGL, m & $\hbx{\text{10.6}}$ & $\hbx{\text{11.4}}$\\
+\quad median residual RMS, m (all stations) & 1.63 & 3.98\\
+\quad median residual RMS, m (stations with an NGL position) & 3.51 (4) & 3.98 (16)\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Single-difference baselines, 1 November 2026}}\\
+North--north: pairs; median $|$length error$|$; median $\epsilon$ & 6; 6.04~m; 1.74~ppm & \\
+South--south: pairs; median $|$length error$|$; median $\epsilon$ & & 118; 5.58~m; 1.87~ppm\\
+Across the equator: pairs; median $|$length error$|$; median $\epsilon$ & \multicolumn{2}{c}{63; 6.96~m; 1.86~ppm}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+The northern single-point set holds \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MAJU}{MAJU}, which has no NGL position; with it left out (four northern stations), the residual RMS is
+3.51~m north and 3.98~m south. The robust measures (median residual, median offset) differ by less than 1~m between the hemispheres.
+
+\fig{c5_repeatability.png}{0.86}{Day-to-day scatter ($\sigma_\text{MAD}$) of the NGL daily positions against station latitude: north, east and up. Filled: Pacific set; open: mid/high-latitude IGS stations; blue north, orange south. Dashed: the median of each hemisphere. Data: Nevada Geodetic Laboratory (2026a). Source: \gh{papers/followup/scripts/c5_gnss_ns.py}{script c5}\_gnss\_ns.}{fig:c5rep}
+\fig{c5_spp.png}{0.97}{Single-point positioning on 1~November 2026: left, median absolute pseudorange residual per station; right, median 3D offset of the solved position from the NGL position. Dashed: the median of each hemisphere. Data: Geoscience Australia (2026), Nevada Geodetic Laboratory (2026a). Source: \gh{papers/followup/scripts/c5_gnss_ns.py}{script c5}\_gnss\_ns.}{fig:c5spp}
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad Southern GNSS stations position as well as northern ones. The day-to-day scatter of the daily positions is
+$\hbx{1.40/1.44/5.51}$~mm (north, east, up) for 18 northern stations and $\hbx{1.43/1.46/5.14}$~mm for 32 southern stations.
+Single-point positions are within 1~m of each other in their medians, and baselines within one hemisphere and across the equator
+all agree with the millimetre solutions to 1.7 to 1.9~ppm.
+
+\begin{tbl}{Claim 5: sub-claim outcomes for \HO{}.}{tab:c5v}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.3\linewidth}cL@{}}
+\toprule
+Sub-claim & Outcome for \HO{} & Reason\\
+\midrule
+The GPS does not line up in the south & \FTF & Median daily scatter north 1.40/1.44/5.51~mm, south 1.43/1.46/5.14~mm; baselines across the equator agree to 1.86~ppm, the same as within each hemisphere.\\
+GPS is way off in the south compared with the north & \FTF & Single-point medians: residual 0.95~m north, 1.02~m south; position offset 10.6~m north, 11.4~m south.\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 3. None is met. \FTF
+\Hconc
+\end{conclbox}

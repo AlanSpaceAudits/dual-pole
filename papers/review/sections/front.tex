@@ -1,0 +1,145 @@
+% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{8mm}
+\includegraphics[width=42mm]{figs/ac_logo.png}\par
+\vspace{10mm}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont A Measurement Review of the\\[2pt] Dual-Pole Flat Earth Model's Key Claims\par}
+\vspace{6mm}
+{\sffamily\Large An Aether Cosmology Research Group Review\par}
+\vspace{4mm}
+{\large 11 December 2026\par}
+\vspace{10mm}
+\begin{minipage}{0.86\textwidth}
+\begin{tcolorbox}[enhanced,colback=boxgrey,colframe=claimframe,boxrule=0.6pt,arc=1.5pt,left=9pt,right=9pt,top=7pt,bottom=7pt,
+  title={Abstract},fonttitle=\sffamily\bfseries]
+\small\justifying
+The presenter of the dual-pole map makes five claims that instruments can check. This review sets each claim against measured data in a classical Popperian form: \HI{}, the dual-pole claim is true; \HO{}, the dual-pole claim is false. Each test states the measurement results that would falsify \HO{}.
+\textbf{Claim 1}: satellites run on a 90-minute circuit at one latitude, 62 miles up.
+\textbf{Claim 2}: the Sun moves 1° a day and then 2° to 5° a day, and it crosses the equator on March~21 and September~21 every year.
+\textbf{Claim 3}: a compass works only when level, on a ball it would point at the feet, and it points only north.
+\textbf{Claim 4}: in his named zone near the date line, 1°~N and 1°~S are very far apart, and showing otherwise falsifies the map.
+\textbf{Claim 5}: northern and southern star trails converge and diverge as two separate rotations, and a cited paper supports this.
+
+The data are raw GNSS observation files from Geoscience Australia (21 Pacific stations), Nevada Geodetic Laboratory IGS20 daily positions,
+Sentinel-6A DORIS data from the IDS/IGN data centre, ILRS laser ranges, NOAA SURFRAD sunlight records, INTERMAGNET magnetic vectors,
+169 star-trail footage run through the \gh{apps/}{Star Trails app}, and \gh{apps/}{Doppler Kit} renders of the raw Doppler. Eight amendments add barometer, tide-gauge,
+solar-noon, flight, cable, ping and seismic records, and laser ranges to 20 satellites from 27 stations.
+
+The measured GPS ranges are \qty{20056}{km} and more, the shortest laser range is \qty{1360.7}{km}, and Sentinel-6A passes beacons from
+77.9°~S to 78.9°~N with a period of \qty{112.43}{min}. Laser ranges to 20 satellites from 27 stations put none closer than \qty{443}{km}. The Sun's declination changes by 0.32° to 0.44° a day at the crossings. The measured
+magnetic dip runs from +86.8° to $-78.5$° with a level field at all 22 observatories. Tarawa to Nauru measures \qty{700.1}{km} against
+\qty{39853}{km} on the presenter's sheet. One axis lays both hemispheres flat: the north and south poles are the two ends of one line, so the trails do not converge or diverge. One rotation lays the trails flat in 123 of 125 footage with a verdict, and 162 raw SDSS drift-scan frames show stars north and south of the celestial equator crossing a fixed telescope in parallel straight lines at one rate.
+\textbf{Outcome:} for all five claims the tests failed to falsify \HO{}. \HI{} cannot be true.
+Data, scripts and pages: Aether Cosmology Research Group (2026), \emph{dual-pole} [Data and software repository], GitHub, \url{https://github.com/AlanSpaceAudits/dual-pole}; pages at \url{https://alanspaceaudits.github.io/dual-pole/}.
+\end{tcolorbox}
+\end{minipage}
+\vfill
+{\small Aether Cosmology Research Group\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- summary
+\section*{Summary of claims and outcomes}
+\addcontentsline{toc}{section}{Summary of claims and outcomes}
+Each claim is quoted as spoken, with a link to the moment in the video. Each value comes from a named data set or from a computation on it.
+Values computed from a model, an orbit or an almanac say so. Measured values are in \me{green}; distances on the presenter's sheet are in \sh{red}.
+
+\begin{tbl}{The five claims, the outcome for \HO{} (the claim is false) and the main evidence. The last column links to the section.}{tab:summary}
+\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}cLc@{}}
+\toprule
+Claim & Outcome for \HO{} & Main evidence & Page\\
+\midrule
+\hyperref[sec:c1]{1. Satellites on a 90-minute circuit at one latitude, 62 miles up} & \FTF & Measured GPS ranges $\geq$ \qty{20056}{km}; laser \qty{1361}{km}; laser on 20 satellites from 27 stations: none closer than \qty{443}{km} (A8); satellites move north and south from 78°~S to 79°~N; Sentinel-6A period \qty{112.4}{min}. & \pageref{sec:c1}\\
+\hyperref[sec:c2]{2. Sun moves 1°, 2°, 3° a day; crossing always March 21 and September 21} & \FTF & Measured 0.32° to 0.44° a day at the crossings, 0.26° or less at the solstices; computed crossings March~20 and September~22 or 23 (2016 to 2030). & \pageref{sec:c2}\\
+\hyperref[sec:c3]{3. A compass works only level, would point at your feet on a ball, points only north} & \FTF & Measured dip +87° to $-79$° at 22 observatories; a level field $H$ at every one. IGRF-14 matches the measured dip to a mean 0.47°; on the sheet 10 of 19 needles point more than 90° from their conjugate point (globe: 18 of 19 within 25°). & \pageref{sec:c3}\\
+\hyperref[sec:c4]{4. 1°~N and 1°~S very far apart near the date line, in the named zone} & \FTF & Tarawa to Nauru \qty{700.1}{km} measured (sheet \qty{39853}{km}); every zone pair matches the globe. & \pageref{sec:c4}\\
+\hyperref[sec:c5]{5. Star trails converge and diverge: two separate rotations} & \FTF & One axis lays both hemispheres flat: the north and south poles are the two ends of one line, so the trails do not converge or diverge. Axes from each hemisphere alone: one line within 0.29° to 1.23°. One rotation lays flat 123 of 125 footage with a verdict; the cited paper removes the curve with lenses. & \pageref{sec:c5}\\
+\hyperref[sec:c5sdss]{5 (Stripe 82). No rectilinear image shows equator stars parallel; stars $\pm$15 mi of the equator drift apart going west} & \FTF & 162 raw SDSS drift-scan frames: round stars (median $e$ = 0.071), $\kappa$ = ($-1.0$ $\pm$ 2.6) $\times$ 10$^{-5}$ per degree against 507 $\times$ 10$^{-5}$ on the sheet; north and south cross at one rate to 0.011\,\%. & \pageref{sec:c5sdss}\\
+\midrule
+\hyperref[sec:amend]{Amendments A1 to A8} & \FTF & Supplemental records bearing on claims 1, 2 and 4. & \pageref{sec:amend}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+{\small\tableofcontents}
+
+% ---------------------------------------------------------------- methods
+\section{Methods and data}
+\label{sec:methods}
+\subsection{The test framework}
+Each claim is set out in the classical Popperian form. \HI{} is the dual-pole claim, stated in the claim's own terms: the claim is true. \HO{} is
+its opposite: the claim is false. \HI{} is printed first and \HO{} second. Under the heading ``Conditions for falsifiability of \HO{}'' each section
+lists the measurement results that would falsify \HO{}, that is, what the data would have to show for the claim to be true. The test and the
+analysis of the data follow. The outcome is ``\HO{} falsified'' if the data show one of those results, and ``Failed to falsify \HO{}'' if they do
+not. When the tests fail to falsify \HO{}, \HI{} cannot be true. Sub-claims are scored in the same way in the outcome table of each section.
+
+\subsection{The test}
+The presenter names his own test. Places either side of the equator near the date line, in the zone of Tonga, French Polynesia, Jarvis and
+Kiribati, are ``very far away from each other'' (\yt{S17}{2493}{S17 41:33}) on his map, and showing otherwise ``would falsify that map. Oh, yeah, for sure.'' (\yt{S17}{2493}{S17 41:33})
+This review sets each of his claims against what instruments measured. Two kinds of value appear. \emph{Measured} values come from the
+receivers: signal travel time, Doppler shift, the moment of closest approach, laser time of flight, sunlight, magnetic field, footage.
+\emph{Computed} values use a published orbit, an element set or an almanac, and each table says which is which.
+
+\subsection{Archives and instruments}
+\begin{itemize}
+\item \textbf{Geoscience Australia GNSS data archive.} Daily 30-second RINEX~3.04 observation files of 21 Pacific stations for 1~November 2026,
+  and the broadcast navigation file (Geoscience Australia, 2026; IGS RINEX Working Group \& RTCM-SC104, 2018; Johnston et al., 2017).
+  Orbits are computed with the IS-GPS-200 formulae (Space Systems Command, 2022).
+\item \textbf{Nevada Geodetic Laboratory (NGL) IGS20 positions.} Daily precise-point-positioning solutions of the station antennas,
+  6,350 common days for \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}, 2003.5 to 2026.9 (Blewitt et al., 2018).
+\item \textbf{IDS/IGN DORIS.} Sentinel-6A RINEX DORIS data of 1~December 2026, 57 beacons (International DORIS Service, 2026), with the
+  CelesTrak element set for the sub-points (CelesTrak, 2026b).
+\item \textbf{ILRS laser ranging.} Sentinel-6A normal points, 23~November to 2~December 2026, 135 passes from 19 stations (International Laser Ranging Service, 2026c); for A8, normal points (CRD v2) of 20 satellites from 27 stations, 1 to 10 December 2026, and the ILRS site logs, from the EUROLAS Data Center (EDC), DGFI-TUM (International Laser Ranging Service, 2026a, 2026b; Pearlman et al., 2019).
+\item \textbf{SURFRAD.} NOAA 1-minute global irradiance at Fort Peck, Montana, and Bondville, Illinois, 2021 to 2025, 1,065 days (NOAA Global Monitoring Laboratory, 2026).
+\item \textbf{IGRF-14.} The 14th-generation International Geomagnetic Reference Field coefficients, degree 1 to 13, from the NOAA NCEI coefficient file, accessed 11 December 2026 (IAGA Division V, Working Group V-MOD, n.d.). Model only; set against the measured needles.
+\item \textbf{INTERMAGNET.} One day of 1-minute magnetic vectors from 22 observatories, 77.5°~N to 77.8°~S, through the British Geological Survey web service (INTERMAGNET, 2026).
+\item \textbf{Footage \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery} and the \gh{apps/}{Star Trails app}.} 169 footage run through the \gh{apps/}{Star Trails app} v0.2.7 (\gh{apps/}{Star Trails app}, v0.2.7, 2026),
+  each against a fixed sky (one rotation) and a drifting sky (stars that move 0.25° from the celestial equator for each degree turned).
+\item \textbf{SDSS DR17 Science Archive Server.} 162 raw idR drift-scan frames and 5 asTrans files of SDSS Stripe 82, 1998 to 2002, accessed 11 December 2026 (Sloan Digital Sky Survey, 2021; Abdurro'uf et al., 2022).
+\item \textbf{\gh{apps/}{Doppler Kit} and the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{pair explorer}.} \gh{apps/}{Doppler Kit} (v0.2.1, 2026) renders the raw RINEX Doppler of single passes (range change, S-curve, waterfall).
+  The Pacific \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{pair explorer} solves the Tarawa to Nauru distance from the raw files in the browser. Land outlines in its screenshots are
+  from Natural Earth (2026).
+\item \textbf{Amendment records.} Barometers and the Global Seismograph Network (Albuquerque Seismological Laboratory/USGS, 2014), IOC tide
+  gauges (IOC, 2026), the Nauru BSRN radiation record (Long, 2013), FlightConnections (2026), adsb.lol (2026), TeleGeography (2026) and Globalping (2026).
+\end{itemize}
+
+\subsection{Distances on the presenter's sheet}
+Distances on the sheet come from the digitised grid of the presenter's own map scan (rings every 15°, meridians every 15°). Each latitude
+and longitude goes to a point on the sheet in km, and the distance is the straight line between the two points (equation~\ref{eq:sheet}).
+The presenter states that the map carries the same coordinates as the globe: ``It's exactly the same and we can put it all on the map to
+where um it will represent exactly the same coordinates or data points that they have'' (\vsrc{S9}, \yt{S9}{414}{S9 6:54}).
+
+\subsection{Equations}
+Each equation is displayed with a number, a list of its variables with units, a statement of what it computes for the claim, and one
+worked example filled in from the data. Where the source page or scripts give no source for an equation, it is labelled as the standard
+definition used. Every final value of a worked example, and every derived value a conclusion uses, is boxed. A green box marks a
+coordinate-independent value: it comes from measurements alone (signal time, frequency, laser time of flight, pseudorange with the clocks
+removed, Doppler range rate and its sum, zero-crossing times, day lengths, field components, shortest measured ranges, flat-plane height
+from a range and a measured elevation). A gold box marks a hybrid value: measured data combined with one position, orbit or map input, where
+that input is there to be checked against the measurement (every measured-minus-computed residual, a declination from a measured day
+length and the station latitude, a speed that divides a globe or sheet distance by a measured time, a sheet-to-measured ratio). A blue box
+marks a coordinate-dependent value: it comes from coordinates, an orbit or a map alone (a range from the broadcast orbit to a solved
+position, a baseline from positions, an elevation from the orbit, a distance on the presenter's sheet).
+\boxkey
+
+\subsection{Video sources}
+\begin{tbl}{Videos and statements tested. Codes follow the dossier register. Every timestamp in this review links to the moment in the video.}{tab:videos}
+\begin{tabularx}{\linewidth}{@{}lLl@{}}
+\toprule
+Code & Title & Date\\
+\midrule
+S2 & \vtitle{S2} & \vdate{S2}\\
+S9 & \vtitle{S9} & \vdate{S9}\\
+S12 & \vtitle{S12} & \vdate{S12}\\
+S13 & \vtitle{S13} & \vdate{S13}\\
+S14 & \vtitle{S14} & \vdate{S14}\\
+S15 & \vtitle{S15} & \vdate{S15}\\
+S17 & \vtitle{S17} & \vdate{S17}\\
+S18 & \vtitle{S18} & \vdate{S18}\\
+S19 & \vtitle{S19} & \vdate{S19}\\
+NP & \vtitle{NP} (New Perspective) & \vdate{NP}\\
+S1 & Dual-pole model summary (screenshots supplied to the authors, November 2026): items 2, 4, 6 and 7 & November 2026\\
+\bottomrule
+\end{tabularx}
+\end{tbl}

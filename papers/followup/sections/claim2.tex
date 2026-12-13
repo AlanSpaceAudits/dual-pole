@@ -1,0 +1,151 @@
+% ================================================================ CLAIM 2
+\clearpage
+\section{Claim 2. From Hawaii no southern stars are seen \FTF}
+\label{sec:c2}
+
+\begin{claimbox}
+\q{``In Hawaii, in Hawaii, you would only see the northern stars in Hawaii. You wouldn't see any southern stars. What are you even talking about?'' (\yt{FN}{9199}{[2:33:19]}) ``You wouldn't see any southern stars in Hawaii. So, I don't know what your point is.'' (\yt{FN}{9314}{[2:35:14]})}
+  {Speaker: New Perspective (the host), speaker inferred from the conversation: in the same exchange a participant says ``Hold on perspective'' (\yt{FN}{9578}{[2:39:38]}), and after ``Go ahead, Dave.'' (\yt{FN}{9988}{[2:46:28]}) the same speaker answers the charge of misreading his words}{\vsrc{FN}}
+\q{``You shouldn't see any southern stars above you because those southern stars aren't circling the north. They're only circling the south.'' (\yt{FN}{9718}{[2:41:58]}) ``So, you can't see the southern stars above you in Hawaii because the southern stars don't go around the north.'' (\yt{FN}{9759}{[2:42:39]})}
+  {Speaker: the same speaker, restating the claim}{\vsrc{FN}}
+\par\smallskip{\small\textbf{Reading of the claim.} Two sub-claims are tested apart: (a) the literal \emph{above you}: no southern star passes
+overhead in Hawaii; (b) \emph{you wouldn't see any southern stars} in Hawaii. Orion's belt, discussed in the same exchange, is tested with (b).\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{From Hawaii no southern stars are seen: southern stars do not pass above you, and you would not see any southern stars in Hawaii.}
+\Hzero{Southern stars are seen from Hawaii.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item No measured trail segment south of the celestial equator (declination below 0°) in any Hawaii run.
+\item No southern star with a catalogue declination below 0° (for example Orion's belt, Rigel, Sirius, Antares, Fomalhaut) inside the measured declination range of the Hawaii runs.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} The declinations reached by the star trails in Hawaii footage, measured in the \gh{apps/}{Star Trails app}'s declination
+layout about the one pole fitted from the footage.
+
+\textbf{Footage, tools and sources.} The Hawaii runs of claim~1 that give a one-rotation verdict and have a layout across the celestial
+equator: Gemini North fulldome and Leonid photos (equisolid lens rule), the Gemini North fisheye and \emph{stars swirl} photos and the
+Mokuleia photo (stereographic), and the ATLAS Mauna Loa all-sky video (equisolid). Star declinations from the Yale Bright Star
+Catalogue, 5th revised edition, J2000 (Hoffleit \& Warren, 1991), as shipped with the \gh{apps/}{Star Trails app}.
+
+\textbf{Method.}
+\begin{enumerate}
+\item In each layout, find the trail segments: thin streaks along a row (at least 24~px long, at most 7~px high, above 4 times the
+  robust noise and 3 times the signal across the row). Each segment's row gives its declination (equation~\ref{eq:row}).
+\item Count the segments in 5° bands. The southern limit of a run is the southernmost band with at least 10 segments, so that a single
+  false streak cannot set it.
+\item Set the measured range against the catalogue declinations of bright southern stars, and compute the highest altitude each
+  reaches from Maunakea (equation~\ref{eq:hmax}).
+\end{enumerate}
+Two runs are left out: on \emph{Star trails above Gemini North} the trails curve on the far side of the layout (the fit does not hold
+there), and the Gemini North webcam gives 17 segments and no verdict.
+\end{testbox}
+
+\begin{anabox}
+\ahead{2.1 Declination of a layout row (definition used by the \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery})}
+\begin{equation}\label{eq:row}
+\delta = -\left[\delta_\text{top} - \frac{y + 0.5}{H}\,(\delta_\text{top} + 90°)\right]
+\end{equation}
+\begin{where}
+\item $\delta$: declination of the row, degrees, positive north; the visible pole (north for these sites) is at the bottom row.
+\item $y$: row number from the top, px. $H$: layout height, px (1600). $\delta_\text{top}$: how far past the celestial equator the layout reaches, degrees (from the app's results file).
+\end{where}
+Equation~\ref{eq:row} turns the row of a trail segment into its declination. The row is the angle from the pole fitted to the trails,
+so the declination comes from the footage and the fitted lens rule.
+\boxkey
+\worked Gemini North fulldome, $\delta_\text{top} = 50°$, $H = 1600$: a segment on row $y = 342$ has
+$\delta = -[50 - (342.5/1600)\times 140] = -[50 - 29.97] = \mbx{-20.03°}$.
+
+\ahead{2.2 Trail segments south of the celestial equator}
+\begin{tbl}{Trail segments in the Hawaii layouts. Southern limit: the southernmost 5° band with at least 10 segments. Values measured in the app's layouts (\gh{papers/followup/scripts/c2_trail_decs.py}{script c2}\_trail\_decs).}{tab:c2segs}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Llrrrl@{}}
+\toprule
+Run & Lens rule & Segments & South of 0° & Southern limit & Segments in $-5°$ to 0°\\
+\midrule
+Gemini North fulldome (Maunakea) & equisolid & 1,032 & \me{154} & \me{$-20°$ to $-15°$} & 63\\
+Leonid star trails (Maunakea) & equisolid & 1,821 & \me{231} & \me{$-40°$ to $-35°$} & 44\\
+ATLAS all-sky video (Mauna Loa) & equisolid & 600 & \me{70} & \me{$-25°$ to $-20°$} & 8\\
+Laser and star trails, fisheye (Maunakea) & stereographic & 268 & \me{70} & \me{$-15°$ to $-10°$} & 10\\
+Stars swirl above Gemini North (Maunakea) & stereographic & 3,245 & \me{678} & \me{$-50°$ to $-45°$} & 90\\
+Mokuleia star trails (Oahu) & stereographic & 1,483 & \me{143} & \me{$-40°$ to $-35°$} & 16\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+On the Mauna Loa video, single segments continue below the 10-segment limit down to $-65.3°$. The app states that the stereographic
+rule does not fix the angular scale from the star motion alone; the three equisolid runs carry the declination values, and the
+stereographic runs add the count of trails south of the equator.
+
+\fig{c2_MaunaKea_Hawaii_N19p8_Gemini_2006_fulldome_segments.png}{0.97}{Gemini North fulldome, Maunakea. Left: the app's declination layout, north up, with the trail segments found (blue north of the celestial equator, red south of it). Right: segments per 5° band. Credit for the photo: International Gemini Observatory/NOIRLab/NSF/AURA, CC BY 4.0. Source: \gh{apps/}{Star Trails app} layout; \gh{papers/followup/scripts/c2_trail_decs.py}{script c2}\_trail\_decs. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-maunakea-hawaii-n19-8-gemini-2006-fulldome}{card 7}.}{fig:c2gem06}
+\fig{c2_MaunaKea_Hawaii_N19p8_Gemini_2004_Leonid_segments.png}{0.97}{Leonid star trails, Maunakea: layout and segments. Credit for the photo: International Gemini Observatory/NOIRLab/NSF/AURA, CC BY 4.0. Source: \gh{apps/}{Star Trails app} layout; \gh{papers/followup/scripts/c2_trail_decs.py}{script c2}\_trail\_decs. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-maunakea-hawaii-n19-8-gemini-2004-leonid}{card 6}.}{fig:c2leo}
+\fig{c2_blind14_segments.png}{0.97}{ATLAS all-sky video, Mauna Loa Observatory, night of 27 November 2026: layout and segments. Frames: ATLAS project, University of Hawaii (ATLAS, 2026b). Used for non-commercial scientific review. Source: \gh{apps/}{Star Trails app} layout; \gh{papers/followup/scripts/c2_trail_decs.py}{script c2}\_trail\_decs. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-blind14}{card 14}.}{fig:c2mlo}
+\fig{c2_MaunaKea_Hawaii_N19p8_NOIRLab_2025_swirl_segments.png}{0.97}{Stars swirl above Gemini North, Maunakea: layout and segments. Credit for the photo: NOIRLab/NSF/AURA, CC BY 4.0. Source: \gh{apps/}{Star Trails app} layout; \gh{papers/followup/scripts/c2_trail_decs.py}{script c2}\_trail\_decs. Gallery card: \pg{gallery/Star_Trails_Before_After_Gallery.html\#card-maunakea-hawaii-n19-8-noirlab-2025-swirl}{card 13}.}{fig:c2swirl}
+
+\ahead{2.3 \emph{Above you}: the zenith}
+\bhead{Declination of the zenith and highest altitude of a star (standard definitions used)}
+\begin{equation}\label{eq:hmax}
+\delta_\text{zenith} = \varphi,\qquad h_\text{max} = 90° - |\varphi - \delta|
+\end{equation}
+\begin{where}
+\item $\delta_\text{zenith}$: declination of the point overhead, degrees. $\varphi$: site latitude, degrees (Maunakea, Gemini North: 19.8238°~N as the photo catalogue lists it).
+\item $h_\text{max}$: highest altitude of a star above the horizon, degrees, reached as it crosses the meridian. $\delta$: catalogue declination of the star, degrees.
+\end{where}
+Equation~\ref{eq:hmax} gives what passes overhead and how high each southern star climbs. A star is above the horizon at its
+highest when $h_\text{max} > 0$, that is when $\delta > \varphi - 90° = -70.18°$.
+\worked Sirius, $\delta = -16.716°$: $h_\text{max} = 90 - |19.824 + 16.716| = 90 - 36.540 = \cbx{53.46°}$. The zenith is at
+$\delta_\text{zenith} = \cbx{+19.82°}$: a northern declination.
+
+\begin{tbl}{Bright southern stars: catalogue declination (J2000, Yale Bright Star Catalogue) and highest altitude from Maunakea (equation~\ref{eq:hmax}, computed). Last column: inside the measured trail range of Table~\ref{tab:c2segs} (southern limit $-50°$).}{tab:c2stars}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lrrrl@{}}
+\toprule
+Star & $\delta$ (J2000) & $V$ & $h_\text{max}$ from Maunakea & In the measured range\\
+\midrule
+Mintaka (Orion's belt) & $-0.299°$ & 2.23 & \mo{69.88°} & yes, all six runs\\
+Alnilam (Orion's belt) & $-1.202°$ & 1.70 & \mo{68.97°} & yes, all six runs\\
+Alnitak (Orion's belt) & $-1.943°$ & 2.05 & \mo{68.23°} & yes, all six runs\\
+Rigel & $-8.202°$ & 0.12 & \mo{61.97°} & yes, all six runs\\
+Sirius & $-16.716°$ & $-1.46$ & \mo{53.46°} & yes, five runs\\
+Antares & $-26.432°$ & 0.96 & \mo{43.74°} & yes, three runs\\
+Fomalhaut & $-29.622°$ & 1.16 & \mo{40.55°} & yes, three runs\\
+Canopus & $-52.696°$ & $-0.72$ & \mo{17.48°} & below the 10-segment limit\\
+Gacrux (Crux) & $-57.113°$ & 1.63 & \mo{13.06°} & below the 10-segment limit\\
+Achernar & $-57.237°$ & 0.46 & \mo{12.94°} & below the 10-segment limit\\
+Mimosa (Crux) & $-59.689°$ & 1.25 & \mo{10.49°} & below the 10-segment limit\\
+Hadar (Beta Centauri) & $-60.373°$ & 0.61 & \mo{9.80°} & below the 10-segment limit\\
+Alpha Centauri A & $-60.835°$ & $-0.01$ & \mo{9.34°} & below the 10-segment limit\\
+Acrux (Crux) & $-63.099°$ & 1.33 & \mo{7.08°} & below the 10-segment limit\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+The last column counts the runs whose southern limit lies south of the star's declination. Whether a given star was in the frame
+depends on the time of the exposure; the table states which declinations the measured trails cover.
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad Every Hawaii run tested has trails south of the celestial equator: $\mbx{70}$ to $\mbx{678}$ segments per run, to a
+southern limit of $\mbx{-20°}$ to $\mbx{-50°}$. The measured range holds the declinations of Orion's belt ($-0.3°$ to $-1.9°$), Rigel,
+Sirius, Antares and Fomalhaut. The point overhead in Hawaii has a northern declination ($\cbx{+19.8°}$), so the literal \emph{above you}
+holds; it does not stop the southern stars from being seen.
+
+\begin{tbl}{Claim 2: sub-claim outcomes for \HO{}.}{tab:c2v}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.3\linewidth}cL@{}}
+\toprule
+Sub-claim & Outcome for \HO{} & Reason\\
+\midrule
+No southern star passes overhead (\emph{above you}) in Hawaii & \HZF & The zenith declination equals the latitude, +19.8° at Maunakea: a northern declination. This holds for any site north of the equator.\\
+You wouldn't see any southern stars from Hawaii & \FTF & 70 to 678 measured trail segments south of the celestial equator in each of six runs; southern limits $-20°$ to $-50°$.\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 2. None is met. \FTF
+\Hconc
+\end{conclbox}

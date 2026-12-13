@@ -1,0 +1,52 @@
+{
+ "day": "2026-11-01",
+ "stations": {
+  "KIRI": {
+   "epochs": 288,
+   "median_xyz_m": [
+    -6327833.671235513,
+    785606.7617886993,
+    149770.2592390863
+   ],
+   "spread_m": 2.4326573983416386
+  },
+  "NAUR": {
+   "epochs": 288,
+   "median_xyz_m": [
+    -6212566.534734551,
+    1442790.9114515325,
+    -61005.98637167705
+   ],
+   "spread_m": 2.629342471066038
+  }
+ },
+ "chord_from_raw_m": 699717.1893264889,
+ "ngl_mean_chord_m": 699715.564725647,
+ "diff_m": 1.6246008418966085,
+ "common_gps_median": 11.0,
+ "common_gps_min": 8,
+ "common_gps_max": 14,
+ "epochs_compared": 288,
+ "example_epoch": "2026-11-01T12:00:00",
+ "example_common": [
+  "G01",
+  "G02",
+  "G03",
+  "G04",
+  "G08",
+  "G16",
+  "G26",
+  "G27",
+  "G31",
+  "G32"
+ ],
+ "example_kiri_only": [
+  "G10"
+ ],
+ "example_naur_only": [
+  "G07"
+ ],
+ "sources": [
+  "https://data.gnss.ga.gov.au (KIRI00KIR_R_20263050000_01D_30S_MO.crx.gz, NAUR00NRU_R_20263050000_01D_30S_MO.crx.gz, broadcast navigation)"
+ ]
+}

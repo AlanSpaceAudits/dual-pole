@@ -1,0 +1,86 @@
+{
+ "sheet": {
+  "presenter_grid_straight_km": 39853.083141342606,
+  "presenter_vertical_gap_km": 40470.63785719756,
+  "kiri_sheet_km": [
+   1703.632542014288,
+   18505.773129060253
+  ],
+  "naur_sheet_km": [
+   3676.4361840081237,
+   -21298.451290728437
+  ],
+  "sphere_km": 699.7076519850374
+ },
+ "passes": [
+  {
+   "satellite": "Sentinel-6A",
+   "near_tarawa_utc": "2026-12-01T17:08:40",
+   "tarawa_miss_km": 719,
+   "near_nauru_utc": "2026-12-01T17:07:20",
+   "nauru_miss_km": 1273,
+   "dt_s": 80.0,
+   "globe_along_km": 460.9,
+   "globe_kms": 5.761,
+   "presenter_straight_km": 339.7,
+   "presenter_kms": 4.25
+  },
+  {
+   "satellite": "ISS",
+   "near_tarawa_utc": "2026-12-01T08:40:10",
+   "tarawa_miss_km": 130,
+   "near_nauru_utc": "2026-12-01T08:39:40",
+   "nauru_miss_km": 536,
+   "dt_s": 30.0,
+   "globe_along_km": 207.1,
+   "globe_kms": 6.903,
+   "presenter_straight_km": 174.0,
+   "presenter_kms": 5.8
+  },
+  {
+   "satellite": "ISS",
+   "near_tarawa_utc": "2026-12-01T20:16:50",
+   "tarawa_miss_km": 315,
+   "near_nauru_utc": "2026-12-01T20:15:30",
+   "nauru_miss_km": 735,
+   "dt_s": 80.0,
+   "globe_along_km": 552.2,
+   "globe_kms": 6.903,
+   "presenter_straight_km": 445.9,
+   "presenter_kms": 5.57
+  }
+ ],
+ "transits": {
+  "Tarawa": {
+   "Sun": {
+    "transit_utc": "2026-12-01 00:15:32",
+    "meridian_altitude_deg": 66.939,
+    "declination_deg": -21.706
+   },
+   "Sirius": {
+    "transit_utc": "2026-11-30 14:35:32",
+    "meridian_altitude_deg": 71.929,
+    "declination_deg": -16.716
+   }
+  },
+  "Nauru": {
+   "Sun": {
+    "transit_utc": "2026-12-01 00:39:31",
+    "meridian_altitude_deg": 68.843,
+    "declination_deg": -21.709
+   },
+   "Sirius": {
+    "transit_utc": "2026-11-30 14:59:27",
+    "meridian_altitude_deg": 73.836,
+    "declination_deg": -16.716
+   }
+  }
+ },
+ "sun_transit_difference_min": 23.98,
+ "longitude_difference_deg": 5.9973,
+ "latitude_difference_deg": 1.9063,
+ "polaris_altitude_deg": {
+  "Tarawa": 1.98,
+  "Nauru": 0.08
+ }
+}

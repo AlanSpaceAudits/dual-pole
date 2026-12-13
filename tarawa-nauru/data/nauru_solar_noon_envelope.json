@@ -1,0 +1,12 @@
+{
+ "envelope_noon_utc_min": 54.55,
+ "envelope_noon_utc": "00:54.55",
+ "symmetry_rms_wm2": 32.4,
+ "greenwich_solar_noon_mean_min_after_1200": 0.36,
+ "longitude_from_sun_deg": 166.453,
+ "gnss_longitude_deg": 166.925538,
+ "diff_deg": -0.473,
+ "diff_km": -52.6,
+ "days_in_month": 30,
+ "source": "BSRN station NAU (Nauru Island), June 2003, 1-minute global irradiance; Long (2013), PANGAEA.806845"
+}

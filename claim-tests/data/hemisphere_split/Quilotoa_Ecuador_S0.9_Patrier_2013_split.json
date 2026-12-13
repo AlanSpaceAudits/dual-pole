@@ -1,0 +1,52 @@
+{
+  "angle_far_common_deg": 0.12720690127339032,
+  "angle_near_common_deg": 0.7184221272916831,
+  "angle_near_far_boot_mean_deg": 0.8359903508296624,
+  "angle_near_far_boot_sd_deg": 0.10235919588952168,
+  "angle_near_far_deg": 0.8456067307600054,
+  "common_axis": [
+    -0.9793651390252757,
+    0.012230966411344257,
+    0.2017283518066986
+  ],
+  "far_axis": [
+    -0.979001953611355,
+    0.011019118141365162,
+    0.2035528281811313
+  ],
+  "far_dec_range": [
+    0.9220640768341114,
+    50.55837187706722
+  ],
+  "far_points": 15204,
+  "fit_median_deg": 0.391983466864206,
+  "lens": "stereographic lens; centre of the frame; no image circle found: 180 deg across the frame; scale fitted from the streaks",
+  "miss_far": {
+    "common": 0.386555762582257,
+    "drift": 15.722689260914748,
+    "off20": 9.926809117852688,
+    "off5": 2.6890893441746373,
+    "own": 0.3903112347546641
+  },
+  "miss_near": {
+    "common": 0.4048319335502143,
+    "drift": 14.410964923696202,
+    "off20": 10.69626764874071,
+    "off5": 2.450955460223538,
+    "own": 0.42094380296067246
+  },
+  "near_axis": [
+    -0.9813558006235016,
+    0.01885898231238492,
+    0.19127240095933157
+  ],
+  "near_dec_range": [
+    -28.365601106737742,
+    -0.30341699602986394
+  ],
+  "near_end_to_far_end_deg": 179.15439326924,
+  "near_points": 4796,
+  "points": 20000,
+  "sky_dec_top": 80.0,
+  "sky_south": null
+}

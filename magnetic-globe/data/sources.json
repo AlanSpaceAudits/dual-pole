@@ -1,0 +1,1218 @@
+{
+ "web": {
+  "intermagnet": {
+   "url": "https://intermagnet.org/",
+   "author": "INTERMAGNET",
+   "year": "n.d.",
+   "title": "International Real-time Magnetic Observatory Network",
+   "what": "The observatory network that sets the data standards and distributes the observatory data.",
+   "shot": true
+  },
+  "im_download": {
+   "url": "https://intermagnet.org/data_download.html",
+   "author": "INTERMAGNET",
+   "year": "n.d.",
+   "title": "Data downloads and plots",
+   "what": "The INTERMAGNET data portal page that lists the data access services.",
+   "shot": true
+  },
+  "bgs_gin": {
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/",
+   "author": "British Geological Survey",
+   "year": "n.d.",
+   "title": "INTERMAGNET web services (Geomagnetic Information Node GIN_V1)",
+   "what": "The web service from which the 22 one-minute files were downloaded.",
+   "shot": true
+  },
+  "techman_fluxgate": {
+   "url": "https://tech-man.intermagnet.org/stable/chapters/processdata/defdatacalc.html",
+   "author": "INTERMAGNET",
+   "year": "2026",
+   "title": "Technical reference manual (Version 6.0.0), Section 5.8: Definitive data calculation based on most common orientations",
+   "what": "Describes the sensor layout of fluxgate variometers (quoted in the sensor note).",
+   "shot": true
+  },
+  "techman_iaga2002": {
+   "url": "https://tech-man.intermagnet.org/stable/appendices/dataformats.html#the-12-mandatory-file-header-records",
+   "author": "INTERMAGNET",
+   "year": "2026",
+   "title": "Technical reference manual (Version 6.0.0), Appendix: Data formats, IAGA-2002",
+   "what": "Defines the IAGA-2002 file header fields, including Sensor Orientation and Digital Sampling.",
+   "shot": true
+  },
+  "gsc": {
+   "url": "https://geomag.nrcan.gc.ca/index-en.php",
+   "author": "Natural Resources Canada, Geological Survey of Canada",
+   "year": "n.d.",
+   "title": "Geomagnetism Canada",
+   "what": "Institute: RES.",
+   "shot": true
+  },
+  "bgs": {
+   "url": "https://geomag.bgs.ac.uk/",
+   "author": "British Geological Survey",
+   "year": "n.d.",
+   "title": "BGS Geomagnetism",
+   "what": "Institute: ASC, ESK, LER, PST.",
+   "shot": true
+  },
+  "usgs": {
+   "url": "https://www.usgs.gov/programs/geomagnetism",
+   "author": "U.S. Geological Survey",
+   "year": "n.d.",
+   "title": "Geomagnetism Program",
+   "what": "Institute: BRW, FRD, GUA, HON.",
+   "shot": true
+  },
+  "ga": {
+   "url": "https://geomagnetism.ga.gov.au/",
+   "author": "Geoscience Australia",
+   "year": "n.d.",
+   "title": "Geomagnetism",
+   "what": "Institute: CNB, CTA, KDU, MAW, MCQ.",
+   "shot": true
+  },
+  "gns": {
+   "url": "https://www.gns.cri.nz/",
+   "author": "GNS Science",
+   "year": "n.d.",
+   "title": "Earth Sciences New Zealand | GNS Science | Te Pū Ao",
+   "what": "Institute: API, SBA.",
+   "shot": true
+  },
+  "esnz": {
+   "url": "https://www.earthsciences.nz/",
+   "author": "Earth Sciences New Zealand",
+   "year": "n.d.",
+   "title": "Insight in every layer",
+   "what": "Institute: EYR.",
+   "shot": true
+  },
+  "sansa": {
+   "url": "https://www.sansa.org.za/products-and-services/space-science/",
+   "author": "South African National Space Agency",
+   "year": "n.d.",
+   "title": "Space science",
+   "what": "Institute: HER.",
+   "shot": true
+  },
+  "igp": {
+   "url": "https://www.gob.pe/igp",
+   "author": "Instituto Geofísico del Perú",
+   "year": "n.d.",
+   "title": "Instituto Geofísico del Perú (IGP)",
+   "what": "Institute: HUA.",
+   "shot": true
+  },
+  "jma": {
+   "url": "https://www.kakioka-jma.go.jp/en/index.html",
+   "author": "Japan Meteorological Agency",
+   "year": "n.d.",
+   "title": "Kakioka Magnetic Observatory",
+   "what": "Institute: KAK.",
+   "shot": true
+  },
+  "ipgp": {
+   "url": "https://www.ipgp.fr/",
+   "author": "Institut de Physique du Globe de Paris",
+   "year": "n.d.",
+   "title": "Institut de Physique du Globe de Paris",
+   "what": "Institute: PPT.",
+   "shot": true
+  },
+  "dtu": {
+   "url": "https://www.space.dtu.dk/english",
+   "author": "DTU Space, Technical University of Denmark",
+   "year": "n.d.",
+   "title": "DTU Space",
+   "what": "Institute: THL.",
+   "shot": false
+  },
+  "ncei_igrf": {
+   "url": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+   "author": "NOAA National Centers for Environmental Information",
+   "year": "n.d.",
+   "title": "International Geomagnetic Reference Field (IGRF)",
+   "what": "IGRF-14 release page with the coefficient files and the IGRF-14 citation.",
+   "shot": true
+  },
+  "igrf_file": {
+   "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+   "author": "IAGA Division V, Working Group V-MOD",
+   "year": "2024",
+   "title": "IGRF-14 Schmidt semi-normalised spherical harmonic coefficients, degree 1 to 13 [Data file igrf14coeffs.txt]",
+   "what": "The coefficient file used for every IGRF-14 value on this page.",
+   "shot": true
+  },
+  "natearth": {
+   "url": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+   "author": "Natural Earth",
+   "year": "n.d.",
+   "title": "Land, 1:110m physical vectors [Data set]",
+   "what": "Coastlines drawn on the globe and the sheet.",
+   "shot": true
+  }
+ },
+ "obs": {
+  "THL": {
+   "file": "THL.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=THL&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 18,
+   "last_line": 1457,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "DTU Space, Technical University of Denmark",
+    "Station Name": "Qaanaaq",
+    "IAGA Code": "THL",
+    "Geodetic Latitude": "77.470",
+    "Geodetic Longitude": "290.773",
+    "Elevation": "57",
+    "Reported": "XYZF",
+    "Sensor Orientation": "DHZ",
+    "Digital Sampling": "1 second",
+    "Data Interval Type": "Unknown",
+    "Data Type": "Provisional",
+    "Publication Date": "2025-06-02"
+   },
+   "comments": [
+    " F not independently reported."
+   ]
+  },
+  "RES": {
+   "file": "RES.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=RES&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2024-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://geomag.nrcan.gc.ca/obs/res-en.php",
+   "first_line": 28,
+   "last_line": 1467,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GSC",
+    "Station Name": "Resolute Bay, Canada",
+    "IAGA Code": "RES",
+    "Geodetic Latitude": "74.690",
+    "Geodetic Longitude": "265.105",
+    "Elevation": "25",
+    "Reported": "XYZF",
+    "Sensor Orientation": "XYZF",
+    "Digital Sampling": "0.125000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-04-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            0",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ]
+  },
+  "BRW": {
+   "file": "BRW.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=BRW&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://www.usgs.gov/programs/geomagnetism/science/barrow-brw",
+   "first_line": 21,
+   "last_line": 1460,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "United States Geological Survey (USGS)",
+    "Station Name": "Barrow",
+    "IAGA Code": "BRW",
+    "Geodetic Latitude": "71.322",
+    "Geodetic Longitude": "203.378",
+    "Elevation": "10",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZ",
+    "Digital Sampling": "0.01 second",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Provisional",
+    "Publication Date": "2025-06-03"
+   },
+   "comments": [
+    " Scalar and Vector 1-minute values are computed from 1 Hz values",
+    " using an INTERMAGNET gaussian filter centered on the start of the",
+    " minute (00:15-01:45)).",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found at",
+    " www.intermagnet.org"
+   ]
+  },
+  "LER": {
+   "file": "LER.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=LER&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://geomag.bgs.ac.uk/operations/lerwick.html",
+   "first_line": 31,
+   "last_line": 1470,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "British Geological Survey (BGS)",
+    "Station Name": "Lerwick",
+    "IAGA Code": "LER",
+    "Geodetic Latitude": "60.133",
+    "Geodetic Longitude": "358.816",
+    "Elevation": "85",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1-second",
+    "Data Interval Type": "1-minute (00:30 - 01:30)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-06-02"
+   },
+   "comments": [
+    " Data file created on 02-06-2025 at 16:03:49",
+    " This data file was created by the BGS geomagnetic data processing",
+    " software running under the Linux operating system. D and I are",
+    " reported in angular units of minutes of arc and E,H,X,Y,Z and F",
+    " are reported in nanotesla. Missing data are denoted by 99999.00",
+    " 1-minute values are derived from 1-second samples using a",
+    " 61-point cosine filter.",
+    " CONDITIONS OF USE: For scientific/academic studies only. Please",
+    " acknowledge BGS in any publications, conference presentations and",
+    " posters that make use of this data. For all other applications",
+    " please contact the Geomagnetism team of BGS, Edinburgh.",
+    " Contact details are available from",
+    " http://www.geomag.bgs.ac.uk/contactus/staff.html"
+   ]
+  },
+  "ESK": {
+   "file": "ESK.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=ESK&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://geomag.bgs.ac.uk/operations/eskdale.html",
+   "first_line": 31,
+   "last_line": 1470,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "British Geological Survey (BGS)",
+    "Station Name": "Eskdalemuir",
+    "IAGA Code": "ESK",
+    "Geodetic Latitude": "55.317",
+    "Geodetic Longitude": "356.800",
+    "Elevation": "245",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1-second",
+    "Data Interval Type": "1-minute (00:30 - 01:30)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-06-02"
+   },
+   "comments": [
+    " Data file created on 02-06-2025 at 16:03:49",
+    " This data file was created by the BGS geomagnetic data processing",
+    " software running under the Linux operating system. D and I are",
+    " reported in angular units of minutes of arc and E,H,X,Y,Z and F",
+    " are reported in nanotesla. Missing data are denoted by 99999.00",
+    " 1-minute values are derived from 1-second samples using a",
+    " 61-point cosine filter.",
+    " CONDITIONS OF USE: For scientific/academic studies only. Please",
+    " acknowledge BGS in any publications, conference presentations and",
+    " posters that make use of this data. For all other applications",
+    " please contact the Geomagnetism team of BGS, Edinburgh.",
+    " Contact details are available from",
+    " http://www.geomag.bgs.ac.uk/contactus/staff.html"
+   ]
+  },
+  "FRD": {
+   "file": "FRD.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=FRD&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://www.usgs.gov/programs/geomagnetism/science/fredericksburg-frd",
+   "first_line": 22,
+   "last_line": 1461,
+   "n_used": 1431,
+   "excluded_lines": [
+    364,
+    365,
+    366,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186
+   ],
+   "header": {
+    "Source of Data": "United States Geological Survey (USGS)",
+    "Station Name": "Fredericksburg",
+    "IAGA Code": "FRD",
+    "Geodetic Latitude": "38.205",
+    "Geodetic Longitude": "282.627",
+    "Elevation": "69",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "0.01 second",
+    "Data Interval Type": "filtered 1-minute (00:15-01:45)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-08-07"
+   },
+   "comments": [
+    " Scalar and Vector 1-minute values are computed from 1 Hz values",
+    " using an INTERMAGNET gaussian filter centered on the start of the",
+    " minute (00:30-01:30).",
+    " This data file was constructed by the Golden GIN.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found at",
+    " www.intermagnet.org"
+   ]
+  },
+  "KAK": {
+   "file": "KAK.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=KAK&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 22,
+   "last_line": 1461,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "Japan Meteorological Agency",
+    "Station Name": "Kakioka",
+    "IAGA Code": "KAK",
+    "Geodetic Latitude": "36.232",
+    "Geodetic Longitude": "140.186",
+    "Elevation": "36",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1-second",
+    "Data Interval Type": "1-minute",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-11-16"
+   },
+   "comments": [
+    " This data file was created using INTERMAGNET data from the",
+    " Kyoto GIN. These data were acquired from an INTERMAGNET reported",
+    " data file. Final data will be available on the INTERMAGNET DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The conditions of use for data provided",
+    " through INTERMAGNET and acknowledgment templates can be found",
+    " at www.intermagnet.org."
+   ]
+  },
+  "HON": {
+   "file": "HON.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=HON&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://www.usgs.gov/programs/geomagnetism/science/honolulu-hon",
+   "first_line": 22,
+   "last_line": 1461,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "United States Geological Survey (USGS)",
+    "Station Name": "Honolulu",
+    "IAGA Code": "HON",
+    "Geodetic Latitude": "21.316",
+    "Geodetic Longitude": "202.000",
+    "Elevation": "4",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "0.01 second",
+    "Data Interval Type": "filtered 1-minute (00:15-01:45)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-07-23"
+   },
+   "comments": [
+    " Scalar and Vector 1-minute values are computed from 1 Hz values",
+    " using an INTERMAGNET gaussian filter centered on the start of the",
+    " minute (00:30-01:30).",
+    " This data file was constructed by the Golden GIN.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found at",
+    " www.intermagnet.org"
+   ]
+  },
+  "GUA": {
+   "file": "GUA.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=GUA&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://www.usgs.gov/programs/geomagnetism/science/guam-gua",
+   "first_line": 22,
+   "last_line": 1461,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "United States Geological Survey (USGS)",
+    "Station Name": "Guam",
+    "IAGA Code": "GUA",
+    "Geodetic Latitude": "13.588",
+    "Geodetic Longitude": "144.867",
+    "Elevation": "140",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "0.01 second",
+    "Data Interval Type": "filtered 1-minute (00:15-01:45)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-07-23"
+   },
+   "comments": [
+    " Scalar and Vector 1-minute values are computed from 1 Hz values",
+    " using an INTERMAGNET gaussian filter centered on the start of the",
+    " minute (00:30-01:30).",
+    " This data file was constructed by the Golden GIN.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found at",
+    " www.intermagnet.org"
+   ]
+  },
+  "ASC": {
+   "file": "ASC.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=ASC&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://geomag.bgs.ac.uk/operations/ascension.html",
+   "first_line": 31,
+   "last_line": 1470,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "British Geological Survey (BGS)",
+    "Station Name": "Ascension Island",
+    "IAGA Code": "ASC",
+    "Geodetic Latitude": "-07.949",
+    "Geodetic Longitude": "345.624",
+    "Elevation": "177",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1-second",
+    "Data Interval Type": "1-minute (00:30 - 01:30)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-06-02"
+   },
+   "comments": [
+    " Data file created on 02-06-2025 at 16:03:50",
+    " This data file was created by the BGS geomagnetic data processing",
+    " software running under the Linux operating system. D and I are",
+    " reported in angular units of minutes of arc and E,H,X,Y,Z and F",
+    " are reported in nanotesla. Missing data are denoted by 99999.00",
+    " 1-minute values are derived from 1-second samples using a",
+    " 61-point cosine filter.",
+    " CONDITIONS OF USE: For scientific/academic studies only. Please",
+    " acknowledge BGS in any publications, conference presentations and",
+    " posters that make use of this data. For all other applications",
+    " please contact the Geomagnetism team of BGS, Edinburgh.",
+    " Contact details are available from",
+    " http://www.geomag.bgs.ac.uk/contactus/staff.html"
+   ]
+  },
+  "HUA": {
+   "file": "HUA.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=HUA&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 28,
+   "last_line": 1467,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "IGP",
+    "Station Name": "Huancayo, Peru",
+    "IAGA Code": "HUA",
+    "Geodetic Latitude": "-12.041",
+    "Geodetic Longitude": "284.679",
+    "Elevation": "3314",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-09-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            241",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ]
+  },
+  "KDU": {
+   "file": "KDU.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=KDU&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 28,
+   "last_line": 1467,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GA",
+    "Station Name": "Kakadu, Australia",
+    "IAGA Code": "KDU",
+    "Geodetic Latitude": "-12.686",
+    "Geodetic Longitude": "132.472",
+    "Elevation": "14",
+    "Reported": "XYZF",
+    "Sensor Orientation": "ABZF",
+    "Digital Sampling": "1.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-10-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            300",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ]
+  },
+  "API": {
+   "file": "API.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=API&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 24,
+   "last_line": 1463,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GNS Science, New Zealand",
+    "Station Name": "Apia",
+    "IAGA Code": "API",
+    "Geodetic Latitude": "-13.810",
+    "Geodetic Longitude": "171.780",
+    "Elevation": "2",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1.0 seconds",
+    "Data Interval Type": "Filtered 1-minute (00:30 - 01:29)",
+    "Data Type": "Provisional",
+    "Publication Date": "2025-06-02"
+   },
+   "comments": [
+    " Station operated by Meteorology Division of Ministry of",
+    " Natural Resorces, Environment and Meteorology, Samoa",
+    " D-conversion:",
+    " = H/3438*10000.",
+    " which is word 8 in the INTERMAGNET binary format and is used",
+    " to convert variations of D in minutes of arc <-> nT.",
+    " Approx H   33420",
+    " padded with spaces - never with tabs.",
+    " Definitive values will be reported as XYZF"
+   ]
+  },
+  "PPT": {
+   "file": "PPT.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=PPT&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 26,
+   "last_line": 1465,
+   "n_used": 1435,
+   "excluded_lines": [
+    105,
+    106,
+    107,
+    112,
+    1348
+   ],
+   "header": {
+    "Source of Data": "IPGP (France)",
+    "Station Name": "Pamatai",
+    "IAGA Code": "PPT",
+    "Geodetic Latitude": "-17.567",
+    "Geodetic Longitude": "210.426",
+    "Elevation": "357",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "0.2 second",
+    "Data Interval Type": "Filtered 1-minute (00:15 - 1:45)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-10-16"
+   },
+   "comments": [
+    " Vector 1-minute values are computed from 1-second values using",
+    " the INTERMAGNET gaussian filter centered on the minute.",
+    " Scalar 1-minute values are computed from 5-second values using",
+    " the INTERMAGNET gaussian filter centered on the minute.",
+    " This data file was created using INTERMAGNET data",
+    " from the Paris GIN.",
+    " Final data will be available on the INTERMAGNET DVD",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The conditions of use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org"
+   ]
+  },
+  "CTA": {
+   "file": "CTA.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=CTA&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 17,
+   "last_line": 1456,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GA",
+    "Station Name": "CHARTERS TOWERS",
+    "IAGA Code": "CTA",
+    "Geodetic Latitude": "-20.090",
+    "Geodetic Longitude": "146.260",
+    "Elevation": "370",
+    "Reported": "XYZF",
+    "Sensor Orientation": "ABZF",
+    "Digital Sampling": "1.0 seconds",
+    "Data Interval Type": "Filtered 1-minute (00:15 - 01:45)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-07-18"
+   },
+   "comments": [
+    " F: scalar data from independent instrument",
+    " File generated by MachProcess using cta/cta F"
+   ]
+  },
+  "HER": {
+   "file": "HER.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=HER&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 28,
+   "last_line": 1467,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "SSS",
+    "Station Name": "Hermanus, South Africa",
+    "IAGA Code": "HER",
+    "Geodetic Latitude": "-34.425",
+    "Geodetic Longitude": "019.225",
+    "Elevation": "26",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "5.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-06-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            300",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ]
+  },
+  "CNB": {
+   "file": "CNB.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=CNB&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 28,
+   "last_line": 1467,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GA",
+    "Station Name": "Canberra, Australia",
+    "IAGA Code": "CNB",
+    "Geodetic Latitude": "-35.314",
+    "Geodetic Longitude": "149.363",
+    "Elevation": "859",
+    "Reported": "XYZF",
+    "Sensor Orientation": "ABZF",
+    "Digital Sampling": "1.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-10-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            450",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ]
+  },
+  "EYR": {
+   "file": "EYR.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=EYR&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 28,
+   "last_line": 1467,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "ESNZ",
+    "Station Name": "Eyrewell, New Zealand",
+    "IAGA Code": "EYR",
+    "Geodetic Latitude": "-43.474",
+    "Geodetic Longitude": "172.393",
+    "Elevation": "102",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-10-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            500",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ]
+  },
+  "PST": {
+   "file": "PST.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=PST&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2024-06-01&dataDuration=1&orientation=XYZF",
+   "page": "https://geomag.bgs.ac.uk/operations/falklands.html",
+   "first_line": 31,
+   "last_line": 1470,
+   "n_used": 1348,
+   "excluded_lines": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    70,
+    71,
+    72,
+    124,
+    125,
+    126,
+    127,
+    128,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    353,
+    354,
+    355,
+    403,
+    404,
+    405,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    470,
+    471,
+    472,
+    473,
+    731,
+    732,
+    733,
+    734,
+    749,
+    750,
+    751,
+    833,
+    834,
+    835,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    917,
+    918,
+    919,
+    967,
+    968,
+    969,
+    992,
+    993,
+    994,
+    1030,
+    1031,
+    1032,
+    1033,
+    1118,
+    1119,
+    1120,
+    1121,
+    1124,
+    1125,
+    1126,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170,
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176
+   ],
+   "header": {
+    "Source of Data": "British Geological Survey (BGS)",
+    "Station Name": "Falkland Islands",
+    "IAGA Code": "PST",
+    "Geodetic Latitude": "-51.704",
+    "Geodetic Longitude": "302.111",
+    "Elevation": "135",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1-second",
+    "Data Interval Type": "1-minute (00:30 - 01:30)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2024-06-18"
+   },
+   "comments": [
+    " Data file created on 18-06-2024 at 14:03:06",
+    " This data file was created by the BGS geomagnetic data processing",
+    " software running under the Linux operating system. D and I are",
+    " reported in angular units of minutes of arc and E,H,X,Y,Z and F",
+    " are reported in nanotesla. Missing data are denoted by 99999.00",
+    " 1-minute values are derived from 1-second samples using a",
+    " 61-point cosine filter.",
+    " CONDITIONS OF USE: For scientific/academic studies only. Please",
+    " acknowledge BGS in any publications, conference presentations and",
+    " posters that make use of this data. For all other applications",
+    " please contact the Geomagnetism team of BGS, Edinburgh.",
+    " Contact details are available from",
+    " http://www.geomag.bgs.ac.uk/contactus/staff.html"
+   ]
+  },
+  "MCQ": {
+   "file": "MCQ.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=MCQ&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 28,
+   "last_line": 1467,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GA",
+    "Station Name": "Macquarie Island, Australia",
+    "IAGA Code": "MCQ",
+    "Geodetic Latitude": "-54.500",
+    "Geodetic Longitude": "158.950",
+    "Elevation": "8",
+    "Reported": "XYZF",
+    "Sensor Orientation": "ABZF",
+    "Digital Sampling": "1.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-08-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            1500",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ]
+  },
+  "MAW": {
+   "file": "MAW.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=MAW&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 17,
+   "last_line": 1456,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GA",
+    "Station Name": "MAWSON",
+    "IAGA Code": "MAW",
+    "Geodetic Latitude": "-67.600",
+    "Geodetic Longitude": "062.883",
+    "Elevation": "12",
+    "Reported": "XYZF",
+    "Sensor Orientation": "ABZF",
+    "Digital Sampling": "1.0 seconds",
+    "Data Interval Type": "Filtered 1-minute (00:15 - 01:45)",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2025-07-14"
+   },
+   "comments": [
+    " F: scalar data from independent instrument",
+    " File generated by MachProcess using maw/maw F"
+   ]
+  },
+  "SBA": {
+   "file": "SBA.txt",
+   "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=IAGA2002&observatoryIagaCode=SBA&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate=2025-06-01&dataDuration=1&orientation=XYZF",
+   "page": null,
+   "first_line": 23,
+   "last_line": 1462,
+   "n_used": 1440,
+   "excluded_lines": [],
+   "header": {
+    "Source of Data": "GNS Science, New Zealand",
+    "Station Name": "Scott Base",
+    "IAGA Code": "SBA",
+    "Geodetic Latitude": "-77.829",
+    "Geodetic Longitude": "166.671",
+    "Elevation": "132",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "1.0 seconds",
+    "Data Interval Type": "Filtered 1-minute (00:30 - 01:29)",
+    "Data Type": "Provisional",
+    "Publication Date": "2025-06-05"
+   },
+   "comments": [
+    " Co-ordinates in NZGD 2000",
+    " D-conversion:",
+    " = H/3438*10000.",
+    " which is word 8 in the INTERMAGNET binary format and is used",
+    " to convert variations of D in minutes of arc <-> nT.",
+    " Approx H   11600",
+    " padded with spaces - never with tabs.",
+    " Definitive values will be reported as XYZF"
+   ]
+  }
+ },
+ "inst": {
+  "gsc": {
+   "source_of_data": "GSC",
+   "name": "Geological Survey of Canada, Natural Resources Canada",
+   "codes": [
+    "RES"
+   ]
+  },
+  "bgs": {
+   "source_of_data": "British Geological Survey (BGS)",
+   "name": "British Geological Survey",
+   "codes": [
+    "LER",
+    "ESK",
+    "ASC",
+    "PST"
+   ]
+  },
+  "usgs": {
+   "source_of_data": "United States Geological Survey (USGS)",
+   "name": "U.S. Geological Survey",
+   "codes": [
+    "BRW",
+    "FRD",
+    "HON",
+    "GUA"
+   ]
+  },
+  "ga": {
+   "source_of_data": "GA",
+   "name": "Geoscience Australia",
+   "codes": [
+    "KDU",
+    "CTA",
+    "CNB",
+    "MCQ",
+    "MAW"
+   ]
+  },
+  "gns": {
+   "source_of_data": "GNS Science, New Zealand",
+   "name": "GNS Science",
+   "codes": [
+    "API",
+    "SBA"
+   ]
+  },
+  "esnz": {
+   "source_of_data": "ESNZ",
+   "name": "Earth Sciences New Zealand",
+   "codes": [
+    "EYR"
+   ]
+  },
+  "sansa": {
+   "source_of_data": "SSS",
+   "name": "South African National Space Agency (SANSA), Space Science",
+   "codes": [
+    "HER"
+   ]
+  },
+  "igp": {
+   "source_of_data": "IGP",
+   "name": "Instituto Geofísico del Perú",
+   "codes": [
+    "HUA"
+   ]
+  },
+  "jma": {
+   "source_of_data": "Japan Meteorological Agency",
+   "name": "Japan Meteorological Agency, Kakioka Magnetic Observatory",
+   "codes": [
+    "KAK"
+   ]
+  },
+  "ipgp": {
+   "source_of_data": "IPGP (France)",
+   "name": "Institut de Physique du Globe de Paris",
+   "codes": [
+    "PPT"
+   ]
+  },
+  "dtu": {
+   "source_of_data": "DTU Space, Technical University of Denmark",
+   "name": "DTU Space, Technical University of Denmark",
+   "codes": [
+    "THL"
+   ]
+  }
+ },
+ "igrf": {
+  "file": "igrf14coeffs.txt",
+  "rows": 195,
+  "first_line": 5,
+  "last_line": 199,
+  "columns": [
+   "g/h",
+   "n",
+   "m",
+   "1900.0",
+   "1905.0",
+   "1910.0",
+   "1915.0",
+   "1920.0",
+   "1925.0",
+   "1930.0",
+   "1935.0",
+   "1940.0",
+   "1945.0",
+   "1950.0",
+   "1955.0",
+   "1960.0",
+   "1965.0",
+   "1970.0",
+   "1975.0",
+   "1980.0",
+   "1985.0",
+   "1990.0",
+   "1995.0",
+   "2000.0",
+   "2005.0",
+   "2010.0",
+   "2015.0",
+   "2020.0",
+   "2025.0",
+   "2025-30"
+  ]
+ },
+ "natearth": {
+  "rings": 128,
+  "points": 5143
+ },
+ "obs_page_shot": {
+  "RES": true,
+  "BRW": true,
+  "FRD": true,
+  "GUA": true,
+  "HON": true,
+  "LER": true,
+  "ESK": true,
+  "ASC": true,
+  "PST": true
+ },
+ "web_acc": "13 December 2026",
+ "data_acc": "11 December 2026",
+ "inst_map": {
+  "GSC": [
+   "Geological Survey of Canada, Natural Resources Canada",
+   "gsc"
+  ],
+  "British Geological Survey (BGS)": [
+   "British Geological Survey",
+   "bgs"
+  ],
+  "United States Geological Survey (USGS)": [
+   "U.S. Geological Survey",
+   "usgs"
+  ],
+  "GA": [
+   "Geoscience Australia",
+   "ga"
+  ],
+  "GNS Science, New Zealand": [
+   "GNS Science",
+   "gns"
+  ],
+  "ESNZ": [
+   "Earth Sciences New Zealand",
+   "esnz"
+  ],
+  "SSS": [
+   "South African National Space Agency (SANSA), Space Science",
+   "sansa"
+  ],
+  "IGP": [
+   "Instituto Geofísico del Perú",
+   "igp"
+  ],
+  "Japan Meteorological Agency": [
+   "Japan Meteorological Agency, Kakioka Magnetic Observatory",
+   "jma"
+  ],
+  "IPGP (France)": [
+   "Institut de Physique du Globe de Paris",
+   "ipgp"
+  ],
+  "DTU Space, Technical University of Denmark": [
+   "DTU Space, Technical University of Denmark",
+   "dtu"
+  ]
+ }
+}

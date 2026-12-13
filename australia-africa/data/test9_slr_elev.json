@@ -1,0 +1,63 @@
+{
+ "summary": {
+  "n_stations": 4,
+  "lowest_overall_deg": 6.695,
+  "lowest_station": "GRSM",
+  "angle_origin_all": {
+   "1": 2468,
+   "3": 1474,
+   "2": 878
+  },
+  "bennett_at_0_deg": 0.5746255623877095
+ },
+ "stations": {
+  "GRSM": {
+   "n_angle_records": 878,
+   "lowest_elev_deg": 6.695,
+   "satellite": "lageos1",
+   "when": "2026-12-02 sod 79412.320",
+   "P_hPa": 884.0,
+   "T_K": 277.04,
+   "angle_origin": {
+    "2": 878
+   },
+   "bennett_at_lowest_deg": 0.11546149074209305
+  },
+  "IZ1L": {
+   "n_angle_records": 1255,
+   "lowest_elev_deg": 20.3297,
+   "satellite": "ajisai",
+   "when": "2026-12-07 sod 79533.452026498999",
+   "P_hPa": 771.79,
+   "T_K": 278.48,
+   "angle_origin": {
+    "3": 1255
+   },
+   "bennett_at_lowest_deg": 0.034386920109793356
+  },
+  "TKBL": {
+   "n_angle_records": 219,
+   "lowest_elev_deg": 21.08,
+   "satellite": "starlette",
+   "when": "2026-12-1 sod 28898.571436106999",
+   "P_hPa": 1016.97,
+   "T_K": 287.23,
+   "angle_origin": {
+    "3": 219
+   },
+   "bennett_at_lowest_deg": 0.04226304816502517
+  },
+  "YEBL": {
+   "n_angle_records": 2468,
+   "lowest_elev_deg": 15.2723,
+   "satellite": "stella",
+   "when": "2026-12-01 sod 73830.733500000002",
+   "P_hPa": 920.67,
+   "T_K": 280.21,
+   "angle_origin": {
+    "1": 2468
+   },
+   "bennett_at_lowest_deg": 0.054793394733139454
+  }
+ }
+}

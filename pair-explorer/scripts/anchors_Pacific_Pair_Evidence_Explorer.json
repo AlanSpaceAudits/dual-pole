@@ -1,0 +1,37 @@
+{
+ "rows": [],
+ "replace": [
+  [
+   "function readHash() { const h = new URLSearchParams(location.hash.slice(1));",
+   "function readHash() { let hs = location.hash.slice(1); const pm = hs.match(/^pair=([A-Za-z0-9]+)-([A-Za-z0-9]+)$/), sm = hs.match(/^station-([A-Za-z0-9]+)$/); if (pm) hs = \"a=\" + pm[1] + \"&b=\" + pm[2]; else if (sm) hs = \"a=\" + sm[1]; const h = new URLSearchParams(hs);"
+  ],
+  [
+   "resize(); readHash(); requestAnimationFrame(loop);",
+   "resize(); readHash(); window.addEventListener(\"hashchange\", readHash); requestAnimationFrame(loop);"
+  ]
+ ],
+ "hash_routes": [
+  "station-AUCK",
+  "station-CKIS",
+  "station-GUAM",
+  "station-HNIS",
+  "station-KIRI",
+  "station-LAUT",
+  "station-LORD",
+  "station-MAJU",
+  "station-MKEA",
+  "station-NAUR",
+  "station-NIUM",
+  "station-NORF",
+  "station-PNGM",
+  "station-POHN",
+  "station-SAMO",
+  "station-SOLO",
+  "station-THTI",
+  "station-TONG",
+  "station-TOW2",
+  "station-TUVA",
+  "station-XMIS",
+  "pair=KIRI-NAUR (any two station codes)"
+ ]
+}

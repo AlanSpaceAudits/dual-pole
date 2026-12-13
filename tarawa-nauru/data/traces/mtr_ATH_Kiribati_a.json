@@ -1,0 +1,4712 @@
+{
+ "id": "28bNGjhouNV1hL50H00021fNF",
+ "type": "mtr",
+ "status": "finished",
+ "createdAt": "2026-12-11T15:25:05.438Z",
+ "updatedAt": "2026-12-11T15:25:22.666Z",
+ "target": "[address removed]",
+ "probesCount": 8,
+ "locations": [
+  {
+   "country": "GU"
+  },
+  {
+   "country": "SB"
+  },
+  {
+   "country": "NC"
+  },
+  {
+   "country": "PF"
+  },
+  {
+   "magic": "Honolulu"
+  },
+  {
+   "magic": "Auckland"
+  },
+  {
+   "magic": "Sydney"
+  },
+  {
+   "magic": "Brisbane"
+  }
+ ],
+ "measurementOptions": {
+  "packets": 6
+ },
+ "results": [
+  {
+   "probe": {
+    "continent": "OC",
+    "region": "Micronesia",
+    "country": "GU",
+    "state": null,
+    "city": "Dededo Village",
+    "asn": 395400,
+    "longitude": 144.8,
+    "latitude": 13.45,
+    "network": "University of Guam",
+    "tags": [
+     "eyeball-network"
+    ],
+    "resolvers": [
+     "[address removed]",
+     "[address removed]",
+     "[address removed]"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                                                      Loss% Drop Rcv   Avg  StDev  Javg\n 1. AS395400 _gateway ([address removed])                                    0.0%    0   6   0.6    0.1   0.1\n 2. AS395400 xe-0-0-1-br1.uog.edu ([address removed])                          0.0%    0   6  14.4   25.3  27.8\n 3. AS???    (waiting for reply)\n 4. AS7578   [address removed] ([address removed])                               0.0%    0   6  30.0    0.1   0.0\n 5. AS7578   e49.guam-rti-cr1.globalsecurelayer.com ([address removed])        0.0%    0   6  58.5    0.1   0.0\n 6. AS7578   e4-35.syd-eqxsy5-bb3.globalsecurelayer.com ([address removed])    0.0%    0   6 128.2    0.1   0.1\n 7. AS7578   e30.syd-ndcs1-cr14.globalsecurelayer.com ([address removed])     0.0%    0   6 128.5    0.1   0.1\n 8. AS137409 unknown.globalsecurelayer.com ([address removed])               0.0%    0   6 128.5    0.0   0.0\n 9. AS14593  [address removed] ([address removed])                                 0.0%    0   6 132.5    7.9   6.9\n10. AS14593  [address removed] ([address removed])                                 0.0%    0   6 128.5    0.1   0.1\n11. AS???    (waiting for reply)\n12. AS???    (waiting for reply)\n13. AS14593  [address removed] ([address removed])                               0.0%    0   6 169.9    0.1   0.1\n14. AS???    (waiting for reply)\n15. AS154100 [address removed] ([address removed])                                     0.0%    0   6 172.2    0.8   1.3\n16. AS134783 [address removed] ([address removed])                                   0.0%    0   6 207.8    4.7   4.5",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [
+       395400
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.464,
+       "max": 0.717,
+       "avg": 0.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 0.464
+       },
+       {
+        "rtt": 0.705
+       },
+       {
+        "rtt": 0.717
+       },
+       {
+        "rtt": 0.638
+       },
+       {
+        "rtt": 0.64
+       },
+       {
+        "rtt": 0.532
+       }
+      ]
+     },
+     {
+      "asn": [
+       395400
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "xe-0-0-1-br1.uog.edu",
+      "stats": {
+       "min": 0.404,
+       "max": 69.788,
+       "avg": 14.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 25.3,
+       "jMin": 0.1,
+       "jMax": 69.4,
+       "jAvg": 27.8
+      },
+      "timings": [
+       {
+        "rtt": 14.677
+       },
+       {
+        "rtt": 0.672
+       },
+       {
+        "rtt": 0.462
+       },
+       {
+        "rtt": 0.528
+       },
+       {
+        "rtt": 0.404
+       },
+       {
+        "rtt": 69.788
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       7578
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 29.895,
+       "max": 30.024,
+       "avg": 30,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 29.986
+       },
+       {
+        "rtt": 30.024
+       },
+       {
+        "rtt": 29.945
+       },
+       {
+        "rtt": 29.956
+       },
+       {
+        "rtt": 29.895
+       },
+       {
+        "rtt": 29.897
+       }
+      ]
+     },
+     {
+      "asn": [
+       7578
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "e49.guam-rti-cr1.globalsecurelayer.com",
+      "stats": {
+       "min": 58.354,
+       "max": 58.606,
+       "avg": 58.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 58.354
+       },
+       {
+        "rtt": 58.45
+       },
+       {
+        "rtt": 58.495
+       },
+       {
+        "rtt": 58.464
+       },
+       {
+        "rtt": 58.592
+       },
+       {
+        "rtt": 58.606
+       }
+      ]
+     },
+     {
+      "asn": [
+       7578
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "e4-35.syd-eqxsy5-bb3.globalsecurelayer.com",
+      "stats": {
+       "min": 128.108,
+       "max": 128.317,
+       "avg": 128.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 128.148
+       },
+       {
+        "rtt": 128.291
+       },
+       {
+        "rtt": 128.229
+       },
+       {
+        "rtt": 128.296
+       },
+       {
+        "rtt": 128.317
+       },
+       {
+        "rtt": 128.108
+       }
+      ]
+     },
+     {
+      "asn": [
+       7578
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "e30.syd-ndcs1-cr14.globalsecurelayer.com",
+      "stats": {
+       "min": 128.38,
+       "max": 128.57,
+       "avg": 128.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.1,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 128.436
+       },
+       {
+        "rtt": 128.57
+       },
+       {
+        "rtt": 128.437
+       },
+       {
+        "rtt": 128.519
+       },
+       {
+        "rtt": 128.45
+       },
+       {
+        "rtt": 128.38
+       }
+      ]
+     },
+     {
+      "asn": [
+       137409
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "unknown.globalsecurelayer.com",
+      "stats": {
+       "min": 128.45,
+       "max": 128.552,
+       "avg": 128.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0,
+       "jMin": 0,
+       "jMax": 0,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 128.508
+       },
+       {
+        "rtt": 128.533
+       },
+       {
+        "rtt": 128.552
+       },
+       {
+        "rtt": 128.53
+       },
+       {
+        "rtt": 128.45
+       },
+       {
+        "rtt": 128.453
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 128.603,
+       "max": 150.251,
+       "avg": 132.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 7.9,
+       "jMin": 0.1,
+       "jMax": 20.4,
+       "jAvg": 6.9
+      },
+      "timings": [
+       {
+        "rtt": 129.813
+       },
+       {
+        "rtt": 150.251
+       },
+       {
+        "rtt": 128.603
+       },
+       {
+        "rtt": 128.778
+       },
+       {
+        "rtt": 128.758
+       },
+       {
+        "rtt": 128.814
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 128.407,
+       "max": 128.573,
+       "avg": 128.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 128.555
+       },
+       {
+        "rtt": 128.479
+       },
+       {
+        "rtt": 128.491
+       },
+       {
+        "rtt": 128.573
+       },
+       {
+        "rtt": 128.407
+       },
+       {
+        "rtt": 128.415
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 169.808,
+       "max": 170.033,
+       "avg": 169.9,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 169.883
+       },
+       {
+        "rtt": 170.033
+       },
+       {
+        "rtt": 169.996
+       },
+       {
+        "rtt": 169.954
+       },
+       {
+        "rtt": 169.808
+       },
+       {
+        "rtt": 170.015
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 170.906,
+       "max": 173.441,
+       "avg": 172.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.8,
+       "jMin": 0.7,
+       "jMax": 2,
+       "jAvg": 1.3
+      },
+      "timings": [
+       {
+        "rtt": 170.906
+       },
+       {
+        "rtt": 172.904
+       },
+       {
+        "rtt": 173.441
+       },
+       {
+        "rtt": 172.109
+       },
+       {
+        "rtt": 172.418
+       },
+       {
+        "rtt": 171.713
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 205.53,
+       "max": 218.192,
+       "avg": 207.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 4.7,
+       "jMin": 0.1,
+       "jMax": 12.6,
+       "jAvg": 4.5
+      },
+      "timings": [
+       {
+        "rtt": 205.619
+       },
+       {
+        "rtt": 205.546
+       },
+       {
+        "rtt": 206.279
+       },
+       {
+        "rtt": 205.53
+       },
+       {
+        "rtt": 205.567
+       },
+       {
+        "rtt": 218.192
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "probe": {
+    "continent": "OC",
+    "region": "Melanesia",
+    "country": "SB",
+    "state": null,
+    "city": "Honiara",
+    "asn": 132468,
+    "longitude": 159.95,
+    "latitude": -9.43,
+    "network": "SATSOL",
+    "tags": [
+     "eyeball-network"
+    ],
+    "resolvers": [
+     "private"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                                                     Loss% Drop Rcv   Avg  StDev  Javg\n 1. AS???    _gateway ([address removed])                                        0.0%    0   6   0.8    0.5   0.4\n 2. AS???    [address removed] ([address removed])                                          0.0%    0   6   0.5    0.1   0.2\n 3. AS139609 [address removed] ([address removed])                              0.0%    0   6   1.0    0.6   1.1\n 4. AS???    (waiting for reply)\n 5. AS7578   e30.syd-ndcs1-cr14.globalsecurelayer.com ([address removed])    0.0%    0   6  38.5    0.6   0.7\n 6. AS137409 unknown.globalsecurelayer.com ([address removed])              0.0%    0   6  39.2    1.2   1.7\n 7. AS14593  [address removed] ([address removed])                                0.0%    0   6  42.5    5.7   7.8\n 8. AS14593  [address removed] ([address removed])                                0.0%    0   6  38.5    0.4   0.8\n 9. AS???    (waiting for reply)\n10. AS???    (waiting for reply)\n11. AS14593  [address removed] ([address removed])                              0.0%    0   6 144.5    1.0   0.9\n12. AS???    (waiting for reply)\n13. AS154100 [address removed] ([address removed])                                    0.0%    0   6 156.6    6.9   6.8\n14. AS134783 [address removed] ([address removed])                                  0.0%    0   6 114.5    3.1   5.0",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.245,
+       "max": 1.543,
+       "avg": 0.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.5,
+       "jMin": 0,
+       "jMax": 0.8,
+       "jAvg": 0.4
+      },
+      "timings": [
+       {
+        "rtt": 1.114
+       },
+       {
+        "rtt": 0.278
+       },
+       {
+        "rtt": 0.245
+       },
+       {
+        "rtt": 0.257
+       },
+       {
+        "rtt": 1.143
+       },
+       {
+        "rtt": 1.543
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.352,
+       "max": 0.762,
+       "avg": 0.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.3,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 0.762
+       },
+       {
+        "rtt": 0.489
+       },
+       {
+        "rtt": 0.562
+       },
+       {
+        "rtt": 0.432
+       },
+       {
+        "rtt": 0.352
+       },
+       {
+        "rtt": 0.658
+       }
+      ]
+     },
+     {
+      "asn": [
+       139609
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.448,
+       "max": 1.966,
+       "avg": 1,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.6,
+       "jMin": 0.6,
+       "jMax": 1.5,
+       "jAvg": 1.1
+      },
+      "timings": [
+       {
+        "rtt": 0.505
+       },
+       {
+        "rtt": 1.966
+       },
+       {
+        "rtt": 1.054
+       },
+       {
+        "rtt": 0.466
+       },
+       {
+        "rtt": 1.756
+       },
+       {
+        "rtt": 0.448
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       7578
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "e30.syd-ndcs1-cr14.globalsecurelayer.com",
+      "stats": {
+       "min": 37.925,
+       "max": 39.827,
+       "avg": 38.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.6,
+       "jMin": 0.1,
+       "jMax": 1.5,
+       "jAvg": 0.7
+      },
+      "timings": [
+       {
+        "rtt": 38.176
+       },
+       {
+        "rtt": 38.615
+       },
+       {
+        "rtt": 38.315
+       },
+       {
+        "rtt": 39.827
+       },
+       {
+        "rtt": 38.053
+       },
+       {
+        "rtt": 37.925
+       }
+      ]
+     },
+     {
+      "asn": [
+       137409
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "unknown.globalsecurelayer.com",
+      "stats": {
+       "min": 37.921,
+       "max": 41.313,
+       "avg": 39.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.2,
+       "jMin": 0.9,
+       "jMax": 2.4,
+       "jAvg": 1.7
+      },
+      "timings": [
+       {
+        "rtt": 38.064
+       },
+       {
+        "rtt": 39.887
+       },
+       {
+        "rtt": 37.921
+       },
+       {
+        "rtt": 38.804
+       },
+       {
+        "rtt": 41.313
+       },
+       {
+        "rtt": 38.918
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 38.332,
+       "max": 52.188,
+       "avg": 42.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 5.7,
+       "jMin": 0,
+       "jMax": 13.7,
+       "jAvg": 7.8
+      },
+      "timings": [
+       {
+        "rtt": 48.61
+       },
+       {
+        "rtt": 38.981
+       },
+       {
+        "rtt": 38.524
+       },
+       {
+        "rtt": 52.188
+       },
+       {
+        "rtt": 38.359
+       },
+       {
+        "rtt": 38.332
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 37.952,
+       "max": 39.233,
+       "avg": 38.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.4,
+       "jMin": 0.4,
+       "jMax": 1.2,
+       "jAvg": 0.8
+      },
+      "timings": [
+       {
+        "rtt": 39.233
+       },
+       {
+        "rtt": 38.052
+       },
+       {
+        "rtt": 37.952
+       },
+       {
+        "rtt": 38.687
+       },
+       {
+        "rtt": 38.474
+       },
+       {
+        "rtt": 38.865
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 143.362,
+       "max": 146.155,
+       "avg": 144.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1,
+       "jMin": 0.4,
+       "jMax": 1.1,
+       "jAvg": 0.9
+      },
+      "timings": [
+       {
+        "rtt": 143.799
+       },
+       {
+        "rtt": 143.362
+       },
+       {
+        "rtt": 143.69
+       },
+       {
+        "rtt": 144.756
+       },
+       {
+        "rtt": 145.026
+       },
+       {
+        "rtt": 146.155
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 153.041,
+       "max": 171.992,
+       "avg": 156.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 6.9,
+       "jMin": 0.5,
+       "jMax": 18.8,
+       "jAvg": 6.8
+      },
+      "timings": [
+       {
+        "rtt": 153.533
+       },
+       {
+        "rtt": 153.041
+       },
+       {
+        "rtt": 153.185
+       },
+       {
+        "rtt": 171.992
+       },
+       {
+        "rtt": 153.303
+       },
+       {
+        "rtt": 154.435
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 111.042,
+       "max": 119.055,
+       "avg": 114.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 3.1,
+       "jMin": 0.3,
+       "jMax": 7.5,
+       "jAvg": 5
+      },
+      "timings": [
+       {
+        "rtt": 119.055
+       },
+       {
+        "rtt": 111.521
+       },
+       {
+        "rtt": 111.042
+       },
+       {
+        "rtt": 118.075
+       },
+       {
+        "rtt": 113.698
+       },
+       {
+        "rtt": 113.348
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "probe": {
+    "continent": "OC",
+    "region": "Melanesia",
+    "country": "NC",
+    "state": null,
+    "city": "Noumea",
+    "asn": 45345,
+    "longitude": 166.45,
+    "latitude": -22.27,
+    "network": "Nautile",
+    "tags": [
+     "eyeball-network",
+     "u-ebzao"
+    ],
+    "resolvers": [
+     "2404:e400::53:a",
+     "2404:e400::53:b",
+     "[address removed]",
+     "[address removed]"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                                                     Loss% Drop Rcv  Avg  StDev  Javg\n 1. AS45345  _gateway ([address removed])                                     0.0%    0   6  1.6    2.6   2.3\n 2. AS18200  [address removed] ([address removed])                              0.0%    0   6  0.6    0.1   0.2\n 3. AS18200  [address removed] ([address removed])                              0.0%    0   6  1.5    0.2   0.2\n 4. AS???    (waiting for reply)\n 5. AS???    (waiting for reply)\n 6. AS7578   e30.syd-ndcs1-cr14.globalsecurelayer.com ([address removed])    0.0%    0   6 22.8    0.1   0.1\n 7. AS137409 unknown.globalsecurelayer.com ([address removed])              0.0%    0   6 23.2    0.1   0.1\n 8. AS14593  [address removed] ([address removed])                                0.0%    0   6 52.6   34.1  56.4\n 9. AS14593  [address removed] ([address removed])                                0.0%    0   6 23.3    0.1   0.1\n10. AS???    (waiting for reply)\n11. AS???    (waiting for reply)\n12. AS???    (waiting for reply)\n13. AS???    (waiting for reply)\n14. AS154100 [address removed] ([address removed])                                    0.0%    0   6 68.6    8.4   8.2\n15. AS134783 [address removed] ([address removed])                                  0.0%    0   6 67.8    1.8   2.6",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [
+       45345
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.353,
+       "max": 7.361,
+       "avg": 1.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 2.6,
+       "jMin": 0,
+       "jMax": 6.6,
+       "jAvg": 2.3
+      },
+      "timings": [
+       {
+        "rtt": 7.361
+       },
+       {
+        "rtt": 0.722
+       },
+       {
+        "rtt": 0.589
+       },
+       {
+        "rtt": 0.416
+       },
+       {
+        "rtt": 0.361
+       },
+       {
+        "rtt": 0.353
+       }
+      ]
+     },
+     {
+      "asn": [
+       18200
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.383,
+       "max": 0.726,
+       "avg": 0.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.3,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 0.63
+       },
+       {
+        "rtt": 0.726
+       },
+       {
+        "rtt": 0.383
+       },
+       {
+        "rtt": 0.669
+       },
+       {
+        "rtt": 0.594
+       },
+       {
+        "rtt": 0.679
+       }
+      ]
+     },
+     {
+      "asn": [
+       18200
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 1.284,
+       "max": 1.726,
+       "avg": 1.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.2,
+       "jMin": 0.1,
+       "jMax": 0.4,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 1.585
+       },
+       {
+        "rtt": 1.726
+       },
+       {
+        "rtt": 1.389
+       },
+       {
+        "rtt": 1.524
+       },
+       {
+        "rtt": 1.284
+       },
+       {
+        "rtt": 1.724
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       7578
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "e30.syd-ndcs1-cr14.globalsecurelayer.com",
+      "stats": {
+       "min": 22.642,
+       "max": 22.985,
+       "avg": 22.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 22.896
+       },
+       {
+        "rtt": 22.816
+       },
+       {
+        "rtt": 22.921
+       },
+       {
+        "rtt": 22.985
+       },
+       {
+        "rtt": 22.803
+       },
+       {
+        "rtt": 22.642
+       }
+      ]
+     },
+     {
+      "asn": [
+       137409
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "unknown.globalsecurelayer.com",
+      "stats": {
+       "min": 23.132,
+       "max": 23.316,
+       "avg": 23.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 23.316
+       },
+       {
+        "rtt": 23.259
+       },
+       {
+        "rtt": 23.132
+       },
+       {
+        "rtt": 23.277
+       },
+       {
+        "rtt": 23.267
+       },
+       {
+        "rtt": 23.218
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 23.597,
+       "max": 104.564,
+       "avg": 52.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 34.1,
+       "jMin": 19.1,
+       "jMax": 78.8,
+       "jAvg": 56.4
+      },
+      "timings": [
+       {
+        "rtt": 23.597
+       },
+       {
+        "rtt": 42.707
+       },
+       {
+        "rtt": 94.977
+       },
+       {
+        "rtt": 23.79
+       },
+       {
+        "rtt": 104.564
+       },
+       {
+        "rtt": 25.729
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 23.115,
+       "max": 23.39,
+       "avg": 23.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 23.39
+       },
+       {
+        "rtt": 23.297
+       },
+       {
+        "rtt": 23.282
+       },
+       {
+        "rtt": 23.275
+       },
+       {
+        "rtt": 23.192
+       },
+       {
+        "rtt": 23.115
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 64.362,
+       "max": 87.441,
+       "avg": 68.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 8.4,
+       "jMin": 0.1,
+       "jMax": 23.1,
+       "jAvg": 8.2
+      },
+      "timings": [
+       {
+        "rtt": 65.732
+       },
+       {
+        "rtt": 64.445
+       },
+       {
+        "rtt": 87.441
+       },
+       {
+        "rtt": 64.362
+       },
+       {
+        "rtt": 64.857
+       },
+       {
+        "rtt": 64.947
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 66.057,
+       "max": 70.434,
+       "avg": 67.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.8,
+       "jMin": 0.6,
+       "jMax": 3.7,
+       "jAvg": 2.6
+      },
+      "timings": [
+       {
+        "rtt": 66.788
+       },
+       {
+        "rtt": 70.231
+       },
+       {
+        "rtt": 70.434
+       },
+       {
+        "rtt": 66.783
+       },
+       {
+        "rtt": 66.057
+       },
+       {
+        "rtt": 66.676
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "probe": {
+    "continent": "OC",
+    "region": "Polynesia",
+    "country": "PF",
+    "state": null,
+    "city": "Papeete",
+    "asn": 9471,
+    "longitude": -149.57,
+    "latitude": -17.53,
+    "network": "ONATI",
+    "tags": [
+     "eyeball-network"
+    ],
+    "resolvers": [
+     "private"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                                             Loss% Drop Rcv   Avg  StDev  Javg\n 1. AS???    _gateway ([address removed])                             33.3%    2   4   1.0    0.4   0.6\n 2. AS???    [address removed] ([address removed])                       33.3%    2   4   1.2    0.2   0.0\n 3. AS???    [address removed] ([address removed])                            0.0%    0   6   3.4    1.0   1.4\n 4. AS???    [address removed] ([address removed])                          0.0%    0   6   4.1    1.4   2.0\n 5. AS???    [address removed] ([address removed])                          0.0%    0   6   4.3    1.9   2.8\n 6. AS???    [address removed] ([address removed])                        0.0%    0   6   4.7    1.3   0.9\n 7. AS6939   port-channel4.core2.hnl1.he.net ([address removed])    0.0%    0   6  98.2    0.5   0.5\n 8. AS???    (waiting for reply)\n 9. AS6939   be48.core3.lax1.he.net ([address removed])             0.0%    0   6 252.5    1.5   2.4\n10. AS6939   be1.core1.sjc2.he.net ([address removed])                83.3%    5   1 257.5    0.0 257.5\n11. AS6939   be2.core1.sjc1.he.net ([address removed])                 0.0%    0   6 251.3    2.2   3.3\n12. AS6939   100ge0-0-0-4.core3.syd1.he.net ([address removed])    33.3%    2   4 252.3    0.8   1.2\n13. AS???    as14593.syd.edgeix.net.au ([address removed])             0.0%    0   6 240.8    1.2   1.1\n14. AS14593  [address removed] ([address removed])                        0.0%    0   6 469.0  140.1 167.1\n15. AS14593  [address removed] ([address removed])                        0.0%    0   6 240.4    1.8   3.3\n16. AS???    (waiting for reply)\n17. AS???    (waiting for reply)\n18. AS14593  [address removed] ([address removed])                      0.0%    0   6 270.2    0.4   0.5\n19. AS???    (waiting for reply)\n20. AS154100 [address removed] ([address removed])                            0.0%    0   6 281.1   20.6  20.0\n21. AS134783 [address removed] ([address removed])                          0.0%    0   6 284.2    5.8   6.1",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.474,
+       "max": 1.554,
+       "avg": 1,
+       "total": 6,
+       "loss": 33.3,
+       "rcv": 4,
+       "drop": 2,
+       "stDev": 0.4,
+       "jMin": 0,
+       "jMax": 1.1,
+       "jAvg": 0.6
+      },
+      "timings": [
+       {
+        "rtt": 1.554
+       },
+       {
+        "rtt": 0.474
+       },
+       {
+        "rtt": 0.897
+       },
+       {
+        "rtt": 0.929
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.937,
+       "max": 1.406,
+       "avg": 1.2,
+       "total": 6,
+       "loss": 33.3,
+       "rcv": 4,
+       "drop": 2,
+       "stDev": 0.2,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 0.965
+       },
+       {
+        "rtt": 0.937
+       },
+       {
+        "rtt": 1.406
+       },
+       {
+        "rtt": 1.344
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 2.446,
+       "max": 5.519,
+       "avg": 3.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1,
+       "jMin": 0.3,
+       "jMax": 3.1,
+       "jAvg": 1.4
+      },
+      "timings": [
+       {
+        "rtt": 2.906
+       },
+       {
+        "rtt": 3.664
+       },
+       {
+        "rtt": 3.137
+       },
+       {
+        "rtt": 2.801
+       },
+       {
+        "rtt": 2.446
+       },
+       {
+        "rtt": 5.519
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 2.555,
+       "max": 6.47,
+       "avg": 4.1,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.4,
+       "jMin": 0.4,
+       "jMax": 3.9,
+       "jAvg": 2
+      },
+      "timings": [
+       {
+        "rtt": 5.25
+       },
+       {
+        "rtt": 3.451
+       },
+       {
+        "rtt": 3.487
+       },
+       {
+        "rtt": 3.11
+       },
+       {
+        "rtt": 2.555
+       },
+       {
+        "rtt": 6.47
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 2.606,
+       "max": 7.715,
+       "avg": 4.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.9,
+       "jMin": 0.4,
+       "jMax": 4.5,
+       "jAvg": 2.8
+      },
+      "timings": [
+       {
+        "rtt": 2.797
+       },
+       {
+        "rtt": 3.149
+       },
+       {
+        "rtt": 7.715
+       },
+       {
+        "rtt": 3.262
+       },
+       {
+        "rtt": 2.606
+       },
+       {
+        "rtt": 6.119
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 3.101,
+       "max": 6.48,
+       "avg": 4.7,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.3,
+       "jMin": 0.5,
+       "jMax": 1.6,
+       "jAvg": 0.9
+      },
+      "timings": [
+       {
+        "rtt": 5.282
+       },
+       {
+        "rtt": 3.638
+       },
+       {
+        "rtt": 3.576
+       },
+       {
+        "rtt": 3.101
+       },
+       {
+        "rtt": 6.48
+       },
+       {
+        "rtt": 5.944
+       }
+      ]
+     },
+     {
+      "asn": [
+       6939
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "port-channel4.core2.hnl1.he.net",
+      "stats": {
+       "min": 97.429,
+       "max": 99.009,
+       "avg": 98.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.5,
+       "jMin": 0.1,
+       "jMax": 1,
+       "jAvg": 0.5
+      },
+      "timings": [
+       {
+        "rtt": 98.053
+       },
+       {
+        "rtt": 99.009
+       },
+       {
+        "rtt": 98.324
+       },
+       {
+        "rtt": 98.387
+       },
+       {
+        "rtt": 97.795
+       },
+       {
+        "rtt": 97.429
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       6939
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "be48.core3.lax1.he.net",
+      "stats": {
+       "min": 249.885,
+       "max": 254.286,
+       "avg": 252.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.5,
+       "jMin": 0.5,
+       "jMax": 4.4,
+       "jAvg": 2.4
+      },
+      "timings": [
+       {
+        "rtt": 254.278
+       },
+       {
+        "rtt": 251.837
+       },
+       {
+        "rtt": 252.499
+       },
+       {
+        "rtt": 252.037
+       },
+       {
+        "rtt": 249.885
+       },
+       {
+        "rtt": 254.286
+       }
+      ]
+     },
+     {
+      "asn": [
+       6939
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "be1.core1.sjc2.he.net",
+      "stats": {
+       "min": 257.467,
+       "max": 257.467,
+       "avg": 257.5,
+       "total": 6,
+       "loss": 83.3,
+       "rcv": 1,
+       "drop": 5,
+       "stDev": 0,
+       "jMin": 257.5,
+       "jMax": 257.5,
+       "jAvg": 257.5
+      },
+      "timings": [
+       {
+        "rtt": 257.467
+       }
+      ]
+     },
+     {
+      "asn": [
+       6939
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "be2.core1.sjc1.he.net",
+      "stats": {
+       "min": 249.16,
+       "max": 255.049,
+       "avg": 251.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 2.2,
+       "jMin": 0.1,
+       "jMax": 5.9,
+       "jAvg": 3.3
+      },
+      "timings": [
+       {
+        "rtt": 255.049
+       },
+       {
+        "rtt": 249.16
+       },
+       {
+        "rtt": 250.206
+       },
+       {
+        "rtt": 250.309
+       },
+       {
+        "rtt": 249.583
+       },
+       {
+        "rtt": 253.584
+       }
+      ]
+     },
+     {
+      "asn": [
+       6939
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "100ge0-0-0-4.core3.syd1.he.net",
+      "stats": {
+       "min": 251.594,
+       "max": 253.664,
+       "avg": 252.3,
+       "total": 6,
+       "loss": 33.3,
+       "rcv": 4,
+       "drop": 2,
+       "stDev": 0.8,
+       "jMin": 0.5,
+       "jMax": 1.8,
+       "jAvg": 1.2
+      },
+      "timings": [
+       {
+        "rtt": 251.838
+       },
+       {
+        "rtt": 253.664
+       },
+       {
+        "rtt": 252.068
+       },
+       {
+        "rtt": 251.594
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "as14593.syd.edgeix.net.au",
+      "stats": {
+       "min": 239.12,
+       "max": 242.283,
+       "avg": 240.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.2,
+       "jMin": 0.4,
+       "jMax": 1.7,
+       "jAvg": 1.1
+      },
+      "timings": [
+       {
+        "rtt": 241.334
+       },
+       {
+        "rtt": 239.633
+       },
+       {
+        "rtt": 240.293
+       },
+       {
+        "rtt": 239.12
+       },
+       {
+        "rtt": 242.283
+       },
+       {
+        "rtt": 241.899
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 269.769,
+       "max": 658.239,
+       "avg": 469,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 140.1,
+       "jMin": 40.4,
+       "jMax": 388.5,
+       "jAvg": 167.1
+      },
+      "timings": [
+       {
+        "rtt": 269.769
+       },
+       {
+        "rtt": 658.239
+       },
+       {
+        "rtt": 606.182
+       },
+       {
+        "rtt": 533.833
+       },
+       {
+        "rtt": 393.09
+       },
+       {
+        "rtt": 352.697
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 238.312,
+       "max": 243.335,
+       "avg": 240.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.8,
+       "jMin": 1.4,
+       "jMax": 4.8,
+       "jAvg": 3.3
+      },
+      "timings": [
+       {
+        "rtt": 240.879
+       },
+       {
+        "rtt": 239.437
+       },
+       {
+        "rtt": 243.335
+       },
+       {
+        "rtt": 238.541
+       },
+       {
+        "rtt": 238.312
+       },
+       {
+        "rtt": 241.919
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 269.467,
+       "max": 270.777,
+       "avg": 270.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.4,
+       "jMin": 0,
+       "jMax": 1.3,
+       "jAvg": 0.5
+      },
+      "timings": [
+       {
+        "rtt": 270.777
+       },
+       {
+        "rtt": 269.467
+       },
+       {
+        "rtt": 270.176
+       },
+       {
+        "rtt": 270.18
+       },
+       {
+        "rtt": 270.398
+       },
+       {
+        "rtt": 270.284
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 268.938,
+       "max": 327.068,
+       "avg": 281.1,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 20.6,
+       "jMin": 2.1,
+       "jMax": 53.2,
+       "jAvg": 20
+      },
+      "timings": [
+       {
+        "rtt": 273.481
+       },
+       {
+        "rtt": 268.938
+       },
+       {
+        "rtt": 272.694
+       },
+       {
+        "rtt": 270.609
+       },
+       {
+        "rtt": 273.837
+       },
+       {
+        "rtt": 327.068
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 279.726,
+       "max": 296.567,
+       "avg": 284.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 5.8,
+       "jMin": 1.1,
+       "jMax": 16.1,
+       "jAvg": 6.1
+      },
+      "timings": [
+       {
+        "rtt": 280.507
+       },
+       {
+        "rtt": 296.567
+       },
+       {
+        "rtt": 280.866
+       },
+       {
+        "rtt": 279.726
+       },
+       {
+        "rtt": 284.223
+       },
+       {
+        "rtt": 283.025
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "probe": {
+    "continent": "NA",
+    "region": "Northern America",
+    "country": "US",
+    "state": "HI",
+    "city": "Honolulu",
+    "asn": 20473,
+    "longitude": -157.88,
+    "latitude": 21.35,
+    "network": "The Constant Company",
+    "tags": [
+     "datacenter-network",
+     "u-jimaek"
+    ],
+    "resolvers": [
+     "private"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                                                         Loss% Drop Rcv   Avg  StDev  Javg\n 1. AS???    _gateway ([address removed])                                      16.7%    1   5   0.2    0.1   0.1\n 2. AS???    [address removed] ([address removed])                                    0.0%    0   6   0.3    0.0   0.0\n 3. AS???    (waiting for reply)\n 4. AS???    [address removed] ([address removed])                                           16.7%    1   5   0.5    0.1   0.2\n 5. AS???    (waiting for reply)\n 6. AS174    be2935.ccr41.lax04.atlas.cogentco.com ([address removed])            0.0%    0   6  46.5    0.3   0.3\n 7. AS174    hu0-15-0-2.2354.ccr41.lax04.atlas.cogentco.com ([address removed])    0.0%    0   6  46.2    0.2   0.2\n 8. AS???    (waiting for reply)\n 9. AS4826   be202.cor01.syd14.nsw.vocus.network ([address removed])              0.0%    0   6 198.4    0.7   1.2\n10. AS4826   be2.bdr01.syd07.nsw.vocus.network ([address removed])               0.0%    0   6 204.2   11.9  11.7\n11. AS4826   124-254-71-10.sta.ip.vocus.au ([address removed])                    0.0%    0   6 194.3    0.0   0.0\n12. AS14593  [address removed] ([address removed])                                    0.0%    0   6 216.9   28.9  44.7\n13. AS14593  [address removed] ([address removed])                                    0.0%    0   6 194.4    0.1   0.1\n14. AS???    (waiting for reply)\n15. AS???    (waiting for reply)\n16. AS14593  [address removed] ([address removed])                                  0.0%    0   6 223.1    1.1   1.0\n17. AS???    (waiting for reply)\n18. AS154100 [address removed] ([address removed])                                        0.0%    0   6 226.0    1.1   1.2\n19. AS134783 [address removed] ([address removed])                                      0.0%    0   6 237.9    5.8   6.6",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.144,
+       "max": 0.338,
+       "avg": 0.2,
+       "total": 6,
+       "loss": 16.7,
+       "rcv": 5,
+       "drop": 1,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 0.338
+       },
+       {
+        "rtt": 0.162
+       },
+       {
+        "rtt": 0.144
+       },
+       {
+        "rtt": 0.146
+       },
+       {
+        "rtt": 0.168
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.293,
+       "max": 0.354,
+       "avg": 0.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0,
+       "jMin": 0,
+       "jMax": 0,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 0.308
+       },
+       {
+        "rtt": 0.293
+       },
+       {
+        "rtt": 0.308
+       },
+       {
+        "rtt": 0.293
+       },
+       {
+        "rtt": 0.354
+       },
+       {
+        "rtt": 0.324
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.384,
+       "max": 0.72,
+       "avg": 0.5,
+       "total": 6,
+       "loss": 16.7,
+       "rcv": 5,
+       "drop": 1,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.7,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 0.455
+       },
+       {
+        "rtt": 0.458
+       },
+       {
+        "rtt": 0.395
+       },
+       {
+        "rtt": 0.384
+       },
+       {
+        "rtt": 0.72
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       174
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "be2935.ccr41.lax04.atlas.cogentco.com",
+      "stats": {
+       "min": 46.327,
+       "max": 47.042,
+       "avg": 46.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.3,
+       "jMin": 0,
+       "jMax": 0.7,
+       "jAvg": 0.3
+      },
+      "timings": [
+       {
+        "rtt": 46.487
+       },
+       {
+        "rtt": 46.367
+       },
+       {
+        "rtt": 46.34
+       },
+       {
+        "rtt": 46.373
+       },
+       {
+        "rtt": 46.327
+       },
+       {
+        "rtt": 47.042
+       }
+      ]
+     },
+     {
+      "asn": [
+       174
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "hu0-15-0-2.2354.ccr41.lax04.atlas.cogentco.com",
+      "stats": {
+       "min": 45.987,
+       "max": 46.515,
+       "avg": 46.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.2,
+       "jMin": 0.1,
+       "jMax": 0.5,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 46.515
+       },
+       {
+        "rtt": 45.987
+       },
+       {
+        "rtt": 46.17
+       },
+       {
+        "rtt": 46.279
+       },
+       {
+        "rtt": 46.136
+       },
+       {
+        "rtt": 46.061
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       4826
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "be202.cor01.syd14.nsw.vocus.network",
+      "stats": {
+       "min": 197.633,
+       "max": 199.634,
+       "avg": 198.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.7,
+       "jMin": 0.7,
+       "jMax": 1.9,
+       "jAvg": 1.2
+      },
+      "timings": [
+       {
+        "rtt": 198.341
+       },
+       {
+        "rtt": 197.633
+       },
+       {
+        "rtt": 198.093
+       },
+       {
+        "rtt": 199.034
+       },
+       {
+        "rtt": 199.634
+       },
+       {
+        "rtt": 197.778
+       }
+      ]
+     },
+     {
+      "asn": [
+       4826
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "be2.bdr01.syd07.nsw.vocus.network",
+      "stats": {
+       "min": 198.171,
+       "max": 230.653,
+       "avg": 204.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 11.9,
+       "jMin": 0.1,
+       "jMax": 32.2,
+       "jAvg": 11.7
+      },
+      "timings": [
+       {
+        "rtt": 230.653
+       },
+       {
+        "rtt": 198.489
+       },
+       {
+        "rtt": 198.171
+       },
+       {
+        "rtt": 198.273
+       },
+       {
+        "rtt": 201.099
+       },
+       {
+        "rtt": 198.288
+       }
+      ]
+     },
+     {
+      "asn": [
+       4826
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "124-254-71-10.sta.ip.vocus.au",
+      "stats": {
+       "min": 194.274,
+       "max": 194.361,
+       "avg": 194.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0,
+       "jMin": 0,
+       "jMax": 0,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 194.361
+       },
+       {
+        "rtt": 194.319
+       },
+       {
+        "rtt": 194.337
+       },
+       {
+        "rtt": 194.342
+       },
+       {
+        "rtt": 194.274
+       },
+       {
+        "rtt": 194.291
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 194.409,
+       "max": 266.34,
+       "avg": 216.9,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 28.9,
+       "jMin": 9.7,
+       "jMax": 71.9,
+       "jAvg": 44.7
+      },
+      "timings": [
+       {
+        "rtt": 266.34
+       },
+       {
+        "rtt": 194.409
+       },
+       {
+        "rtt": 204.298
+       },
+       {
+        "rtt": 194.629
+       },
+       {
+        "rtt": 247.218
+       },
+       {
+        "rtt": 194.756
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 194.304,
+       "max": 194.575,
+       "avg": 194.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 194.386
+       },
+       {
+        "rtt": 194.575
+       },
+       {
+        "rtt": 194.366
+       },
+       {
+        "rtt": 194.304
+       },
+       {
+        "rtt": 194.429
+       },
+       {
+        "rtt": 194.358
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 222.542,
+       "max": 225.619,
+       "avg": 223.1,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.1,
+       "jMin": 0,
+       "jMax": 3.1,
+       "jAvg": 1
+      },
+      "timings": [
+       {
+        "rtt": 222.559
+       },
+       {
+        "rtt": 222.597
+       },
+       {
+        "rtt": 222.573
+       },
+       {
+        "rtt": 222.589
+       },
+       {
+        "rtt": 222.542
+       },
+       {
+        "rtt": 225.619
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 225.061,
+       "max": 228.489,
+       "avg": 226,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.1,
+       "jMin": 0,
+       "jMax": 3.4,
+       "jAvg": 1.2
+      },
+      "timings": [
+       {
+        "rtt": 225.676
+       },
+       {
+        "rtt": 225.645
+       },
+       {
+        "rtt": 225.392
+       },
+       {
+        "rtt": 225.571
+       },
+       {
+        "rtt": 225.061
+       },
+       {
+        "rtt": 228.489
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 234.475,
+       "max": 250.541,
+       "avg": 237.9,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 5.8,
+       "jMin": 0.2,
+       "jMax": 15.9,
+       "jAvg": 6.6
+      },
+      "timings": [
+       {
+        "rtt": 234.849
+       },
+       {
+        "rtt": 234.644
+       },
+       {
+        "rtt": 234.664
+       },
+       {
+        "rtt": 250.541
+       },
+       {
+        "rtt": 234.475
+       },
+       {
+        "rtt": 238.108
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "probe": {
+    "continent": "OC",
+    "region": "Australia and New Zealand",
+    "country": "NZ",
+    "state": null,
+    "city": "Auckland",
+    "asn": 61138,
+    "longitude": 174.77,
+    "latitude": -36.89,
+    "network": "Zappie Host",
+    "tags": [
+     "datacenter-network",
+     "u-jimaek"
+    ],
+    "resolvers": [
+     "private"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                             Loss% Drop Rcv   Avg  StDev  Javg\n 1. AS61138  _gateway ([address removed])              0.0%    0   6   0.4    0.1   0.0\n 2. AS???    [address removed] ([address removed])              0.0%    0   6   0.3    0.1   0.2\n 3. AS???    as14593.akl.ix.nz ([address removed])    0.0%    0   6   0.5    0.1   0.1\n 4. AS14593  [address removed] ([address removed])      0.0%    0   6  24.4    0.1   0.1\n 5. AS14593  [address removed] ([address removed])      0.0%    0   6  25.6    0.1   0.1\n 6. AS14593  [address removed] ([address removed])      0.0%    0   6  25.5    0.1   0.1\n 7. AS14593  [address removed] ([address removed])        0.0%    0   6  47.3   31.0  41.8\n 8. AS14593  [address removed] ([address removed])        0.0%    0   6  25.4    0.1   0.1\n 9. AS???    (waiting for reply)\n10. AS???    (waiting for reply)\n11. AS???    (waiting for reply)\n12. AS???    (waiting for reply)\n13. AS154100 [address removed] ([address removed])            0.0%    0   6 132.8    0.5   0.2\n14. AS134783 [address removed] ([address removed])          0.0%    0   6 132.2    0.3   0.4",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [
+       61138
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.367,
+       "max": 0.496,
+       "avg": 0.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 0.496
+       },
+       {
+        "rtt": 0.432
+       },
+       {
+        "rtt": 0.367
+       },
+       {
+        "rtt": 0.397
+       },
+       {
+        "rtt": 0.464
+       },
+       {
+        "rtt": 0.433
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.124,
+       "max": 0.5,
+       "avg": 0.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.2,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 0.35
+       },
+       {
+        "rtt": 0.124
+       },
+       {
+        "rtt": 0.438
+       },
+       {
+        "rtt": 0.301
+       },
+       {
+        "rtt": 0.371
+       },
+       {
+        "rtt": 0.5
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "as14593.akl.ix.nz",
+      "stats": {
+       "min": 0.416,
+       "max": 0.639,
+       "avg": 0.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 0.474
+       },
+       {
+        "rtt": 0.551
+       },
+       {
+        "rtt": 0.594
+       },
+       {
+        "rtt": 0.416
+       },
+       {
+        "rtt": 0.639
+       },
+       {
+        "rtt": 0.493
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 24.269,
+       "max": 24.464,
+       "avg": 24.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 24.269
+       },
+       {
+        "rtt": 24.422
+       },
+       {
+        "rtt": 24.365
+       },
+       {
+        "rtt": 24.314
+       },
+       {
+        "rtt": 24.43
+       },
+       {
+        "rtt": 24.464
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.431,
+       "max": 25.771,
+       "avg": 25.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.3,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 25.771
+       },
+       {
+        "rtt": 25.712
+       },
+       {
+        "rtt": 25.717
+       },
+       {
+        "rtt": 25.431
+       },
+       {
+        "rtt": 25.578
+       },
+       {
+        "rtt": 25.476
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.277,
+       "max": 25.617,
+       "avg": 25.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.3,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 25.277
+       },
+       {
+        "rtt": 25.55
+       },
+       {
+        "rtt": 25.617
+       },
+       {
+        "rtt": 25.488
+       },
+       {
+        "rtt": 25.519
+       },
+       {
+        "rtt": 25.538
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.53,
+       "max": 103.704,
+       "avg": 47.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 31,
+       "jMin": 0,
+       "jMax": 75.6,
+       "jAvg": 41.8
+      },
+      "timings": [
+       {
+        "rtt": 28.126
+       },
+       {
+        "rtt": 103.704
+       },
+       {
+        "rtt": 25.533
+       },
+       {
+        "rtt": 25.53
+       },
+       {
+        "rtt": 75.5
+       },
+       {
+        "rtt": 25.532
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.328,
+       "max": 25.548,
+       "avg": 25.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 25.527
+       },
+       {
+        "rtt": 25.46
+       },
+       {
+        "rtt": 25.328
+       },
+       {
+        "rtt": 25.548
+       },
+       {
+        "rtt": 25.379
+       },
+       {
+        "rtt": 25.39
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 132.074,
+       "max": 133.344,
+       "avg": 132.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.5,
+       "jMin": 0.1,
+       "jMax": 0.3,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 132.074
+       },
+       {
+        "rtt": 132.179
+       },
+       {
+        "rtt": 133.029
+       },
+       {
+        "rtt": 133.343
+       },
+       {
+        "rtt": 133.013
+       },
+       {
+        "rtt": 133.344
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 131.894,
+       "max": 132.793,
+       "avg": 132.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.3,
+       "jMin": 0.3,
+       "jMax": 0.7,
+       "jAvg": 0.4
+      },
+      "timings": [
+       {
+        "rtt": 131.923
+       },
+       {
+        "rtt": 132.218
+       },
+       {
+        "rtt": 131.894
+       },
+       {
+        "rtt": 132.275
+       },
+       {
+        "rtt": 132.128
+       },
+       {
+        "rtt": 132.793
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "probe": {
+    "continent": "OC",
+    "region": "Australia and New Zealand",
+    "country": "AU",
+    "state": null,
+    "city": "Sydney",
+    "asn": 31898,
+    "longitude": 150.9,
+    "latitude": -33.77,
+    "network": "Oracle",
+    "tags": [
+     "oci-ap-sydney-1",
+     "oci",
+     "datacenter-network",
+     "u-by-justin"
+    ],
+    "resolvers": [
+     "[address removed]",
+     "[address removed]",
+     "2606:4700:4700::1111"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                                            Loss% Drop Rcv  Avg  StDev  Javg\n 1. AS???    _gateway ([address removed])                            0.0%    0   6  0.1    0.0   0.0\n 2. AS31898  [address removed] ([address removed])                       0.0%    0   6  0.3    0.1   0.1\n 3. AS???    31898-sy4-ix.equinix.com ([address removed])             0.0%    0   6  8.9   10.9  15.3\n 4. AS???    55850.syd.equinix.com ([address removed])              0.0%    0   6  1.3    0.1   0.1\n 5. AS55850  et-0-2-5-0.atc-p-3.as55850.net ([address removed])    0.0%    0   6 24.6    0.1   0.1\n 6. AS55850  ae0-0.220-br-3.as55850.net ([address removed])        0.0%    0   6 24.5    0.1   0.2\n 7. AS55850  starlink.as55850.net ([address removed])              0.0%    0   6 25.8    0.1   0.1\n 8. AS14593  [address removed] ([address removed])                     0.0%    0   6 26.0    0.1   0.1\n 9. AS14593  [address removed] ([address removed])                     0.0%    0   6 26.4    0.7   0.6\n10. AS14593  [address removed] ([address removed])                     0.0%    0   6 25.9    0.1   0.1\n11. AS14593  [address removed] ([address removed])                       0.0%    0   6 38.8   22.6  25.6\n12. AS14593  [address removed] ([address removed])                       0.0%    0   6 25.7    0.1   0.1\n13. AS???    (waiting for reply)\n14. AS???    (waiting for reply)\n15. AS???    (waiting for reply)\n16. AS???    (waiting for reply)\n17. AS154100 [address removed] ([address removed])                           0.0%    0   6 73.0    0.5   0.6\n18. AS134783 [address removed] ([address removed])                         0.0%    0   6 69.2    0.3   0.2",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.056,
+       "max": 0.102,
+       "avg": 0.1,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0,
+       "jMin": 0,
+       "jMax": 0,
+       "jAvg": 0
+      },
+      "timings": [
+       {
+        "rtt": 0.102
+       },
+       {
+        "rtt": 0.064
+       },
+       {
+        "rtt": 0.063
+       },
+       {
+        "rtt": 0.067
+       },
+       {
+        "rtt": 0.061
+       },
+       {
+        "rtt": 0.056
+       }
+      ]
+     },
+     {
+      "asn": [
+       31898
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 0.23,
+       "max": 0.398,
+       "avg": 0.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 0.398
+       },
+       {
+        "rtt": 0.274
+       },
+       {
+        "rtt": 0.23
+       },
+       {
+        "rtt": 0.279
+       },
+       {
+        "rtt": 0.292
+       },
+       {
+        "rtt": 0.239
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "31898-sy4-ix.equinix.com",
+      "stats": {
+       "min": 1.212,
+       "max": 26.228,
+       "avg": 8.9,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 10.9,
+       "jMin": 0,
+       "jMax": 24.9,
+       "jAvg": 15.3
+      },
+      "timings": [
+       {
+        "rtt": 1.212
+       },
+       {
+        "rtt": 1.227
+       },
+       {
+        "rtt": 22.272
+       },
+       {
+        "rtt": 1.219
+       },
+       {
+        "rtt": 26.228
+       },
+       {
+        "rtt": 1.29
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "55850.syd.equinix.com",
+      "stats": {
+       "min": 1.204,
+       "max": 1.424,
+       "avg": 1.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 1.29
+       },
+       {
+        "rtt": 1.267
+       },
+       {
+        "rtt": 1.204
+       },
+       {
+        "rtt": 1.354
+       },
+       {
+        "rtt": 1.253
+       },
+       {
+        "rtt": 1.424
+       }
+      ]
+     },
+     {
+      "asn": [
+       55850
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "et-0-2-5-0.atc-p-3.as55850.net",
+      "stats": {
+       "min": 24.582,
+       "max": 24.814,
+       "avg": 24.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 24.582
+       },
+       {
+        "rtt": 24.588
+       },
+       {
+        "rtt": 24.585
+       },
+       {
+        "rtt": 24.814
+       },
+       {
+        "rtt": 24.669
+       },
+       {
+        "rtt": 24.599
+       }
+      ]
+     },
+     {
+      "asn": [
+       55850
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "ae0-0.220-br-3.as55850.net",
+      "stats": {
+       "min": 24.359,
+       "max": 24.688,
+       "avg": 24.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.3,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 24.669
+       },
+       {
+        "rtt": 24.359
+       },
+       {
+        "rtt": 24.578
+       },
+       {
+        "rtt": 24.48
+       },
+       {
+        "rtt": 24.688
+       },
+       {
+        "rtt": 24.484
+       }
+      ]
+     },
+     {
+      "asn": [
+       55850
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "starlink.as55850.net",
+      "stats": {
+       "min": 25.746,
+       "max": 25.906,
+       "avg": 25.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0.1,
+       "jMax": 0.1,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 25.75
+       },
+       {
+        "rtt": 25.813
+       },
+       {
+        "rtt": 25.8
+       },
+       {
+        "rtt": 25.746
+       },
+       {
+        "rtt": 25.906
+       },
+       {
+        "rtt": 25.844
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.901,
+       "max": 26.197,
+       "avg": 26,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 26.064
+       },
+       {
+        "rtt": 26.068
+       },
+       {
+        "rtt": 26.045
+       },
+       {
+        "rtt": 25.901
+       },
+       {
+        "rtt": 25.991
+       },
+       {
+        "rtt": 26.197
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 26.083,
+       "max": 27.969,
+       "avg": 26.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.7,
+       "jMin": 0.1,
+       "jMax": 1.8,
+       "jAvg": 0.6
+      },
+      "timings": [
+       {
+        "rtt": 27.969
+       },
+       {
+        "rtt": 26.124
+       },
+       {
+        "rtt": 26.083
+       },
+       {
+        "rtt": 26.137
+       },
+       {
+        "rtt": 26.192
+       },
+       {
+        "rtt": 26.142
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.768,
+       "max": 25.927,
+       "avg": 25.9,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 25.826
+       },
+       {
+        "rtt": 25.882
+       },
+       {
+        "rtt": 25.927
+       },
+       {
+        "rtt": 25.907
+       },
+       {
+        "rtt": 25.926
+       },
+       {
+        "rtt": 25.768
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.85,
+       "max": 87.902,
+       "avg": 38.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 22.6,
+       "jMin": 0.2,
+       "jMax": 61.8,
+       "jAvg": 25.6
+      },
+      "timings": [
+       {
+        "rtt": 25.85
+       },
+       {
+        "rtt": 26.064
+       },
+       {
+        "rtt": 87.902
+       },
+       {
+        "rtt": 26.094
+       },
+       {
+        "rtt": 26.002
+       },
+       {
+        "rtt": 40.893
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 25.628,
+       "max": 25.854,
+       "avg": 25.7,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.1,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 25.854
+       },
+       {
+        "rtt": 25.746
+       },
+       {
+        "rtt": 25.718
+       },
+       {
+        "rtt": 25.776
+       },
+       {
+        "rtt": 25.66
+       },
+       {
+        "rtt": 25.628
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 71.947,
+       "max": 73.589,
+       "avg": 73,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.5,
+       "jMin": 0.2,
+       "jMax": 1.3,
+       "jAvg": 0.6
+      },
+      "timings": [
+       {
+        "rtt": 73.589
+       },
+       {
+        "rtt": 73.348
+       },
+       {
+        "rtt": 72.827
+       },
+       {
+        "rtt": 73.178
+       },
+       {
+        "rtt": 71.947
+       },
+       {
+        "rtt": 73.204
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 68.826,
+       "max": 69.6,
+       "avg": 69.2,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.3,
+       "jMin": 0.1,
+       "jMax": 0.3,
+       "jAvg": 0.2
+      },
+      "timings": [
+       {
+        "rtt": 69.131
+       },
+       {
+        "rtt": 68.826
+       },
+       {
+        "rtt": 69.102
+       },
+       {
+        "rtt": 69.359
+       },
+       {
+        "rtt": 69.46
+       },
+       {
+        "rtt": 69.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "probe": {
+    "continent": "OC",
+    "region": "Australia and New Zealand",
+    "country": "AU",
+    "state": null,
+    "city": "Brisbane",
+    "asn": 151660,
+    "longitude": 153.05,
+    "latitude": -27.46,
+    "network": "Neptune Internet",
+    "tags": [
+     "eyeball-network"
+    ],
+    "resolvers": [
+     "private"
+    ]
+   },
+   "result": {
+    "status": "finished",
+    "rawOutput": "Host                                                         Loss% Drop Rcv  Avg  StDev  Javg\n 1. AS???    _gateway ([address removed])                           0.0%    0   6  0.7    0.1   0.1\n 2. AS151660 lo0.pe1.b2.bne.neptune.net.au ([address removed])     0.0%    0   6  2.4    0.4   0.4\n 3. AS???    [address removed] ([address removed])                          0.0%    0   6  3.8    1.3   1.9\n 4. AS???    as14593.brisbane.megaport.com ([address removed])    0.0%    0   6  2.5    0.4   0.6\n 5. AS14593  [address removed] ([address removed])                  0.0%    0   6 14.9    0.2   0.1\n 6. AS14593  [address removed] ([address removed])                  0.0%    0   6 16.5    0.3   0.4\n 7. AS???    [address removed] ([address removed])                    0.0%    0   6 16.4    0.2   0.3\n 8. AS14593  [address removed] ([address removed])                      0.0%    0   6 23.1   12.4  10.4\n 9. AS14593  [address removed] ([address removed])                    0.0%    0   6 16.3    0.2   0.3\n10. AS???    (waiting for reply)\n11. AS???    (waiting for reply)\n12. AS???    (waiting for reply)\n13. AS???    (waiting for reply)\n14. AS154100 [address removed] ([address removed])                        0.0%    0   6 57.7    0.4   0.5\n15. AS134783 [address removed] ([address removed])                      0.0%    0   6 59.6    0.4   0.6",
+    "resolvedAddress": "[address removed]",
+    "resolvedHostname": "[address removed]",
+    "hops": [
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "_gateway",
+      "stats": {
+       "min": 0.608,
+       "max": 0.774,
+       "avg": 0.7,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.1,
+       "jMin": 0,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 0.774
+       },
+       {
+        "rtt": 0.608
+       },
+       {
+        "rtt": 0.63
+       },
+       {
+        "rtt": 0.641
+       },
+       {
+        "rtt": 0.704
+       },
+       {
+        "rtt": 0.666
+       }
+      ]
+     },
+     {
+      "asn": [
+       151660
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "lo0.pe1.b2.bne.neptune.net.au",
+      "stats": {
+       "min": 1.586,
+       "max": 2.875,
+       "avg": 2.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.4,
+       "jMin": 0.1,
+       "jMax": 1,
+       "jAvg": 0.4
+      },
+      "timings": [
+       {
+        "rtt": 2.61
+       },
+       {
+        "rtt": 2.875
+       },
+       {
+        "rtt": 1.586
+       },
+       {
+        "rtt": 2.555
+       },
+       {
+        "rtt": 2.28
+       },
+       {
+        "rtt": 2.387
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 2.449,
+       "max": 6.236,
+       "avg": 3.8,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 1.3,
+       "jMin": 0.1,
+       "jMax": 3.4,
+       "jAvg": 1.9
+      },
+      "timings": [
+       {
+        "rtt": 3.196
+       },
+       {
+        "rtt": 3.123
+       },
+       {
+        "rtt": 2.858
+       },
+       {
+        "rtt": 6.236
+       },
+       {
+        "rtt": 4.684
+       },
+       {
+        "rtt": 2.449
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": "as14593.brisbane.megaport.com",
+      "stats": {
+       "min": 1.721,
+       "max": 2.951,
+       "avg": 2.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.4,
+       "jMin": 0.1,
+       "jMax": 1.2,
+       "jAvg": 0.6
+      },
+      "timings": [
+       {
+        "rtt": 2.496
+       },
+       {
+        "rtt": 2.834
+       },
+       {
+        "rtt": 1.721
+       },
+       {
+        "rtt": 2.951
+       },
+       {
+        "rtt": 2.356
+       },
+       {
+        "rtt": 2.478
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 14.482,
+       "max": 15.123,
+       "avg": 14.9,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.2,
+       "jMin": 0.1,
+       "jMax": 0.2,
+       "jAvg": 0.1
+      },
+      "timings": [
+       {
+        "rtt": 15.123
+       },
+       {
+        "rtt": 14.973
+       },
+       {
+        "rtt": 15.046
+       },
+       {
+        "rtt": 14.947
+       },
+       {
+        "rtt": 14.482
+       },
+       {
+        "rtt": 14.666
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 16.002,
+       "max": 16.877,
+       "avg": 16.5,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.3,
+       "jMin": 0,
+       "jMax": 0.9,
+       "jAvg": 0.4
+      },
+      "timings": [
+       {
+        "rtt": 16.506
+       },
+       {
+        "rtt": 16.179
+       },
+       {
+        "rtt": 16.002
+       },
+       {
+        "rtt": 16.877
+       },
+       {
+        "rtt": 16.763
+       },
+       {
+        "rtt": 16.793
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 16.198,
+       "max": 16.704,
+       "avg": 16.4,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.2,
+       "jMin": 0.2,
+       "jMax": 0.4,
+       "jAvg": 0.3
+      },
+      "timings": [
+       {
+        "rtt": 16.366
+       },
+       {
+        "rtt": 16.704
+       },
+       {
+        "rtt": 16.651
+       },
+       {
+        "rtt": 16.223
+       },
+       {
+        "rtt": 16.395
+       },
+       {
+        "rtt": 16.198
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 16.301,
+       "max": 50.637,
+       "avg": 23.1,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 12.4,
+       "jMin": 0.6,
+       "jMax": 29.7,
+       "jAvg": 10.4
+      },
+      "timings": [
+       {
+        "rtt": 16.328
+       },
+       {
+        "rtt": 16.972
+       },
+       {
+        "rtt": 16.301
+       },
+       {
+        "rtt": 17.21
+       },
+       {
+        "rtt": 20.935
+       },
+       {
+        "rtt": 50.637
+       }
+      ]
+     },
+     {
+      "asn": [
+       14593
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 16.076,
+       "max": 16.621,
+       "avg": 16.3,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.2,
+       "jMin": 0.1,
+       "jMax": 0.5,
+       "jAvg": 0.3
+      },
+      "timings": [
+       {
+        "rtt": 16.076
+       },
+       {
+        "rtt": 16.593
+       },
+       {
+        "rtt": 16.621
+       },
+       {
+        "rtt": 16.368
+       },
+       {
+        "rtt": 16.237
+       },
+       {
+        "rtt": 16.109
+       }
+      ]
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [],
+      "resolvedAddress": null,
+      "resolvedHostname": null,
+      "stats": {
+       "min": null,
+       "max": null,
+       "avg": null,
+       "total": 6,
+       "loss": 100,
+       "rcv": 0,
+       "drop": 6,
+       "stDev": null,
+       "jMin": null,
+       "jMax": null,
+       "jAvg": null
+      },
+      "timings": []
+     },
+     {
+      "asn": [
+       154100
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 57.326,
+       "max": 58.658,
+       "avg": 57.7,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.4,
+       "jMin": 0.1,
+       "jMax": 1.1,
+       "jAvg": 0.5
+      },
+      "timings": [
+       {
+        "rtt": 57.68
+       },
+       {
+        "rtt": 57.326
+       },
+       {
+        "rtt": 57.434
+       },
+       {
+        "rtt": 57.517
+       },
+       {
+        "rtt": 57.571
+       },
+       {
+        "rtt": 58.658
+       }
+      ]
+     },
+     {
+      "asn": [
+       134783
+      ],
+      "resolvedAddress": "[address removed]",
+      "resolvedHostname": null,
+      "stats": {
+       "min": 58.97,
+       "max": 60.062,
+       "avg": 59.6,
+       "total": 6,
+       "loss": 0,
+       "rcv": 6,
+       "drop": 0,
+       "stDev": 0.4,
+       "jMin": 0.3,
+       "jMax": 1.1,
+       "jAvg": 0.6
+      },
+      "timings": [
+       {
+        "rtt": 59.527
+       },
+       {
+        "rtt": 59.836
+       },
+       {
+        "rtt": 59.456
+       },
+       {
+        "rtt": 59.941
+       },
+       {
+        "rtt": 60.062
+       },
+       {
+        "rtt": 58.97
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

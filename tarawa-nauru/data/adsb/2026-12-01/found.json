@@ -1,0 +1,50 @@
+{
+ "day": "2026-12-01",
+ "traces": 68442,
+ "kept": [
+  {
+   "hex": "7c3c56",
+   "reg": null,
+   "type": null,
+   "op": null,
+   "callsigns": [
+    "",
+    "RON042",
+    "SKP961"
+   ],
+   "nearest_km_to_island": 2935
+  },
+  {
+   "hex": "7c68a2",
+   "reg": "VH-UYC",
+   "type": "E190",
+   "op": "ALLIANCE AIRLINES PTY LIMITED",
+   "callsigns": [
+    "",
+    "RON92"
+   ],
+   "nearest_km_to_island": 2493
+  },
+  {
+   "hex": "7c48c8",
+   "reg": "VH-ONU",
+   "type": "B733",
+   "op": "NAURU AIR CORPORATION",
+   "callsigns": [
+    "RON405"
+   ],
+   "nearest_km_to_island": 2908
+  },
+  {
+   "hex": "7c2a68",
+   "reg": "VH-INU",
+   "type": "B737",
+   "op": "NAURU AIR CORPORATION",
+   "callsigns": [
+    "",
+    "RON353"
+   ],
+   "nearest_km_to_island": 3262
+  }
+ ]
+}

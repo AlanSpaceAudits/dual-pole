@@ -1,0 +1,13 @@
+DORIS pass simulator (Sentinel-6A, 1 December 2026)
+Open DORIS_Pass_Simulator.html in a browser (works when opened from disk; keep the folder together).
+URL options: #p=globe|disc|dualpole|presenter  &t=<seconds of day UTC>  &scan=1 (presenter scan behind the map).
+
+Build order (scripts/):
+  python3 digitise_rings.py        presenter's latitude rings from the ring scan -> data/presenter_rings.json
+  python3 build_presenter_grid.py  meridians + rings -> (lat, lon) -> sheet km table, data/presenter_grid.json
+  python3 prep_doris.py            raw RINEX -> every pass, measured TCA, chains, speeds per map, track -> data/doris_data.js, data/doris_summary.json
+  python3 build_page.py            page; also turns data/corroboration.json into data/corroboration.js
+  python3 check_sim.py             self-check (TCAs vs the earlier chain run, distances, render)
+data/raw_rinex.js, data/land.js, data/presenter_grid.js and img/ are made by the one-off step in the build notes (raw file text, Natural Earth land, scans).
+Raw inputs (read only): ../measurements/doppler/raw/ (RINEX DORIS file, IDS site list, element set), ../sources/website/assets/ (map scans).
+Beacons SASC, TRKC and TSTC are not in ids_master13.0.snx; they use the listed monument at the same site (SARC, TRJC, TLSB).

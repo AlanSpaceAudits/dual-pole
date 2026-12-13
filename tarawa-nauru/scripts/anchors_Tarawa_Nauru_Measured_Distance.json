@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "prefix": "station",
+   "codes": [
+    "AUCK",
+    "CKIS",
+    "GUAM",
+    "HNIS",
+    "KIRI",
+    "LAUT",
+    "LORD",
+    "MAJU",
+    "MKEA",
+    "NAUR",
+    "NIUM",
+    "NORF",
+    "PNGM",
+    "POHN",
+    "SAMO",
+    "SOLO",
+    "THTI",
+    "TONG",
+    "TOW2",
+    "TUVA",
+    "XMIS"
+   ],
+   "link": {
+    "href": "../pair-explorer/Pacific_Pair_Evidence_Explorer.html#station-{code}",
+    "codes": [
+     "AUCK",
+     "CKIS",
+     "GUAM",
+     "HNIS",
+     "KIRI",
+     "LAUT",
+     "LORD",
+     "MAJU",
+     "MKEA",
+     "NAUR",
+     "NIUM",
+     "NORF",
+     "PNGM",
+     "POHN",
+     "SAMO",
+     "SOLO",
+     "THTI",
+     "TONG",
+     "TOW2",
+     "TUVA",
+     "XMIS"
+    ]
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "prefix": "station",
+   "codes": [
+    "KIRI",
+    "NAUR"
+   ]
+  }
+ ]
+}

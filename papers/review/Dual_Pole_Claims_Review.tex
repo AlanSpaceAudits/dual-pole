@@ -1,0 +1,161 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=19mm,right=19mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]
+\setmonofont{lmmono10-regular.otf}[Scale=0.95]
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4,per-mode=symbol,detect-all,output-decimal-marker={.}}
+\DeclareSIUnit{\nT}{nT}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\usepackage{caption}
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf},labelsep=period,justification=justified,singlelinecheck=true}
+\captionsetup[table]{position=top,skip=3pt}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{ragged2e}
+\definecolor{linkblue}{HTML}{1F4E8C}
+\definecolor{vfalse}{HTML}{B3261E}
+\definecolor{vtrue}{HTML}{2E7D32}
+\definecolor{vopen}{HTML}{5F6670}
+\definecolor{boxgrey}{HTML}{F3F4F6}
+\definecolor{claimframe}{HTML}{4B5563}
+\definecolor{testframe}{HTML}{1F4E8C}
+\definecolor{anaframe}{HTML}{0F766E}
+\definecolor{amendframe}{HTML}{6D28D9}
+\definecolor{meas}{HTML}{1B7F3B}
+\definecolor{sheetred}{HTML}{B3261E}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue,
+  pdftitle={A Measurement Review of the Dual-Pole Flat Earth Model's Key Claims},
+  pdfauthor={Aether Cosmology Research Group},
+  pdfsubject={Measurement review of five claims of the dual-pole map},
+  pdfkeywords={GNSS, DORIS, laser ranging, SURFRAD, INTERMAGNET, star trails, Tarawa, Nauru},
+  pdfcreator={LaTeX},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\urlstyle{same}
+\pdfstringdefDisableCommands{\def\FALSE{}\def\TRUE{}\def\OPEN{}\def\FTF{}\def\HZF{}\def\HO{H0}\def\HI{H1}\def\ang#1{#1°}}
+
+% ---------------------------------------------------------------- headers
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily A Measurement Review of the Dual-Pole Model's Key Claims}
+\fancyhead[R]{\small\sffamily ACRG Review, 11 December 2026}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\needspace{14\baselineskip}\Large\bfseries\sffamily}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\needspace{6\baselineskip}\large\bfseries\sffamily}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% ---------------------------------------------------------------- verdict badges
+\newcommand{\badge}[2]{\tcbox[on line,colback=#1,colframe=#1,boxrule=0pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt,boxsep=0pt]{\color{white}\sffamily\bfseries\footnotesize #2}}
+\newcommand{\FALSE}{\badge{vfalse}{FALSE}}
+\newcommand{\TRUE}{\badge{vtrue}{TRUE}}
+\newcommand{\OPEN}{\badge{vopen}{OPEN}}
+% classical Popperian framing: H1 the claim is true, H0 the claim is false; each test tries to falsify H0
+\definecolor{hypframe}{HTML}{374151}
+\definecolor{falsframe}{HTML}{9A3412}
+\newcommand{\HO}{H\textsubscript{0}}
+\newcommand{\HI}{H\textsubscript{1}}
+\newcommand{\FTF}{\badge{vopen}{Failed to falsify \HO{}}}
+\newcommand{\HZF}{\badge{vtrue}{\HO{} falsified}}
+\newcommand{\Hone}[1]{\par\noindent\textbf{\HI{}:}\ #1\par}
+\newcommand{\Hzero}[1]{\par\noindent\textbf{\HO{}:}\ #1\par}
+\newcommand{\Hconc}{\par\smallskip\noindent\textbf{\HI{} cannot be true.}\par}
+% links to the public repository: Pages URL of a page or tool, GitHub URL of a folder or file
+\newcommand{\pagesurl}{https://alanspaceaudits.github.io/dual-pole/}
+\newcommand{\repourl}{https://github.com/AlanSpaceAudits/dual-pole/tree/main/}
+\newcommand{\pg}[2]{\href{\pagesurl #1}{#2}}
+\newcommand{\gh}[2]{\href{\repourl #1}{#2}}
+\newcommand{\me}[1]{\textcolor{meas}{\textbf{#1}}}
+\newcommand{\sh}[1]{\textcolor{sheetred}{#1}}
+\newcommand{\mo}[1]{\textcolor{coordblue}{#1}}
+\newcommand{\cmpc}[1]{\textcolor{hybgold}{#1}}
+
+% ---------------------------------------------------------------- the four boxes
+\tcbset{rbox/.style={enhanced jigsaw,breakable,arc=1.5pt,boxrule=0.7pt,left=7pt,right=7pt,top=5pt,bottom=6pt,
+  fonttitle=\sffamily\bfseries\normalsize,coltitle=white,before skip=8pt,after skip=8pt,
+  pad at break*=2mm,parbox=false,before upper={\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}}}}
+\newtcolorbox{claimbox}{rbox,colback=boxgrey,colframe=claimframe,title={Claim}}
+\newtcolorbox{testbox}{rbox,colback=white,colframe=testframe,title={Test}}
+\newtcolorbox{anabox}{rbox,colback=white,colframe=anaframe,title={Analysis of data}}
+\newtcolorbox{hypbox}{rbox,colback=white,colframe=hypframe,title={Hypotheses}}
+\newtcolorbox{falsbox}{rbox,colback=white,colframe=falsframe,title={Conditions for falsifiability of \HO{}}}
+\newtcolorbox{conclbox}[1]{rbox,colback=#1!5,colframe=#1,title={Outcome}}
+\newtcolorbox{amendbox}[1]{rbox,colback=white,colframe=amendframe,title={#1}}
+
+% run-in headings inside boxes
+\newcommand{\ahead}[1]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\color{anaframe}#1}\par\nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\bhead}[1]{\par\addvspace{4pt}\noindent{\sffamily\bfseries #1}\par\nobreak\vspace{1pt}\noindent\ignorespaces}
+
+% ---------------------------------------------------------------- video sources and timestamp links
+\makeatletter
+\newcommand{\defvid}[4]{\@namedef{vid@#1}{#2}\@namedef{vtl@#1}{#3}\@namedef{vdt@#1}{#4}}
+\newcommand{\ytx}[3]{\href{https://www.youtube.com/watch?v=#1\string&t=#2s}{#3}}
+\newcommand{\yt}[3]{\edef\@tmpid{\@nameuse{vid@#1}}\expandafter\ytx\expandafter{\@tmpid}{#2}{#3}}
+\newcommand{\vtitle}[1]{\emph{\@nameuse{vtl@#1}}}
+\newcommand{\vdate}[1]{\@nameuse{vdt@#1}}
+\makeatother
+% quote with speaker, title, date and timestamp link(s)
+\newcommand{\q}[3]{\par\addvspace{5pt}\noindent\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=white,boxrule=0pt,
+  borderline west={2pt}{0pt}{claimframe!60},left=8pt,right=2pt,top=1pt,bottom=1pt,before skip=2pt,after skip=2pt]
+  \itshape #1\par\upshape\smallskip{\small\RaggedRight #2. #3\par}\end{tcolorbox}}
+\newcommand{\vsrc}[1]{Video: \vtitle{#1} (\vdate{#1})}
+
+% figures and tables that do not float (they sit inside the boxes)
+\newcommand{\fig}[4]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#2\linewidth]{figs/#1}\par\vspace{2pt}\captionof{figure}{#3}\label{#4}\end{minipage}\par\addvspace{6pt}}
+\newenvironment{tbl}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\captionof{table}{#1}\label{#2}\small}{\end{minipage}\par\addvspace{6pt}}
+\newenvironment{where}{\par\nopagebreak\noindent\textit{where}\par\nopagebreak\begin{itemize}[leftmargin=1.6em,label={},beginpenalty=10000,midpenalty=300]}{\end{itemize}\par}
+\AtBeginDocument{\postdisplaypenalty=10000}
+% three images in one row at equal height, scaled to the line width
+\newcommand{\triple}[6][3mm]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+  \resizebox{\linewidth}{!}{\includegraphics[height=5cm]{figs/#2}\hspace{#1}\includegraphics[height=5cm]{figs/#3}\hspace{#1}\includegraphics[height=5cm]{figs/#4}}\par\vspace{2pt}
+  \captionof{figure}{#5}\label{#6}\end{minipage}\par\addvspace{6pt}}
+% sky-sphere pair from the Star Trails app under a footage figure: #1 file stem, #2 credit sentence(s), #3 label
+\newcommand{\spherepair}[3]{\par\addvspace{2pt}\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=0.49\linewidth]{figs/sph_#1_inside.jpg}\hfill\includegraphics[width=0.49\linewidth]{figs/sph_#1_outside.jpg}\par\vspace{2pt}
+  \captionof{figure}{Sky sphere from the same run: left, inside (observer at the centre, looking at the fitted pole); right, outside (the observer and the one fitted axis). Each pixel is placed at its direction on the sky by the fitted lens rule. Source: Star Trails app.#2}\label{#3}\end{minipage}\par\addvspace{6pt}}
+% result boxes: green = coordinate-independent (measured values alone); blue = coordinate-dependent (needs positions, an orbit or a map)
+\definecolor{coordblue}{HTML}{1F5FAD}
+\tcbset{resbox/.style={enhanced,boxrule=0.6pt,arc=1pt,left=1.5pt,right=1.5pt,top=0.6pt,bottom=0.6pt,boxsep=0.4pt,on line}}
+\newcommand{\mbx}[1]{\tcboxmath[resbox,colback=meas!9,colframe=meas]{#1}}
+\newcommand{\cbx}[1]{\tcboxmath[resbox,colback=coordblue!8,colframe=coordblue]{#1}}
+\definecolor{hybgold}{HTML}{B8860B}
+\newcommand{\hbx}[1]{\tcboxmath[resbox,colback=hybgold!12,colframe=hybgold]{#1}}
+\newcommand{\cbxmc}[1]{\hbx{#1}\ \text{\scriptsize(measured $-$ computed)}}
+\newcommand{\boxkey}{\par\addvspace{2pt}\noindent\begin{minipage}{\linewidth}\small Result boxes:\par
+  \hspace*{1em}$\mbx{\text{green}}$ coordinate-independent: from measurements alone.\par
+  \hspace*{1em}$\hbx{\text{gold}}$ hybrid: measured data with one position, orbit or map input that is checked against the measurement.\par
+  \hspace*{1em}$\cbx{\text{blue}}$ coordinate-dependent: from coordinates, an orbit or a map alone.\end{minipage}\par\addvspace{2pt}}
+\newcommand{\worked}{\par\smallskip\noindent\textbf{Worked example.} }
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\input{sections/videos}
+
+\begin{document}
+\input{sections/front}
+\input{sections/claim1}
+\input{sections/claim2}
+\input{sections/claim3}
+\input{sections/claim4}
+\input{sections/claim5}
+\input{sections/claim5_sdss}
+\input{sections/amendments}
+\input{sections/back}
+\end{document}

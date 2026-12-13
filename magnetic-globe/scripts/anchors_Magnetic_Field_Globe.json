@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "prefix": "obs",
+   "codes": [
+    "THL",
+    "RES",
+    "BRW",
+    "LER",
+    "ESK",
+    "FRD",
+    "KAK",
+    "HON",
+    "GUA",
+    "ASC",
+    "HUA",
+    "KDU",
+    "API",
+    "PPT",
+    "CTA",
+    "HER",
+    "CNB",
+    "EYR",
+    "PST",
+    "MCQ",
+    "MAW",
+    "SBA"
+   ]
+  }
+ ],
+ "tail_js": "(()=>{function go(){const m=location.hash.match(/^#obs-([A-Z0-9]+)$/);if(!m)return;const c=m[1],el=document.getElementById('obs-'+c);if(el){el.scrollIntoView({block:'center'});}const o=(typeof OBS!=='undefined'?OBS:[]).find(q=>q.code===c);if(o&&typeof V!=='undefined'){V.mode='globe';document.body.classList.remove('sheetmode');V.lam=o.lonE;V.phi=o.lat;V.zoom=Math.max(V.zoom,1.6);draw();const cv=document.getElementById('cv');if(cv&&!el)cv.scrollIntoView({block:'center'});}}window.addEventListener('hashchange',go);if(document.readyState==='complete')go();else window.addEventListener('load',go);})();"
+}

@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "prefix": "station",
+   "codes": [
+    "AUCK",
+    "CKIS",
+    "DJIG",
+    "GUAM",
+    "HNIS",
+    "KARR",
+    "KIRI",
+    "LAUT",
+    "LORD",
+    "MAJU",
+    "MKEA",
+    "NAUR",
+    "NIUM",
+    "NKLG",
+    "NORF",
+    "PERT",
+    "PNGM",
+    "POHN",
+    "SAMO",
+    "SOLO",
+    "SYDN",
+    "THTI",
+    "TONG",
+    "TOW2",
+    "TUVA",
+    "XMIS",
+    "YKRO"
+   ]
+  },
+  {
+   "prefix": "vlbi",
+   "codes": [
+    "BR-VLBA",
+    "FD-VLBA",
+    "HART15M",
+    "HARTRAO",
+    "HN-VLBA",
+    "HOBART12",
+    "KATH12M",
+    "KP-VLBA",
+    "LA-VLBA",
+    "MK-VLBA",
+    "NL-VLBA",
+    "NYALES20",
+    "ONSALA60",
+    "OV-VLBA",
+    "PIETOWN",
+    "SC-VLBA",
+    "WARK12M",
+    "WETTZELL",
+    "YARRA12M"
+   ]
+  }
+ ]
+}

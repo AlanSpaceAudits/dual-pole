@@ -1,0 +1,24 @@
+{
+ "real": {
+  "marks": {
+   "scroll_start": 6.8,
+   "scroll_end": 37.4,
+   "split_start": 49.9,
+   "split_end": 65.96666666666667
+  },
+  "duration": 76.866667,
+  "size": 25384697
+ },
+ "dual": {
+  "marks": {
+   "sheet_start": 8.0,
+   "sheet_end": 38.599999999999994,
+   "drift_start": 38.599999999999994,
+   "drift_end": 59.5,
+   "cmp_start": 59.5,
+   "cmp_end": 75.56666666666666
+  },
+  "duration": 85.966667,
+  "size": 28949715
+ }
+}

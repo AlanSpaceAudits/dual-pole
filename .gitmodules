@@ -1,0 +1,6 @@
+[submodule "apps/star-trails"]
+	path = apps/star-trails
+	url = https://github.com/AlanSpaceAudits/star-trails
+[submodule "apps/doppler-kit"]
+	path = apps/doppler-kit
+	url = https://github.com/AlanSpaceAudits/doppler-kit

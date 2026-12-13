@@ -1,0 +1,119 @@
+{
+ "phi": 19.8238,
+ "zenith_dec": 19.8238,
+ "south_horizon_dec": -70.1762,
+ "stars": [
+  {
+   "bsc": "Del Ori",
+   "name": "Mintaka (Orion's belt)",
+   "hr": 1852,
+   "dec_j2000": -0.29917,
+   "vmag": 2.23,
+   "h_max_maunakea": 69.87703
+  },
+  {
+   "bsc": "Eps Ori",
+   "name": "Alnilam (Orion's belt)",
+   "hr": 1903,
+   "dec_j2000": -1.20194,
+   "vmag": 1.7,
+   "h_max_maunakea": 68.97426
+  },
+  {
+   "bsc": "Zet Ori",
+   "name": "Alnitak (Orion's belt)",
+   "hr": 1948,
+   "dec_j2000": -1.94278,
+   "vmag": 2.05,
+   "h_max_maunakea": 68.23342
+  },
+  {
+   "bsc": "Bet Ori",
+   "name": "Rigel",
+   "hr": 1713,
+   "dec_j2000": -8.20167,
+   "vmag": 0.12,
+   "h_max_maunakea": 61.97453
+  },
+  {
+   "bsc": "Alp CMa",
+   "name": "Sirius",
+   "hr": 2491,
+   "dec_j2000": -16.71611,
+   "vmag": -1.46,
+   "h_max_maunakea": 53.46009
+  },
+  {
+   "bsc": "Alp Sco",
+   "name": "Antares",
+   "hr": 6134,
+   "dec_j2000": -26.43194,
+   "vmag": 0.96,
+   "h_max_maunakea": 43.74426
+  },
+  {
+   "bsc": "Alp PsA",
+   "name": "Fomalhaut",
+   "hr": 8728,
+   "dec_j2000": -29.62222,
+   "vmag": 1.16,
+   "h_max_maunakea": 40.55398
+  },
+  {
+   "bsc": "Alp Car",
+   "name": "Canopus",
+   "hr": 2326,
+   "dec_j2000": -52.69583,
+   "vmag": -0.72,
+   "h_max_maunakea": 17.480369999999994
+  },
+  {
+   "bsc": "Gam Cru",
+   "name": "Gacrux (Crux)",
+   "hr": 4763,
+   "dec_j2000": -57.11333,
+   "vmag": 1.63,
+   "h_max_maunakea": 13.062870000000004
+  },
+  {
+   "bsc": "Alp Eri",
+   "name": "Achernar",
+   "hr": 472,
+   "dec_j2000": -57.23667,
+   "vmag": 0.46,
+   "h_max_maunakea": 12.939530000000005
+  },
+  {
+   "bsc": "Bet Cru",
+   "name": "Mimosa (Crux)",
+   "hr": 4853,
+   "dec_j2000": -59.68861,
+   "vmag": 1.25,
+   "h_max_maunakea": 10.487590000000012
+  },
+  {
+   "bsc": "Bet Cen",
+   "name": "Hadar (Beta Centauri)",
+   "hr": 5267,
+   "dec_j2000": -60.37306,
+   "vmag": 0.61,
+   "h_max_maunakea": 9.803139999999999
+  },
+  {
+   "bsc": "Alp1 Cen",
+   "name": "Alpha Centauri A",
+   "hr": 5459,
+   "dec_j2000": -60.83528,
+   "vmag": -0.01,
+   "h_max_maunakea": 9.340920000000011
+  },
+  {
+   "bsc": "Alp1 Cru",
+   "name": "Acrux (Crux)",
+   "hr": 4730,
+   "dec_j2000": -63.09917,
+   "vmag": 1.33,
+   "h_max_maunakea": 7.077030000000008
+  }
+ ]
+}
