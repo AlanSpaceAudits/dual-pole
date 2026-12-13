@@ -363,17 +363,17 @@ presenter said: ``I wouldn't say I time out the satellites'' (\vsrc{S12}, \yt{S1
 and south across the whole Pacific. The shortest GPS range is $\mbx{\qty{20056}{km}}$; the shortest Sentinel-6A laser range is $\mbx{\qty{1361}{km}}$; laser
 ranges to 20 satellites from 27 stations are never below $\mbx{\qty{443}{km}}$ (A8); the flat-plane laser height is $\mbx{\qty{1330}{km}}$; Sentinel-6A has a measured period of $\mbx{\qty{112.43}{min}}$. They do not circle at one latitude 62 miles up.
 
-\begin{tbl}{Claim 1: sub-claim outcomes for \HO{}.}{tab:c1v}
-\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.3\linewidth}cL@{}}
+\begin{tbl}{Claim 1: sub-claims, each with its own \HI{} and \HO{}.}{tab:c1v}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.42\linewidth}cL@{}}
 \toprule
-Sub-claim & Outcome for \HO{} & Reason\\
+Sub-claim: \HI{} and \HO{} & Outcome & Reason\\
 \midrule
-Satellites come through every 90 minutes & \FTF & Sentinel-6A: 112.4 min, measured. GPS: 718 min, computed. The ISS is near 90 min (NASA, 2024).\\
-60 or 32 of them on a circuit at an exact latitude & \FTF & Measured closest approaches move north and south: 28 northbound and 22 southbound GPS passes; Sentinel-6A reached beacons from 78°~S to 79°~N in one day.\\
-Each pass moves the next over 15°, corrected to 60° & \FTF & 28.35° per orbit for Sentinel-6A (computed); the same beacon recurs after 111 to 121 min (measured).\\
-The charge fixes the latitude a satellite circles at & \FTF & No satellite in the data holds one latitude. Every one crosses tens of degrees of latitude in one pass.\\
-62 miles up & \FTF & Laser: 1,361 km shortest range; 1,330 km height even on a flat plane. Laser on 20 satellites (A8): no range below 443 km. GPS: shortest measured range 20,056 km.\\
-Out at the edges nothing can hold it & \FTF & Sentinel-6A passed closest to Belgrano, Antarctica (77.9°~S) and Ny-Alesund Ii, Norway (78.9°~N) on the same day, at one steady ground speed of 5.75 to 5.76 km/s on the measured chains.\\
+\textbf{\HI{}:} Satellites come through every 90 minutes (\yt{S13}{2646}{S13 44:06}).\newline\textbf{\HO{}:} Satellites do not all come through every 90 minutes. & \FTF & Sentinel-6A: 112.4 min, measured. GPS: 718 min, computed. The ISS is near 90 min (NASA, 2024).\\
+\textbf{\HI{}:} 60 or 32 of them run on a circuit at an exact latitude (\yt{S13}{2646}{S13 44:06}).\newline\textbf{\HO{}:} Satellites do not hold one exact latitude. & \FTF & Measured closest approaches move north and south: 28 northbound and 22 southbound GPS passes; Sentinel-6A reached beacons from 78°~S to 79°~N in one day.\\
+\textbf{\HI{}:} Each pass moves the next one 60° over (first said 15°) (\yt{S13}{2453}{S13 40:53}).\newline\textbf{\HO{}:} Successive passes are not 60° (or 15°) apart. & \FTF & 28.35° per orbit for Sentinel-6A (computed); the same beacon recurs after 111 to 121 min (measured).\\
+\textbf{\HI{}:} The charge fixes the latitude a satellite circles at (\yt{S13}{2312}{S13 38:32}).\newline\textbf{\HO{}:} Satellites do not circle at a latitude fixed by a charge. & \FTF & No satellite in the data holds one latitude. Every one crosses tens of degrees of latitude in one pass.\\
+\textbf{\HI{}:} Satellites move 62 miles above the surface (\yt{S13}{2340}{S13 39:00}).\newline\textbf{\HO{}:} Satellites are not 62 miles above the surface. & \FTF & Laser: 1,361 km shortest range; 1,330 km height even on a flat plane. Laser on 20 satellites (A8): no range below 443 km. GPS: shortest measured range 20,056 km.\\
+\textbf{\HI{}:} Out at the edges nothing can hold a satellite (\yt{S13}{4101}{S13 68:21}).\newline\textbf{\HO{}:} Satellites hold their paths at the outer points (high latitudes). & \FTF & Sentinel-6A passed closest to Belgrano, Antarctica (77.9°~S) and Ny-Alesund Ii, Norway (78.9°~N) on the same day, at one steady ground speed of 5.75 to 5.76 km/s on the measured chains.\\
 \bottomrule
 \end{tabularx}
 \end{tbl}

@@ -10,8 +10,8 @@ git submodule update --init
 
 | App | Source | Download | Submodule | Pinned commit |
 |---|---|---|---|---|
-| Star Trails | https://github.com/AlanSpaceAudits/star-trails | [Releases](https://github.com/AlanSpaceAudits/star-trails/releases) (v0.2.7) | [`apps/star-trails`](star-trails) | `78fdc1d` (v0.2.7) |
-| Doppler Kit | https://github.com/AlanSpaceAudits/doppler-kit | [Releases](https://github.com/AlanSpaceAudits/doppler-kit/releases) (v0.2.1) | [`apps/doppler-kit`](doppler-kit) | `4d35d6f` (v0.2.1) |
+| Star Trails | https://github.com/AlanSpaceAudits/star-trails | [Releases](https://github.com/AlanSpaceAudits/star-trails/releases) (v0.2.7) | [`apps/star-trails`](star-trails) | `74fd680` (v0.2.7 and later commits) |
+| Doppler Kit | https://github.com/AlanSpaceAudits/doppler-kit | [Releases](https://github.com/AlanSpaceAudits/doppler-kit/releases) (v0.2.1) | [`apps/doppler-kit`](doppler-kit) | `35a7e06` (v0.2.1 and later commits) |
 
 ## Star Trails
 
@@ -57,9 +57,9 @@ cargo build --release
 
 ## Versions used for the analyses
 
-The submodules point at the current published commits. The versions used for the analyses include local changes that are not yet published:
+The submodules point at the commits used for the analyses:
 
-- Star Trails: declination labels on the layouts, the off-screen sky-sphere render, and the hemisphere-split test.
-- Doppler Kit: RINEX input, click-to-isolate on the waterfall, and the Range change tab.
+- Star Trails `74fd680`: v0.2.7 with declination labels on the layouts, the off-screen sky-sphere render, and the hemisphere-split test.
+- Doppler Kit `35a7e06`: v0.2.1 with RINEX input, click-to-isolate on the waterfall, and the Range change tab.
 
-The submodule pins will move to the published commits that hold these changes.
+Release builds on the Releases pages may be older than these commits. Build from source for the exact versions.

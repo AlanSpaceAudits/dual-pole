@@ -87,7 +87,93 @@ def f(x, n=2):
 
 
 def badge(v):
-    return {"TRUE": '<span class="badge bt">TRUE</span>', "FALSE": '<span class="badge bf">FALSE</span>', "OPEN": '<span class="badge bo">OPEN</span>'}[v]
+    return {"TRUE": '<span class="badge bt">H₀ falsified</span>', "FALSE": '<span class="badge bf">Failed to falsify H₀</span>', "OPEN": '<span class="badge bo">OPEN</span>'}[v]
+
+# ---------------------------------------------------------------- classical Popperian framing (same text as the review paper)
+# H1: the claim is true. H0: the claim is false. Each test lists the results that would falsify H0.
+HYP_ALL = {
+ "claim1": {
+  "h1": "Satellites run on a circuit that comes through every 90 minutes, 60 or 32 of them at one exact latitude, 62 miles (100 km) above the surface; each pass moves the next one 60° over, and at the outer points nothing holds them.",
+  "h0": "Satellites do not run on a 90-minute circuit at one exact latitude 62 miles (100 km) above the surface.",
+  "conds": [
+   "Measured GPS pseudoranges and laser ranges near 100 km for satellites high in the sky, and no measured range far above it.",
+   "The closest approaches of each satellite (Doppler zero crossings) at one latitude only, with no satellite passing closest to stations north and south of it on one pass.",
+   "One repeat time of about 90 minutes for every satellite, and one beacon passed every 90 minutes.",
+   "Successive passes shifted by 15° or 60°.",
+   "No measured passes over beacons at high northern and southern latitudes."
+  ]
+ },
+ "claim2": {
+  "h1": "After the March crossing the Sun's declination changes by one degree a day, then by two, three, four and five degrees a day, and the Sun crosses the equator on March 21 and September 21 every year.",
+  "h0": "The Sun's declination does not change by one degree a day rising to five degrees a day, and the crossing is not fixed on March 21 and September 21 every year.",
+  "conds": [
+   "A measured daily change of the Sun's declination near 1° a day after the crossing, growing to 2° to 5° a day toward the solstices.",
+   "A move to the south after the March crossing at the northern stations.",
+   "Crossing dates on March 21 and September 21 in every year, measured or computed."
+  ]
+ },
+ "claim3": {
+  "h1": "A compass works only when level; on a ball the needle would point at your feet, so a compass could not work; and a compass points only north, not south.",
+  "h0": "On a ball a level compass would not point at your feet and would still work, and a compass does not point only north.",
+  "conds": [
+   "A measured level field H of zero, or near zero, at observatories away from the poles, so that a level needle has nothing to turn it.",
+   "A field that does not dip into the ground in the north and out of it in the south in the way one field around one body gives (no match between measured dip and the IGRF-14 model).",
+   "A horizontal field that points north at one end of the needle only, with no opposite direction along the same line."
+  ]
+ },
+ "claim4": {
+  "h1": "The ground distance between 1° N and 1° S near the 180° line is very large, as the presenter's map shows.",
+  "h0": "The ground distance between 1° N and 1° S near the 180° line is not very large.",
+  "conds": [
+   "Measured distances across the equator in the named zone near the sheet values: about 39,853 km for Tarawa to Nauru and 37,000 km to 40,000 km for the other zone pairs.",
+   "GNSS baselines (survey, single differences, Doppler zero crossings) between KIRI and NAUR near the sheet distance.",
+   "Flight times, cable lengths, signal travel times, pressure-wave and seismic arrival times that need the sheet distances, not the globe distances.",
+   "Measured satellite ranges that fit the links drawn on the presenter's map."
+  ]
+ },
+ "claim5": {
+  "h1": "Northern and southern star trails converge and diverge because the stars turn as two separate rotations (two discs), and the cited paper supports this.",
+  "h0": "Northern and southern star trails do not converge and diverge as two separate rotations, and the cited paper does not support this.",
+  "conds": [
+   "Footage in which no single rotation lays the trails flat: a rotation miss for the fixed sky as large as, or larger than, the miss for a drifting sky.",
+   "Axes fitted from each hemisphere alone that are not one line, or turn rates that differ between the two hemispheres.",
+   "Southern footage that turns about a pole not at the site's latitude.",
+   "A cited paper that derives a change in the separation of the stars, not the projection of one rotation onto a flat focal plane."
+  ]
+ },
+ "sdss": {
+  "h1": "No rectilinear image shows stars north and south of the celestial equator moving parallel; stars 15 miles north and south of the equator drift wider apart going west; they are parallel only between 90° E and 90° W.",
+  "h0": "A rectilinear image shows stars north and south of the celestial equator moving parallel at one rate, and those stars do not drift apart going west.",
+  "conds": [
+   "Star images in the raw drift-scan frames elongated across the scan: streaks of 9 to 46 px (presenter sheet) or 512 px (drifting sky).",
+   "A measured cross-scan drift κ different from zero, near 507 × 10⁻⁵ per degree turned (presenter sheet).",
+   "Different crossing rates for stars north and south of the equator.",
+   "A declination of each star that changes over a night."
+  ]
+ }
+}
+OUTCOME = "Failed to falsify H₀ · H₁ cannot be true."
+
+
+def hyp_block(key):
+    h = HYP[key]
+    items = "".join(f"<li>{x}</li>" for x in h["conds"])
+    return (f'<div class=hyp><h3>Hypotheses</h3><p><b>H₁:</b> {h["h1"]}</p><p><b>H₀:</b> {h["h0"]}</p></div>'
+            f'<div class=fals><h3>Conditions for falsifiability of H₀</h3><p>H₀ is falsified if the measurements show:</p><ol>{items}</ol></div>')
+
+
+def outcome_line(key):
+    n = len(HYP[key]["conds"])
+    return (f'<p class=outc><b>Conditions for falsifiability checked:</b> 1 to {n}. None is met.</p>'
+            f'<p class=outc><b>{OUTCOME}</b></p>')
+
+
+HYP_CSS = (".hyp{border:1px solid #6b7280;border-radius:8px;padding:.3em 1.1em .5em;margin:1em 0}"
+           ".fals{border:1px solid #c2410c;border-radius:8px;padding:.3em 1.1em .5em;margin:1em 0}"
+           ".hyp h3,.fals h3{margin:.4em 0}.fals h3{color:#f08a4b}.outc{margin:.3em 0}")
+
+HYP = {"sdss": HYP_ALL["sdss"]}
+
 
 
 # ------------------------------------------------------------------ numbers used in the text
@@ -193,7 +279,7 @@ The presenter-sheet divergence predicts streaks of {Ld_min:.0f} to {Ld_max:.0f} 
 <nav class=toc><b>Contents</b> <span class=m>(<a href="#video">watch the time-lapse</a>)</span><ol>
 <li><a href="#claims">The claims</a></li><li><a href="#drift">What drift scanning is</a></li><li><a href="#data">The data</a></li>
 <li><a href="#method">Method, step by step</a></li><li><a href="#math">The math and the transforms</a></li><li><a href="#results">Results</a></li>
-<li><a href="#ifright">If the claimed divergence were present</a></li><li><a href="#concl">Conclusion</a></li><li><a href="#limits">Limits</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<li><a href="#ifright">If the claimed divergence were present</a></li><li><a href="#concl">Outcome</a></li><li><a href="#limits">Limits</a></li><li><a href="#sources">Sources</a></li></ol></nav>
 
 <section id="claims"><h2>1. The claims</h2>
 <h3>Dave, New Perspective stream, 12 December 2026</h3>
@@ -215,6 +301,7 @@ The presenter-sheet divergence predicts streaks of {Ld_min:.0f} to {Ld_max:.0f} 
 <ol><li>An image from a flat-field telescope camera (a rectilinear, gnomonic projection) that shows north and south equator stars moving in parallel straight lines at one rate.</li>
 <li>Whether stars north and south of the equator move apart as they go west, at the rate the presenter's sheet gives for ground points 15 miles north and 15 miles south.</li>
 <li>Whether the parallel motion holds outside 90° E to 90° W.</li></ol>
+{hyp_block("sdss")}
 </section>
 
 <section id="drift"><h2>2. What drift scanning is</h2>
@@ -342,13 +429,13 @@ The presenter-sheet divergence predicts streaks of {Ld_min:.0f} to {Ld_max:.0f} 
 {img("f04_strips_real_vs_predicted.png", "Figure 4. Full-width strips of three CCDs. For each: the real raw frame, the same frame with every source drawn out by the presenter-sheet smear, and the same frame on the drifting-sky rule. The real frames have round stars; the drifting sky would turn every star into a line one quarter of the chip long.")}
 </section>
 
-<section id="concl"><h2>8. Conclusion</h2><div class=concl>
-<div class=tw><table class=sum><tr><th>Claim</th><th>Verdict</th><th>Reason</th></tr>
-<tr><td>"No rectilinear image shows north and south equator stars parallel" ("You have none"; "where's your rectilinear lens at the equator showing them all parallel then?")</td><td>{badge('FALSE')}</td><td>Every SDSS Stripe 82 frame is such an image: a flat-field telescope camera (gnomonic, TAN projection) parked on the equator. In {R['n_frames']} raw frames, stars from −1.27° to +1.27° cross in parallel straight lines at one rate: round (median e = {R['median_e']:.3f}), no cross-scan drift over 287 s (κ = ({kap * 1e5:+.1f} ± {kap_e * 1e5:.1f}) × 10⁻⁵ per degree), equal north and south crossing times to 0.011 %.</td></tr>
-<tr><td>"Stars ±15 mi of the equator drift apart going west" ("wider and wider apart ... 31 miles, 32")</td><td>{badge('FALSE')}</td><td>The presenter sheet gives κ = {kmin:.4f} to {kmax:.4f} per degree at these ground points: {Ld_min:.0f} to {Ld_max:.0f} px streaks at ±1.25° and a {daverg_c6:.0f} px shift between r and g. Measured: no cross-scan smear above {Lx_lim / PIX:.1f} px, filter shifts of a few pixels that do not follow declination, and declination constant to ±2″ over whole nights.</td></tr>
-<tr><td>"Parallel only between 90° E and 90° W; outside of that, we don't have anything showing them parallel"</td><td>{badge('FALSE')}</td><td>The ground point of every measured star lies at {min(-x for x in subl):.1f}° W to {max(-x for x in subl):.1f}° W, outside 90° E to 90° W. The stars there are parallel at one rate. Right ascension 20.6h to 3.7h is a sky position; it does not move the ground point.</td></tr>
+<section id="concl"><h2>8. Outcome</h2><div class=concl>
+<p><b>Sub-claims, each with its own H₁ and H₀.</b></p><div class=tw><table class=sum><tr><th>Sub-claim: H₁ and H₀</th><th>Outcome</th><th>Reason</th></tr>
+<tr><td><b>H₁:</b> No rectilinear image shows north and south equator stars parallel ("You have none" (<a class=ts href="https://www.youtube.com/watch?v=nvuEbv_QKaU&amp;t=105s">NP 1:45</a>); "where's your rectilinear lens at the equator showing them all parallel then?" (<a class=ts href="https://www.youtube.com/watch?v=nvuEbv_QKaU&amp;t=2659s">NP 44:19</a>)).<br><b>H₀:</b> A rectilinear image shows north and south equator stars parallel.</td><td>{badge('FALSE')}</td><td>Every SDSS Stripe 82 frame is such an image: a flat-field telescope camera (gnomonic, TAN projection) parked on the equator. In {R['n_frames']} raw frames, stars from −1.27° to +1.27° cross in parallel straight lines at one rate: round (median e = {R['median_e']:.3f}), no cross-scan drift over 287 s (κ = ({kap * 1e5:+.1f} ± {kap_e * 1e5:.1f}) × 10⁻⁵ per degree), equal north and south crossing times to 0.011 %.</td></tr>
+<tr><td><b>H₁:</b> Stars ±15 mi of the equator drift apart going west ("wider and wider apart" (<a class=ts href="https://www.youtube.com/watch?v=nvuEbv_QKaU&amp;t=2877s">NP 47:57</a>); "31 miles, 32" (<a class=ts href="https://www.youtube.com/watch?v=nvuEbv_QKaU&amp;t=2881s">NP 48:01</a>)).<br><b>H₀:</b> Stars 15 miles north and south of the equator do not drift apart going west.</td><td>{badge('FALSE')}</td><td>The presenter sheet gives κ = {kmin:.4f} to {kmax:.4f} per degree at these ground points: {Ld_min:.0f} to {Ld_max:.0f} px streaks at ±1.25° and a {daverg_c6:.0f} px shift between r and g. Measured: no cross-scan smear above {Lx_lim / PIX:.1f} px, filter shifts of a few pixels that do not follow declination, and declination constant to ±2″ over whole nights.</td></tr>
+<tr><td><b>H₁:</b> Parallel only between 90° E and 90° W ("outside of that, we don't have anything showing them, say, parallel" (<a class=ts href="https://www.youtube.com/watch?v=nvuEbv_QKaU&amp;t=2842s">NP 47:22</a>)).<br><b>H₀:</b> Stars are also parallel outside 90° E to 90° W.</td><td>{badge('FALSE')}</td><td>The ground point of every measured star lies at {min(-x for x in subl):.1f}° W to {max(-x for x in subl):.1f}° W, outside 90° E to 90° W. The stars there are parallel at one rate. Right ascension 20.6h to 3.7h is a sky position; it does not move the ground point.</td></tr>
 </table></div>
-<p><b>Stars just north and just south of the celestial equator move across a fixed telescope in parallel straight lines at one rate, the sky's turn of 15.04″ per second. Neither divergence model matches the raw frames.</b></p></div></section>
+<p><b>Stars just north and just south of the celestial equator move across a fixed telescope in parallel straight lines at one rate, the sky's turn of 15.04″ per second. Neither divergence model matches the raw frames.</b></p>{outcome_line("sdss")}</div></section>
 
 <section id="limits"><h2>9. Limits</h2>
 <ul>
@@ -380,6 +467,6 @@ The presenter-sheet divergence predicts streaks of {Ld_min:.0f} to {Ld_max:.0f} 
 """
 
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SDSS Stripe 82: drift-scan test of parallel star trails at the celestial equator</title><style>{CSS}</style></head><body><main>{body}</main></body></html>"""
+<title>SDSS Stripe 82: drift-scan test of parallel star trails at the celestial equator</title><style>{CSS}{HYP_CSS}</style></head><body><main>{body}</main></body></html>"""
 open(OUT, "w").write(page)
 print(OUT, len(page) // 1024, "KB")

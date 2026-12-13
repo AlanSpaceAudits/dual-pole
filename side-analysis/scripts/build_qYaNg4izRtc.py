@@ -31,10 +31,37 @@ Q = [
 quotes = "".join(f"<li>“{q}” {yt(s)}</li>" for s, q in Q)
 
 BADGE = {"FALSE": "f", "TRUE": "t", "NO DATA GIVEN": "o"}
+LABEL = {"FALSE": "Failed to falsify H₀", "TRUE": "H₀ falsified", "NO DATA GIVEN": "No data given"}
+# classical Popperian framing: H1 the claim is true, H0 the claim is false; each test lists the results that would falsify H0
+HYP = {
+ 1: ("Satellites and the ISS cannot pass more than 23.4° from the celestial equator.",
+     "Satellites and the ISS pass more than 23.4° from the celestial equator.",
+     ["No satellite or ISS pass measured 75° or more above the horizon at a station north of 23.4° N or south of 23.4° S.",
+      "No DORIS closest approach of Sentinel-6A to a beacon north of 23.4° N or south of 23.4° S."]),
+ 2: ("A charge on the satellite's skin (microfarads, amps) holds each satellite on its circuit and bounces it back.",
+     "No such charge holds the satellites on their circuits.", []),
+ 3: ("Satellite tracks follow the magnetic declination formula used for the stars.",
+     "Satellite tracks do not follow that formula.", []),
+ 4: ("For the same latitude and longitude, the dual-pole map gives the same distances and timings as the globe.",
+     "For the same latitude and longitude, the dual-pole map does not give the same distances and timings as the globe.",
+     ["A distance on the presenter's sheet between the same two coordinates equal to the measured distance (Tarawa to Nauru: 700.063 km measured).",
+      "Measured satellite timings between two places that need the same speed on the sheet as on the globe."]),
+}
+
+
 def claim(n, title, qs, test, verdict, why):
     ql = " ".join(f"“{q}” {yt(s)}" for s, q in qs)
-    return (f'<section id=c{n}><h2>{n}. {title} <span class="b {BADGE[verdict]}">{verdict}</span></h2>'
-            f'<div class=box><h3>Claim</h3><p>{ql}</p><h3>Test</h3>{test}<h3>Conclusion</h3><p><b>{verdict}.</b> {why}</p></div></section>')
+    h1, h0, conds = HYP[n]
+    hyp = f'<h3>Hypotheses</h3><p><b>H₁:</b> {h1}</p><p><b>H₀:</b> {h0}</p>'
+    if conds:
+        hyp += '<h3>Conditions for falsifiability of H₀</h3><p>H₀ is falsified if the measurements show:</p><ol>' + "".join(f"<li>{c}</li>" for c in conds) + "</ol>"
+        out = (f'<p><b>Conditions for falsifiability checked:</b> 1 to {len(conds)}. None is met.</p>'
+               f'<p><b>Failed to falsify H₀ · H₁ cannot be true.</b></p>')
+    else:
+        hyp += '<h3>Conditions for falsifiability of H₀</h3><p>The claim gives no measurable value, so no condition can be stated.</p>'
+        out = '<p><b>No data given: no test of H₀ was possible.</b></p>'
+    return (f'<section id=c{n}><h2>{n}. {title} <span class="b {BADGE[verdict]}">{LABEL[verdict]}</span></h2>'
+            f'<div class=box><h3>Claim</h3><p>{ql}</p>{hyp}<h3>Test</h3>{test}<h3>Outcome</h3><p>{why}</p>{out}</div></section>')
 
 c1 = claim(1, "Satellites and the ISS cannot pass 23.4° from the celestial equator", [Q[2], Q[1]],
  f"""<p><b>ISS, measured by Doppler only.</b> SatNOGS observation {iss['obs']}, {iss['date']}, station {iss['station']} at {iss['lat']}° N. The station logged a maximum elevation of {iss['maxel']:.0f}°. Doppler Kit, from the received frequency alone, gives a closest distance of {iss['d']} km and a speed of {iss['v']} km/s. A closest distance of 424 km from a station at 51.6° N with the ISS {iss['maxel']:.0f}° up means the ISS was almost straight over that station: far north of 23.4°.</p>
@@ -54,7 +81,7 @@ c3 = claim(3, "Satellite tracks follow the magnetic declination formula used for
 
 c4 = claim(4, "Same latitude and longitude, so the dual-pole map gives the same distances and timings", [Q[8], Q[9]],
  """<p>The coordinates are the same; the distances between them are not. Tarawa to Nauru: 700.063 km by survey and by three independent GNSS methods; 39,853 km on the presenter's sheet between the same two coordinates (claim-tests page, claim 4). The same satellite timed at two places needs 5.76 km/s on the globe and 65.8 to 112.6 km/s on the sheet (DORIS), and 7.08 to 16.02 km/s against 5.83 to 7.12 km/s measured (laser, A8).</p>""",
- "FALSE", "Same coordinates give different distances on his sheet, and the measured timings fit the globe distances only.")
+ "FALSE", "Same coordinates give different distances on the presenter's sheet, and the measured timings fit the globe distances only.")
 
 html = f"""<!doctype html><html lang=en><head><meta charset=utf-8><title>Side analysis: E One on satellites and the ISS (New Perspective, 27 Oct 2026)</title>
 <style>body{{background:#0d1117;color:#dfe5ee;font:16px/1.55 system-ui,sans-serif;max-width:1100px;margin:auto;padding:24px}}h1{{font-size:26px}}h2{{font-size:20px;margin-top:34px}}h3{{font-size:15px;color:#9fb3c8;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}}
@@ -64,11 +91,11 @@ table{{border-collapse:collapse;margin:8px 0}}td,th{{border:1px solid #2a3442;pa
 <h1>Side analysis: E One on satellites and the ISS over a dual-pole map</h1>
 <p class=m>Video: New Perspective (2026, October 27). <i>I talk with E One about satellites and the ISS transits over a dual pole FE</i> [Video, 10:33]. YouTube. https://www.youtube.com/watch?v={VID}. Transcript: YouTube captions. Aether Cosmology Research Group, 11 December 2026.</p>
 <h2>What is said</h2><ul>{quotes}</ul>
-<h2>Summary</h2><table><tr><th>#</th><th>Claim</th><th>Verdict</th></tr>
-<tr><td><a href=#c1>1</a></td><td>Satellites and the ISS cannot pass 23.4°</td><td><span class="b f">FALSE</span></td></tr>
-<tr><td><a href=#c2>2</a></td><td>A skin charge (microfarads, amps) holds and bounces satellites</td><td><span class="b o">NO DATA GIVEN</span></td></tr>
-<tr><td><a href=#c3>3</a></td><td>Satellite tracks follow the magnetic declination formula</td><td><span class="b o">NO DATA GIVEN</span></td></tr>
-<tr><td><a href=#c4>4</a></td><td>Same latitude and longitude, so the same distances and timings</td><td><span class="b f">FALSE</span></td></tr></table>
+<h2>Summary</h2><table><tr><th>#</th><th>Claim</th><th>Outcome for H₀</th></tr>
+<tr><td><a href=#c1>1</a></td><td>Satellites and the ISS cannot pass 23.4°</td><td><span class="b f">Failed to falsify H₀</span></td></tr>
+<tr><td><a href=#c2>2</a></td><td>A skin charge (microfarads, amps) holds and bounces satellites</td><td><span class="b o">No data given</span></td></tr>
+<tr><td><a href=#c3>3</a></td><td>Satellite tracks follow the magnetic declination formula</td><td><span class="b o">No data given</span></td></tr>
+<tr><td><a href=#c4>4</a></td><td>Same latitude and longitude, so the same distances and timings</td><td><span class="b f">Failed to falsify H₀</span></td></tr></table>
 <p>The one number given in the answer, the 23.4° limit, does not match the measured passes. The mechanism (charge, capacitance, current, magnetic declination) comes with no numbers, and the presenter says at {yt(289)} that it is his belief and not a known fact.</p>
 {c1}{c2}{c3}{c4}
 <h2>Sources</h2><ul>

@@ -116,13 +116,13 @@ $\hbx{1.40/1.44/5.51}$~mm (north, east, up) for 18 northern stations and $\hbx{1
 Single-point positions are within 1~m of each other in their medians, and baselines within one hemisphere and across the equator
 all agree with the millimetre solutions to 1.7 to 1.9~ppm.
 
-\begin{tbl}{Claim 5: sub-claim outcomes for \HO{}.}{tab:c5v}
-\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.3\linewidth}cL@{}}
+\begin{tbl}{Claim 5: sub-claims, each with its own \HI{} and \HO{}.}{tab:c5v}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.42\linewidth}cL@{}}
 \toprule
-Sub-claim & Outcome for \HO{} & Reason\\
+Sub-claim: \HI{} and \HO{} & Outcome & Reason\\
 \midrule
-The GPS does not line up in the south & \FTF & Median daily scatter north 1.40/1.44/5.51~mm, south 1.43/1.46/5.14~mm; baselines across the equator agree to 1.86~ppm, the same as within each hemisphere.\\
-GPS is way off in the south compared with the north & \FTF & Single-point medians: residual 0.95~m north, 1.02~m south; position offset 10.6~m north, 11.4~m south.\\
+\textbf{\HI{}:} The GPS does not line up in the south (\yt{FN}{17623}{[4:53:43]}).\newline\textbf{\HO{}:} The GPS lines up in the south as in the north. & \FTF & Median daily scatter north 1.40/1.44/5.51~mm, south 1.43/1.46/5.14~mm; baselines across the equator agree to 1.86~ppm, the same as within each hemisphere.\\
+\textbf{\HI{}:} GPS is way off in the south compared with the north (\yt{FN}{17623}{[4:53:43]}).\newline\textbf{\HO{}:} GPS in the south is not way off compared with the north. & \FTF & Single-point medians: residual 0.95~m north, 1.02~m south; position offset 10.6~m north, 11.4~m south.\\
 \bottomrule
 \end{tabularx}
 \end{tbl}

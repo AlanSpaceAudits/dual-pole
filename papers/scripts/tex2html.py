@@ -502,7 +502,7 @@ class Conv:
         return "\n\n", j
 
     def t_newline(self, s, j, mode):
-        return "\\\\", j
+        return self.tok("<br>"), j
 
     def t_HO(self, s, j, mode):
         if s[j:j + 2] == "{}":

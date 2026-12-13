@@ -64,8 +64,11 @@ def fig(name, cap, w=1500):
     return f'<figure><img src="{b64(os.path.join(FIGS, name), w)}"><figcaption>{cap}</figcaption></figure>'
 
 
+LABEL = {"FALSE": "Failed to falsify H₀", "TRUE": "H₀ falsified"}
+
+
 def badge(v):
-    return f'<span class="badge {"bt" if v == "TRUE" else "bf"}">{v}</span>'
+    return f'<span class="badge {"bt" if v == "TRUE" else "bf"}">{LABEL.get(v, v)}</span>'
 
 
 def table(head, rows):
@@ -74,12 +77,39 @@ def table(head, rows):
 
 
 def concl(rows, text):
-    return f'<div class=concl><h4>Conclusion</h4>{table(["Statement tested", "Verdict", "Reason"], [(E(a), badge(v), r) for a, v, r in rows])}<p>{text}</p></div>'
+    return f'<div class=concl><h4>Outcome</h4>{table(["Statement: H₁ and H₀", "Outcome", "Reason"], [(hpair(a), badge(v), r) for a, v, r in rows])}<p>{text}</p></div>'
 
 
 M = lambda x: f"{x / 1e6:,.2f} million km²"
 km = lambda x, d=0: f"{x:,.{d}f} km"
 S1 = "Australia's width is about Africa's"; S2 = "Distances on his map are a fixed multiple of real ones"; S3 = "Measurements work out except in the anomalous areas"
+# classical Popperian framing: H1 the statement is true, H0 the statement is false; each test lists the results that would falsify H0
+HYP = {
+    S1: ("Australia's east-west width is about Africa's.", "Australia's east-west width is not about Africa's.",
+         ["Measured east-west widths of the two continents (GNSS baselines, longitude from the Sun's timing) within 10% of each other."]),
+    S2: ("A distance on the presenter's map is one fixed multiple k of the real distance.", "A distance on the presenter's map is not one fixed multiple of the real distance.",
+         ["One value of k (sheet distance ÷ measured distance) for every measured station pair, within the measurement spread.",
+          "An Africa ÷ Australia area ratio on the sheet equal to the measured ratio (one fixed k keeps the ratio).",
+          "One satellite speed on the sheet for every DORIS and laser segment across both continents.",
+          "Triangle angle sums of 180° from the measured surveys across both continents (one fixed k keeps every angle)."]),
+    S3: ("Measurements on the presenter's map work out except in the anomalous areas.", "Measurements on the presenter's map do not work out outside the anomalous areas.",
+         ["Sheet distances that match the measured GNSS, VLBI and survey distances across Australia and Africa, which lie outside the anomalous areas.",
+          "One satellite speed on the sheet across each continent, equal to the measured speed."]),
+}
+
+
+def hpair(s):
+    h1, h0, _ = HYP[s]
+    return f"<b>H₁:</b> {E(h1)}<br><b>H₀:</b> {E(h0)}"
+
+
+def hyp_blocks():
+    out = ""
+    for s, (h1, h0, conds) in HYP.items():
+        out += (f'<div class=hyp><h3>Statement: {E(s)}</h3><h4>Hypotheses</h4><p><b>H₁:</b> {E(h1)}</p><p><b>H₀:</b> {E(h0)}</p>'
+                f'<h4>Conditions for falsifiability of H₀</h4><p>H₀ is falsified if the measurements show:</p><ol>'
+                + "".join(f"<li>{E(c)}</li>" for c in conds) + "</ol></div>")
+    return out
 
 # ---------------------------------------------------------------- numbers
 A, S = T1["globe"], T1["sheet"]; BD = T1["bounds"]; W = T1["widths"]; K = T1["k"]
@@ -113,6 +143,7 @@ quotes = f"""
          ("Presenter", "But the problem is is that even the ball has that problem when you transfer in those areas. I'm not saying that they have exact measurement problems. They have timing problems.", 2590),
          ("Presenter", "So when you when you get on a boat and you're like from the French Polynesians um and you traverse from the southern uh area to the top along those anomalous areas, you do have problems with with measurements.", 2600)])}
 <p class=m>His named zone: the equator near the 180° line, with Tonga, French Polynesia, Jarvis and Kiribati. That zone is tested on the <a href="../claim-tests/Dual_Pole_Claim_Tests.html#claim4">claim-tests page, claim 4</a>.</p>
+{hyp_blocks()}
 </section>"""
 
 # ---------------------------------------------------------------- the contradiction (lead)
@@ -321,7 +352,7 @@ t6 = f"""
 # ---------------------------------------------------------------- summary
 summary = f"""
 <section id="summary"><h2>Summary</h2>
-{table(["Test", "Measured", "His sheet", "Verdict"], [
+{table(["Test", "Measured", "Presenter's sheet", "Outcome for H₀"], [
     ("Lead: his two answers", f"Africa ÷ Australia = {A['ratio']:.2f} (published {PUB_RATIO:.2f}); a fixed k keeps it", f"{DR['ratio']['centre']:.2f} as drawn, {S['ratio']:.2f} through his grid", f"{badge('FALSE')} fixed multiple"),
     ("1. Areas and k", f"k from measured station pairs: {min(allk):.2f} to {max(allk):.2f}", f"area factor Australia {S['aus']/A['aus']:.2f}, Africa {S['afr']/A['afr']:.2f}", f"{badge('FALSE')} fixed multiple"),
     ("2. Widths by GNSS", f"Africa {km(YD['ngl']['geod_mean_km'])} between stations; widest {km(W['afr']['globe_km'])} vs Australia {km(W['aus']['globe_km'])}", f"{km(W['afr']['sheet_km'])} and {km(W['aus']['sheet_km'])}", f"{badge('FALSE')} same width"),
@@ -329,7 +360,8 @@ summary = f"""
     ("4. DORIS and laser", f"one speed, {min(gk):.2f} to {max(gk):.2f} km/s", f"{min(sk):.2f} to {max(sk):.2f} km/s", f"{badge('FALSE')} fixed multiple"),
     ("5. Angle excess", f"sums {T5['aus_gnss']['sum']:.2f}° and {T5['afr_gnss']['sum']:.2f}°; R {min(v['R_km'] for v in T5.values()):,.0f} to {max(v['R_km'] for v in T5.values()):,.0f} km", "180° exactly", f"{badge('FALSE')} work out"),
     ("6. Survey and VLBI", "lengths to mm, loops to ppm", f"k {min(BL[k]['sheet_km']/BL[k]['geod_km'] for k in BL if 'sheet_km' in BL[k]):.2f} to {max(BL[k]['sheet_km']/BL[k]['geod_km'] for k in BL if 'sheet_km' in BL[k]):.2f}", f"{badge('FALSE')} fixed multiple")])}
-{table(["His statement", "Verdict"], [(E(S1), badge("FALSE")), (E(S2), badge("FALSE")), (E(S3), badge("FALSE"))])}
+{table(["Statement: H₁ and H₀", "Conditions checked", "Outcome for H₀"], [(hpair(s), (f"1 to {len(HYP[s][2])}" if len(HYP[s][2]) > 1 else "1") + "; none is met", badge("FALSE")) for s in (S1, S2, S3)])}
+<p class=outc><b>Failed to falsify H₀ · H₁ cannot be true.</b></p>
 </section>"""
 
 # ---------------------------------------------------------------- sources
@@ -399,7 +431,7 @@ details{background:#141922;border:1px solid #273042;border-radius:6px;padding:.4
 ul.refs li{margin:.35em 0;font-size:.92em}section{scroll-margin-top:1em}"""
 toc = '<div class=toc><b>Contents</b>: <a href="#statements">1. Statements</a> · <a href="#contradiction">2. The two answers side by side</a> · <a href="#t1">3. Areas and k</a> · <a href="#t2">4. GNSS widths</a> · <a href="#t3">5. Sun widths</a> · <a href="#t4">6. DORIS and laser</a> · <a href="#t5">7. Angle excess</a> · <a href="#t6">8. Surveys and VLBI</a> · <a href="#summary">Summary</a> · <a href="#sources">Sources</a></div>'
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Australia and Africa on the dual-pole map: size and width tested</title><style>{CSS}</style></head><body><main>
+<title>Australia and Africa on the dual-pole map: size and width tested</title><style>{CSS}.hyp{{border:1px solid #6b7280;border-radius:8px;padding:.3em 1.1em .5em;margin:1em 0}}.hyp h4{{color:#f08a4b;margin:.5em 0 .2em}}</style></head><body><main>
 <h1>Australia and Africa on the dual-pole map: size and width tested</h1>
 <p class=m>Aether Cosmology Research Group. Built {ACC}. Every number comes from a named data set or a computation on it; computed values say so. Related page: <a href="../claim-tests/Dual_Pole_Claim_Tests.html#claim4">Dual-pole claim tests, claim 4</a>.</p>
 {toc}{quotes}{lead}{t1}{t2}{t3}{t4}{t5}{t6}{summary}{src_html}

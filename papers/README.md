@@ -8,7 +8,7 @@ Two review papers. Each one tests claims made for the dual-pole map against meas
 
 | Paper | Pages | Claims |
 |---|---|---|
-| `Dual_Pole_Claims_Review.pdf` / `.html` | 93 | 1. Satellites on a 90-minute circuit at one latitude, 62 miles up. 2. The Sun's declination changes 1° a day, then 2° to 5° a day; the crossings are on March 21 and September 21. 3. A compass works only level, would point at the feet on a ball, and points only north. 4. 1° N and 1° S are very far apart near the 180° line. 5. Northern and southern star trails converge and diverge as two separate rotations (with SDSS Stripe 82 drift scans). Amendments A1 to A8. |
+| `Dual_Pole_Claims_Review.pdf` / `.html` | 94 | 1. Satellites on a 90-minute circuit at one latitude, 62 miles up. 2. The Sun's declination changes 1° a day, then 2° to 5° a day; the crossings are on March 21 and September 21. 3. A compass works only level, would point at the feet on a ball, and points only north. 4. 1° N and 1° S are very far apart near the 180° line. 5. Northern and southern star trails converge and diverge as two separate rotations (with SDSS Stripe 82 drift scans). Amendments A1 to A8. |
 | `Dual_Pole_Claims_Followup.pdf` / `.html` | 30 | 1. No star trails past 90° east or west. 2. No southern stars seen from Hawaii. 3. No flight crosses the Pacific north to south across the equator and the 180° line. 4. No north-to-south flight around both poles. 5. GPS does not line up in the south. |
 
 ## Test framework
@@ -20,7 +20,7 @@ Each claim is set out in the classical Popperian form:
 3. **Test** and **Analysis of data.**
 4. **Outcome.** "H₀ falsified" if the data show one of the conditions; "Failed to falsify H₀" if they do not, with the condition numbers checked. When the tests fail to falsify H₀, H₁ cannot be true.
 
-Sub-claims are scored in the same way in the outcome table of each section.
+Each sub-claim the presenter states has its own H₁ and H₀, in the sub-claim's own terms, and its own outcome, in the table at the end of each section.
 
 ## Links
 
