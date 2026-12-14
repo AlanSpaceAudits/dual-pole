@@ -95,7 +95,7 @@ const COLS = [
   ["globe_ratio", "Globe / GS", "", "", "co"], ["sheet_ratio", "Sheet / GS", "", "", "sh"]];
 const cell = (f, k) => {
   const v = f[k];
-  if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : `<span class="na">${notRec(f, k === "origin_last_ground_report")}</span>`;
+  if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : (n => `<span class="na" title="${n}" style="cursor:help;border-bottom:1px dotted">${n === "not in archive" ? "not in archive" : "not recorded"} ⓘ</span>`)(notRec(f, k === "origin_last_ground_report"));
   if (k === "takeoff" || k === "landing") return v.kind === "report" ? hms(v.utc) : v.kind === "estimated" ? `${hms(v.utc)} <span class="est">estimated</span>` : `<span class="na">not estimated</span>`;
   if (k === "first_fix_utc") return `${hms(v)} <span class="km">${fmt(f.first_fix_km_from_origin)} km</span>`;
   if (k === "last_fix_utc") return `${hms(v)} <span class="km">${fmt(f.last_fix_km_from_destination)} km</span>`;
