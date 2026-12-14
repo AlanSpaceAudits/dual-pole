@@ -83,7 +83,7 @@ $("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</
 
 /* ---------------- flight list ---------------- */
 const KEY = new Set(["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"]);
-const COLS0 = [
+const COLS = [
   ["callsign", "Callsign", "", "l", "me"], ["icao_hex", "Hex", "", "l", "me"], ["aircraft_type", "Type", "", "l", ""], ["route", "Route", "", "l", ""],
   ["date_utc", "Date", "UTC", "l", ""], ["origin_last_ground_report", "Last ground report (origin)", "UTC, km from origin", "", "me"],
   ["first_fix_utc", "First airborne report", "UTC, km from origin", "", "me"], ["last_fix_utc", "Last airborne report", "UTC, km from destination", "", "me"],
@@ -95,8 +95,6 @@ const COLS0 = [
   ["sheet_airports_km", "Sheet dist.", "km", "", "sh"], ["sheet_airports_kmh", "Sheet speed", "km/h", "", "sh"],
   ["globe_ratio", "Globe / GS", "", "", "co"], ["sheet_ratio", "Sheet / GS", "", "", "sh"],
   ["globe_time_at_cruise_h", "Globe time at cruise GS", "h", "", "co"], ["sheet_time_at_cruise_h", "Sheet time at cruise GS", "h", "", "sh"]];
-const KORD = ["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"];
-const COLS = [...COLS0.slice(0, 5), ...KORD.map(k => COLS0.find(c => c[0] === k)), ...COLS0.slice(5).filter(c => !KEY.has(c[0]))];
 const cell = (f, k) => {
   const v = f[k];
   if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : (n => `<span class="na" title="${n}" style="cursor:help;border-bottom:1px dotted">${n === "not in archive" ? "not in archive" : "not recorded"} ⓘ</span>`)(notRec(f, k === "origin_last_ground_report"));
