@@ -85,11 +85,12 @@ $("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</
 const KEY = new Set(["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"]);
 const COLS = [
   ["callsign", "Callsign", "", "l", "me"], ["aircraft_type", "Type", "", "l", ""], ["route", "Route", "", "l", ""], ["date_utc", "Date", "UTC", "l", ""],
-  ["takeoff", "Takeoff", "UTC", "", ""], ["landing", "Landing", "UTC", "", ""], ["airborne_min", "Airborne", "min", "", "me"],
+  ["takeoff", "Takeoff", "UTC", "", ""], ["landing", "Landing", "UTC", "", ""], ["airborne_min", "Airborne", "h", "", "me"],
   ["longest_gap_min", "Longest gap", "no reports", "", "me"], ["equator_crossing_lon", "Equator lon", "deg", "", "co"],
   ["gs_cruise_median_kmh", "Speed the aircraft reported", "cruise, km/h", "", "me"],
   ["globe_airports_km", "GE dist.", "km", "", "co"], ["globe_airports_kmh", "GE speed needed", "km/h", "", "co"],
-  ["sheet_airports_km", "DP dist.", "km", "", "sh"], ["sheet_airports_kmh", "DP speed needed", "km/h", "", "sh"]];
+  ["sheet_airports_km", "DP dist.", "km", "", "sh"], ["sheet_airports_kmh", "DP speed needed", "km/h", "", "sh"],
+  ["globe_time_at_cruise_h", "GE time at reported speed", "h", "", "co"], ["sheet_time_at_cruise_h", "DP time at reported speed", "h", "", "sh"]];
 const cell = (f, k) => {
   const v = f[k];
   if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : (n => `<span class="na" title="${n}" style="cursor:help;border-bottom:1px dotted">${n === "not in archive" ? "not in archive" : "not recorded"} ⓘ</span>`)(notRec(f, k === "origin_last_ground_report"));
@@ -99,6 +100,8 @@ const cell = (f, k) => {
   if (k === "longest_gap_min") return v ? gapTxt(v * 60) : "none";
   if (k === "equator_crossing_utc") return hms(v);
   if (k === "globe_ratio" || k === "sheet_ratio") return fmt(v, 3);
+  if (k === "airborne_min") return fmt(v / 60, 2);
+  if (k === "globe_time_at_cruise_h" || k === "sheet_time_at_cruise_h") return fmt(v, 2);
   if (k === "equator_crossing_lon") return fmt(v, 2);
   if (typeof v === "number") return fmt(v, 1);
   return esc(v ?? "");
@@ -328,7 +331,7 @@ dragView("globe"); dragView("sheet");
 /* ---------------- speed panel ---------------- */
 $("#logtog").onchange = e => { st.log = e.target.checked; drawSpeed(); };
 function buildSpeedSummary(f) {
-  $("#speedsum").innerHTML = `Airborne <span class="me">${fmt(f.airborne_min, 1)} min</span> (measured). Constant speed needed to match it: GE <span class="co">${fmt(f.globe_airports_km, 1)} km → ${fmt(f.globe_airports_kmh, 1)} km/h</span>; DP <span class="sh">${fmt(f.sheet_airports_km, 1)} km → ${fmt(f.sheet_airports_kmh, 1)} km/h</span>. Speed the aircraft reported at cruise: <span class="me">${fmt(f.gs_cruise_median_kmh, 1)} km/h</span>.<br>
+  $("#speedsum").innerHTML = `Airborne <span class="me">${fmt(f.airborne_min, 1)} min</span> (measured). Constant speed needed to match it: GE <span class="co">${fmt(f.globe_airports_km, 1)} km → ${fmt(f.globe_airports_kmh, 1)} km/h</span>; DP <span class="sh">${fmt(f.sheet_airports_km, 1)} km → ${fmt(f.sheet_airports_kmh, 1)} km/h</span>. Speed the aircraft reported at cruise: <span class="me">${fmt(f.gs_cruise_median_kmh, 1)} km/h</span>. At that speed: GE <span class="co">${fmt(f.globe_time_at_cruise_h, 2)} h</span>, DP <span class="sh">${fmt(f.sheet_time_at_cruise_h, 2)} h</span>; measured airborne <span class="me">${fmt(f.airborne_min / 60, 2)} h</span>.<br>
   Coverage: recorded <span class="me">${fmt(f.recorded_min, 1)} min of ${fmt(f.airborne_min, 1)} min (${fmt(f.recorded_pct, 1)} %)</span>; ${f.gaps_over_10min} gap${f.gaps_over_10min === 1 ? "" : "s"} over 10 min; longest gap <span class="me">${f.longest_gap_min ? gapTxt(f.longest_gap_min * 60) : "none"}</span>.
   ${est("Takeoff", f.takeoff)}; ${est("landing", f.landing)}.${f.airport_reassigned ? ` Airport set by the nearest aerodrome to the low-altitude report: ${Object.entries(f.airport_reassigned).filter(([k]) => k !== "c3_flights_values").map(([k, r]) => `${k} ${esc(r.nearest)} (${esc(r.nearest_name)}, ${fmt(r.km_from_low_report, 1)} km), listed ${esc(r.listed)} (${fmt(r.listed_km_from_low_report)} km)`).join("; ")}.` : ""}<br>
   ${f.origin_last_ground_report ? gr("Last ground report (origin)", f.origin_last_ground_report, f.origin) : "Last ground report (origin): " + notRec(f, true)}; first airborne report ${hms(f.first_fix_utc)} UTC (${fmt(f.first_fix_km_from_origin)} km from ${f.origin}); last airborne report ${hms(f.last_fix_utc)} UTC (${fmt(f.last_fix_km_from_destination)} km from ${f.destination}); ${f.destination_first_ground_report ? gr("first ground report (destination)", f.destination_first_ground_report, f.destination) : "first ground report (destination): " + notRec(f, false)}.
