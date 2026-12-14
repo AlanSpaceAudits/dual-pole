@@ -9,7 +9,7 @@ import sid_core as C
 from sid_cards import CARDS, WORK
 from sid_annotate import OUT, IMG, FONT, FONTB
 
-CATALOG = os.path.join(os.environ.get("FOOTAGE", "FOOTAGE"), "equator/hq/catalog.csv")
+CATALOG = "/home/alan/Videos/time_laps/equator/hq/catalog.csv"
 SOLVED = ["MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome", "MaunaKea_Hawaii_N19.8_NOIRLab_2024", "MaunaKea_Hawaii_N19.8_Dunens_2013"]
 NOT_SOLVED = {
     "MaunaKea_Hawaii_N19.8_Gemini_2004_Leonid": "long trails around the north celestial pole; the trail ends and trail mid points gave no catalogue match above the chance level (best 11 stars within 0.5 degrees, no solution with a level horizon)",
@@ -90,8 +90,12 @@ def main():
             st["max_stellarium_minus_computed_deg"] = max(s["stellarium_minus_computed_deg"] for s in sv)
             st["rms_stellarium_minus_measured_deg"] = math.sqrt(np.mean([s["stellarium_minus_measured_deg"] ** 2 for s in sv]))
         st.pop("objects", None)
-        st["render_image"] = f"img/{card}_stellarium.jpg"
-        rec["compare_image"] = compare_fig(card, rec)
+        js = json.load(open(os.path.join(WORK, f"{card}_solution.json")))
+        rec["detections"] = len(js["det"]); rec["triangle_hypothesis_matches"] = js["triangle_matches"]
+        v = json.load(open(os.path.join(WORK, f"{card}_views.json")))
+        v["images"] = {k: f"img/{card}_{k}.webp" for k in ("stellarium_labelled", "linked_photo", "linked_stellarium",
+                                                          "photo_in_view", "stellarium_trails", "field")}
+        rec["views"] = v
         frames.append(rec)
     out = dict(
         title="Hawaii star-trail footage: catalogue identification of the stars, checked against Stellarium",

@@ -1,8 +1,8 @@
 """Per-footage settings: source image, site (gallery catalogue values), sky region, detection and lens start values.
 Sky polygons are in full-resolution pixels (taken from the frame: the sky above the ground, domes and clouds)."""
 import os
-SRC = os.path.join(os.environ.get("FOOTAGE", "FOOTAGE"), "equator/hq")
-WORK = os.path.join(os.environ.get("WORK", "WORK"), "starid/work")
+SRC = "/home/alan/Videos/time_laps/equator/hq"
+WORK = "/home/alan/tmp/starid/work"
 os.makedirs(WORK, exist_ok=True)
 
 

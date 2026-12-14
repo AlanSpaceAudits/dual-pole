@@ -10,7 +10,7 @@ import sid_core as C, sid_fit as F
 from sid_cards import CARDS, WORK
 from sid_annotate import pix_to_hor, OUT, IMG
 
-TMP = os.path.join(os.environ.get("WORK", "WORK"), "starid")
+TMP = "/home/alan/tmp/starid"
 USER = f"{TMP}/stel_user"
 SHOTS = f"{TMP}/stel_shots"
 PROJ = {"rectilinear": "ProjectionPerspective", "equisolid": "ProjectionEqualArea", "equidistant": "ProjectionFisheye",

@@ -1,5 +1,4 @@
 """Final fit in the horizon frame of the site: camera azimuth, altitude, roll, local sidereal time and the lens.
-import os
 With the time unknown the roll is held at 0 (image horizon level) and the LST is fitted; with the time known the LST is
 fixed and the roll is fitted. Catalogue places are apparent places of date with refraction (615 hPa, 0 C)."""
 import math

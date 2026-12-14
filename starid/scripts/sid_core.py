@@ -9,7 +9,7 @@ from scipy.optimize import least_squares
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BSC = os.environ.get("BSC_CSV", "bsc5_v55.csv")
+BSC = "/home/alan/claude/star_trails_app_starid/data/bsc5_v55.csv"
 D2R = math.pi / 180
 
 NAMES = {"Alp Eri": "Achernar", "Alp Car": "Canopus", "Alp1 Cru": "Acrux", "Bet Cru": "Mimosa", "Gam Cru": "Gacrux",
@@ -23,10 +23,9 @@ NAMES = {"Alp Eri": "Achernar", "Alp Car": "Canopus", "Alp1 Cru": "Acrux", "Bet 
          "Alp Vir": "Spica", "Bet Gem": "Pollux", "Alp Gem": "Castor", "Gam Gem": "Alhena", "Alp PsA": "Fomalhaut",
          "Alp Cyg": "Deneb", "Gam Cyg": "Sadr", "Eps Cyg": "Aljanah", "Alp Leo": "Regulus", "Bet Leo": "Denebola",
          "Gam1 Leo": "Algieba", "Alp Gru": "Alnair", "Bet Gru": "Tiaki", "Alp Pav": "Peacock", "Bet Car": "Miaplacidus",
-         "Eps Car": "Avior", "Iot Car": "Aspidiske", "Alp TrA": "Atria", "Lam Vel": "Suhail", "Gam2 Vel": "Regor",
-         "Del Vel": "Alsephina", "Zet Pup": "Naos", "Alp Col": "Phact", "Alp Phe": "Ankaa", "Alp UMa": "Dubhe",
+         "Eps Car": "Avior", "Iot Car": "Aspidiske", "Alp TrA": "Atria", "Lam Vel": "Suhail", "Del Vel": "Alsephina", "Zet Pup": "Naos", "Alp Col": "Phact", "Alp Phe": "Ankaa", "Alp UMa": "Dubhe",
          "Bet UMa": "Merak", "Gam UMa": "Phecda", "Del UMa": "Megrez", "Eps UMa": "Alioth", "Zet UMa": "Mizar",
-         "Eta UMa": "Alkaid", "Alp Cas": "Schedar", "Bet Cas": "Caph", "Gam Cas": "Navi", "Alp Cep": "Alderamin",
+         "Eta UMa": "Alkaid", "Alp Cas": "Schedar", "Bet Cas": "Caph", "Alp Cep": "Alderamin",
          "Alp Dra": "Thuban", "Gam Dra": "Eltanin", "Alp And": "Alpheratz", "Bet And": "Mirach", "Gam1 And": "Almach",
          "Alp Per": "Mirfak", "Bet Per": "Algol", "Alp Ari": "Hamal", "Bet Ari": "Sheratan", "Alp Peg": "Markab",
          "Bet Peg": "Scheat", "Gam Peg": "Algenib", "Eps Peg": "Enif", "Alp Oph": "Rasalhague", "Eta Oph": "Sabik",
@@ -34,13 +33,11 @@ NAMES = {"Alp Eri": "Achernar", "Alp Car": "Canopus", "Alp1 Cru": "Acrux", "Bet 
          "Alp Hya": "Alphard", "Gam Crv": "Gienah", "Bet Crv": "Kraz", "Alp Cet": "Menkar", "Bet Cet": "Diphda",
          "Alp Aqr": "Sadalmelik", "Bet Aqr": "Sadalsuud", "Del Cap": "Deneb Algedi", "Eps Sgr": "Kaus Australis",
          "Sig Sgr": "Nunki", "Zet Sgr": "Ascella", "Del Sgr": "Kaus Media", "Lam Sgr": "Kaus Borealis",
-         "Alp Lep": "Arneb", "Bet Lep": "Nihal", "Bet Eri": "Cursa", "Gam Eri": "Zaurak", "Alp Hyi": "Alpha Hydri",
-         "Bet Hyi": "Beta Hydri", "Alp Ara": "Alpha Arae", "Alp Mus": "Alpha Muscae", "Alp Lup": "Alpha Lupi",
-         "Eta Cen": "Eta Centauri", "Gam Cen": "Muhlifain", "Eps Cen": "Epsilon Centauri", "Alp Tri": "Mothallah",
+         "Alp Lep": "Arneb", "Bet Lep": "Nihal", "Bet Eri": "Cursa", "Gam Eri": "Zaurak", "Gam Cen": "Muhlifain", "Alp Tri": "Mothallah",
          "Bet Lyr": "Sheliak", "Gam Lyr": "Sulafat", "Zet Aql": "Okab", "Gam Aql": "Tarazed", "Bet Her": "Kornephoros",
-         "Zet Her": "Zeta Herculis", "Alp Her": "Rasalgethi", "Eps Boo": "Izar", "Eta Boo": "Muphrid",
+         "Alp Her": "Rasalgethi", "Eps Boo": "Izar", "Eta Boo": "Muphrid",
          "Gam Vir": "Porrima", "Eps Vir": "Vindemiatrix", "Bet Vir": "Zavijava", "Alp CVn": "Cor Caroli",
-         "Bet Lib": "Zubeneschamali", "Del Leo": "Zosma", "Eps Leo": "Ras Elased", "Bet CMi": "Gomeisa",
+         "Bet Lib": "Zubeneschamali", "Del Leo": "Zosma", "Bet CMi": "Gomeisa",
          "Eta Gem": "Propus", "Mu. Gem": "Tejat", "Eps Gem": "Mebsuta", "Xi Gem": "Alzirr"}
 # stars named in Table 7 of the follow-up review (claim 2)
 TABLE7 = {"Del Ori", "Eps Ori", "Zet Ori", "Bet Ori", "Alp CMa", "Alp Sco", "Alp PsA", "Alp Car", "Gam Cru", "Alp1 Cru",

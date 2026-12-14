@@ -3327,8 +3327,400 @@
      "stellarium_minus_measured_deg": 0.10806232504905976
     }
    ],
-   "annotated_image": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_annotated.jpg",
-   "annotated_scale": 0.7215874924834637,
+   "labelled": [
+    {
+     "hr": 6134,
+     "text": "Antares  Dec -26.4\u00b0",
+     "name": "Antares",
+     "southern": true,
+     "measured_px": [
+      2480.1304347826085,
+      1582.7391304347825
+     ],
+     "ra_j2000_deg": 247.35167,
+     "dec_j2000_deg": -26.43194,
+     "alt_measured_deg": 20.66002806143467,
+     "az_measured_deg": 230.08178315380013,
+     "targeted": false
+    },
+    {
+     "hr": 8425,
+     "text": "Alnair  Dec -47.0\u00b0",
+     "name": "Alnair",
+     "southern": true,
+     "measured_px": [
+      1159.125,
+      1723.4583333333333
+     ],
+     "ra_j2000_deg": 332.05833,
+     "dec_j2000_deg": -46.96111,
+     "alt_measured_deg": 17.533124503904844,
+     "az_measured_deg": 158.15477832883983,
+     "targeted": false
+    },
+    {
+     "hr": 6553,
+     "text": "Sargas  Dec -43.0\u00b0",
+     "name": "Sargas",
+     "southern": true,
+     "measured_px": [
+      2083.9032258064517,
+      1707.967741935484
+     ],
+     "ra_j2000_deg": 264.33,
+     "dec_j2000_deg": -42.99778,
+     "alt_measured_deg": 18.906977738547823,
+     "az_measured_deg": 207.26548650516077,
+     "targeted": false
+    },
+    {
+     "hr": 7790,
+     "text": "Peacock  Dec -56.7\u00b0",
+     "name": "Peacock",
+     "southern": true,
+     "measured_px": [
+      1505.5714285714287,
+      1844.142857142857
+     ],
+     "ra_j2000_deg": 306.41208,
+     "dec_j2000_deg": -56.735,
+     "alt_measured_deg": 13.337773724273475,
+     "az_measured_deg": 176.7849467781773,
+     "targeted": false
+    },
+    {
+     "hr": 188,
+     "text": "Diphda  Dec -18.0\u00b0",
+     "name": "Diphda",
+     "southern": true,
+     "measured_px": [
+      380.09090909090907,
+      1601.2272727272727
+     ],
+     "ra_j2000_deg": 10.8975,
+     "dec_j2000_deg": -17.98667,
+     "alt_measured_deg": 11.569601978683957,
+     "az_measured_deg": 114.01077027279656,
+     "targeted": false
+    },
+    {
+     "hr": 5953,
+     "text": "Dschubba  Dec -22.6\u00b0",
+     "name": "Dschubba",
+     "southern": true,
+     "measured_px": [
+      2622.5789473684213,
+      1613.842105263158
+     ],
+     "ra_j2000_deg": 240.08333,
+     "dec_j2000_deg": -22.62167,
+     "alt_measured_deg": 17.13996957923024,
+     "az_measured_deg": 237.41605243813405,
+     "targeted": false
+    },
+    {
+     "hr": 99,
+     "text": "Ankaa  Dec -42.3\u00b0",
+     "name": "Ankaa",
+     "southern": true,
+     "measured_px": [
+      734.5294117647059,
+      1932.7058823529412
+     ],
+     "ra_j2000_deg": 6.57083,
+     "dec_j2000_deg": -42.30611,
+     "alt_measured_deg": 3.420799391543436,
+     "az_measured_deg": 137.3846292690064,
+     "targeted": false
+    },
+    {
+     "hr": 6378,
+     "text": "Sabik  Dec -15.7\u00b0",
+     "name": "Sabik",
+     "southern": true,
+     "measured_px": [
+      2426.695652173913,
+      1281.8695652173913
+     ],
+     "ra_j2000_deg": 257.59458,
+     "dec_j2000_deg": -15.72472,
+     "alt_measured_deg": 34.652062271708466,
+     "az_measured_deg": 233.25426991469584,
+     "targeted": false
+    },
+    {
+     "hr": 5685,
+     "text": "Zubeneschamali  Dec -9.4\u00b0",
+     "name": "Zubeneschamali",
+     "southern": true,
+     "measured_px": [
+      2912.0588235294117,
+      1561.4117647058824
+     ],
+     "ra_j2000_deg": 229.25167,
+     "dec_j2000_deg": -9.38306,
+     "alt_measured_deg": 13.842925395244619,
+     "az_measured_deg": 254.4838813115506,
+     "targeted": false
+    },
+    {
+     "hr": 6056,
+     "text": "Del Oph  Dec -3.7\u00b0",
+     "name": "Del Oph",
+     "southern": true,
+     "measured_px": [
+      2757.590909090909,
+      1241.2727272727273
+     ],
+     "ra_j2000_deg": 243.58625,
+     "dec_j2000_deg": -3.69444,
+     "alt_measured_deg": 29.144948952293742,
+     "az_measured_deg": 253.84356235774504,
+     "targeted": false
+    },
+    {
+     "hr": 6913,
+     "text": "Kaus Borealis  Dec -25.4\u00b0",
+     "name": "Kaus Borealis",
+     "southern": true,
+     "measured_px": [
+      2021.5882352941176,
+      1300.3529411764705
+     ],
+     "ra_j2000_deg": 276.9925,
+     "dec_j2000_deg": -25.42167,
+     "alt_measured_deg": 39.215508713459315,
+     "az_measured_deg": 207.92010828699597,
+     "targeted": false
+    },
+    {
+     "hr": 8502,
+     "text": "Alp Tuc  Dec -60.3\u00b0",
+     "name": "Alp Tuc",
+     "southern": true,
+     "measured_px": [
+      1243.5,
+      1982.5
+     ],
+     "ra_j2000_deg": 334.62542,
+     "dec_j2000_deg": -60.25972,
+     "alt_measured_deg": 5.454290854516652,
+     "az_measured_deg": 163.85618852599268,
+     "targeted": false
+    },
+    {
+     "hr": 8232,
+     "text": "Sadalsuud  Dec -5.6\u00b0",
+     "name": "Sadalsuud",
+     "southern": true,
+     "measured_px": [
+      1147.578947368421,
+      877.0
+     ],
+     "ra_j2000_deg": 322.88958,
+     "dec_j2000_deg": -5.57111,
+     "alt_measured_deg": 56.64422210931884,
+     "az_measured_deg": 137.1392431298878,
+     "targeted": false
+    },
+    {
+     "hr": 7869,
+     "text": "Alp Ind  Dec -47.3\u00b0",
+     "name": "Alp Ind",
+     "southern": true,
+     "measured_px": [
+      1456.6,
+      1658.3
+     ],
+     "ra_j2000_deg": 309.39167,
+     "dec_j2000_deg": -47.29139,
+     "alt_measured_deg": 22.44043104236254,
+     "az_measured_deg": 173.67957983258717,
+     "targeted": false
+    },
+    {
+     "hr": 6285,
+     "text": "Zet Ara  Dec -56.0\u00b0",
+     "name": "Zet Ara",
+     "southern": true,
+     "measured_px": [
+      2042.0,
+      1997.3529411764705
+     ],
+     "ra_j2000_deg": 254.655,
+     "dec_j2000_deg": -55.99028,
+     "alt_measured_deg": 4.933752511880911,
+     "az_measured_deg": 203.78498718239385,
+     "targeted": false
+    },
+    {
+     "hr": 6075,
+     "text": "Eps Oph  Dec -4.7\u00b0",
+     "name": "Eps Oph",
+     "southern": true,
+     "measured_px": [
+      2732.8888888888887,
+      1245.388888888889
+     ],
+     "ra_j2000_deg": 244.58042,
+     "dec_j2000_deg": -4.6925,
+     "alt_measured_deg": 29.609080089718432,
+     "az_measured_deg": 252.28532037846406,
+     "targeted": false
+    },
+    {
+     "hr": 6453,
+     "text": "The Oph  Dec -25.0\u00b0",
+     "name": "The Oph",
+     "southern": true,
+     "measured_px": [
+      2301.9375,
+      1419.375
+     ],
+     "ra_j2000_deg": 260.5025,
+     "dec_j2000_deg": -24.99944,
+     "alt_measured_deg": 30.479092376232963,
+     "az_measured_deg": 222.8172732154181,
+     "targeted": false
+    },
+    {
+     "hr": 8709,
+     "text": "Del Aqr  Dec -15.8\u00b0",
+     "name": "Del Aqr",
+     "southern": true,
+     "measured_px": [
+      775.3809523809524,
+      1219.3095238095239
+     ],
+     "ra_j2000_deg": 343.6625,
+     "dec_j2000_deg": -15.82083,
+     "alt_measured_deg": 34.736162053551205,
+     "az_measured_deg": 127.20329284138329,
+     "targeted": false
+    },
+    {
+     "hr": 6380,
+     "text": "Eta Sco  Dec -43.2\u00b0",
+     "name": "Eta Sco",
+     "southern": true,
+     "measured_px": [
+      2157.95,
+      1761.15
+     ],
+     "ra_j2000_deg": 258.03833,
+     "dec_j2000_deg": -43.23917,
+     "alt_measured_deg": 15.800431735876899,
+     "az_measured_deg": 210.81202327215132,
+     "targeted": false
+    },
+    {
+     "hr": 6462,
+     "text": "Gam Ara  Dec -56.4\u00b0",
+     "name": "Gam Ara",
+     "southern": true,
+     "measured_px": [
+      1978.7058823529412,
+      1961.8823529411766
+     ],
+     "ra_j2000_deg": 261.34833,
+     "dec_j2000_deg": -56.3775,
+     "alt_measured_deg": 6.974319278893333,
+     "az_measured_deg": 200.6953553823173,
+     "targeted": false
+    },
+    {
+     "hr": 6698,
+     "text": "Nu Oph  Dec -9.8\u00b0",
+     "name": "Nu Oph",
+     "southern": true,
+     "measured_px": [
+      2244.3888888888887,
+      1060.9444444444443
+     ],
+     "ra_j2000_deg": 269.75667,
+     "dec_j2000_deg": -9.77361,
+     "alt_measured_deg": 47.47702253167611,
+     "az_measured_deg": 228.74591507857673,
+     "targeted": false
+    },
+    {
+     "hr": 7236,
+     "text": "Lam Aql  Dec -4.9\u00b0",
+     "name": "Lam Aql",
+     "southern": true,
+     "measured_px": [
+      1923.4736842105262,
+      866.3157894736842
+     ],
+     "ra_j2000_deg": 286.56208,
+     "dec_j2000_deg": -4.8825,
+     "alt_measured_deg": 61.657983615465966,
+     "az_measured_deg": 211.00203402365113,
+     "targeted": false
+    },
+    {
+     "hr": 6561,
+     "text": "Xi Ser  Dec -15.4\u00b0",
+     "name": "Xi Ser",
+     "southern": true,
+     "measured_px": [
+      2309.0526315789475,
+      1210.3157894736842
+     ],
+     "ra_j2000_deg": 264.39667,
+     "dec_j2000_deg": -15.39861,
+     "alt_measured_deg": 39.787267560810186,
+     "az_measured_deg": 228.061510012958,
+     "targeted": false
+    },
+    {
+     "hr": 74,
+     "text": "Iot Cet  Dec -8.8\u00b0",
+     "name": "Iot Cet",
+     "southern": true,
+     "measured_px": [
+      380.88235294117646,
+      1341.3529411764705
+     ],
+     "ra_j2000_deg": 4.85708,
+     "dec_j2000_deg": -8.82389,
+     "alt_measured_deg": 20.864745106690506,
+     "az_measured_deg": 108.15640565590992,
+     "targeted": false
+    },
+    {
+     "hr": 5794,
+     "text": "Ups Lib  Dec -28.1\u00b0",
+     "name": "Ups Lib",
+     "southern": true,
+     "measured_px": [
+      2621.5,
+      1781.0714285714287
+     ],
+     "ra_j2000_deg": 234.25625,
+     "dec_j2000_deg": -28.135,
+     "alt_measured_deg": 9.867449734366327,
+     "az_measured_deg": 235.19048336789638,
+     "targeted": false
+    },
+    {
+     "hr": 8728,
+     "text": "Fomalhaut  Dec -29.6\u00b0",
+     "name": "Fomalhaut",
+     "southern": true,
+     "measured_px": [
+      853.375,
+      1484.375
+     ],
+     "ra_j2000_deg": 344.41292,
+     "dec_j2000_deg": -29.62222,
+     "alt_measured_deg": 25.08581780079474,
+     "az_measured_deg": 138.3757986396473,
+     "targeted": true
+    }
+   ],
+   "annotated_image": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_annotated.webp",
+   "annotated_scale": 1.0,
    "stellarium": {
     "utc": "2006-10-11T05:06:43",
     "lst_deg": 300.86740119425144,
@@ -3345,8 +3737,7 @@
     "elevation_m": 4200,
     "stars_compared": 43,
     "max_stellarium_minus_computed_deg": 0.0022568191406427125,
-    "rms_stellarium_minus_measured_deg": 0.0653477390996573,
-    "render_image": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_stellarium.jpg"
+    "rms_stellarium_minus_measured_deg": 0.0653477390996573
    },
    "anchor": "starid-MaunaKea_Hawaii_N19p8_Gemini_2006_fulldome",
    "source": {
@@ -3361,7 +3752,1111 @@
     "camera": null,
     "lens": "8.0 mm"
    },
-   "compare_image": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_compare.jpg",
+   "detections": 266,
+   "triangle_hypothesis_matches": 23,
+   "views": {
+    "card": "MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome",
+    "render_size": [
+     2400,
+     2400
+    ],
+    "view_alt_deg": 22.5938462735119,
+    "view_az_deg": 184.8289541267754,
+    "fov_vertical_deg": 185.81918661827936,
+    "utc": "2006-10-11T05:06:43",
+    "labelled": [
+     {
+      "hr": 6134,
+      "text": "Antares  Dec -26.4\u00b0",
+      "name": "Antares",
+      "southern": true,
+      "measured_px": [
+       2480.1304347826085,
+       1582.7391304347825
+      ],
+      "ra_j2000_deg": 247.35167,
+      "dec_j2000_deg": -26.43194,
+      "alt_measured_deg": 20.66002806143467,
+      "az_measured_deg": 230.08178315380013,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       20.57520769189786,
+       230.15291349087377
+      ],
+      "stellarium_px_projected": [
+       1790.3544227839407,
+       1136.5355134242095
+      ],
+      "stellarium_px": [
+       1789.9837767683318,
+       1136.400018540836
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 8425,
+      "text": "Alnair  Dec -47.0\u00b0",
+      "name": "Alnair",
+      "southern": true,
+      "measured_px": [
+       1159.125,
+       1723.4583333333333
+      ],
+      "ra_j2000_deg": 332.05833,
+      "dec_j2000_deg": -46.96111,
+      "alt_measured_deg": 17.533124503904844,
+      "az_measured_deg": 158.15477832883983,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       17.559015806844016,
+       158.15387957111759
+      ],
+      "stellarium_px_projected": [
+       836.7301591546052,
+       1241.3973463024065
+      ],
+      "stellarium_px": [
+       836.1854688470296,
+       1241.4061270958393
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6553,
+      "text": "Sargas  Dec -43.0\u00b0",
+      "name": "Sargas",
+      "southern": true,
+      "measured_px": [
+       2083.9032258064517,
+       1707.967741935484
+      ],
+      "ra_j2000_deg": 264.33,
+      "dec_j2000_deg": -42.99778,
+      "alt_measured_deg": 18.906977738547823,
+      "az_measured_deg": 207.26548650516077,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       18.83254806469743,
+       207.29699777380233
+      ],
+      "stellarium_px_projected": [
+       1504.6770243714627,
+       1232.0066027638406
+      ],
+      "stellarium_px": [
+       1504.2571015017188,
+       1231.9214763886375
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 7790,
+      "text": "Peacock  Dec -56.7\u00b0",
+      "name": "Peacock",
+      "southern": true,
+      "measured_px": [
+       1505.5714285714287,
+       1844.142857142857
+      ],
+      "ra_j2000_deg": 306.41208,
+      "dec_j2000_deg": -56.735,
+      "alt_measured_deg": 13.337773724273475,
+      "az_measured_deg": 176.7849467781773,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       13.352204343084004,
+       176.7977918608918
+      ],
+      "stellarium_px_projected": [
+       1086.8577184956487,
+       1330.6188130329392
+      ],
+      "stellarium_px": [
+       1086.3582164328657,
+       1330.747745490982
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 188,
+      "text": "Diphda  Dec -18.0\u00b0",
+      "name": "Diphda",
+      "southern": true,
+      "measured_px": [
+       380.09090909090907,
+       1601.2272727272727
+      ],
+      "ra_j2000_deg": 10.8975,
+      "dec_j2000_deg": -17.98667,
+      "alt_measured_deg": 11.569601978683957,
+      "az_measured_deg": 114.01077027279656,
+      "targeted": false,
+      "stellarium_lookup": "J2000 place",
+      "stellarium_altaz": null,
+      "stellarium_px_projected": [
+       276.62535821643723,
+       1138.852031504258
+      ],
+      "stellarium_px": [
+       275.8824644549763,
+       1139.1315165876777
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5953,
+      "text": "Dschubba  Dec -22.6\u00b0",
+      "name": "Dschubba",
+      "southern": true,
+      "measured_px": [
+       2622.5789473684213,
+       1613.842105263158
+      ],
+      "ra_j2000_deg": 240.08333,
+      "dec_j2000_deg": -22.62167,
+      "alt_measured_deg": 17.13996957923024,
+      "az_measured_deg": 237.41605243813405,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       17.162885493204033,
+       237.36254618405005
+      ],
+      "stellarium_px_projected": [
+       1891.1459388285734,
+       1155.212552659584
+      ],
+      "stellarium_px": [
+       1890.8100979653354,
+       1155.202336096458
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 99,
+      "text": "Ankaa  Dec -42.3\u00b0",
+      "name": "Ankaa",
+      "southern": true,
+      "measured_px": [
+       734.5294117647059,
+       1932.7058823529412
+      ],
+      "ra_j2000_deg": 6.57083,
+      "dec_j2000_deg": -42.30611,
+      "alt_measured_deg": 3.420799391543436,
+      "az_measured_deg": 137.3846292690064,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       3.4200652368369613,
+       137.462262302925
+      ],
+      "stellarium_px_projected": [
+       530.1239378683184,
+       1386.6955843342894
+      ],
+      "stellarium_px": [
+       529.4158958547448,
+       1388.31654676259
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6378,
+      "text": "Sabik  Dec -15.7\u00b0",
+      "name": "Sabik",
+      "southern": true,
+      "measured_px": [
+       2426.695652173913,
+       1281.8695652173913
+      ],
+      "ra_j2000_deg": 257.59458,
+      "dec_j2000_deg": -15.72472,
+      "alt_measured_deg": 34.652062271708466,
+      "az_measured_deg": 233.25426991469584,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       34.65165808173356,
+       233.17482364206123
+      ],
+      "stellarium_px_projected": [
+       1748.1242755950543,
+       919.186265239354
+      ],
+      "stellarium_px": [
+       1747.6984677652501,
+       918.8892743567505
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5685,
+      "text": "Zubeneschamali  Dec -9.4\u00b0",
+      "name": "Zubeneschamali",
+      "southern": true,
+      "measured_px": [
+       2912.0588235294117,
+       1561.4117647058824
+      ],
+      "ra_j2000_deg": 229.25167,
+      "dec_j2000_deg": -9.38306,
+      "alt_measured_deg": 13.842925395244619,
+      "az_measured_deg": 254.4838813115506,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       13.84807259783356,
+       254.4836067299658
+      ],
+      "stellarium_px_projected": [
+       2099.5354857279426,
+       1109.8008962970737
+      ],
+      "stellarium_px": [
+       2099.3167701863354,
+       1109.9829192546583
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6056,
+      "text": "Del Oph  Dec -3.7\u00b0",
+      "name": "Del Oph",
+      "southern": true,
+      "measured_px": [
+       2757.590909090909,
+       1241.2727272727273
+      ],
+      "ra_j2000_deg": 243.58625,
+      "dec_j2000_deg": -3.69444,
+      "alt_measured_deg": 29.144948952293742,
+      "az_measured_deg": 253.84356235774504,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       29.140963078043992,
+       253.76354640656916
+      ],
+      "stellarium_px_projected": [
+       1985.1191954667556,
+       883.1095498408413
+      ],
+      "stellarium_px": [
+       1984.820426487093,
+       882.8726150392818
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6913,
+      "text": "Kaus Borealis  Dec -25.4\u00b0",
+      "name": "Kaus Borealis",
+      "southern": true,
+      "measured_px": [
+       2021.5882352941176,
+       1300.3529411764705
+      ],
+      "ra_j2000_deg": 276.9925,
+      "dec_j2000_deg": -25.42167,
+      "alt_measured_deg": 39.215508713459315,
+      "az_measured_deg": 207.92010828699597,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       39.212202021830905,
+       208.0176492677892
+      ],
+      "stellarium_px_projected": [
+       1459.0774747848504,
+       936.7153356403844
+      ],
+      "stellarium_px": [
+       1458.5837723919915,
+       936.431506849315
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 8502,
+      "text": "Alp Tuc  Dec -60.3\u00b0",
+      "name": "Alp Tuc",
+      "southern": true,
+      "measured_px": [
+       1243.5,
+       1982.5
+      ],
+      "ra_j2000_deg": 334.62542,
+      "dec_j2000_deg": -60.25972,
+      "alt_measured_deg": 5.454290854516652,
+      "az_measured_deg": 163.85618852599268,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       5.4558044463043185,
+       163.8554822937891
+      ],
+      "stellarium_px_projected": [
+       896.9658137604092,
+       1429.061733082093
+      ],
+      "stellarium_px": [
+       896.2781030444964,
+       1429.978337236534
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 8232,
+      "text": "Sadalsuud  Dec -5.6\u00b0",
+      "name": "Sadalsuud",
+      "southern": true,
+      "measured_px": [
+       1147.578947368421,
+       877.0
+      ],
+      "ra_j2000_deg": 322.88958,
+      "dec_j2000_deg": -5.57111,
+      "alt_measured_deg": 56.64422210931884,
+      "az_measured_deg": 137.1392431298878,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       56.59187887330998,
+       137.1196795464872
+      ],
+      "stellarium_px_projected": [
+       830.2336878358437,
+       629.5450872211519
+      ],
+      "stellarium_px": [
+       829.7428731134712,
+       629.0676355505869
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 7869,
+      "text": "Alp Ind  Dec -47.3\u00b0",
+      "name": "Alp Ind",
+      "southern": true,
+      "measured_px": [
+       1456.6,
+       1658.3
+      ],
+      "ra_j2000_deg": 309.39167,
+      "dec_j2000_deg": -47.29139,
+      "alt_measured_deg": 22.44043104236254,
+      "az_measured_deg": 173.67957983258717,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       22.479313517035116,
+       173.6607713317568
+      ],
+      "stellarium_px_projected": [
+       1051.248158040241,
+       1196.0738569631785
+      ],
+      "stellarium_px": [
+       1050.7588703837798,
+       1195.9094858797973
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6285,
+      "text": "Zet Ara  Dec -56.0\u00b0",
+      "name": "Zet Ara",
+      "southern": true,
+      "measured_px": [
+       2042.0,
+       1997.3529411764705
+      ],
+      "ra_j2000_deg": 254.655,
+      "dec_j2000_deg": -55.99028,
+      "alt_measured_deg": 4.933752511880911,
+      "az_measured_deg": 203.78498718239385,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       4.906934858700936,
+       203.83655110674792
+      ],
+      "stellarium_px_projected": [
+       1475.4057362136705,
+       1440.1370005926442
+      ],
+      "stellarium_px": [
+       1474.992131616595,
+       1441.0951359084406
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6075,
+      "text": "Eps Oph  Dec -4.7\u00b0",
+      "name": "Eps Oph",
+      "southern": true,
+      "measured_px": [
+       2732.8888888888887,
+       1245.388888888889
+      ],
+      "ra_j2000_deg": 244.58042,
+      "dec_j2000_deg": -4.6925,
+      "alt_measured_deg": 29.609080089718432,
+      "az_measured_deg": 252.28532037846406,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       29.60518381438543,
+       252.24004715247528
+      ],
+      "stellarium_px_projected": [
+       1967.774474211721,
+       886.4868173603801
+      ],
+      "stellarium_px": [
+       1967.3858921161825,
+       886.1941908713693
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6453,
+      "text": "The Oph  Dec -25.0\u00b0",
+      "name": "The Oph",
+      "southern": true,
+      "measured_px": [
+       2301.9375,
+       1419.375
+      ],
+      "ra_j2000_deg": 260.5025,
+      "dec_j2000_deg": -24.99944,
+      "alt_measured_deg": 30.479092376232963,
+      "az_measured_deg": 222.8172732154181,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       30.49618865271929,
+       222.8117081962982
+      ],
+      "stellarium_px_projected": [
+       1659.903198087059,
+       1019.952773206405
+      ],
+      "stellarium_px": [
+       1659.4982618771726,
+       1019.757821552723
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 8709,
+      "text": "Del Aqr  Dec -15.8\u00b0",
+      "name": "Del Aqr",
+      "southern": true,
+      "measured_px": [
+       775.3809523809524,
+       1219.3095238095239
+      ],
+      "ra_j2000_deg": 343.6625,
+      "dec_j2000_deg": -15.82083,
+      "alt_measured_deg": 34.736162053551205,
+      "az_measured_deg": 127.20329284138329,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       34.83411647815365,
+       127.08006624049293
+      ],
+      "stellarium_px_projected": [
+       562.2881250909676,
+       870.1240626268018
+      ],
+      "stellarium_px": [
+       561.6481655691439,
+       869.8767638758231
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6380,
+      "text": "Eta Sco  Dec -43.2\u00b0",
+      "name": "Eta Sco",
+      "southern": true,
+      "measured_px": [
+       2157.95,
+       1761.15
+      ],
+      "ra_j2000_deg": 258.03833,
+      "dec_j2000_deg": -43.23917,
+      "alt_measured_deg": 15.800431735876899,
+      "az_measured_deg": 210.81202327215132,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       15.76703001812286,
+       210.88052515232468
+      ],
+      "stellarium_px_projected": [
+       1558.7056329552438,
+       1269.0012015123498
+      ],
+      "stellarium_px": [
+       1558.3273195876288,
+       1269.0326460481099
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6462,
+      "text": "Gam Ara  Dec -56.4\u00b0",
+      "name": "Gam Ara",
+      "southern": true,
+      "measured_px": [
+       1978.7058823529412,
+       1961.8823529411766
+      ],
+      "ra_j2000_deg": 261.34833,
+      "dec_j2000_deg": -56.3775,
+      "alt_measured_deg": 6.974319278893333,
+      "az_measured_deg": 200.6953553823173,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       6.97644170367818,
+       200.7175049894076
+      ],
+      "stellarium_px_projected": [
+       1429.0982561251838,
+       1414.6842516362444
+      ],
+      "stellarium_px": [
+       1431.1370670596905,
+       1412.099484156227
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6698,
+      "text": "Nu Oph  Dec -9.8\u00b0",
+      "name": "Nu Oph",
+      "southern": true,
+      "measured_px": [
+       2244.3888888888887,
+       1060.9444444444443
+      ],
+      "ra_j2000_deg": 269.75667,
+      "dec_j2000_deg": -9.77361,
+      "alt_measured_deg": 47.47702253167611,
+      "az_measured_deg": 228.74591507857673,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       47.481433514853386,
+       228.698829020081
+      ],
+      "stellarium_px_projected": [
+       1616.4999095623798,
+       761.3229169606523
+      ],
+      "stellarium_px": [
+       1616.1155778894472,
+       760.9053601340033
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 7236,
+      "text": "Lam Aql  Dec -4.9\u00b0",
+      "name": "Lam Aql",
+      "southern": true,
+      "measured_px": [
+       1923.4736842105262,
+       866.3157894736842
+      ],
+      "ra_j2000_deg": 286.56208,
+      "dec_j2000_deg": -4.8825,
+      "alt_measured_deg": 61.657983615465966,
+      "az_measured_deg": 211.00203402365113,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       61.62884599852814,
+       210.98067739249765
+      ],
+      "stellarium_px_projected": [
+       1386.3054578473616,
+       623.135944143692
+      ],
+      "stellarium_px": [
+       1385.857142857143,
+       622.6681318681319
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6561,
+      "text": "Xi Ser  Dec -15.4\u00b0",
+      "name": "Xi Ser",
+      "southern": true,
+      "measured_px": [
+       2309.0526315789475,
+       1210.3157894736842
+      ],
+      "ra_j2000_deg": 264.39667,
+      "dec_j2000_deg": -15.39861,
+      "alt_measured_deg": 39.787267560810186,
+      "az_measured_deg": 228.061510012958,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       39.81648011505129,
+       228.09272256060083
+      ],
+      "stellarium_px_projected": [
+       1664.2049106113116,
+       868.1821448636279
+      ],
+      "stellarium_px": [
+       1663.7595505617978,
+       867.7955056179775
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 74,
+      "text": "Iot Cet  Dec -8.8\u00b0",
+      "name": "Iot Cet",
+      "southern": true,
+      "measured_px": [
+       380.88235294117646,
+       1341.3529411764705
+      ],
+      "ra_j2000_deg": 4.85708,
+      "dec_j2000_deg": -8.82389,
+      "alt_measured_deg": 20.864745106690506,
+      "az_measured_deg": 108.15640565590992,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       20.793334970721524,
+       108.07738731185056
+      ],
+      "stellarium_px_projected": [
+       277.7368558731731,
+       951.248870670863
+      ],
+      "stellarium_px": [
+       277.0201484623542,
+       951.2629904559915
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5794,
+      "text": "Ups Lib  Dec -28.1\u00b0",
+      "name": "Ups Lib",
+      "southern": true,
+      "measured_px": [
+       2621.5,
+       1781.0714285714287
+      ],
+      "ra_j2000_deg": 234.25625,
+      "dec_j2000_deg": -28.135,
+      "alt_measured_deg": 9.867449734366327,
+      "az_measured_deg": 235.19048336789638,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       9.876280097066527,
+       235.1459787497458
+      ],
+      "stellarium_px_projected": [
+       1891.66830526567,
+       1276.0207164985761
+      ],
+      "stellarium_px": [
+       1891.9745293466224,
+       1276.8992248062016
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 8728,
+      "text": "Fomalhaut  Dec -29.6\u00b0",
+      "name": "Fomalhaut",
+      "southern": true,
+      "measured_px": [
+       853.375,
+       1484.375
+      ],
+      "ra_j2000_deg": 344.41292,
+      "dec_j2000_deg": -29.62222,
+      "alt_measured_deg": 25.08581780079474,
+      "az_measured_deg": 138.3757986396473,
+      "targeted": true,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       25.143087562258284,
+       138.4770051761957
+      ],
+      "stellarium_px_projected": [
+       618.6952122739642,
+       1064.9175763363544
+      ],
+      "stellarium_px": [
+       618.0880598760378,
+       1064.6902116711497
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     }
+    ],
+    "labels_method": "labels drawn by Stellarium (LabelMgr.labelObject on the Stellarium star found by its HR number; LabelMgr.labelEquatorial at the catalogue J2000 place where the lookup returns another star)",
+    "groups": [
+     [
+      "Alnair",
+      "Alp Tuc",
+      "Alp Ind"
+     ],
+     [
+      "Ankaa",
+      "Fomalhaut",
+      "Diphda"
+     ],
+     [
+      "Antares",
+      "Dschubba",
+      "The Oph"
+     ],
+     [
+      "Del Aqr",
+      "Iot Cet",
+      "Sadalsuud"
+     ],
+     [
+      "Del Oph",
+      "Eps Oph",
+      "Zubeneschamali"
+     ],
+     [
+      "Eta Sco",
+      "Sargas",
+      "Zet Ara"
+     ],
+     [
+      "Gam Ara",
+      "Peacock"
+     ],
+     [
+      "Kaus Borealis",
+      "Xi Ser",
+      "Nu Oph"
+     ],
+     [
+      "Sabik",
+      "Ups Lib"
+     ]
+    ],
+    "group_separations": [
+     {
+      "group": 1,
+      "colour": "#ff6363",
+      "star_a": "Alnair",
+      "star_b": "Alp Tuc",
+      "photo_deg": 13.303477733436619,
+      "stellarium_deg": 13.325559379352358,
+      "catalogue_deg": 13.382976638031808,
+      "photo_minus_catalogue_deg": -0.07949890459518905,
+      "stellarium_minus_catalogue_deg": -0.057417258679450356
+     },
+     {
+      "group": 1,
+      "colour": "#ff6363",
+      "star_a": "Alnair",
+      "star_b": "Alp Ind",
+      "photo_deg": 15.382059002146304,
+      "stellarium_deg": 15.367395263387316,
+      "catalogue_deg": 15.371164489872971,
+      "photo_minus_catalogue_deg": 0.01089451227333349,
+      "stellarium_minus_catalogue_deg": -0.0037692264856552526
+     },
+     {
+      "group": 1,
+      "colour": "#ff6363",
+      "star_a": "Alp Tuc",
+      "star_b": "Alp Ind",
+      "photo_deg": 19.458097608858697,
+      "stellarium_deg": 19.48171389943546,
+      "catalogue_deg": 19.54362151832233,
+      "photo_minus_catalogue_deg": -0.08552390946363175,
+      "stellarium_minus_catalogue_deg": -0.06190761888687035
+     },
+     {
+      "group": 2,
+      "colour": "#63d2ff",
+      "star_a": "Ankaa",
+      "star_b": "Fomalhaut",
+      "photo_deg": 21.686002586960655,
+      "stellarium_deg": 21.744949921495312,
+      "catalogue_deg": 21.85687877607351,
+      "photo_minus_catalogue_deg": -0.17087618911285674,
+      "stellarium_minus_catalogue_deg": -0.11192885457819912
+     },
+     {
+      "group": 2,
+      "colour": "#63d2ff",
+      "star_a": "Ankaa",
+      "star_b": "Diphda",
+      "photo_deg": 24.5430182330648,
+      "stellarium_deg": null,
+      "catalogue_deg": 24.596855633574172,
+      "photo_minus_catalogue_deg": -0.05383740050937291,
+      "stellarium_minus_catalogue_deg": null
+     },
+     {
+      "group": 2,
+      "colour": "#63d2ff",
+      "star_a": "Fomalhaut",
+      "star_b": "Diphda",
+      "photo_deg": 26.711716495273883,
+      "stellarium_deg": null,
+      "catalogue_deg": 26.78811957654916,
+      "photo_minus_catalogue_deg": -0.07640308127527717,
+      "stellarium_minus_catalogue_deg": null
+     },
+     {
+      "group": 3,
+      "colour": "#ffd246",
+      "star_a": "Antares",
+      "star_b": "Dschubba",
+      "photo_deg": 7.778881133161492,
+      "stellarium_deg": 7.626347849332205,
+      "catalogue_deg": 7.62934888831999,
+      "photo_minus_catalogue_deg": 0.14953224484150152,
+      "stellarium_minus_catalogue_deg": -0.00300103898778481
+     },
+     {
+      "group": 3,
+      "colour": "#ffd246",
+      "star_a": "Antares",
+      "star_b": "The Oph",
+      "photo_deg": 11.796950286353944,
+      "stellarium_deg": 11.920918903793174,
+      "catalogue_deg": 11.92922929741694,
+      "photo_minus_catalogue_deg": -0.13227901106299633,
+      "stellarium_minus_catalogue_deg": -0.008310393623766288
+     },
+     {
+      "group": 3,
+      "colour": "#ffd246",
+      "star_a": "Dschubba",
+      "star_b": "The Oph",
+      "photo_deg": 18.838371323878906,
+      "stellarium_deg": 18.80200953511946,
+      "catalogue_deg": 18.81364821073746,
+      "photo_minus_catalogue_deg": 0.02472311314144804,
+      "stellarium_minus_catalogue_deg": -0.011638675617998473
+     },
+     {
+      "group": 4,
+      "colour": "#8cff8c",
+      "star_a": "Del Aqr",
+      "star_b": "Iot Cet",
+      "photo_deg": 21.75219488665102,
+      "stellarium_deg": 21.82781627702267,
+      "catalogue_deg": 21.83739276951705,
+      "photo_minus_catalogue_deg": -0.08519788286603003,
+      "stellarium_minus_catalogue_deg": -0.009576492494378641
+     },
+     {
+      "group": 4,
+      "colour": "#8cff8c",
+      "star_a": "Del Aqr",
+      "star_b": "Sadalsuud",
+      "photo_deg": 22.926307966513107,
+      "stellarium_deg": 22.803564541045297,
+      "catalogue_deg": 22.810381484560278,
+      "photo_minus_catalogue_deg": 0.11592648195282962,
+      "stellarium_minus_catalogue_deg": -0.006816943514980522
+     },
+     {
+      "group": 4,
+      "colour": "#8cff8c",
+      "star_a": "Iot Cet",
+      "star_b": "Sadalsuud",
+      "photo_deg": 41.67486036973963,
+      "stellarium_deg": 41.72425544463744,
+      "catalogue_deg": 41.74238880899782,
+      "photo_minus_catalogue_deg": -0.06752843925819008,
+      "stellarium_minus_catalogue_deg": -0.01813336436038071
+     },
+     {
+      "group": 5,
+      "colour": "#e682ff",
+      "star_a": "Del Oph",
+      "star_b": "Eps Oph",
+      "photo_deg": 1.4349836583996232,
+      "stellarium_deg": 1.4064487677645352,
+      "catalogue_deg": 1.4068359285796284,
+      "photo_minus_catalogue_deg": 0.028147729819994805,
+      "stellarium_minus_catalogue_deg": -0.00038716081509315714
+     },
+     {
+      "group": 5,
+      "colour": "#e682ff",
+      "star_a": "Del Oph",
+      "star_b": "Zubeneschamali",
+      "photo_deg": 15.313516545268985,
+      "stellarium_deg": 15.307431498241845,
+      "catalogue_deg": 15.329344562209075,
+      "photo_minus_catalogue_deg": -0.015828016940089285,
+      "stellarium_minus_catalogue_deg": -0.021913063967229363
+     },
+     {
+      "group": 5,
+      "colour": "#e682ff",
+      "star_a": "Eps Oph",
+      "star_b": "Zubeneschamali",
+      "photo_deg": 15.896664085808734,
+      "stellarium_deg": 15.893072059519499,
+      "catalogue_deg": 15.915033740066475,
+      "photo_minus_catalogue_deg": -0.018369654257741175,
+      "stellarium_minus_catalogue_deg": -0.021961680546976226
+     },
+     {
+      "group": 6,
+      "colour": "#ffa03c",
+      "star_a": "Eta Sco",
+      "star_b": "Sargas",
+      "photo_deg": 4.594083473534277,
+      "stellarium_deg": 4.5934236445828,
+      "catalogue_deg": 4.597803713226156,
+      "photo_minus_catalogue_deg": -0.003720239691879179,
+      "stellarium_minus_catalogue_deg": -0.004380068643356161
+     },
+     {
+      "group": 6,
+      "colour": "#ffa03c",
+      "star_a": "Eta Sco",
+      "star_b": "Zet Ara",
+      "photo_deg": 12.87265161089947,
+      "stellarium_deg": 12.876390081994717,
+      "catalogue_deg": 12.934181869512221,
+      "photo_minus_catalogue_deg": -0.06153025861275019,
+      "stellarium_minus_catalogue_deg": -0.05779178751750358
+     },
+     {
+      "group": 6,
+      "colour": "#ffa03c",
+      "star_a": "Sargas",
+      "star_b": "Zet Ara",
+      "photo_deg": 14.37993946455748,
+      "stellarium_deg": 14.329221787505853,
+      "catalogue_deg": 14.40048950725338,
+      "photo_minus_catalogue_deg": -0.02055004269589844,
+      "stellarium_minus_catalogue_deg": -0.07126771974752621
+     },
+     {
+      "group": 7,
+      "colour": "#5affdc",
+      "star_a": "Gam Ara",
+      "star_b": "Peacock",
+      "photo_deg": 24.362776633722056,
+      "stellarium_deg": 24.374174978436336,
+      "catalogue_deg": 24.38614715972072,
+      "photo_minus_catalogue_deg": -0.02337052599866496,
+      "stellarium_minus_catalogue_deg": -0.01197218128438493
+     },
+     {
+      "group": 8,
+      "colour": "#ff78c8",
+      "star_a": "Kaus Borealis",
+      "star_b": "Xi Ser",
+      "photo_deg": 15.519032483540759,
+      "stellarium_deg": 15.466527113528235,
+      "catalogue_deg": 15.467666562608098,
+      "photo_minus_catalogue_deg": 0.05136592093266046,
+      "stellarium_minus_catalogue_deg": -0.0011394490798632972
+     },
+     {
+      "group": 8,
+      "colour": "#ff78c8",
+      "star_a": "Kaus Borealis",
+      "star_b": "Nu Oph",
+      "photo_deg": 17.17454432027085,
+      "stellarium_deg": 17.086959519274775,
+      "catalogue_deg": 17.08922429359608,
+      "photo_minus_catalogue_deg": 0.08532002667477201,
+      "stellarium_minus_catalogue_deg": -0.0022647743213042304
+     },
+     {
+      "group": 8,
+      "colour": "#ff78c8",
+      "star_a": "Xi Ser",
+      "star_b": "Nu Oph",
+      "photo_deg": 7.705604412503597,
+      "stellarium_deg": 7.677420165724007,
+      "catalogue_deg": 7.679832211602255,
+      "photo_minus_catalogue_deg": 0.02577220090134169,
+      "stellarium_minus_catalogue_deg": -0.0024120458782483922
+     },
+     {
+      "group": 9,
+      "colour": "#b4b4ff",
+      "star_a": "Sabik",
+      "star_b": "Ups Lib",
+      "photo_deg": 24.847779689679093,
+      "stellarium_deg": 24.84086388334977,
+      "catalogue_deg": 24.881039746424467,
+      "photo_minus_catalogue_deg": -0.033260056745373134,
+      "stellarium_minus_catalogue_deg": -0.04017586307469756
+     }
+    ],
+    "group_rule": "labelled stars taken from the brightest; each joined to its one or two nearest unjoined labelled neighbours within 25.0 degrees (measured directions)",
+    "trails": {
+     "span_deg": 3.9644613296996454,
+     "span_minutes": 15.81455340107826,
+     "span_source": "median hour-angle length of the 115 matched streaks, both ends through the fitted camera: 3.964 deg (15.8 min); the streak mid point is the fitted LST",
+     "step_s": 10.0,
+     "frames": 95,
+     "utc_first": "2006-10-11T04:58:49",
+     "utc_last": "2006-10-11T05:14:29",
+     "stack": "per-pixel maximum of the frames"
+    },
+    "field": {
+     "solved_width_deg": 173.67940434222595,
+     "solved_height_deg": 174.48155968890714,
+     "spec": {
+      "body": null,
+      "lens": "8.0 mm (file metadata)",
+      "focal_mm": 8.0,
+      "source": "lens focal length: file metadata; camera body and sensor size not recorded"
+     },
+     "summary": "camera not recorded; solution 173.68 x 174.48 deg",
+     "wide_view": {
+      "projection": "ProjectionEqualArea",
+      "fov_vertical_deg": 200,
+      "size": [
+       2400,
+       1488
+      ]
+     }
+    },
+    "images": {
+     "stellarium_labelled": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_stellarium_labelled.webp",
+     "linked_photo": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_linked_photo.webp",
+     "linked_stellarium": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_linked_stellarium.webp",
+     "photo_in_view": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_photo_in_view.webp",
+     "stellarium_trails": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_stellarium_trails.webp",
+     "field": "img/MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome_field.webp"
+    }
+   },
    "time": {
     "file_clock": "2006-10-10 19:10:04",
     "lst_solved_deg": 300.86740119425144,
@@ -3441,7 +4936,7 @@
     {
      "hr": 5469,
      "bsc_name": "Alp Lup",
-     "name": "Alpha Lupi",
+     "name": "Alp Lup",
      "vmag": 2.3,
      "ra_j2000_deg": 220.4825,
      "dec_j2000_deg": -47.38833,
@@ -3461,7 +4956,7 @@
      "az_measured_deg": 148.3458885405284,
      "southern": true,
      "table7": false,
-     "anchor": "star-MaunaKea_Hawaii_N19p8_NOIRLab_2024-alpha-lupi",
+     "anchor": "star-MaunaKea_Hawaii_N19p8_NOIRLab_2024-alp-lup",
      "stellarium_alt_deg": 9.137607854075878,
      "stellarium_az_deg": 148.31225803503364,
      "stellarium_minus_computed_deg": 0.00024078990117998758,
@@ -4787,8 +6282,250 @@
      "anchor": "star-MaunaKea_Hawaii_N19p8_NOIRLab_2024-fomalhaut"
     }
    ],
-   "annotated_image": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_annotated.jpg",
-   "annotated_scale": 0.487012987012987,
+   "labelled": [
+    {
+     "hr": 6134,
+     "text": "Antares  Dec -26.4\u00b0",
+     "name": "Antares",
+     "southern": true,
+     "measured_px": [
+      2230.8031774167853,
+      1970.007204853506
+     ],
+     "ra_j2000_deg": 247.35167,
+     "dec_j2000_deg": -26.43194,
+     "alt_measured_deg": 2.3962669324808252,
+     "az_measured_deg": 119.19095890880634,
+     "targeted": false
+    },
+    {
+     "hr": 5469,
+     "text": "Alp Lup  Dec -47.4\u00b0",
+     "name": "Alp Lup",
+     "southern": true,
+     "measured_px": [
+      4053.8264687823607,
+      1508.4155904514296
+     ],
+     "ra_j2000_deg": 220.4825,
+     "dec_j2000_deg": -47.38833,
+     "alt_measured_deg": 9.146563658653202,
+     "az_measured_deg": 148.3458885405284,
+     "targeted": false
+    },
+    {
+     "hr": 5953,
+     "text": "Dschubba  Dec -22.6\u00b0",
+     "name": "Dschubba",
+     "southern": true,
+     "measured_px": [
+      2197.067872457264,
+      1513.683058826139
+     ],
+     "ra_j2000_deg": 240.08333,
+     "dec_j2000_deg": -22.62167,
+     "alt_measured_deg": 9.927168572755589,
+     "az_measured_deg": 118.56047119517319,
+     "targeted": false
+    },
+    {
+     "hr": 5231,
+     "text": "Zet Cen  Dec -47.3\u00b0",
+     "name": "Zet Cen",
+     "southern": true,
+     "measured_px": [
+      4454.463317339494,
+      1110.7605279760044
+     ],
+     "ra_j2000_deg": 208.885,
+     "dec_j2000_deg": -47.28833,
+     "alt_measured_deg": 14.450171590335028,
+     "az_measured_deg": 154.21513100280134,
+     "targeted": false
+    },
+    {
+     "hr": 5685,
+     "text": "Zubeneschamali  Dec -9.4\u00b0",
+     "name": "Zubeneschamali",
+     "southern": true,
+     "measured_px": [
+      1781.989326359407,
+      535.9611371300481
+     ],
+     "ra_j2000_deg": 229.25167,
+     "dec_j2000_deg": -9.38306,
+     "alt_measured_deg": 25.158818499682557,
+     "az_measured_deg": 111.21930152775855,
+     "targeted": false
+    },
+    {
+     "hr": 5571,
+     "text": "Bet Lup  Dec -43.1\u00b0",
+     "name": "Bet Lup",
+     "southern": true,
+     "measured_px": [
+      3700.378445844661,
+      1490.765087439097
+     ],
+     "ra_j2000_deg": 224.63292,
+     "dec_j2000_deg": -43.13389,
+     "alt_measured_deg": 9.755568865890142,
+     "az_measured_deg": 143.15492446678397,
+     "targeted": false
+    },
+    {
+     "hr": 6056,
+     "text": "Del Oph  Dec -3.7\u00b0",
+     "name": "Del Oph",
+     "southern": true,
+     "measured_px": [
+      1011.0494769720838,
+      1164.1769666022758
+     ],
+     "ra_j2000_deg": 243.58625,
+     "dec_j2000_deg": -3.69444,
+     "alt_measured_deg": 14.502582717804705,
+     "az_measured_deg": 99.48269270544706,
+     "targeted": false
+    },
+    {
+     "hr": 5028,
+     "text": "Iot Cen  Dec -36.7\u00b0",
+     "name": "Iot Cen",
+     "southern": true,
+     "measured_px": [
+      4335.351612075686,
+      234.3716652542717
+     ],
+     "ra_j2000_deg": 200.14917,
+     "dec_j2000_deg": -36.71222,
+     "alt_measured_deg": 26.809629976388944,
+     "az_measured_deg": 153.6103779023678,
+     "targeted": false
+    },
+    {
+     "hr": 5193,
+     "text": "Mu Cen  Dec -42.5\u00b0",
+     "name": "Mu Cen",
+     "southern": true,
+     "measured_px": [
+      4271.493290903428,
+      822.9312593383696
+     ],
+     "ra_j2000_deg": 207.40417,
+     "dec_j2000_deg": -42.47389,
+     "alt_measured_deg": 18.916837589488814,
+     "az_measured_deg": 152.05474016041532,
+     "targeted": false
+    },
+    {
+     "hr": 5695,
+     "text": "Del Lup  Dec -40.6\u00b0",
+     "name": "Del Lup",
+     "southern": true,
+     "measured_px": [
+      3407.793134649242,
+      1623.469587788073
+     ],
+     "ra_j2000_deg": 230.34292,
+     "dec_j2000_deg": -40.6475,
+     "alt_measured_deg": 7.861261481846943,
+     "az_measured_deg": 138.53928510591575,
+     "targeted": false
+    },
+    {
+     "hr": 5287,
+     "text": "Pi Hya  Dec -26.7\u00b0",
+     "name": "Pi Hya",
+     "southern": true,
+     "measured_px": [
+      3320.3633384605,
+      274.9888999882445
+     ],
+     "ra_j2000_deg": 211.59292,
+     "dec_j2000_deg": -26.6825,
+     "alt_measured_deg": 28.74565937464081,
+     "az_measured_deg": 137.96220150361023,
+     "targeted": false
+    },
+    {
+     "hr": 5603,
+     "text": "Sig Lib  Dec -25.3\u00b0",
+     "name": "Sig Lib",
+     "southern": true,
+     "measured_px": [
+      2732.9293936952963,
+      919.0973521449755
+     ],
+     "ra_j2000_deg": 226.0175,
+     "dec_j2000_deg": -25.28194,
+     "alt_measured_deg": 19.600578245363,
+     "az_measured_deg": 127.66144650859097,
+     "targeted": false
+    },
+    {
+     "hr": 5649,
+     "text": "Zet Lup  Dec -52.1\u00b0",
+     "name": "Zet Lup",
+     "southern": true,
+     "measured_px": [
+      4106.3634935657155,
+      1947.6253237961325
+     ],
+     "ra_j2000_deg": 228.07125,
+     "dec_j2000_deg": -52.09917,
+     "alt_measured_deg": 2.4574996886803744,
+     "az_measured_deg": 148.73698653493057,
+     "targeted": false
+    },
+    {
+     "hr": 5881,
+     "text": "Mu Ser  Dec -3.4\u00b0",
+     "name": "Mu Ser",
+     "southern": true,
+     "measured_px": [
+      1179.3130619805113,
+      795.6599850896855
+     ],
+     "ra_j2000_deg": 237.405,
+     "dec_j2000_deg": -3.43028,
+     "alt_measured_deg": 20.31251577674297,
+     "az_measured_deg": 101.68095116246447,
+     "targeted": false
+    },
+    {
+     "hr": 5354,
+     "text": "Iot Lup  Dec -46.1\u00b0",
+     "name": "Iot Lup",
+     "southern": true,
+     "measured_px": [
+      4165.97811408886,
+      1258.155331303113
+     ],
+     "ra_j2000_deg": 214.85083,
+     "dec_j2000_deg": -46.05778,
+     "alt_measured_deg": 12.769487318324138,
+     "az_measured_deg": 150.15113190376172,
+     "targeted": false
+    },
+    {
+     "hr": 5459,
+     "text": "Rigil Kentaurus  Dec -60.8\u00b0",
+     "name": "Rigil Kentaurus",
+     "southern": true,
+     "measured_px": [
+      4865.473684210527,
+      2082.0
+     ],
+     "ra_j2000_deg": 219.89958,
+     "dec_j2000_deg": -60.83528,
+     "alt_measured_deg": 0.33784204807806106,
+     "az_measured_deg": 158.36439119658795,
+     "targeted": true
+    }
+   ],
+   "annotated_image": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_annotated.webp",
+   "annotated_scale": 1.0,
    "stellarium": {
     "utc": "2021-03-06T10:47:10",
     "lst_deg": 170.7117037688224,
@@ -4805,8 +6542,7 @@
     "elevation_m": 4200,
     "stars_compared": 35,
     "max_stellarium_minus_computed_deg": 0.0006914491328726052,
-    "rms_stellarium_minus_measured_deg": 0.02945834146298205,
-    "render_image": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_stellarium.jpg"
+    "rms_stellarium_minus_measured_deg": 0.02945834146298205
    },
    "anchor": "starid-MaunaKea_Hawaii_N19p8_NOIRLab_2024",
    "source": {
@@ -4821,7 +6557,664 @@
     "camera": null,
     "lens": "16.0 mm f/2.0"
    },
-   "compare_image": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_compare.jpg",
+   "detections": 129,
+   "triangle_hypothesis_matches": 11,
+   "views": {
+    "card": "MaunaKea_Hawaii_N19.8_NOIRLab_2024",
+    "render_size": [
+     2400,
+     1590
+    ],
+    "view_alt_deg": 8.007482578244662,
+    "view_az_deg": 123.03269404672318,
+    "fov_vertical_deg": 50.569147350214465,
+    "utc": "2021-03-06T10:47:10",
+    "labelled": [
+     {
+      "hr": 6134,
+      "text": "Antares  Dec -26.4\u00b0",
+      "name": "Antares",
+      "southern": true,
+      "measured_px": [
+       2230.8031774167853,
+       1970.007204853506
+      ],
+      "ra_j2000_deg": 247.35167,
+      "dec_j2000_deg": -26.43194,
+      "alt_measured_deg": 2.3962669324808252,
+      "az_measured_deg": 119.19095890880634,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       2.391949078159879,
+       119.22692980233192
+      ],
+      "stellarium_px_projected": [
+       1087.6042469305169,
+       960.324473545502
+      ],
+      "stellarium_px": [
+       1087.0843455299887,
+       964.4927008675973
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5469,
+      "text": "Alp Lup  Dec -47.4\u00b0",
+      "name": "Alp Lup",
+      "southern": true,
+      "measured_px": [
+       4053.8264687823607,
+       1508.4155904514296
+      ],
+      "ra_j2000_deg": 220.4825,
+      "dec_j2000_deg": -47.38833,
+      "alt_measured_deg": 9.146563658653202,
+      "az_measured_deg": 148.3458885405284,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       9.137607854075878,
+       148.31225803503364
+      ],
+      "stellarium_px_projected": [
+       1983.051294542216,
+       733.9069907950184
+      ],
+      "stellarium_px": [
+       1982.676556831171,
+       735.4143929228169
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5953,
+      "text": "Dschubba  Dec -22.6\u00b0",
+      "name": "Dschubba",
+      "southern": true,
+      "measured_px": [
+       2197.067872457264,
+       1513.683058826139
+      ],
+      "ra_j2000_deg": 240.08333,
+      "dec_j2000_deg": -22.62167,
+      "alt_measured_deg": 9.927168572755589,
+      "az_measured_deg": 118.56047119517319,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       9.882186224552092,
+       118.58118661524284
+      ],
+      "stellarium_px_projected": [
+       1070.8617718045714,
+       739.0508746829806
+      ],
+      "stellarium_px": [
+       1070.3795061728395,
+       740.2212345679012
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5231,
+      "text": "Zet Cen  Dec -47.3\u00b0",
+      "name": "Zet Cen",
+      "southern": true,
+      "measured_px": [
+       4454.463317339494,
+       1110.7605279760044
+      ],
+      "ra_j2000_deg": 208.885,
+      "dec_j2000_deg": -47.28833,
+      "alt_measured_deg": 14.450171590335028,
+      "az_measured_deg": 154.21513100280134,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       14.447281948033167,
+       154.20251110568861
+      ],
+      "stellarium_px_projected": [
+       2186.301134143419,
+       535.9661986716126
+      ],
+      "stellarium_px": [
+       2185.862298883896,
+       536.7838817219887
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5685,
+      "text": "Zubeneschamali  Dec -9.4\u00b0",
+      "name": "Zubeneschamali",
+      "southern": true,
+      "measured_px": [
+       1781.989326359407,
+       535.9611371300481
+      ],
+      "ra_j2000_deg": 229.25167,
+      "dec_j2000_deg": -9.38306,
+      "alt_measured_deg": 25.158818499682557,
+      "az_measured_deg": 111.21930152775855,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       25.150009313487587,
+       111.22699170388137
+      ],
+      "stellarium_px_projected": [
+       867.2169236956618,
+       260.5691387664274
+      ],
+      "stellarium_px": [
+       866.6880785413745,
+       260.79971949509115
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5571,
+      "text": "Bet Lup  Dec -43.1\u00b0",
+      "name": "Bet Lup",
+      "southern": true,
+      "measured_px": [
+       3700.378445844661,
+       1490.765087439097
+      ],
+      "ra_j2000_deg": 224.63292,
+      "dec_j2000_deg": -43.13389,
+      "alt_measured_deg": 9.755568865890142,
+      "az_measured_deg": 143.15492446678397,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       9.739844222472783,
+       143.11993263932283
+      ],
+      "stellarium_px_projected": [
+       1805.9492261690223,
+       725.9337413061893
+      ],
+      "stellarium_px": [
+       1805.4582305795313,
+       727.3971948212084
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 6056,
+      "text": "Del Oph  Dec -3.7\u00b0",
+      "name": "Del Oph",
+      "southern": true,
+      "measured_px": [
+       1011.0494769720838,
+       1164.1769666022758
+      ],
+      "ra_j2000_deg": 243.58625,
+      "dec_j2000_deg": -3.69444,
+      "alt_measured_deg": 14.502582717804705,
+      "az_measured_deg": 99.48269270544706,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       14.514081746381684,
+       99.48797608374274
+      ],
+      "stellarium_px_projected": [
+       487.71931938710964,
+       565.605013449711
+      ],
+      "stellarium_px": [
+       487.1111899021415,
+       566.4192313147072
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5028,
+      "text": "Iot Cen  Dec -36.7\u00b0",
+      "name": "Iot Cen",
+      "southern": true,
+      "measured_px": [
+       4335.351612075686,
+       234.3716652542717
+      ],
+      "ra_j2000_deg": 200.14917,
+      "dec_j2000_deg": -36.71222,
+      "alt_measured_deg": 26.809629976388944,
+      "az_measured_deg": 153.6103779023678,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       26.806003177977082,
+       153.59001854679872
+      ],
+      "stellarium_px_projected": [
+       2126.9119428166696,
+       101.48411268809343
+      ],
+      "stellarium_px": [
+       2126.4526175292895,
+       101.79475011122646
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5193,
+      "text": "Mu Cen  Dec -42.5\u00b0",
+      "name": "Mu Cen",
+      "southern": true,
+      "measured_px": [
+       4271.493290903428,
+       822.9312593383696
+      ],
+      "ra_j2000_deg": 207.40417,
+      "dec_j2000_deg": -42.47389,
+      "alt_measured_deg": 18.916837589488814,
+      "az_measured_deg": 152.05474016041532,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       18.91774101415243,
+       152.06136050088728
+      ],
+      "stellarium_px_projected": [
+       2093.914655819306,
+       394.181103328154
+      ],
+      "stellarium_px": [
+       2093.4469387755103,
+       394.74149659863946
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5695,
+      "text": "Del Lup  Dec -40.6\u00b0",
+      "name": "Del Lup",
+      "southern": true,
+      "measured_px": [
+       3407.793134649242,
+       1623.469587788073
+      ],
+      "ra_j2000_deg": 230.34292,
+      "dec_j2000_deg": -40.6475,
+      "alt_measured_deg": 7.861261481846943,
+      "az_measured_deg": 138.53928510591575,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       7.858324310205699,
+       138.5227996745845
+      ],
+      "stellarium_px_projected": [
+       1661.7164680433925,
+       790.795604281202
+      ],
+      "stellarium_px": [
+       1661.3916747809153,
+       792.5798442064265
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5287,
+      "text": "Pi Hya  Dec -26.7\u00b0",
+      "name": "Pi Hya",
+      "southern": true,
+      "measured_px": [
+       3320.3633384605,
+       274.9888999882445
+      ],
+      "ra_j2000_deg": 211.59292,
+      "dec_j2000_deg": -26.6825,
+      "alt_measured_deg": 28.74565937464081,
+      "az_measured_deg": 137.96220150361023,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       28.65536981159089,
+       137.952066658163
+      ],
+      "stellarium_px_projected": [
+       1619.4671979785594,
+       132.64687829338823
+      ],
+      "stellarium_px": [
+       1618.9932740811914,
+       132.77660341100167
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5603,
+      "text": "Sig Lib  Dec -25.3\u00b0",
+      "name": "Sig Lib",
+      "southern": true,
+      "measured_px": [
+       2732.9293936952963,
+       919.0973521449755
+      ],
+      "ra_j2000_deg": 226.0175,
+      "dec_j2000_deg": -25.28194,
+      "alt_measured_deg": 19.600578245363,
+      "az_measured_deg": 127.66144650859097,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       19.59050461314982,
+       127.68469180598568
+      ],
+      "stellarium_px_projected": [
+       1331.6828631173234,
+       448.21702831440234
+      ],
+      "stellarium_px": [
+       1331.1921893491124,
+       448.5796449704142
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5649,
+      "text": "Zet Lup  Dec -52.1\u00b0",
+      "name": "Zet Lup",
+      "southern": true,
+      "measured_px": [
+       4106.3634935657155,
+       1947.6253237961325
+      ],
+      "ra_j2000_deg": 228.07125,
+      "dec_j2000_deg": -52.09917,
+      "alt_measured_deg": 2.4574996886803744,
+      "az_measured_deg": 148.73698653493057,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       2.4622220141206155,
+       148.73460198726494
+      ],
+      "stellarium_px_projected": [
+       2012.5670200073582,
+       950.3960740697822
+      ],
+      "stellarium_px": [
+       2012.3596004439512,
+       955.3196448390677
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5881,
+      "text": "Mu Ser  Dec -3.4\u00b0",
+      "name": "Mu Ser",
+      "southern": true,
+      "measured_px": [
+       1179.3130619805113,
+       795.6599850896855
+      ],
+      "ra_j2000_deg": 237.405,
+      "dec_j2000_deg": -3.43028,
+      "alt_measured_deg": 20.31251577674297,
+      "az_measured_deg": 101.68095116246447,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       20.31450939883037,
+       101.6739446155244
+      ],
+      "stellarium_px_projected": [
+       570.5508305165055,
+       385.64955670161754
+      ],
+      "stellarium_px": [
+       569.9986436080027,
+       386.0515428958969
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5354,
+      "text": "Iot Lup  Dec -46.1\u00b0",
+      "name": "Iot Lup",
+      "southern": true,
+      "measured_px": [
+       4165.97811408886,
+       1258.155331303113
+      ],
+      "ra_j2000_deg": 214.85083,
+      "dec_j2000_deg": -46.05778,
+      "alt_measured_deg": 12.769487318324138,
+      "az_measured_deg": 150.15113190376172,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       12.778359649887712,
+       150.15773839130011
+      ],
+      "stellarium_px_projected": [
+       2040.5258041215375,
+       609.5322950978755
+      ],
+      "stellarium_px": [
+       2040.186240973014,
+       610.5328772329913
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5459,
+      "text": "Rigil Kentaurus  Dec -60.8\u00b0",
+      "name": "Rigil Kentaurus",
+      "southern": true,
+      "measured_px": [
+       4865.473684210527,
+       2082.0
+      ],
+      "ra_j2000_deg": 219.89958,
+      "dec_j2000_deg": -60.83528,
+      "alt_measured_deg": 0.33784204807806106,
+      "az_measured_deg": 158.36439119658795,
+      "targeted": true,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       0.3192272375461951,
+       158.2922611553706
+      ],
+      "stellarium_px_projected": [
+       2400.417195374784,
+       1020.0556270257421
+      ],
+      "stellarium_px": [
+       2400.417195374784,
+       1020.0556270257421
+      ],
+      "stellarium_px_source": "projected place (no rendered star found within 8 px)"
+     }
+    ],
+    "labels_method": "labels drawn by Stellarium (LabelMgr.labelObject on the Stellarium star found by its HR number; LabelMgr.labelEquatorial at the catalogue J2000 place where the lookup returns another star)",
+    "groups": [
+     [
+      "Alp Lup",
+      "Iot Lup",
+      "Bet Lup"
+     ],
+     [
+      "Antares",
+      "Dschubba"
+     ],
+     [
+      "Del Lup",
+      "Zet Lup"
+     ],
+     [
+      "Del Oph",
+      "Mu Ser"
+     ],
+     [
+      "Iot Cen",
+      "Mu Cen",
+      "Zet Cen"
+     ],
+     [
+      "Pi Hya",
+      "Sig Lib"
+     ]
+    ],
+    "group_separations": [
+     {
+      "group": 1,
+      "colour": "#ff6363",
+      "star_a": "Alp Lup",
+      "star_b": "Iot Lup",
+      "photo_deg": 4.033056899022507,
+      "stellarium_deg": 4.066517867095792,
+      "catalogue_deg": 4.082365427789024,
+      "photo_minus_catalogue_deg": -0.0493085287665167,
+      "stellarium_minus_catalogue_deg": -0.015847560693232232
+     },
+     {
+      "group": 1,
+      "colour": "#ff6363",
+      "star_a": "Alp Lup",
+      "star_b": "Bet Lup",
+      "photo_deg": 5.156518851211157,
+      "stellarium_deg": 5.157240371174738,
+      "catalogue_deg": 5.159162807190115,
+      "photo_minus_catalogue_deg": -0.002643955978958168,
+      "stellarium_minus_catalogue_deg": -0.0019224360153771158
+     },
+     {
+      "group": 1,
+      "colour": "#ff6363",
+      "star_a": "Iot Lup",
+      "star_b": "Bet Lup",
+      "photo_deg": 7.493277486875385,
+      "stellarium_deg": 7.540579446837993,
+      "catalogue_deg": 7.547804528294567,
+      "photo_minus_catalogue_deg": -0.054527041419182076,
+      "stellarium_minus_catalogue_deg": -0.007225081456573967
+     },
+     {
+      "group": 2,
+      "colour": "#63d2ff",
+      "star_a": "Antares",
+      "star_b": "Dschubba",
+      "photo_deg": 7.556906037199021,
+      "stellarium_deg": 7.517663420406672,
+      "catalogue_deg": 7.62934888831999,
+      "photo_minus_catalogue_deg": -0.07244285112096893,
+      "stellarium_minus_catalogue_deg": -0.11168546791331835
+     },
+     {
+      "group": 3,
+      "colour": "#ffd246",
+      "star_a": "Del Lup",
+      "star_b": "Zet Lup",
+      "photo_deg": 11.500964721408382,
+      "stellarium_deg": 11.50976254799736,
+      "catalogue_deg": 11.556898263711114,
+      "photo_minus_catalogue_deg": -0.055933542302732064,
+      "stellarium_minus_catalogue_deg": -0.04713571571375397
+     },
+     {
+      "group": 4,
+      "colour": "#8cff8c",
+      "star_a": "Del Oph",
+      "star_b": "Mu Ser",
+      "photo_deg": 6.176587493109745,
+      "stellarium_deg": 6.1636484286040165,
+      "catalogue_deg": 6.174942149883033,
+      "photo_minus_catalogue_deg": 0.0016453432267118373,
+      "stellarium_minus_catalogue_deg": -0.011293721279016289
+     },
+     {
+      "group": 5,
+      "colour": "#e682ff",
+      "star_a": "Iot Cen",
+      "star_b": "Mu Cen",
+      "photo_deg": 8.021586889450296,
+      "stellarium_deg": 8.01273555207894,
+      "catalogue_deg": 8.022132719215264,
+      "photo_minus_catalogue_deg": -0.0005458297649685306,
+      "stellarium_minus_catalogue_deg": -0.009397167136324214
+     },
+     {
+      "group": 5,
+      "colour": "#e682ff",
+      "star_a": "Iot Cen",
+      "star_b": "Zet Cen",
+      "photo_deg": 12.372338674047045,
+      "stellarium_deg": 12.371934495445405,
+      "catalogue_deg": 12.39158744889039,
+      "photo_minus_catalogue_deg": -0.019248774843344307,
+      "stellarium_minus_catalogue_deg": -0.019652953444984078
+     },
+     {
+      "group": 5,
+      "colour": "#e682ff",
+      "star_a": "Mu Cen",
+      "star_b": "Zet Cen",
+      "photo_deg": 4.922492349946057,
+      "stellarium_deg": 4.918229146541755,
+      "catalogue_deg": 4.927190335664574,
+      "photo_minus_catalogue_deg": -0.004697985718516762,
+      "stellarium_minus_catalogue_deg": -0.008961189122818958
+     },
+     {
+      "group": 6,
+      "colour": "#ffa03c",
+      "star_a": "Pi Hya",
+      "star_b": "Sig Lib",
+      "photo_deg": 13.099782709941291,
+      "stellarium_deg": 13.024944753120787,
+      "catalogue_deg": 13.034990230092601,
+      "photo_minus_catalogue_deg": 0.06479247984868941,
+      "stellarium_minus_catalogue_deg": -0.010045476971814793
+     }
+    ],
+    "group_rule": "labelled stars taken from the brightest; each joined to its one or two nearest unjoined labelled neighbours within 15.2 degrees (measured directions)",
+    "trails": {
+     "span_deg": 6.966150945579415,
+     "span_minutes": 27.78853341399193,
+     "span_source": "LST of the two trail ends fitted from the stars: 163.746 deg and 170.712 deg (6.966 deg, 27.8 min)",
+     "step_s": 10.0,
+     "frames": 167,
+     "utc_first": "2021-03-06T10:19:23",
+     "utc_last": "2021-03-06T10:47:03",
+     "stack": "per-pixel maximum of the frames"
+    },
+    "field": {
+     "solved_width_deg": 72.27701667599877,
+     "solved_height_deg": 51.0695063815579,
+     "spec": {
+      "body": null,
+      "lens": "16.0 mm f/2.0 (file metadata)",
+      "focal_mm": 16.0,
+      "source": "lens focal length: file metadata; camera body and sensor size not recorded"
+     },
+     "summary": "camera not recorded; solution 72.28 x 51.07 deg",
+     "wide_view": {
+      "projection": "ProjectionStereographic",
+      "fov_vertical_deg": 80.91063576034315,
+      "size": [
+       2400,
+       1488
+      ]
+     }
+    },
+    "images": {
+     "stellarium_labelled": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_stellarium_labelled.webp",
+     "linked_photo": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_linked_photo.webp",
+     "linked_stellarium": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_linked_stellarium.webp",
+     "photo_in_view": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_photo_in_view.webp",
+     "stellarium_trails": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_stellarium_trails.webp",
+     "field": "img/MaunaKea_Hawaii_N19.8_NOIRLab_2024_field.webp"
+    }
+   },
    "time": {
     "file_clock": "2021-03-06 18:25:49",
     "lst_solved_deg": 170.7117037688224,
@@ -6813,8 +9206,70 @@
      "anchor": "star-MaunaKea_Hawaii_N19p8_Dunens_2013-fomalhaut"
     }
    ],
-   "annotated_image": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_annotated.jpg",
-   "annotated_scale": 0.4166666666666667,
+   "labelled": [
+    {
+     "hr": 5340,
+     "text": "Arcturus  Dec +19.2\u00b0",
+     "name": "Arcturus",
+     "southern": false,
+     "measured_px": [
+      1876.0,
+      1699.0
+     ],
+     "ra_j2000_deg": 213.91542,
+     "dec_j2000_deg": 19.1825,
+     "alt_measured_deg": 5.568481155756949,
+     "az_measured_deg": 288.3515484526417,
+     "targeted": false
+    },
+    {
+     "hr": 4905,
+     "text": "Alioth  Dec +56.0\u00b0",
+     "name": "Alioth",
+     "southern": false,
+     "measured_px": [
+      4729.466666666666,
+      1700.2
+     ],
+     "ra_j2000_deg": 193.50708,
+     "dec_j2000_deg": 55.95972,
+     "alt_measured_deg": 5.1684850562040765,
+     "az_measured_deg": 328.3577675164588,
+     "targeted": false
+    },
+    {
+     "hr": 5793,
+     "text": "Alphecca  Dec +26.7\u00b0",
+     "name": "Alphecca",
+     "southern": false,
+     "measured_px": [
+      2087.304347826087,
+      284.3478260869565
+     ],
+     "ra_j2000_deg": 233.67208,
+     "dec_j2000_deg": 26.71472,
+     "alt_measured_deg": 25.009434053970736,
+     "az_measured_deg": 291.0018765239234,
+     "targeted": false
+    },
+    {
+     "hr": 5506,
+     "text": "Izar  Dec +27.1\u00b0",
+     "name": "Izar",
+     "southern": false,
+     "measured_px": [
+      2278.6666666666665,
+      1091.0
+     ],
+     "ra_j2000_deg": 221.24667,
+     "dec_j2000_deg": 27.07417,
+     "alt_measured_deg": 14.332134692150419,
+     "az_measured_deg": 293.9807165319976,
+     "targeted": false
+    }
+   ],
+   "annotated_image": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_annotated.webp",
+   "annotated_scale": 1.0,
    "stellarium": {
     "utc": "2013-10-05T05:45:52",
     "lst_deg": 305.0676281251601,
@@ -6831,8 +9286,7 @@
     "elevation_m": 4200,
     "stars_compared": 9,
     "max_stellarium_minus_computed_deg": 0.0004040433605031437,
-    "rms_stellarium_minus_measured_deg": 0.038275920533005714,
-    "render_image": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_stellarium.jpg"
+    "rms_stellarium_minus_measured_deg": 0.038275920533005714
    },
    "anchor": "starid-MaunaKea_Hawaii_N19p8_Dunens_2013",
    "source": {
@@ -6847,7 +9301,214 @@
     "camera": "Canon Canon EOS 5D Mark III",
     "lens": "EF24-70mm f/2.8L II USM"
    },
-   "compare_image": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_compare.jpg",
+   "detections": 289,
+   "triangle_hypothesis_matches": 18,
+   "views": {
+    "card": "MaunaKea_Hawaii_N19.8_Dunens_2013",
+    "render_size": [
+     2400,
+     1600
+    ],
+    "view_alt_deg": 2.5121849983820312,
+    "view_az_deg": 302.8118792463693,
+    "fov_vertical_deg": 52.03970789193568,
+    "utc": "2013-10-05T05:45:52",
+    "labelled": [
+     {
+      "hr": 5340,
+      "text": "Arcturus  Dec +19.2\u00b0",
+      "name": "Arcturus",
+      "southern": false,
+      "measured_px": [
+       1876.0,
+       1699.0
+      ],
+      "ra_j2000_deg": 213.91542,
+      "dec_j2000_deg": 19.1825,
+      "alt_measured_deg": 5.568481155756949,
+      "az_measured_deg": 288.3515484526417,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       5.577734040221963,
+       288.3652343721263
+      ],
+      "stellarium_px_projected": [
+       779.26031089918,
+       707.043433732015
+      ],
+      "stellarium_px": [
+       778.6701427472434,
+       709.3781519788017
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 4905,
+      "text": "Alioth  Dec +56.0\u00b0",
+      "name": "Alioth",
+      "southern": false,
+      "measured_px": [
+       4729.466666666666,
+       1700.2
+      ],
+      "ra_j2000_deg": 193.50708,
+      "dec_j2000_deg": 55.95972,
+      "alt_measured_deg": 5.1684850562040765,
+      "az_measured_deg": 328.3577675164588,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       5.154475062399965,
+       328.3894749110397
+      ],
+      "stellarium_px_projected": [
+       1981.7190148996442,
+       708.4117875719289
+      ],
+      "stellarium_px": [
+       1981.2962962962963,
+       711.1297530864198
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5793,
+      "text": "Alphecca  Dec +26.7\u00b0",
+      "name": "Alphecca",
+      "southern": false,
+      "measured_px": [
+       2087.304347826087,
+       284.3478260869565
+      ],
+      "ra_j2000_deg": 233.67208,
+      "dec_j2000_deg": 26.71472,
+      "alt_measured_deg": 25.009434053970736,
+      "az_measured_deg": 291.0018765239234,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       25.008961702525234,
+       291.0055727278446
+      ],
+      "stellarium_px_projected": [
+       864.1413571901649,
+       105.40407216928463
+      ],
+      "stellarium_px": [
+       863.5717204740498,
+       105.59950960359625
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     },
+     {
+      "hr": 5506,
+      "text": "Izar  Dec +27.1\u00b0",
+      "name": "Izar",
+      "southern": false,
+      "measured_px": [
+       2278.6666666666665,
+       1091.0
+      ],
+      "ra_j2000_deg": 221.24667,
+      "dec_j2000_deg": 27.07417,
+      "alt_measured_deg": 14.332134692150419,
+      "az_measured_deg": 293.9807165319976,
+      "targeted": false,
+      "stellarium_lookup": "object",
+      "stellarium_altaz": [
+       14.305092185870274,
+       293.99368233323383
+      ],
+      "stellarium_px_projected": [
+       948.3713358605188,
+       452.95093351464834
+      ],
+      "stellarium_px": [
+       947.912417374882,
+       453.6553352219075
+      ],
+      "stellarium_px_source": "rendered star centroid"
+     }
+    ],
+    "labels_method": "labels drawn by Stellarium (LabelMgr.labelObject on the Stellarium star found by its HR number; LabelMgr.labelEquatorial at the catalogue J2000 place where the lookup returns another star)",
+    "groups": [
+     [
+      "Alphecca",
+      "Izar"
+     ]
+    ],
+    "group_separations": [
+     {
+      "group": 1,
+      "colour": "#ff6363",
+      "star_a": "Alphecca",
+      "star_b": "Izar",
+      "photo_deg": 11.03816181078448,
+      "stellarium_deg": 11.066127167229794,
+      "catalogue_deg": 11.08283377669925,
+      "photo_minus_catalogue_deg": -0.04467196591476963,
+      "stellarium_minus_catalogue_deg": -0.016706609469455458
+     }
+    ],
+    "group_rule": "labelled stars taken from the brightest; each joined to its one or two nearest unjoined labelled neighbours within 15.6 degrees (measured directions)",
+    "trails": {
+     "span_deg": 0.8157599196814829,
+     "span_minutes": 3.2541315804030098,
+     "span_source": "median hour-angle length of the 69 matched streaks, both ends through the fitted camera: 0.816 deg (3.3 min); the streak mid point is the fitted LST; file metadata exposure 177.5 s",
+     "step_s": 5.0,
+     "frames": 40,
+     "utc_first": "2013-10-05T05:44:14",
+     "utc_last": "2013-10-05T05:47:29",
+     "stack": "per-pixel maximum of the frames"
+    },
+    "field": {
+     "solved_width_deg": 74.25786351551953,
+     "solved_height_deg": 52.789590399775896,
+     "spec": {
+      "body": "Canon EOS 5D Mark III",
+      "lens": "EF24-70mm f/2.8L II USM at 24 mm",
+      "focal_mm": 24.0,
+      "aperture": 2.8,
+      "sensor_mm": [
+       36.0,
+       24.0
+      ],
+      "sensor_px": [
+       5760,
+       3840
+      ],
+      "source": "body, lens and focal length: file metadata (EXIF) of the Flickr original; sensor 36 x 24 mm, 5760 x 3840 px: Canon EOS 5D Mark III specification"
+     },
+     "spec_width_deg": 73.73979529168804,
+     "spec_height_deg": 53.13010235415598,
+     "diff_width_deg": 0.5180682238314915,
+     "diff_height_deg": -0.34051195438008364,
+     "solved_focal_mm": 24.58202324065168,
+     "oculars": {
+      "ccd": "Canon EOS 5D Mark III: 36.0 x 24.0 mm, 5760 x 3840 px",
+      "telescope": "EF24-70mm f/2.8L II USM at 24 mm: focal length 24.0 mm",
+      "rotation_deg": 1.708444355958571e-14
+     },
+     "summary": "recorded camera and lens 73.74 x 53.13 deg; solution 74.26 x 52.79 deg",
+     "wide_view": {
+      "projection": "ProjectionStereographic",
+      "fov_vertical_deg": 83.26353262709709,
+      "size": [
+       2400,
+       1488
+      ]
+     }
+    },
+    "images": {
+     "stellarium_labelled": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_stellarium_labelled.webp",
+     "linked_photo": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_linked_photo.webp",
+     "linked_stellarium": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_linked_stellarium.webp",
+     "photo_in_view": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_photo_in_view.webp",
+     "stellarium_trails": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_stellarium_trails.webp",
+     "field": "img/MaunaKea_Hawaii_N19.8_Dunens_2013_field.webp"
+    }
+   },
    "time": {
     "file_clock": "2013-10-04 19:31:03",
     "lst_solved_deg": 305.0676281251601,

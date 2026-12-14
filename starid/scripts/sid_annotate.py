@@ -1,5 +1,5 @@
 """Annotated frames and per-frame records from the solutions of sid_run.py.
-Usage: python3 sid_annotate.py CARD [CARD ...]. Writes ../img/CARD_annotated.jpg and work/CARD_record.json."""
+Usage: python3 sid_annotate.py CARD [CARD ...]. Writes ../img/CARD_annotated.webp and work/CARD_record.json."""
 import json, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -196,10 +196,11 @@ def run(card):
                                          alt_measured_deg=float(alt_m), az_measured_deg=float(az_m))
     rec["table7"] = t7
     # ------------------------------------------------------------ drawing
-    sc = OUT_W / W
-    imo = im.resize((OUT_W, round(H * sc)), Image.LANCZOS)
+    sc = 1.0
+    imo = im.copy()
+    kk = max(1.0, W / 2400)
     dr = ImageDraw.Draw(imo, "RGBA")
-    fs = max(14, int(OUT_W / 110))
+    fs = max(14, int(W / 110))
     font = ImageFont.truetype(FONT, fs); fontb = ImageFont.truetype(FONTB, fs + 2)
     Wo, Ho = imo.size
 
@@ -233,7 +234,7 @@ def run(card):
     line_from(hv, (120, 220, 120, 200), 2, dash=True)
     # predicted arcs for trail images: from the other end to the measured end
     labelled = [r for r in stars if r["southern"] and (r["vmag"] <= 3.6 or r["table7"])]
-    labelled += [r for r in stars if not r["southern"] and r["vmag"] <= 1.5]
+    labelled += [r for r in stars if not r["southern"] and r["vmag"] <= (1.5 if labelled else 3.0)]
     if other:
         for r in labelled:
             c = int(np.nonzero(cat["hr"] == r["hr"])[0][0])
@@ -246,19 +247,20 @@ def run(card):
     for r in stars:
         x, y = r["predicted_px"][0] * sc, r["predicted_px"][1] * sc
         col = (255, 140, 40, 255) if r["southern"] else (90, 200, 255, 255)
-        rr = 9 if r in labelled else 6
-        dr.ellipse((x - rr, y - rr, x + rr, y + rr), outline=col, width=2)
+        rr = (9 if r in labelled else 6) * kk
+        dr.ellipse((x - rr, y - rr, x + rr, y + rr), outline=col, width=round(2 * kk))
         mx, my = r["measured_px"][0] * sc, r["measured_px"][1] * sc
-        dr.line((mx - 3, my, mx + 3, my), fill=(255, 255, 255, 255), width=1); dr.line((mx, my - 3, mx, my + 3), fill=(255, 255, 255, 255), width=1)
+        q3 = 3 * kk
+        dr.line((mx - q3, my, mx + q3, my), fill=(255, 255, 255, 255), width=round(kk)); dr.line((mx, my - q3, mx, my + q3), fill=(255, 255, 255, 255), width=round(kk))
     boxes = []
     for r in labelled:
         x, y = r["predicted_px"][0] * sc, r["predicted_px"][1] * sc
         col = (255, 170, 80, 255) if r["southern"] else (140, 215, 255, 255)
         txt = f"{r['name']}  Dec {r['dec_j2000_deg']:+.1f}°"
-        tx, ty = x + 12, y - fs - 2
+        tx, ty = x + 12 * kk, y - fs - 2
         bb = dr.textbbox((tx, ty), txt, font=fontb)
         if bb[2] > Wo - 4:
-            tx = x - 12 - (bb[2] - bb[0]); bb = dr.textbbox((tx, ty), txt, font=fontb)
+            tx = x - 12 * kk - (bb[2] - bb[0]); bb = dr.textbbox((tx, ty), txt, font=fontb)
         for _ in range(6):
             if not any(bb[0] < o[2] and o[0] < bb[2] and bb[1] < o[3] and o[1] < bb[3] for o in boxes):
                 break
@@ -266,36 +268,48 @@ def run(card):
         boxes.append(bb)
         dr.rectangle((bb[0] - 3, bb[1] - 2, bb[2] + 3, bb[3] + 2), fill=(0, 0, 0, 150))
         dr.text((tx, ty), txt, font=fontb, fill=col)
+    labelled_t7 = []
     for t in t7:
         if t["in_frame"] and not t["matched"]:
             x, y = t["predicted_px"][0] * sc, t["predicted_px"][1] * sc
-            dr.rectangle((x - 11, y - 11, x + 11, y + 11), outline=(255, 90, 90, 255), width=2)
-            txt = f"{t['name']} (computed place, not matched)"
+            q = 11 * kk
+            dr.rectangle((x - q, y - q, x + q, y + q), outline=(255, 90, 90, 255), width=round(2 * kk))
+            txt = f"{t['name']}  Dec {t['dec_j2000_deg']:+.1f}°"
             if t.get("targeted"):
                 mx, my = t["targeted"]["measured_px"][0] * sc, t["targeted"]["measured_px"][1] * sc
-                dr.line((mx - 4, my, mx + 4, my), fill=(255, 255, 255, 255), width=2); dr.line((mx, my - 4, mx, my + 4), fill=(255, 255, 255, 255), width=2)
-                txt = f"{t['name']}  Dec {t['dec_j2000_deg']:+.1f}°  (measured next to the computed place)"
-            tx, ty = x + 14, y + 4
-            bb = dr.textbbox((tx, ty), txt, font=font)
+                q4 = 4 * kk
+                dr.line((mx - q4, my, mx + q4, my), fill=(255, 255, 255, 255), width=round(2 * kk)); dr.line((mx, my - q4, mx, my + q4), fill=(255, 255, 255, 255), width=round(2 * kk))
+                labelled_t7.append(t)
+            tx, ty = x + 14 * kk, y + 4
+            bb = dr.textbbox((tx, ty), txt, font=fontb)
             if bb[2] > Wo - 4:
-                tx = x - 14 - (bb[2] - bb[0]); bb = dr.textbbox((tx, ty), txt, font=font)
+                tx = x - 14 * kk - (bb[2] - bb[0]); bb = dr.textbbox((tx, ty), txt, font=fontb)
             dr.rectangle((bb[0] - 3, bb[1] - 2, bb[2] + 3, bb[3] + 2), fill=(0, 0, 0, 150))
-            dr.text((tx, ty), txt, font=font, fill=(255, 140, 140))
+            dr.text((tx, ty), txt, font=fontb, fill=(255, 140, 140))
     # legend
     leg = [((255, 140, 40), "catalogue star, Dec < 0 (computed place)"), ((90, 200, 255), "catalogue star, Dec >= 0 (computed place)"),
            ((255, 255, 255), "+ measured place in the frame"), ((255, 196, 40), "celestial equator, Dec 0 (computed)"),
            ((120, 220, 120), "horizon, altitude 0 (computed)")]
+    if any(t["in_frame"] and not t["matched"] for t in t7):
+        leg.append(((255, 90, 90), "Table 7 star: computed place; + measured next to it, outside the fit"))
     if other:
         leg.append(((255, 120, 40), "computed path of the star between the two trail ends"))
     lh = fs + 8
     bx0, by0 = 14, Ho - 14 - lh * len(leg) - 10
-    dr.rectangle((bx0, by0, bx0 + fs * 28, Ho - 14), fill=(0, 0, 0, 170))
+    dr.rectangle((bx0, by0, bx0 + fs * 33, Ho - 14), fill=(0, 0, 0, 170))
     for k, (col, txt) in enumerate(leg):
         yy = by0 + 8 + k * lh
         dr.rectangle((bx0 + 8, yy + 3, bx0 + 8 + fs, yy + 3 + fs - 4), outline=col, width=2)
         dr.text((bx0 + 16 + fs, yy), txt, font=font, fill=(235, 235, 235))
-    out = os.path.join(IMG, f"{card}_annotated.jpg")
-    imo.save(out, quality=90)
+    out = os.path.join(IMG, f"{card}_annotated.webp")
+    imo.save(out, quality=80, method=4)
+    rec["labelled"] = [dict(hr=r["hr"], text=f"{r['name']}  Dec {r['dec_j2000_deg']:+.1f}°", name=r["name"], southern=r["southern"],
+                            measured_px=r["measured_px"], ra_j2000_deg=r["ra_j2000_deg"], dec_j2000_deg=r["dec_j2000_deg"],
+                            alt_measured_deg=r["alt_measured_deg"], az_measured_deg=r["az_measured_deg"], targeted=False) for r in labelled]
+    rec["labelled"] += [dict(hr=t["hr"], text=f"{t['name']}  Dec {t['dec_j2000_deg']:+.1f}°", name=t["name"], southern=True,
+                             measured_px=t["targeted"]["measured_px"], ra_j2000_deg=float(cat["ra"][int(np.nonzero(cat["hr"] == t["hr"])[0][0])]),
+                             dec_j2000_deg=t["dec_j2000_deg"], alt_measured_deg=t["targeted"]["alt_measured_deg"],
+                             az_measured_deg=t["targeted"]["az_measured_deg"], targeted=True) for t in labelled_t7]
     rec["annotated_image"] = os.path.relpath(out, OUT)
     rec["annotated_scale"] = sc
     json.dump(rec, open(os.path.join(WORK, f"{card}_record.json"), "w"), indent=1)

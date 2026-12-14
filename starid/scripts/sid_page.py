@@ -28,12 +28,117 @@ figure{margin:1em 0}img{max-width:100%;border-radius:6px;display:block}figcaptio
 table.sum td,table.sum th{border:1px solid #2a3344;padding:.3em .5em;font-size:.86em;text-align:left;vertical-align:top}
 table.sum th{background:#161c27;color:#c9d4e3}table.sum tr:target{background:#2a3a1e}blockquote{background:#1b2230;margin:.7em 0;padding:.55em 1em;border-left:3px solid #6a7890}
 .key{background:#1b2230;border-left:4px solid #ffc428;padding:.6em 1.1em;margin:1em 0}.so{color:#ffb070}.no{color:#8fd0ff}
-ul.refs li{margin:.35em 0;font-size:.92em}section{scroll-margin-top:1em}.toc{background:#141a24;border:1px solid #273042;border-radius:8px;padding:.6em 1.2em;margin:1.2em 0}"""
+ul.refs li{margin:.35em 0;font-size:.92em}section{scroll-margin-top:1em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;align-items:start}@media(max-width:900px){.g2{grid-template-columns:1fr}}
+img.z{cursor:zoom-in}#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:99;overflow:hidden;cursor:grab}
+#lb img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;border-radius:0;user-select:none}
+#lbh{position:fixed;right:1em;top:.6em;color:#ccc;font-size:.85em;z-index:100;display:none}
+.cmpbox{position:relative;overflow:hidden;border-radius:6px}.cmpbox img{display:block;width:100%}.cmpbox img.cb{position:absolute;left:0;top:0;clip-path:inset(0 0 0 50%)}
+.cmpctl{margin:.4em 0}.cmpctl input{width:50%;vertical-align:middle}.cmpctl button{background:#1b2230;color:#dde3ec;border:1px solid #33405a;border-radius:4px;padding:.15em .8em}.toc{background:#141a24;border:1px solid #273042;border-radius:8px;padding:.6em 1.2em;margin:1.2em 0}"""
+
+
+LB = r"""<div id=lb><img id=lbi alt=""></div><div id=lbh>wheel: zoom, drag: pan, Esc or click outside: close</div>
+<script>
+(function(){
+document.querySelectorAll('img[data-from]').forEach(function(i){i.src=document.getElementById(i.dataset.from).src;});
+var lb=document.getElementById('lb'),im=document.getElementById('lbi'),h=document.getElementById('lbh'),s=1,tx=0,ty=0,drag=null,moved=false;
+function ap(){im.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';}
+function open(src){im.onload=function(){s=Math.min(innerWidth/im.naturalWidth,innerHeight/im.naturalHeight);tx=(innerWidth-im.naturalWidth*s)/2;ty=(innerHeight-im.naturalHeight*s)/2;ap();};
+ im.src=src;lb.style.display='block';h.style.display='block';}
+function close(){lb.style.display='none';h.style.display='none';}
+document.querySelectorAll('img.z').forEach(function(i){i.addEventListener('click',function(){open(i.src);});});
+lb.addEventListener('wheel',function(e){e.preventDefault();var k=Math.exp(-e.deltaY*0.0015),ns=Math.max(0.05,Math.min(40,s*k));
+ tx=e.clientX-(e.clientX-tx)*ns/s;ty=e.clientY-(e.clientY-ty)*ns/s;s=ns;ap();},{passive:false});
+lb.addEventListener('mousedown',function(e){e.preventDefault();drag=[e.clientX-tx,e.clientY-ty];moved=false;lb.style.cursor='grabbing';});
+addEventListener('mousemove',function(e){if(!drag)return;tx=e.clientX-drag[0];ty=e.clientY-drag[1];moved=true;ap();});
+addEventListener('mouseup',function(e){if(!drag)return;drag=null;lb.style.cursor='grab';
+ if(!moved){var r=im.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
+addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.querySelectorAll('.cmp').forEach(function(c){var a=c.querySelector('.ca'),b=c.querySelector('.cb'),r=c.querySelector('input'),bt=c.querySelector('button'),bl=null;
+ a.src=document.getElementById(c.dataset.a).src;b.src=document.getElementById(c.dataset.b).src;
+ r.addEventListener('input',function(){b.style.clipPath='inset(0 0 0 '+r.value+'%)';});
+ bt.addEventListener('click',function(){if(bl){clearInterval(bl);bl=null;b.style.clipPath='inset(0 0 0 '+r.value+'%)';return;}
+  var on=false;bl=setInterval(function(){on=!on;b.style.clipPath=on?'inset(0 0 0 0)':'inset(0 0 0 100%)';},700);});});
+})();
+</script>"""
+
+
+IMGS = {}
 
 
 def img64(rel):
     p = os.path.join(OUT, rel)
-    return "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode()
+    mime = "image/webp" if rel.endswith(".webp") else "image/jpeg"
+    return f"data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode()
+
+
+def zimg(rel, alt):
+    """An embedded, zoomable image; the data is embedded once per file and reused by id."""
+    if rel in IMGS:
+        return f'<img class=z data-from="{IMGS[rel]}" alt="{E(alt)}">'
+    iid = "im" + str(len(IMGS)); IMGS[rel] = iid
+    return f'<img class=z id="{iid}" src="{img64(rel)}" alt="{E(alt)}">'
+
+
+def views_html(fr):
+    st = fr["stellarium"]; v = fr["views"]; im = v["images"]; card = fr["card"]
+    o = []
+    o.append("<h3>The frame and Stellarium, with the same stars labelled</h3>")
+    o.append(f'<div class=g2><figure>{zimg(fr["annotated_image"], "Annotated frame")}<figcaption>The original frame at full resolution with the matched '
+             f'catalogue stars (circle: computed place; cross: measured place; orange: Dec &lt; 0, blue: Dec ≥ 0), the computed celestial equator (amber) '
+             f'and horizon (green, dashed).</figcaption></figure>'
+             f'<figure>{zimg(im["stellarium_labelled"], "Stellarium render with the same labels")}<figcaption>Stellarium 26.2, {E(v["utc"])} UTC '
+             f'({E(st["date_note"])}); view altitude {f2(v["view_alt_deg"], 2)}°, azimuth {f2(v["view_az_deg"], 2)}°, vertical field '
+             f'{f2(v["fov_vertical_deg"], 1)}°, {E(st["projection"])}; atmosphere, landscape and Stellarium\'s own labels off. The labels are drawn by '
+             f'Stellarium (LabelMgr) on its own star objects, with the same text as on the photo.</figcaption></figure></div>')
+    # linked stars
+    o.append("<h3>Linked stars</h3><p>The labelled stars joined in groups of two or three nearest neighbours: on the photo at the measured places, on the "
+             "render at Stellarium's own places (the rendered star found next to Stellarium's apparent altitude and azimuth). Group colours and numbers "
+             f"are the same on both sides. Grouping rule: {E(v['group_rule'])}.</p>")
+    o.append(f'<div class=g2><figure>{zimg(im["linked_photo"], "Linked stars on the photo")}<figcaption>Photo: measured places.</figcaption></figure>'
+             f'<figure>{zimg(im["linked_stellarium"], "Linked stars in Stellarium")}<figcaption>Stellarium: rendered star places.</figcaption></figure></div>')
+    rows = []
+    for g in v["group_separations"]:
+        sd = f2(g["stellarium_deg"], 3) if g["stellarium_deg"] is not None else "n/a"
+        sdd = f2(g["stellarium_minus_catalogue_deg"], 3) if g["stellarium_minus_catalogue_deg"] is not None else "n/a"
+        rows.append(f'<tr><td style="color:{g["colour"]}"><b>{g["group"]}</b></td><td>{E(g["star_a"])} to {E(g["star_b"])}</td><td>{f2(g["photo_deg"], 3)}</td>'
+                    f'<td>{sd}</td><td>{f2(g["catalogue_deg"], 3)}</td><td>{f2(g["photo_minus_catalogue_deg"], 3)}</td><td>{sdd}</td></tr>')
+    o.append('<div class=tw><table class=sum><tr><th>Group</th><th>Stars</th><th>Separation on the photo (°, measured places through the solution)</th>'
+             '<th>Stellarium (°, apparent alt/az)</th><th>Catalogue (°, J2000 RA/Dec)</th><th>Photo minus catalogue (°)</th><th>Stellarium minus catalogue (°)</th></tr>'
+             + "".join(rows) + "</table></div>")
+    # trails
+    t = v["trails"]
+    o.append(f"<h3>Star trails: the photo and Stellarium over the same span</h3><p>Stellarium frames every {t['step_s']:.0f} s over "
+             f"{f2(t['span_minutes'], 1)} minutes ({t['frames']} frames, {E(t['utc_first'])} to {E(t['utc_last'])} UTC), same site, view, field and "
+             f"projection, atmosphere and landscape off, stacked as the per-pixel maximum. Span: {E(t['span_source'])}. The photo is shown resampled "
+             f"into the same view (each render pixel's direction through the fitted camera).</p>")
+    a, b = zimg(im["photo_in_view"], "Photo in the Stellarium view"), zimg(im["stellarium_trails"], "Stellarium trails")
+    o.append(f'<div class=g2><figure>{a}<figcaption>Photo, resampled into the Stellarium view.</figcaption></figure><figure>{b}'
+             f'<figcaption>Stellarium frames stacked.</figcaption></figure></div>')
+    ida, idb = IMGS[im["photo_in_view"]], IMGS[im["stellarium_trails"]]
+    o.append(f'<div class=cmp data-a="{ida}" data-b="{idb}"><div class=cmpbox><img class=ca alt="photo"><img class=cb alt="Stellarium trails"></div>'
+             f'<div class=cmpctl><label>photo <input type=range min=0 max=100 value=50> Stellarium trails</label> <button type=button>blink</button></div>'
+             f'<p class=m>Overlay: the slider moves the edge between the photo (left) and the Stellarium trails (right); blink switches between them.</p></div>')
+    # field
+    fv = v["field"]; sp = fv["spec"]
+    o.append("<h3>Camera field</h3>")
+    o.append(f'<figure>{zimg(im["field"], "Camera field on a wide Stellarium view")}<figcaption>Wide Stellarium view ({E(fv["wide_view"]["projection"])}, '
+             f'vertical field {f2(fv["wide_view"]["fov_vertical_deg"], 0)}°), same site and time. Green: the frame border through the fitted camera. '
+             + ("Red: the Oculars plugin sensor frame from the recorded camera and lens, rotation " + f2(fv["oculars"]["rotation_deg"], 2) + "°."
+                if fv.get("oculars") else "The camera body and sensor size are not recorded: the field from the solution only.")
+             + "</figcaption></figure>")
+    if fv.get("spec_width_deg") is not None:
+        o.append(f'<div class=tw><table class=sum><tr><th></th><th>Width (°)</th><th>Height (°)</th><th>Focal length</th></tr>'
+                 f'<tr><td>Recorded camera and lens ({E(sp["body"])}, {E(sp["lens"])}; sensor {sp["sensor_mm"][0]} × {sp["sensor_mm"][1]} mm)</td>'
+                 f'<td>{f2(fv["spec_width_deg"])}</td><td>{f2(fv["spec_height_deg"])}</td><td>{f2(sp["focal_mm"], 1)} mm</td></tr>'
+                 f'<tr><td>Solution (through the frame centre)</td><td>{f2(fv["solved_width_deg"])}</td><td>{f2(fv["solved_height_deg"])}</td>'
+                 f'<td>{f2(fv["solved_focal_mm"], 2)} mm (focal length in px × sensor width / px across)</td></tr>'
+                 f'<tr><td>Solution minus recorded</td><td>{f2(fv["diff_width_deg"])}</td><td>{f2(fv["diff_height_deg"])}</td><td>{f2(fv["solved_focal_mm"] - sp["focal_mm"], 2)} mm</td></tr></table></div>'
+                 f'<p class=m>Spec source: {E(sp["source"])}.</p>')
+    else:
+        o.append(f'<p>Field from the solution through the frame centre: {f2(fv["solved_width_deg"])}° × {f2(fv["solved_height_deg"])}°. '
+                 f'Recorded: {E(sp.get("lens") or "nothing")}; {E(sp.get("source", "camera and lens not recorded"))}.</p>')
+    return "\n".join(o)
 
 
 def ts(sec, label):
@@ -99,6 +204,20 @@ def main():
              f'<p>The test: the stars in the published Hawaii star-trail photographs are identified one by one against the Yale Bright Star '
              f'Catalogue, each identification is placed on the original frame, and the same sky is drawn by Stellarium for the same site, '
              f'sidereal time and view. A star with a declination below 0° is a southern star.</p></section>')
+    # how
+    hr = "".join(f'<tr><td><a href="#{fr["anchor"]}">{E(SHORT[fr["card"]])}</a></td><td>{E(fr["measured_feature"])}</td><td>{fr["detections"]}</td>'
+                 f'<td>{fr["triangle_hypothesis_matches"]}</td><td>{fr["fit"]["matched"]}</td><td>{f2(fr["fit"]["rms_px"])} px / {f2(fr["fit"]["rms_deg"], 3)}°</td>'
+                 f'<td>{f2(fr["fit"]["median_px"])} px</td><td>{f2(fr["lst_deg"] / 15, 3)} h</td>'
+                 f'<td>{f2(fr["stellarium"]["max_stellarium_minus_computed_deg"], 4)}°</td></tr>' for fr in frames)
+    H.append(f"""<section id="how"><h2>How the stars were identified</h2><ol>
+<li>Find the star images in the frame: the centre of each short streak, or the end of each long trail.</li>
+<li>Turn each pixel into a direction on the sky with a lens rule (rectilinear or fisheye) and a focal length.</li>
+<li>Match star patterns: triangles of the brightest star images are compared with triangles of stars in the Yale Bright Star Catalogue. Each match gives a trial camera direction, scored by how many other star images land on catalogue stars.</li>
+<li>Fit the best trial: view direction, field (focal length, lens centre, one distortion term) and local sidereal time, with all matched stars.</li>
+<li>Check the residuals: the distance between each measured place and the place computed from the catalogue.</li>
+<li>Check independently with Stellarium: the same site, sidereal time, view and field, and the altitude and azimuth that Stellarium gives for each star.</li></ol>
+<div class=tw><table class=sum><tr><th>Frame</th><th>Measured feature</th><th>Star images found</th><th>Best triangle trial: stars on catalogue stars</th>
+<th>Stars matched after the fit</th><th>RMS residual</th><th>Median residual</th><th>LST (fitted)</th><th>Stellarium minus computed, largest</th></tr>{hr}</table></div></section>""")
     # summary
     rows = []
     for fr in frames:
@@ -147,11 +266,7 @@ def main():
         H.append(f"<p>Camera (computed): lens axis azimuth {f2(cam['axis_azimuth_deg'], 2)}°, altitude {f2(cam['axis_altitude_deg'], 2)}°, "
                  f"{E(fr['lens_rule'])} lens rule, focal length {f2(cam['focal_px'], 0)} px. Fit: {fr['fit']['matched']} catalogue stars matched, "
                  f"RMS residual {f2(fr['fit']['rms_px'])} px ({f2(fr['fit']['rms_deg'], 3)}°), median {f2(fr['fit']['median_px'])} px, largest {f2(fr['fit']['max_px'])} px. {tm}</p>")
-        H.append(f'<figure><img src="{img64(fr["compare_image"])}" alt="Annotated frame and Stellarium render"><figcaption>Left: the original frame with the '
-                 f'matched catalogue stars (circle: computed place; cross: measured place; orange: Dec &lt; 0, blue: Dec ≥ 0), the computed celestial equator '
-                 f'(amber) and horizon (green, dashed). Right: Stellarium, {E(st["utc"])} UTC ({E(st["date_note"])}), view altitude {f2(st["view_alt_deg"], 2)}°, '
-                 f'azimuth {f2(st["view_az_deg"], 2)}°, vertical field {f2(st["fov_vertical_deg"], 1)}°, {E(st["projection"])}.</figcaption></figure>')
-        H.append(f'<figure><img src="{img64(fr["annotated_image"])}" alt="Annotated frame, full width"><figcaption>The annotated frame at full page width.</figcaption></figure>')
+        H.append(views_html(fr))
         so = [s for s in fr["stars"] if s["southern"]]
         if so:
             H.append(f"<h3>Matched stars with Dec &lt; 0 ({len(so)})</h3>" + star_rows(fr, sorted(so, key=lambda s: s["vmag"])))
@@ -188,6 +303,7 @@ def main():
 <li>The NOIRLab Gemini North west webcam video of 27 November 2026 (frames with clock times) was tried on two frames (21:00:26 and 19:30:11 HST): its frames hold several hundred faint star images in which the catalogue stars do not stand out by brightness, and no solution above the chance level was found.</li>
 <li>Where the clock time is not used, the LST rests on the image horizon being level (camera roll 0). A roll of r degrees moves the fitted LST by up to about r degrees; the star identifications and the residuals do not depend on it, since the fitted rotation is the same.</li>
 <li>Trail mid points and trail ends are read from stacked images: a stack with gaps between exposures, or a trail that fades into twilight, moves the measured place along the trail. The residuals in the tables include this.</li>
+<li>Page size: PAGESIZE MB, with every image embedded at full resolution (WebP).</li>
 <li>Stellarium draws the sky without lens distortion and centres the view on the frame centre direction; the renders are for visual comparison, and the agreement is given in altitude and azimuth.</li></ul></section>""")
     H.append("""<section id="sources"><h2>Sources</h2><ul class=refs>
 <li>Hoffleit, D., &amp; Warren, W. H. (1991). <i>The Bright Star Catalogue</i> (5th rev. ed.). NASA Astronomical Data Center, catalogue V/50, CDS Strasbourg.</li>
@@ -198,8 +314,11 @@ def main():
 <li>International Gemini Observatory/NOIRLab/NSF/AURA. (2024). <i>The Path to Observation</i> (iotw2448a) [Photograph]. CC BY 4.0. https://commons.wikimedia.org/wiki/File%3AThe_Path_to_Observation_%28iotw2448a%29.jpg</li>
 <li>Dunens, E. (2013). <i>Star Trails (Subaru and Keck)</i> [Photograph]. Flickr. CC BY 2.0. https://www.flickr.com/photos/40883175@N06/10549839483/</li>
 <li>Not solved, listed under Limits: International Gemini Observatory/NOIRLab/NSF/AURA (Gemini Leonid star trails; Gemini North fisheye 2010; NOIRLab 2025), International Gemini Observatory/Joy Pollard (2016), NOIRLab/AURA/NSF (2016 Subaru; 2025 swirl), all CC BY 4.0, Wikimedia Commons; Nishioka, K. (2012, 2013), CC BY 2.0, Flickr. Source pages are linked in starid.json.</li>
-</ul></section></main></body></html>""")
-    open(os.path.join(OUT, "Hawaii_Southern_Stars_Identification.html"), "w").write("\n".join(H))
+</ul></section></main>"""+LB+"""</body></html>""")
+    page = "\n".join(H)
+    size = len(page.encode()) / 1e6
+    page = page.replace("PAGESIZE", f"{size:.1f}")
+    open(os.path.join(OUT, "Hawaii_Southern_Stars_Identification.html"), "w").write(page)
     print("ok")
 
 

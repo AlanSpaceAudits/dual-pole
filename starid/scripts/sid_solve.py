@@ -1,5 +1,4 @@
 """Detection of star images (points or the mid points of trails) and the camera solution against the catalogue."""
-import os
 import math
 import numpy as np
 from PIL import Image
