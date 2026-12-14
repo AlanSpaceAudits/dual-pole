@@ -103,6 +103,11 @@ td .est,#speedsum .est{color:#ffd27a;font-size:11.5px;border:1px solid #8f6a2f;b
 .sw.rec{height:4px;background:#4fd1ff;box-shadow:0 0 0 3px rgba(79,209,255,.25)}
 .sw.ac,.sw.acg{width:11px;height:11px;border-radius:50%;background:#ffc428;border:2px solid #000}
 .sw.acg{background:rgba(5,7,11,.55);border-color:#b8bec8}
+
+/* summary columns: airborne time, cruise GS, required speeds, ratios, times at cruise GS */
+#fhead th.key{background:#3a2f12;color:#ffd27a;box-shadow:inset 0 3px 0 #ffb020}
+#fbody td.key{background:rgba(255,176,32,.07)}
+#fbody tr.sel td.key{background:#5a4210;color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px #ffb020}
 </style></head>
 <body><div id="app">
 <header id="top"><h1>Pacific equator flights: ADS-B, 29 Nov to 2 Dec 2026</h1><nav id="tabs"></nav></header>
@@ -334,7 +339,8 @@ $("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</
   <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a>`;
 
 /* ---------------- flight list ---------------- */
-const COLS = [
+const KEY = new Set(["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"]);
+const COLS0 = [
   ["callsign", "Callsign", "", "l", "me"], ["icao_hex", "Hex", "", "l", "me"], ["aircraft_type", "Type", "", "l", ""], ["route", "Route", "", "l", ""],
   ["date_utc", "Date", "UTC", "l", ""], ["origin_last_ground_report", "Last ground report (origin)", "UTC, km from origin", "", "me"],
   ["first_fix_utc", "First airborne report", "UTC, km from origin", "", "me"], ["last_fix_utc", "Last airborne report", "UTC, km from destination", "", "me"],
@@ -346,6 +352,8 @@ const COLS = [
   ["sheet_airports_km", "Sheet dist.", "km", "", "sh"], ["sheet_airports_kmh", "Sheet speed", "km/h", "", "sh"],
   ["globe_ratio", "Globe / GS", "", "", "co"], ["sheet_ratio", "Sheet / GS", "", "", "sh"],
   ["globe_time_at_cruise_h", "Globe time at cruise GS", "h", "", "co"], ["sheet_time_at_cruise_h", "Sheet time at cruise GS", "h", "", "sh"]];
+const KORD = ["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"];
+const COLS = [...COLS0.slice(0, 5), ...KORD.map(k => COLS0.find(c => c[0] === k)), ...COLS0.slice(5).filter(c => !KEY.has(c[0]))];
 const cell = (f, k) => {
   const v = f[k];
   if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : (n => `<span class="na" title="${n}" style="cursor:help;border-bottom:1px dotted">${n === "not in archive" ? "not in archive" : "not recorded"} ⓘ</span>`)(notRec(f, k === "origin_last_ground_report"));
@@ -362,7 +370,7 @@ const cell = (f, k) => {
 const routes = [...new Set(FL.map(f => f.route))].sort(), days = [...new Set(FL.map(f => f.date_utc))].sort();
 $("#froute").innerHTML = `<option value="">all (${routes.length})</option>` + routes.map(r => `<option>${r}</option>`).join("");
 $("#fdate").innerHTML = `<option value="">all</option>` + days.map(r => `<option>${r}</option>`).join("");
-$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}" data-k="${k}" title="${esc(fdef(k))}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "globe" : "sheet"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
+$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(fdef(k))}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "globe" : "sheet"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
 $("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); };
 for (const id of ["#froute", "#fdate", "#fmin", "#fmax", "#ftext"]) $(id).oninput = renderList;
 $("#fnamed").onchange = renderList;
@@ -374,7 +382,7 @@ function filtered() {
 function renderList() {
   const {k, d} = st.sort, xs = filtered().sort((a, b) => { const sv = v => v && typeof v === "object" ? v.utc : v ?? "", A = sv(a[k]), B = sv(b[k]); return (A > B ? 1 : A < B ? -1 : 0) * d || (a.first_fix_utc > b.first_fix_utc ? 1 : -1); });
   $$("#fhead th").forEach(th => th.classList.remove("asc", "desc")); const th = $(`#fhead th[data-k="${k}"]`); if (th) th.classList.add(d > 0 ? "asc" : "desc");
-  $("#fbody").innerHTML = xs.map(f => `<tr class="click${st.f && st.f.id === f.id ? " sel" : ""}" id="row-${f.id}" data-id="${f.id}">` + COLS.map(([k, , , l, kd]) => `<td class="${l} ${kd}">${cell(f, k)}</td>`).join("") + "</tr>").join("");
+  $("#fbody").innerHTML = xs.map(f => `<tr class="click${st.f && st.f.id === f.id ? " sel" : ""}" id="row-${f.id}" data-id="${f.id}">` + COLS.map(([k, , , l, kd]) => `<td class="${l} ${kd}${KEY.has(k) ? " key" : ""}">${cell(f, k)}</td>`).join("") + "</tr>").join("");
   $("#count").textContent = `${xs.length} of ${FL.length} flights shown`;
 }
 $("#fbody").onclick = e => { const tr = e.target.closest("tr"); if (tr) selectFlight(tr.dataset.id, true); };
