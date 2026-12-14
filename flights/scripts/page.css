@@ -38,10 +38,10 @@ td.l,th.l{text-align:left}
 tr.click{cursor:pointer}
 tr.click:hover td{background:#1a2538}
 tr.sel td{background:#22324d}
-.me{color:#7fe0a8}.co{color:#8cc4ff}.sh{color:#ff9b7a}
+.me{color:#4fd1ff}.co{color:#ff3fb4}.sh{color:#39ff14}
 .muted{color:#8d99ab}
 .kind{font-size:11px;border-radius:4px;padding:0 4px;margin-left:3px}
-.kind.me{border:1px solid #2f8f5b}.kind.co{border:1px solid #2f5f8f}.kind.sh{border:1px solid #8f4a34}
+.kind.me{border:1px solid #4fd1ff}.kind.co{border:1px solid #ff3fb4}.kind.sh{border:1px solid #39ff14}
 /* grips */
 .hgrip{cursor:row-resize;background:linear-gradient(90deg,#5a6a85 2px,transparent 2px) center/7px 2px repeat-x;touch-action:none}
 .hgrip:hover,body.dragging .hgrip.act{background-color:rgba(90,169,255,.35)}

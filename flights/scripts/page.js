@@ -79,7 +79,7 @@ window.addEventListener("hashchange", applyHash);
 /* ---------------- banner ---------------- */
 const q0 = META.quotes[1];
 $("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</q> (<a href="${q0.url}" target="_blank" rel="noopener">${q0.label}</a>)</span>
-  <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a>`;
+  <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a><span style="margin-left:18px"><span class="me">measured</span> · <span class="co">GE: computed on the globe (WGS84)</span> · <span class="sh">DP: computed on the presenter's dual-pole sheet</span></span>`;
 
 /* ---------------- flight list ---------------- */
 const KEY = new Set(["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"]);
@@ -88,8 +88,8 @@ const COLS = [
   ["takeoff", "Takeoff", "UTC", "", ""], ["landing", "Landing", "UTC", "", ""], ["airborne_min", "Airborne", "min", "", "me"],
   ["longest_gap_min", "Longest gap", "no reports", "", "me"], ["equator_crossing_lon", "Equator lon", "deg", "", "co"],
   ["gs_cruise_median_kmh", "Speed the aircraft reported", "cruise, km/h", "", "me"],
-  ["globe_airports_km", "Globe dist.", "km", "", "co"], ["globe_airports_kmh", "Globe speed needed", "km/h", "", "co"],
-  ["sheet_airports_km", "Sheet dist.", "km", "", "sh"], ["sheet_airports_kmh", "Sheet speed needed", "km/h", "", "sh"]];
+  ["globe_airports_km", "GE dist.", "km", "", "co"], ["globe_airports_kmh", "GE speed needed", "km/h", "", "co"],
+  ["sheet_airports_km", "DP dist.", "km", "", "sh"], ["sheet_airports_kmh", "DP speed needed", "km/h", "", "sh"]];
 const cell = (f, k) => {
   const v = f[k];
   if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : (n => `<span class="na" title="${n}" style="cursor:help;border-bottom:1px dotted">${n === "not in archive" ? "not in archive" : "not recorded"} ⓘ</span>`)(notRec(f, k === "origin_last_ground_report"));
@@ -106,7 +106,7 @@ const cell = (f, k) => {
 const routes = [...new Set(FL.map(f => f.route))].sort(), days = [...new Set(FL.map(f => f.date_utc))].sort();
 $("#froute").innerHTML = `<option value="">all (${routes.length})</option>` + routes.map(r => `<option>${r}</option>`).join("");
 $("#fdate").innerHTML = `<option value="">all</option>` + days.map(r => `<option>${r}</option>`).join("");
-$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(fdef(k))}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "globe" : "sheet"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
+$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(fdef(k))}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "GE" : "DP"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
 $("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); };
 for (const id of ["#froute", "#fdate", "#fmin", "#fmax", "#ftext"]) $(id).oninput = renderList;
 $("#fnamed").onchange = renderList;
@@ -328,7 +328,7 @@ dragView("globe"); dragView("sheet");
 /* ---------------- speed panel ---------------- */
 $("#logtog").onchange = e => { st.log = e.target.checked; drawSpeed(); };
 function buildSpeedSummary(f) {
-  $("#speedsum").innerHTML = `Airborne <span class="me">${fmt(f.airborne_min, 1)} min</span> (measured). Constant speed needed to match it: globe <span class="co">${fmt(f.globe_airports_km, 1)} km → ${fmt(f.globe_airports_kmh, 1)} km/h</span>; sheet <span class="sh">${fmt(f.sheet_airports_km, 1)} km → ${fmt(f.sheet_airports_kmh, 1)} km/h</span>. Speed the aircraft reported at cruise: <span class="me">${fmt(f.gs_cruise_median_kmh, 1)} km/h</span>.<br>
+  $("#speedsum").innerHTML = `Airborne <span class="me">${fmt(f.airborne_min, 1)} min</span> (measured). Constant speed needed to match it: GE <span class="co">${fmt(f.globe_airports_km, 1)} km → ${fmt(f.globe_airports_kmh, 1)} km/h</span>; DP <span class="sh">${fmt(f.sheet_airports_km, 1)} km → ${fmt(f.sheet_airports_kmh, 1)} km/h</span>. Speed the aircraft reported at cruise: <span class="me">${fmt(f.gs_cruise_median_kmh, 1)} km/h</span>.<br>
   Coverage: recorded <span class="me">${fmt(f.recorded_min, 1)} min of ${fmt(f.airborne_min, 1)} min (${fmt(f.recorded_pct, 1)} %)</span>; ${f.gaps_over_10min} gap${f.gaps_over_10min === 1 ? "" : "s"} over 10 min; longest gap <span class="me">${f.longest_gap_min ? gapTxt(f.longest_gap_min * 60) : "none"}</span>.
   ${est("Takeoff", f.takeoff)}; ${est("landing", f.landing)}.${f.airport_reassigned ? ` Airport set by the nearest aerodrome to the low-altitude report: ${Object.entries(f.airport_reassigned).filter(([k]) => k !== "c3_flights_values").map(([k, r]) => `${k} ${esc(r.nearest)} (${esc(r.nearest_name)}, ${fmt(r.km_from_low_report, 1)} km), listed ${esc(r.listed)} (${fmt(r.listed_km_from_low_report)} km)`).join("; ")}.` : ""}<br>
   ${f.origin_last_ground_report ? gr("Last ground report (origin)", f.origin_last_ground_report, f.origin) : "Last ground report (origin): " + notRec(f, true)}; first airborne report ${hms(f.first_fix_utc)} UTC (${fmt(f.first_fix_km_from_origin)} km from ${f.origin}); last airborne report ${hms(f.last_fix_utc)} UTC (${fmt(f.last_fix_km_from_destination)} km from ${f.destination}); ${f.destination_first_ground_report ? gr("first ground report (destination)", f.destination_first_ground_report, f.destination) : "first ground report (destination): " + notRec(f, false)}.
@@ -359,7 +359,7 @@ function drawSpeed() {
         const xa = xv(X[i - 1][C.t_unix_s]), xb = xv(p[C.t_unix_s]), y = yv(v); c.moveTo(xa, y); c.lineTo(xb, y); pen = false; continue; }
       const x = xv(p[C.t_unix_s]), y = yv(v); if (dots) c.fillRect(x - 1, y - 1, 2, 2); if (pen) c.lineTo(x, y); else { c.moveTo(x, y); pen = true; } }
     c.stroke(); };
-  ser(C.step_sheet_kmh, "#ff9b7a"); ser(C.step_globe_kmh, "#5fb0ff"); ser(C.gs_kmh, "#7fe0a8", true);
+  ser(C.step_sheet_kmh, "#39ff14"); ser(C.step_globe_kmh, "#ff3fb4"); ser(C.gs_kmh, "#4fd1ff", true);
   const x = xv(st.t); c.strokeStyle = "#ffc428"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, T); c.lineTo(x, T + H); c.stroke();
   c.fillStyle = "#8d99ab"; c.fillText("km/h", L + 4, T + 11); c.fillText("UTC", L + W - 22, T + H + 14);
 }
@@ -397,7 +397,7 @@ grip($("#g-side"), e => { const r = $("#side").getBoundingClientRect(); const h 
 /* ---------------- routes tab ---------------- */
 const rg = (a, n = 1) => a[0] === a[1] ? fmt(a[0], n) : `${fmt(a[0], n)} to ${fmt(a[1], n)}`;
 $("#routetab").innerHTML = `<thead><tr><th class="l">Route</th><th>Flights</th><th class="l">In follow-up table</th><th>Airborne<span class="u">min (measured)</span></th><th>GS cruise median<span class="u">km/h (measured)</span></th>
-  <th>Globe dist.<span class="u">km</span></th><th>Globe speed<span class="u">km/h</span></th><th>Sheet dist.<span class="u">km</span></th><th>Sheet speed<span class="u">km/h</span></th><th>Globe / GS</th><th>Sheet / GS</th><th>Equator lon<span class="u">deg</span></th><th class="l">Crosses 180</th></tr></thead><tbody>` +
+  <th>GE dist.<span class="u">km</span></th><th>GE speed needed<span class="u">km/h</span></th><th>DP dist.<span class="u">km</span></th><th>DP speed needed<span class="u">km/h</span></th><th>GE / GS</th><th>DP / GS</th><th>Equator lon<span class="u">deg</span></th><th class="l">Crosses 180</th></tr></thead><tbody>` +
   D.routes.map(r => `<tr class="click" id="${r.id}" data-r="${r.route}"><td class="l"><a href="#${r.id}">${r.route}</a></td><td>${r.flights}</td><td class="l">${r.named_in_followup_table && r.representative ? esc(r.representative) : ""}</td>
     <td class="me">${rg(r.airborne_min_range)}</td><td class="me">${rg(r.gs_cruise_median_kmh_range)}</td><td class="co">${fmt(r.globe_airports_km)}</td><td class="co">${rg(r.globe_airports_kmh_range)}</td>
     <td class="sh">${fmt(r.sheet_airports_km)}</td><td class="sh">${rg(r.sheet_airports_kmh_range)}</td><td class="co">${rg(r.globe_ratio_range, 3)}</td><td class="sh">${rg(r.sheet_ratio_range, 3)}</td>
