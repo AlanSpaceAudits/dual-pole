@@ -271,6 +271,10 @@ for F in C3["flights"]:
 
 ids = [f["id"] for f in flights]
 dup = {i for i in ids if ids.count(i) > 1}
+for f in flights:  # time each distance takes at the aircraft's own cruise ground speed
+    g = f["gs_cruise_median_kmh"]
+    f["globe_time_at_cruise_h"] = round(f["globe_airports_km"] / g, 2) if g else None
+    f["sheet_time_at_cruise_h"] = round(f["sheet_airports_km"] / g, 2) if g else None
 for f in flights:  # two flights with one callsign on one day: suffix with the hex
     if f["id"] in dup:
         f["id"] += "-" + f["icao_hex"]
@@ -385,6 +389,8 @@ FIELDS = {
     "sheet_airports_xy_km": (Cm, "km", "proj() of the origin and of the destination airport, [x, y]."),
     "globe_ratio": (Cm, "", "globe_airports_kmh / gs_cruise_median_kmh."),
     "sheet_ratio": (Cm, "", "sheet_airports_kmh / gs_cruise_median_kmh."),
+    "globe_time_at_cruise_h": (Cm, "h", "globe_airports_km / gs_cruise_median_kmh: time to cover the globe distance at the aircraft's broadcast cruise ground speed."),
+    "sheet_time_at_cruise_h": (Cm, "h", "sheet_airports_km / gs_cruise_median_kmh: time to cover the sheet distance at the aircraft's broadcast cruise ground speed."),
     "named_in_followup_table": ("", "", "True for the flight listed in the follow-up review's claim 3 table for its route and direction."),
     "representative": ("", "", "True for the flight with the most oceanic fixes (then most fixes) of a route between HNL/KOA/LAX/SFO and AKL/SYD/BNE/MEL/ZQN."),
     "raw_trace_timestamp": (M, "s", "The archive record's timestamp field (UNIX seconds); fix times are this plus t_offset_s."),
