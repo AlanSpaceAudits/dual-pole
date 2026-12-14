@@ -13,15 +13,15 @@ summary row 6: ``Figure-8 Sun path between two fields; equinox on the same day e
 \end{claimbox}
 
 \begin{hypbox}
-\Hone{After the March crossing the Sun's declination changes by one degree a day, then by two, three, four and five degrees a day, and the Sun crosses the equator on March~21 and September~21 every year.}
-\Hzero{The Sun's declination does not change by one degree a day rising to five degrees a day, and the crossing is not fixed on March~21 and September~21 every year.}
+\Hone{After the crossing the Sun's declination changes by one degree a day (one degree south, then two, three, four and five degrees south on the following days) until it reaches 23.45°, and the Sun crosses the equator on March~21 and September~21 every year.}
+\Hzero{The Sun's declination does not change by one degree a day, and the crossing is not fixed on March~21 and September~21 every year.}
 \end{hypbox}
 
 \begin{falsbox}
 \HO{} is falsified if the measurements show:
 \begin{enumerate}
-\item A measured daily change of the Sun's declination near \ang{1} a day after the crossing, growing to \ang{2}--\ang{5} a day toward the solstices.
-\item A move to the south after the March crossing at the northern stations.
+\item A measured daily change of the Sun's declination near \ang{1} a day between the crossing and the solstice.
+\item A measured climb of the Sun's declination from the crossing to 23.45° in about 23 days.
 \item Crossing dates on March~21 and September~21 in every year, measured or computed.
 \end{enumerate}
 \end{falsbox}
@@ -88,12 +88,9 @@ Bondville (40.1°~N) & 2025 & +0.357 & +0.193 & $-0.366$ & $-0.168$ & 0.79° & 2
 \end{tbl}
 
 Near the crossings the measured change is \me{0.32° to 0.44° a day} (Fort Peck, every year: 0.38° to 0.41°). Near the solstices it is
-0.01° to 0.26° a day (Fort Peck 0.01° to 0.18°), close to zero. The change is never 1° a day, and it never grows to 2, 3, 4 or 5° a day.
-At 1° a day the Sun would reach 23.4° in 23 days; the measured climb takes the whole season. Single days scatter by about 1° because
+0.01° to 0.26° a day (Fort Peck 0.01° to 0.18°), close to zero. The change is never 1° a day. The Sun's motion against the stars along its yearly path is about 0.986° a day (360° in 365.24 days); the claim states the change in declination.
+At 1° a day the Sun would reach 23.4° in 23 days; the measured climb takes about 93 days. Single days scatter by about 1° because
 clouds at sunrise or sunset shorten the measured day; the fitted rate over the 40-day window is the value in the table.
-
-The direction is also measured. After the March crossing the declination rises: the Sun moves north, and the days at these northern
-stations grow longer. It does not move south.
 
 \ahead{2.3 The crossing date}
 \fig{sun_crossings.png}{0.92}{Declination from the measured day length near each crossing, each year and station, drawn against days from that year's fitted crossing. Left: March. Right: September. Source: NOAA SURFRAD; \gh{claim-tests/scripts/02_sun.py}{claim-test script 02}.}{fig:c2cross}
@@ -148,14 +145,14 @@ is not ``exactly on the same day'' (\yt{S14}{454}{S14 7:34}) in the way the pres
 
 \begin{conclbox}{vfalse}
 \noindent\FTF\quad Measured sunlight shows the Sun's declination changing by about 0.4° a day at the crossings ($\hbx{\text{0.32° to 0.44° a day}}$) and by
-almost nothing at the solstices ($\hbx{\text{0.26° a day or less}}$). The change is never 1° a day and never grows to 5°. The computed crossing is on
+almost nothing at the solstices ($\hbx{\text{0.26° a day or less}}$). The change is never 1° a day. The computed crossing is on
 $\cbx{\text{March 20 and September 22 or 23}}$ in every year from 2016 to 2030.
 
 \begin{tbl}{Claim 2: sub-claims, each with its own \HI{} and \HO{}.}{tab:c2v}\gridsetup
 \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
 \hline\rowcolor{boxgrey}\# & Presenter's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
-1 & ``But it'll be one degree south.'' (\yt{S14}{374}{S14 6:14}) & After March 21 the Sun goes one degree south a day. & The Sun does not go one degree south a day after March 21. & \FTF & Measured 0.32° to 0.44° a day at the crossings, northward after March.\\ \hline
-2 & ``But it'll be one degree south. [...] Then it'll be like two degrees south, three, four, five.'' (\yt{S14}{374}{S14 6:14}) & Then two, three, four, five degrees a day. & The daily change does not grow to two to five degrees a day. & \FTF & Measured 0.26° a day or less at the solstices.\\ \hline
+1 & ``But it'll be one degree south.'' (\yt{S14}{374}{S14 6:14}) & One day after the crossing the Sun is one degree from the equator. & One day after the crossing the Sun is not one degree from the equator. & \FTF & Measured 0.32° to 0.44° a day at the crossings.\\ \hline
+2 & ``But it'll be one degree south. [...] Then it'll be like two degrees south, three, four, five.'' (\yt{S14}{374}{S14 6:14}) & Then two, three, four and five degrees on the following days, one degree a day. & The Sun is not two, three, four and five degrees from the equator on the following days. & \FTF & At the measured 0.32° to 0.44° a day, the Sun is about 2° from the equator five days after the crossing, not 5°.\\ \hline
 3 & ``It literally picks one way or the other and it does it exactly on the same day every single day from time of memorial March 21st and September 21st.'' (\yt{S14}{454}{S14 7:34}) & The crossing is exactly March 21 and September 21 every year. & The crossing is not fixed on March 21 and September 21. & \FTF & Computed March~20 and September~22 or 23 in every year 2016 to 2030.\\ \hline
 \end{tabularx}\gridend
 \end{tbl}

@@ -100,11 +100,11 @@ HYP = {
   ]
  },
  "claim2": {
-  "h1": "After the March crossing the Sun's declination changes by one degree a day, then by two, three, four and five degrees a day, and the Sun crosses the equator on March 21 and September 21 every year.",
-  "h0": "The Sun's declination does not change by one degree a day rising to five degrees a day, and the crossing is not fixed on March 21 and September 21 every year.",
+  "h1": "After the crossing the Sun's declination changes by one degree a day (one degree south, then two, three, four and five degrees south on the following days) until it reaches 23.45°, and the Sun crosses the equator on March 21 and September 21 every year.",
+  "h0": "The Sun's declination does not change by one degree a day, and the crossing is not fixed on March 21 and September 21 every year.",
   "conds": [
-   "A measured daily change of the Sun's declination near 1° a day after the crossing, growing to 2° to 5° a day toward the solstices.",
-   "A move to the south after the March crossing at the northern stations.",
+   "A measured daily change of the Sun's declination near 1° a day between the crossing and the solstice.",
+   "A measured climb of the Sun's declination from the crossing to 23.45° in about 23 days.",
    "Crossing dates on March 21 and September 21 in every year, measured or computed."
   ]
  },
@@ -235,18 +235,18 @@ SUBS = {
    {
     "n": "1",
     "words": "\"But it'll be one degree south.\" (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=374s\">S14 6:14</a>)",
-    "h1": "After March 21 the Sun goes one degree south a day.",
-    "h0": "The Sun does not go one degree south a day after March 21.",
+    "h1": "One day after the crossing the Sun is one degree from the equator.",
+    "h0": "One day after the crossing the Sun is not one degree from the equator.",
     "outcome": "FALSE",
-    "reason": "Measured 0.32° to 0.44° a day at the crossings, northward after March."
+    "reason": "Measured 0.32° to 0.44° a day at the crossings."
    },
    {
     "n": "2",
     "words": "\"But it'll be one degree south. [...] Then it'll be like two degrees south, three, four, five.\" (<a class=ts href=\"https://www.youtube.com/watch?v=OiFwuwn59oU&amp;t=374s\">S14 6:14</a>)",
-    "h1": "Then two, three, four, five degrees a day.",
-    "h0": "The daily change does not grow to two to five degrees a day.",
+    "h1": "Then two, three, four and five degrees on the following days, one degree a day.",
+    "h0": "The Sun is not two, three, four and five degrees from the equator on the following days.",
     "outcome": "FALSE",
-    "reason": "Measured 0.26° a day or less at the solstices."
+    "reason": "At the measured 0.32° to 0.44° a day, the Sun is about 2° from the equator five days after the crossing, not 5°."
    },
    {
     "n": "3",
@@ -623,8 +623,8 @@ c2 = f"""
 
 <h4 id="c2-rate">2.2 How fast the Sun's declination changes, measured</h4>
 {table(["Station", "Year", "March (°/day)", "June (°/day)", "September (°/day)", "December (°/day)", "h₀ solved", "Solstice declination solved"], rate_rows)}
-<p>Near the crossings the measured change is <b class=gr>{min(eqr):.2f} to {max(eqr):.2f}° a day</b> (Fort Peck, every year: {min(fpr):.2f} to {max(fpr):.2f}°). Near the solstices it is {min(sor):.2f} to {max(sor):.2f}° a day (Fort Peck {min(fso):.2f} to {max(fso):.2f}°), close to zero. The change is never 1° a day, and it never grows to 2, 3, 4 or 5° a day. At 1° a day the Sun would reach 23.4° in 23 days; the measured climb takes the whole season.</p>
-<p>The direction is also measured. After the March crossing the declination rises: the Sun moves north, and the days at these northern stations grow longer. It does not move south.</p>
+<p>Near the crossings the measured change is <b class=gr>{min(eqr):.2f} to {max(eqr):.2f}° a day</b> (Fort Peck, every year: {min(fpr):.2f} to {max(fpr):.2f}°). Near the solstices it is {min(sor):.2f} to {max(sor):.2f}° a day (Fort Peck {min(fso):.2f} to {max(fso):.2f}°), close to zero. The change is never 1° a day. The Sun's motion against the stars along its yearly path is about 0.986° a day (360° in 365.24 days); the claim states the change in declination. At 1° a day the Sun would reach 23.4° in 23 days; the measured climb takes about 93 days.</p>
+
 <details><summary>Fort Peck, March 2023, day by day (measured)</summary>{table(["Date", "Measured day length", "Declination from it", "Change from the day before"], day_rows)}
 <p class=m>Single days scatter by about 1° because clouds at sunrise or sunset shorten the measured day; the fitted rate over the 40-day window is the value in the table above.</p></details>
 
@@ -636,8 +636,8 @@ c2 = f"""
 {table(["Year", "March crossing (UTC)", "September crossing (UTC)"], eq_rows)}
 <p>Computed: the March crossing is on March 20 (UTC) in every year from 2016 to 2030, never March 21. The September crossing is on September 22 or 23, never September 21. The time moves about 6 hours later each year and steps back after each leap day, so the crossing is not "exactly on the same day" ({yt("S14", "7:34")}) in the way the presenter states. Computed daily change on 20 March 2025: {EQ["rates"]["march_equinox_2025"]["per_day"]:.3f}° a day; on 21 June 2025: {abs(EQ["rates"]["june_solstice_2025"]["per_day"]):.4f}° a day. The measured rates in 2.2 agree with these.</p>
 {verdicts([
-    ("After March 21 the Sun goes one degree south a day", "FALSE", f"Measured: {min(eqr):.2f} to {max(eqr):.2f}° a day at the crossings, and northward after the March crossing."),
-    ("Then two, three, four, five degrees a day", "FALSE", f"Measured: the daily change falls to {max(sor):.2f}° a day or less at the solstices; it never grows."),
+    ("One day after the crossing the Sun is one degree from the equator", "FALSE", f"Measured: {min(eqr):.2f} to {max(eqr):.2f}° a day at the crossings."),
+    ("Then two, three, four and five degrees on the following days, one degree a day", "FALSE", f"Measured: {min(eqr):.2f} to {max(eqr):.2f}° a day; about 2° from the equator five days after the crossing, not 5°."),
     ("The crossing is exactly March 21 and September 21 every year", "FALSE", "Computed: March 20 and September 22 or 23 in every year 2016 to 2030. The measured day lengths place the crossings within a few days and cannot fix the date to one day.")],
     "FALSE", "Measured sunlight shows the Sun's declination changing by about 0.4° a day at the crossings and by almost nothing at the solstices.", key="claim2")}
 </section>"""

@@ -104,11 +104,11 @@ HYP_ALL = {
   ]
  },
  "claim2": {
-  "h1": "After the March crossing the Sun's declination changes by one degree a day, then by two, three, four and five degrees a day, and the Sun crosses the equator on March 21 and September 21 every year.",
-  "h0": "The Sun's declination does not change by one degree a day rising to five degrees a day, and the crossing is not fixed on March 21 and September 21 every year.",
+  "h1": "After the crossing the Sun's declination changes by one degree a day (one degree south, then two, three, four and five degrees south on the following days) until it reaches 23.45°, and the Sun crosses the equator on March 21 and September 21 every year.",
+  "h0": "The Sun's declination does not change by one degree a day, and the crossing is not fixed on March 21 and September 21 every year.",
   "conds": [
-   "A measured daily change of the Sun's declination near 1° a day after the crossing, growing to 2° to 5° a day toward the solstices.",
-   "A move to the south after the March crossing at the northern stations.",
+   "A measured daily change of the Sun's declination near 1° a day between the crossing and the solstice.",
+   "A measured climb of the Sun's declination from the crossing to 23.45° in about 23 days.",
    "Crossing dates on March 21 and September 21 in every year, measured or computed."
   ]
  },

@@ -25,6 +25,8 @@ NON_VIDEO = {
     # from papers/review/check_quotes.py and papers/followup/check_quotes.py
     "orbiting Earth about every 90 minutes": "NASA web page",
     "Figure-8 Sun path between two fields": "model summary screenshot",
+    "not in archive": "interface label",
+    "takeoff (landing) not recorded": "interface label",
     "A compass works only level": "model summary screenshot",
     "A bent current-carrying wire": "model summary screenshot",
     "Two star discs that converge": "model summary screenshot",
