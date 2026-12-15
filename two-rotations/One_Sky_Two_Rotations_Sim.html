@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Sky, Two Rotations: Star Trails from the North Pole, the Equator and the South Pole</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;background:#0d1117;color:#e6e6e6}
+header{padding:8px 14px;border-bottom:1px solid #263040}h1{font-size:18px;margin:0 0 3px}
+.n{color:#a9b4c0;font-size:13px;max-width:78em}
+.wrap{display:flex;flex-wrap:wrap;gap:10px;padding:10px}
+.panel{background:#161d27;border:1px solid #263040;border-radius:6px;padding:8px}
+.panel h2{font-size:14px;margin:0 0 5px}
+canvas{display:block;border-radius:4px;touch-action:none;cursor:grab}
+button{background:#263548;color:#fff;border:1px solid #3d516a;border-radius:4px;padding:4px 9px;margin:2px;cursor:pointer;font-size:13px}
+button:hover{background:#34506c}button.on{background:#2f6f4f;border-color:#4fa37a}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+label{color:#c7d0da}input[type=range]{vertical-align:middle}
+#read{font-variant-numeric:tabular-nums;color:#cfe3ff}
+.panel>.n{max-width:760px}#opanel>.n{max-width:480px}
+</style></head><body>
+<header><h1>One sky, two rotations</h1>
+<div class="n">The celestial sphere turns east to west around one axis, once every 23 h 56 min. The observer stands on a ball inside it. At the North Pole every trail circles one point overhead. At the South Pole the same, the other way round. On the equator the same single turning sky gives two centres of rotation: looking north the stars circle the north celestial pole counter-clockwise, looking south they circle the south celestial pole clockwise, and overhead they cross in straight lines. One rotation; the two centres come from where you look (perspective).</div></header>
+<div class="wrap">
+<div class="panel"><h2>What the observer sees</h2>
+<canvas id="v" width="760" height="560"></canvas>
+<div class="row"><span>Look:</span><button data-az="0">N</button><button data-az="90">E</button><button data-az="180">S</button><button data-az="270">W</button><button id="up">Up (zenith)</button>
+<label>Lens <select id="lens"><option value="rect">Rectilinear (normal camera)</option><option value="fish" selected>Fisheye (all-sky)</option></select></label>
+<span id="read"></span></div>
+<div class="n">Drag to look around; mouse wheel to zoom. Fisheye at 180° shows the whole sky at once. At the North and South Poles, N, E, S and W follow the 0° meridian.</div></div>
+<div class="panel" id="opanel"><h2>Outside view: the ball, the observer and the celestial sphere</h2>
+<canvas id="o" width="480" height="560"></canvas>
+<div class="n">Drag to turn; wheel to zoom. Green disc: the observer's horizon. Yellow arrow: where the observer is looking. Bright stars are above the observer's horizon. Arrow on the celestial equator: the sky's east-to-west turn.</div></div>
+</div>
+<div class="wrap"><div class="panel" style="flex:1">
+<div class="row"><span>Observer:</span><button data-lat="90">North Pole</button><button data-lat="0">Equator</button><button data-lat="-90">South Pole</button>
+<label>Latitude <input id="lat" type="range" min="-90" max="90" step="1" value="0"> <span id="latv"></span></label></div>
+<div class="row"><button id="play">Pause</button>
+<label>Speed <select id="spd"><option value="0.25">15 min per second</option><option value="1" selected>1 h per second</option><option value="4">4 h per second</option><option value="12">12 h per second</option></select></label>
+<label>Trail length <input id="trail" type="range" min="0" max="24" step="0.5" value="3"> <span id="trailv"></span></label>
+<label>Faintest stars <input id="mag" type="range" min="1.5" max="5.5" step="0.5" value="4.5"> <span id="magv"></span></label>
+<label><input id="ceq" type="checkbox" checked> Celestial equator</label></div>
+<div class="n">Stars: Yale Bright Star Catalogue, 5th revised edition (Hoffleit &amp; Warren, 1991; CDS V/50), 2,887 stars to magnitude 5.5, J2000 positions. Land outlines: Natural Earth. The sky turns at the sidereal rate (360° in 23 h 56 min 4 s) about the celestial poles. Trails are the path each star has taken over the trail length.</div>
+</div></div>
+<script src="data/stars.js"></script>
+<script src="../doris-sim/data/land.js"></script>
+<script>
+"use strict";
+const DEG = Math.PI / 180, SID_H = 23.9344696;
+const NAMED = {424: "Polaris", 7228: "Sigma Octantis", 1903: "Orion's belt", 2491: "Sirius", 2326: "Canopus", 4730: "Southern Cross", 2061: "Betelgeuse", 7001: "Vega"};
+const st = {lat: 0, theta: 84, play: true, spd: 1, trail: 3, mag: 4.5, ceq: true,
+  cam: {az: 0, alt: 10, fov: 180, lens: "fish"}, orb: {az: -50, el: 20, dist: 18}};
+const S = window.STARS.map(([ra, dec, m, hr]) => ({ra: ra * DEG, dec: dec * DEG, m, hr, sd: Math.sin(dec * DEG), cd: Math.cos(dec * DEG)}));
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+/* local east, north, up of a star at hour angle H (radians) for latitude phi */
+function enu(s, H, sp, cp) { const ch = Math.cos(H);
+  return [-s.cd * Math.sin(H), s.sd * cp - s.cd * ch * sp, s.sd * sp + s.cd * ch * cp]; }
+
+/* ---------------- observer view ---------------- */
+const v = document.getElementById("v"), vx = v.getContext("2d"), W = v.width, H = v.height, CX = W / 2, CY = H / 2;
+const gw = W >> 2, gh = H >> 2, gimg = vx.createImageData(gw, gh), gcan = document.createElement("canvas"); gcan.width = gw; gcan.height = gh;
+function basis() { const y = st.cam.az * DEG, p = st.cam.alt * DEG;
+  const f = [Math.cos(p) * Math.sin(y), Math.cos(p) * Math.cos(y), Math.sin(p)], r = [Math.cos(y), -Math.sin(y), 0];
+  return {f, r, u: cross(r, f)}; }
+function focal() { const h = st.cam.fov / 2 * DEG; return st.cam.lens === "rect" ? (W / 2) / Math.tan(Math.min(h, 80 * DEG)) : (Math.min(W, H) / 2 - 4) / (2 * Math.tan(h / 2)); }
+function P(e, B, F) {   // direction in east-north-up to screen
+  const x = dot(e, B.r), y = dot(e, B.u), z = dot(e, B.f);
+  if (st.cam.lens === "rect") { if (z < 0.02) return null; return [CX + x / z * F, CY - y / z * F]; }
+  const a = Math.acos(Math.max(-1, Math.min(1, z))); if (a > 175 * DEG) return null;
+  const q = Math.hypot(x, y) || 1e-9, rr = 2 * Math.tan(a / 2) * F; return [CX + x / q * rr, CY - y / q * rr]; }
+function unP(sx, sy, B, F) {
+  const dx = (sx - CX) / F, dy = -(sy - CY) / F; let w;
+  if (st.cam.lens === "rect") w = [0, 1, 2].map(i => B.f[i] + dx * B.r[i] + dy * B.u[i]);
+  else { const q = Math.hypot(dx, dy); if (q < 1e-9) return B.f; const a = 2 * Math.atan(q / 2), s = Math.sin(a) / q;
+    w = [0, 1, 2].map(i => Math.cos(a) * B.f[i] + s * (dx * B.r[i] + dy * B.u[i])); }
+  const n = Math.hypot(...w); return w.map(c => c / n); }
+const altaz = (alt, az) => [Math.cos(alt * DEG) * Math.sin(az * DEG), Math.cos(alt * DEG) * Math.cos(az * DEG), Math.sin(alt * DEG)];
+function drawView() {
+  const B = basis(), F = focal(), sp = Math.sin(st.lat * DEG), cp = Math.cos(st.lat * DEG), th = st.theta * DEG;
+  vx.fillStyle = "#03060c"; vx.fillRect(0, 0, W, H);
+  // trails
+  const T = st.trail / SID_H * 2 * Math.PI, n = Math.max(2, Math.ceil(st.trail * 6));
+  vx.lineWidth = 1;
+  for (const s of S) { if (s.m > st.mag) continue; const Hn = th - s.ra;
+    if (T > 0) { vx.strokeStyle = `rgba(170,200,255,${Math.max(.18, Math.min(.9, 1.1 - s.m * .17))})`; vx.beginPath(); let prev = null;
+      for (let k = 0; k <= n; k++) { const e = enu(s, Hn - T + T * k / n, sp, cp); const p = e[2] > -0.01 ? P(e, B, F) : null;
+        if (p && prev && Math.hypot(p[0] - prev[0], p[1] - prev[1]) < W / 3) vx.lineTo(p[0], p[1]); else if (p) vx.moveTo(p[0], p[1]); prev = p; }
+      vx.stroke(); }
+    const e = enu(s, Hn, sp, cp); if (e[2] < 0) continue; const p = P(e, B, F); if (!p) continue;
+    const rad = Math.max(.7, 3.2 - s.m * .55); vx.fillStyle = "#fff"; vx.beginPath(); vx.arc(p[0], p[1], rad, 0, 2 * Math.PI); vx.fill();
+    if (NAMED[s.hr]) { vx.fillStyle = "#ffd36b"; vx.font = "12px system-ui"; vx.fillText(NAMED[s.hr], p[0] + 6, p[1] - 5); } }
+  // ground (below the horizon), drawn per cell
+  const d = gimg.data;
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const w = unP(i * 4 + 2, j * 4 + 2, B, F), o = (j * gw + i) * 4;
+    if (w[2] < 0) { d[o] = 22; d[o + 1] = 38; d[o + 2] = 26; d[o + 3] = 255; } else d[o + 3] = 0; }
+  gcan.getContext("2d").putImageData(gimg, 0, 0); vx.imageSmoothingEnabled = true; vx.drawImage(gcan, 0, 0, W, H);
+  // celestial poles and equator
+  vx.font = "bold 13px system-ui";
+  for (const [dec, name, col] of [[90, "North celestial pole", "#7fd3ff"], [-90, "South celestial pole", "#ff9f7f"]]) {
+    const e = enu({sd: Math.sin(dec * DEG), cd: 0}, 0, sp, cp); if (e[2] < -0.001) continue; const p = P(e, B, F); if (!p) continue;
+    vx.strokeStyle = col; vx.lineWidth = 2; vx.beginPath(); vx.arc(p[0], p[1], 7, 0, 2 * Math.PI); vx.moveTo(p[0] - 11, p[1]); vx.lineTo(p[0] + 11, p[1]); vx.moveTo(p[0], p[1] - 11); vx.lineTo(p[0], p[1] + 11); vx.stroke();
+    vx.fillStyle = col; vx.fillText(name, p[0] + 12, p[1] + 16); }
+  if (st.ceq) { vx.strokeStyle = "rgba(255,120,200,.55)"; vx.setLineDash([6, 6]); vx.lineWidth = 1.3; vx.beginPath(); let prev = null;
+    for (let k = 0; k <= 360; k += 2) { const e = enu({sd: 0, cd: 1}, k * DEG, sp, cp); const p = e[2] > 0 ? P(e, B, F) : null;
+      if (p && prev && Math.hypot(p[0] - prev[0], p[1] - prev[1]) < W / 3) vx.lineTo(p[0], p[1]); else if (p) vx.moveTo(p[0], p[1]); prev = p; }
+    vx.stroke(); vx.setLineDash([]); }
+  // horizon line and compass points
+  vx.strokeStyle = "#6fae7f"; vx.lineWidth = 1.5; vx.beginPath(); let prev = null;
+  for (let a = 0; a <= 360; a += 1) { const p = P(altaz(0, a), B, F); if (p && prev && Math.hypot(p[0] - prev[0], p[1] - prev[1]) < W / 3) vx.lineTo(p[0], p[1]); else if (p) vx.moveTo(p[0], p[1]); prev = p; }
+  vx.stroke();
+  for (const [a, t] of [[0, "N"], [45, "NE"], [90, "E"], [135, "SE"], [180, "S"], [225, "SW"], [270, "W"], [315, "NW"]]) {
+    const p = P(altaz(0, a), B, F); if (!p) continue; vx.fillStyle = t.length === 1 ? "#9ff0b0" : "#6fae7f"; vx.font = t.length === 1 ? "bold 18px system-ui" : "12px system-ui";
+    const w = vx.measureText(t).width; vx.fillText(t, p[0] - w / 2, p[1] + 20); }
+  const z = P([0, 0, 1], B, F); if (z) { vx.fillStyle = "#cfe3ff"; vx.font = "12px system-ui"; vx.fillText("zenith", z[0] + 6, z[1] + 14); vx.fillRect(z[0] - 2, z[1] - 2, 4, 4); }
+  const lst = ((st.theta % 360) + 360) % 360 / 15;
+  document.getElementById("read").textContent = `looking az ${(((st.cam.az % 360) + 360) % 360).toFixed(0)}°, alt ${st.cam.alt.toFixed(0)}°, field ${st.cam.fov.toFixed(0)}° · sidereal time ${Math.floor(lst)}h${String(Math.floor(lst % 1 * 60)).padStart(2, "0")}`;
+}
+
+/* ---------------- outside view ---------------- */
+const o = document.getElementById("o"), ox = o.getContext("2d"), OW = o.width, OH = o.height, RS = 5.2;
+function oCam() { const a = st.orb.az * DEG, e = st.orb.el * DEG, d = st.orb.dist;
+  const pos = [d * Math.cos(e) * Math.cos(a), d * Math.cos(e) * Math.sin(a), d * Math.sin(e)];
+  const f = pos.map(c => -c / d), r0 = cross(f, [0, 0, 1]), rn = Math.hypot(...r0), r = r0.map(c => c / rn), u = cross(r, f);
+  return {pos, f, r, u, F: OH / 2 / Math.tan(22 * DEG)}; }
+function oP(X, C) { const q = [X[0] - C.pos[0], X[1] - C.pos[1], X[2] - C.pos[2]], z = dot(q, C.f); if (z < 0.1) return null;
+  return [OW / 2 + dot(q, C.r) / z * C.F, OH / 2 - dot(q, C.u) / z * C.F, z]; }
+function drawOutside() {
+  const C = oCam(), th = st.theta * DEG, phi = st.lat * DEG;
+  const up = [Math.cos(phi), 0, Math.sin(phi)], east = [0, 1, 0], north = [-Math.sin(phi), 0, Math.cos(phi)], obs = up;
+  ox.fillStyle = "#02040a"; ox.fillRect(0, 0, OW, OH);
+  const dEarth = Math.hypot(...C.pos);
+  const sky = (ra, dec, r = RS) => [r * Math.cos(dec) * Math.cos(ra - th), r * Math.cos(dec) * Math.sin(ra - th), r * Math.sin(dec)];
+  const items = [];
+  for (const s of S) { if (s.m > Math.min(st.mag, 4.5)) continue; const X = sky(s.ra, s.dec), p = oP(X, C); if (!p) continue;
+    const vis = dot(X, up) > 0; items.push([p[2], () => { ox.fillStyle = vis ? "#fff" : "rgba(150,160,190,.35)"; const r = Math.max(.6, (vis ? 2.6 : 1.6) - s.m * .35); ox.fillRect(p[0] - r / 2, p[1] - r / 2, r, r); }]); }
+  // earth
+  const ce = oP([0, 0, 0], C);
+  items.push([dEarth, () => {
+    const rr = C.F / Math.sqrt(dEarth * dEarth - 1);
+    ox.fillStyle = "#1f5f92"; ox.beginPath(); ox.arc(ce[0], ce[1], rr, 0, 2 * Math.PI); ox.fill();
+    ox.strokeStyle = "#d9caa0"; ox.lineWidth = 1;
+    for (const ring of window.LAND) { ox.beginPath(); let on = false;
+      for (const [lo, la] of ring) { const X = [Math.cos(la * DEG) * Math.cos(lo * DEG), Math.cos(la * DEG) * Math.sin(lo * DEG), Math.sin(la * DEG)];
+        const front = dot(X, C.pos) > 1; const p = front ? oP(X, C) : null; if (p) { on ? ox.lineTo(p[0], p[1]) : ox.moveTo(p[0], p[1]); on = true; } else on = false; }
+      ox.stroke(); }
+    // horizon disc at the observer
+    const hp = []; for (let k = 0; k <= 60; k++) { const a = k / 60 * 2 * Math.PI; hp.push(oP([0, 1, 2].map(i => obs[i] * 1.01 + .55 * (Math.cos(a) * east[i] + Math.sin(a) * north[i])), C)); }
+    if (hp.every(Boolean)) { ox.fillStyle = "rgba(80,200,120,.35)"; ox.strokeStyle = "#6fdc90"; ox.beginPath(); hp.forEach((p, i) => i ? ox.lineTo(p[0], p[1]) : ox.moveTo(p[0], p[1])); ox.fill(); ox.stroke(); }
+    const p0 = oP(obs, C), p1 = oP(obs.map(c => c * 1.35), C);
+    if (p0 && p1) { ox.strokeStyle = "#fff"; ox.lineWidth = 2; ox.beginPath(); ox.moveTo(p0[0], p0[1]); ox.lineTo(p1[0], p1[1]); ox.stroke(); ox.fillStyle = "#fff"; ox.beginPath(); ox.arc(p1[0], p1[1], 4, 0, 2 * Math.PI); ox.fill(); }
+    const B = basis(), g = [0, 1, 2].map(i => B.f[0] * east[i] + B.f[1] * north[i] + B.f[2] * up[i]);
+    const a0 = oP(obs.map(c => c * 1.2), C), a1 = oP([0, 1, 2].map(i => obs[i] * 1.2 + g[i] * 1.3), C);
+    if (a0 && a1) { ox.strokeStyle = "#ffd700"; ox.lineWidth = 3; ox.beginPath(); ox.moveTo(a0[0], a0[1]); ox.lineTo(a1[0], a1[1]); ox.stroke(); }
+  }]);
+  // axis, poles, celestial equator, observer's horizon on the sky
+  items.push([dEarth + .01, () => {
+    const n = oP([0, 0, RS * 1.12], C), s2 = oP([0, 0, -RS * 1.12], C);
+    ox.setLineDash([4, 5]); ox.strokeStyle = "rgba(200,220,255,.5)"; ox.lineWidth = 1; if (n && s2) { ox.beginPath(); ox.moveTo(n[0], n[1]); ox.lineTo(s2[0], s2[1]); ox.stroke(); }
+    ox.setLineDash([]); ox.font = "bold 12px system-ui";
+    if (n) { ox.fillStyle = "#7fd3ff"; ox.fillText("North celestial pole", n[0] + 6, n[1]); }
+    if (s2) { ox.fillStyle = "#ff9f7f"; ox.fillText("South celestial pole", s2[0] + 6, s2[1] + 12); }
+    const ring = (fn, col, dash) => { ox.strokeStyle = col; ox.setLineDash(dash); ox.beginPath(); let on = false;
+      for (let k = 0; k <= 180; k++) { const p = oP(fn(k / 180 * 2 * Math.PI), C); if (p) { on ? ox.lineTo(p[0], p[1]) : ox.moveTo(p[0], p[1]); on = true; } else on = false; } ox.stroke(); ox.setLineDash([]); };
+    if (st.ceq) ring(a => [RS * Math.cos(a), RS * Math.sin(a), 0], "rgba(255,120,200,.6)", [6, 6]);
+    ring(a => [0, 1, 2].map(i => RS * (Math.cos(a) * east[i] + Math.sin(a) * north[i])), "rgba(110,220,140,.8)", []);
+    // east-to-west arrow on the celestial equator
+    const a = -th % (2 * Math.PI), q1 = oP([RS * Math.cos(a), RS * Math.sin(a), 0], C), q2 = oP([RS * Math.cos(a - .35), RS * Math.sin(a - .35), 0], C);
+    if (q1 && q2) { ox.strokeStyle = "#ff78c8"; ox.lineWidth = 3; ox.beginPath(); ox.moveTo(q1[0], q1[1]); ox.lineTo(q2[0], q2[1]); ox.stroke();
+      const ang = Math.atan2(q2[1] - q1[1], q2[0] - q1[0]); ox.beginPath(); ox.moveTo(q2[0], q2[1]); ox.lineTo(q2[0] - 10 * Math.cos(ang - .5), q2[1] - 10 * Math.sin(ang - .5)); ox.lineTo(q2[0] - 10 * Math.cos(ang + .5), q2[1] - 10 * Math.sin(ang + .5)); ox.closePath(); ox.fillStyle = "#ff78c8"; ox.fill();
+      ox.fillStyle = "#ff9fd8"; ox.font = "12px system-ui"; ox.fillText("sky turns east to west", q2[0] + 8, q2[1] - 8); }
+  }]);
+  items.sort((a, b) => b[0] - a[0]).forEach(([, fn]) => fn());
+}
+
+/* ---------------- loop and controls ---------------- */
+let last = performance.now();
+function frame(t) { const dt = Math.min(.1, (t - last) / 1000); last = t;
+  if (st.play) st.theta += dt * st.spd * 360 / SID_H;
+  drawView(); drawOutside(); requestAnimationFrame(frame); }
+function drag(el, onMove) { let p = null;
+  el.addEventListener("pointerdown", e => { p = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
+  el.addEventListener("pointermove", e => { if (!p) return; onMove(e.clientX - p[0], e.clientY - p[1]); p = [e.clientX, e.clientY]; });
+  el.addEventListener("pointerup", () => { p = null; el.style.cursor = "grab"; }); }
+drag(v, (dx, dy) => { const k = st.cam.fov / W; st.cam.az -= dx * k; st.cam.alt = Math.max(-90, Math.min(90, st.cam.alt + dy * k)); });
+drag(o, (dx, dy) => { st.orb.az -= dx * .4; st.orb.el = Math.max(-89, Math.min(89, st.orb.el + dy * .4)); });
+v.addEventListener("wheel", e => { e.preventDefault(); const mx = st.cam.lens === "rect" ? 150 : 220; st.cam.fov = Math.max(10, Math.min(mx, st.cam.fov * (e.deltaY > 0 ? 1.08 : 1 / 1.08))); }, {passive: false});
+o.addEventListener("wheel", e => { e.preventDefault(); st.orb.dist = Math.max(7, Math.min(40, st.orb.dist * (e.deltaY > 0 ? 1.08 : 1 / 1.08))); }, {passive: false});
+document.querySelectorAll("[data-az]").forEach(b => b.onclick = () => { st.cam.az = +b.dataset.az; st.cam.alt = st.cam.lens === "fish" ? 20 : 15; });
+document.getElementById("up").onclick = () => { st.cam.alt = 90; };
+document.getElementById("lens").onchange = e => { st.cam.lens = e.target.value; st.cam.fov = st.cam.lens === "fish" ? 180 : 90; };
+const latEl = document.getElementById("lat"), setLat = x => { st.lat = +x; latEl.value = x; document.getElementById("latv").textContent = `${Math.abs(x)}° ${x > 0 ? "N" : x < 0 ? "S" : ""}`; };
+latEl.oninput = e => setLat(e.target.value);
+document.querySelectorAll("[data-lat]").forEach(b => b.onclick = () => setLat(+b.dataset.lat));
+document.getElementById("play").onclick = e => { st.play = !st.play; e.target.textContent = st.play ? "Pause" : "Play"; };
+document.getElementById("spd").onchange = e => st.spd = +e.target.value;
+const tr = document.getElementById("trail"), setTr = x => { st.trail = +x; document.getElementById("trailv").textContent = `${(+x).toFixed(1)} h`; }; tr.oninput = e => setTr(e.target.value);
+const mg = document.getElementById("mag"), setMg = x => { st.mag = +x; document.getElementById("magv").textContent = (+x).toFixed(1); }; mg.oninput = e => setMg(e.target.value);
+document.getElementById("ceq").onchange = e => st.ceq = e.target.checked;
+setLat(0); setTr(3); setMg(4.5);
+const q = new URLSearchParams(location.hash.slice(1));
+if (q.get("lat")) setLat(+q.get("lat")); if (q.get("az")) st.cam.az = +q.get("az"); if (q.get("alt")) st.cam.alt = +q.get("alt");
+if (q.get("fov")) st.cam.fov = +q.get("fov"); if (q.get("lens")) st.cam.lens = q.get("lens"), document.getElementById("lens").value = q.get("lens");
+if (q.get("pause")) st.play = false;
+requestAnimationFrame(frame);
+</script></body></html>
