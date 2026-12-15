@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Sky Over a Still Ground: Star GPs, Zenith Timing and Eclipse Shadows, Sphere Scaling against Disc Scaling</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;background:#0d1117;color:#e6e6e6}
+header{padding:8px 14px;border-bottom:1px solid #263040}h1{font-size:18px;margin:0 0 3px}
+.n{color:#a9b4c0;font-size:13px;max-width:88em}
+.wrap{display:flex;flex-wrap:wrap;gap:10px;padding:10px 10px 0}
+.panel{background:#161d27;border:1px solid #263040;border-radius:6px;padding:8px;box-sizing:border-box}
+.panel h2{font-size:14px;margin:0 0 5px}
+canvas{display:block;border-radius:4px;touch-action:none}
+#g,#d{cursor:grab}
+button{background:#263548;color:#fff;border:1px solid #3d516a;border-radius:4px;padding:4px 9px;margin:2px;cursor:pointer;font-size:13px}
+button:hover{background:#34506c}button.on{background:#2f6f4f;border-color:#4fa37a}
+.case{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:15.5em;padding:5px 9px}
+.case b{font-size:13px}.case span{font-size:11.5px;color:#c7d0da}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+label{color:#c7d0da}input,select{background:#0f1520;color:#e6e6e6;border:1px solid #3d516a;border-radius:4px;padding:2px 4px;font-size:13px}
+input[type=number]{width:6.5em}
+table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #263040;padding:3px 7px;text-align:left;vertical-align:top}th{color:#a9b4c0;font-weight:600}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.5}
+.sph{color:#5aa5f5}.dsc{color:#f08a52}.rec{color:#2cc9a5}.dim{color:#8792a0}.warn{color:#ffcf6b}
+.key{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 4px 0 10px;border-radius:2px}
+#tip{position:fixed;pointer-events:none;background:#0b1018;border:1px solid #3d516a;border-radius:4px;padding:4px 7px;font-size:12px;display:none;z-index:9;font-variant-numeric:tabular-nums}
+ol li{margin-bottom:4px}
+</style></head><body>
+<header><h1>One sky over a still ground: sphere scaling against disc scaling</h1>
+<div class="n">The ground does not move. The sky turns east to west around the polar axis, once every 23 h 56 min 4.09 s. Every star has a ground point (GP) directly under it, and the GP moves west along the star's latitude. The sky sets the time. The ground sets the kilometres: one degree of longitude is 111.195 km × cos φ on a sphere, and 111.195 km × (90° − φ) × π/180 on a flat disc centred on the North Pole with 111.195 km per degree along every meridian. The observer carries a dome of vision that reads 1° of sky for every 111.195 km of ground, the same 90° from zenith to horizon as from the North Pole to the equator. The page puts that dome on both grounds and shows the timing and the ground speed each one gives.</div></header>
+
+<div class="wrap">
+<div class="panel" id="gp"><h2>God's-eye view <span id="gtitle" class="dim"></span></h2>
+<canvas id="g" width="900" height="600"></canvas>
+<div class="row"><label><input type="checkbox" id="sk" checked> Stars</label><label><input type="checkbox" id="cl" checked> Constellation lines</label><label><input type="checkbox" id="nm" checked> Navigational star names</label><label><input type="checkbox" id="allgp" checked> GPs of the 58 navigational stars</label><label><input type="checkbox" id="rings" checked> Dome rings on the ground</label>
+<button id="zsh">Zoom to the shadow</button><button id="zob">Zoom to the observer</button><button id="zall">Whole view</button>
+<label>Faintest stars <input id="mag" type="range" min="1" max="5.5" step="0.5" value="4.5"> <span id="magv"></span></label>
+<label>GP trail <input id="trail" type="range" min="0" max="12" step="0.5" value="3"> <span id="trailv"></span></label></div>
+<div class="n" id="gnote">Drag to turn, wheel to zoom, click the ground to move the observer. Not to scale: the sky shell is drawn at 2.3 Earth radii and the star disc 1.5 units above the ground so both fit on screen. Directions on the observer's dome are worked out for stars at their real, very large distance.</div></div>
+
+<div class="panel" id="dp"><h2>The observer's dome of vision</h2>
+<canvas id="d" width="560" height="600"></canvas>
+<div class="row"><button id="dv3" class="on">3D dome</button><button id="dvc">Dome chart (looking up)</button><button id="walk">Walk from the North Pole to the equator</button></div>
+<div class="n" id="dread"></div>
+<div class="n">White: the observed sky (the almanac formula, the sky as seen and measured). <span class="sph">Blue</span> / <span class="dsc">orange</span>: where the case puts each star when the dome reads 1° per 111.195 km of ground from the observer to the GP. In case A they are the same points. Rings are every 10° from the zenith: 10° = 1,112 km to the GP, 90° (the horizon) = 10,008 km.</div></div>
+</div>
+
+<div class="wrap"><div class="panel" style="flex:1">
+<div class="row"><b>Case</b>
+<button class="case on" data-mode="A"><b>A · Globe ground, one turning sky</b><span>sphere scaling: GP speed = 2πR cos φ per sidereal day</span></button>
+<button class="case" data-mode="B"><b>B · Globe ground, disc speeds</b><span>the sky flattened: each GP keeps its disc km/h on the globe</span></button>
+<button class="case" data-mode="C"><b>C · Flat disc, one turning star disc</b><span>disc scaling: GP speed = 2πR (90° − φ) per sidereal day</span></button>
+<button class="case" data-mode="D"><b>D · Flat disc, globe speeds</b><span>each GP keeps its globe km/h on the disc</span></button></div>
+<div class="n" id="cdesc"></div>
+<div class="row"><b>Time (UTC)</b> <input type="datetime-local" id="time" step="1"> <button id="now">Now</button> <button id="play">Pause</button>
+<label>Speed <select id="rate"><option value="1">real time</option><option value="60">1 min per second</option><option value="600" selected>10 min per second</option><option value="3600">1 h per second</option><option value="14400">4 h per second</option></select></label>
+<button data-step="-3600">−1 h</button><button data-step="-600">−10 min</button><button data-step="600">+10 min</button><button data-step="3600">+1 h</button>
+<button id="sync" title="Make every case agree with the observed sky at this moment">Cases agree now</button> <span class="dim" id="syncv"></span></div>
+<div class="row"><b>Observer</b> <label>Latitude <input type="number" id="olat" min="-90" max="90" step="0.01"></label> <label>Longitude (east +) <input type="number" id="olon" min="-180" max="180" step="0.01"></label>
+<button data-obs="90,0">North Pole</button><button data-obs="45,0">45° N</button><button data-obs="20.505,-13.047">Atar (1973 ground timing)</button><button data-obs="0,0">Equator</button><button data-obs="-30,25">30° S</button><button data-obs="-60,0">60° S</button><button data-obs="-90,0">South Pole</button>
+<b style="margin-left:12px">Star</b> <select id="star"></select> <button id="under" title="Put the observer on the star's path so it passes through the zenith">Stand on its GP path</button></div>
+</div></div>
+
+<div class="wrap">
+<div class="panel" style="flex:1 1 30em"><h2>Predict the angle to the star</h2><div class="mono" id="calc"></div></div>
+<div class="panel" style="flex:1 1 34em"><h2>Timing: the observed sky against each case</h2><div id="timing"></div>
+<div class="n">Next 40 hours from the time shown. The cases agree with the observed sky at the moment shown after "Cases agree now"; B and D then drift because their GPs turn at other rates. Times are UTC; brackets give the difference from the observed sky.</div></div>
+<div class="panel" style="flex:1 1 30em"><h2>GP ground speed</h2><div id="speeds"></div>
+<div class="n">Every GP takes one sidereal day to go round (the observed sky). Sphere: v = ω R cos φ. Disc: v = ω R (90° − φ) in radians. ω = 2π / 23.9345 h, R = 6,371 km. The last two columns are the time for one turn if a GP is made to keep the other ground's speed.</div></div>
+</div>
+
+<div class="wrap"><div class="panel" style="flex:1"><h2>Eclipse shadow: ground speed and timing</h2>
+<div class="row"><select id="ecl"></select> <button id="eStart">Shadow touches down</button><button id="eSync">Go to the sync moment</button><button id="eGreat">Greatest eclipse</button> <span class="dim" id="eread"></span></div>
+<div class="row"><span><span class="key" style="background:#338ced"></span>Sphere, km/h over the ground</span><span><span class="key" style="background:#e76624"></span>Disc, km/h over the ground</span><span id="conckey"><span class="key" style="background:#00a888"></span>Concorde 001 recorded average ground speed in totality, 568 m/s (Léna, 2015)</span></div>
+<canvas id="sc" width="1200" height="230"></canvas>
+<div class="n">Both curves use the same shadow centre: the same latitudes, longitudes and times from the Besselian elements. Only the distance between two positions 20 s apart changes. The shadow's places and times are fixed by the observations; the speed in km/h is set by the ground.</div>
+<div id="stations"></div>
+<div id="concorde"></div></div></div>
+
+<div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>Method (what the code computes)</h2><div class="n" style="max-width:none">
+<ol>
+<li><b>The turning sky.</b> Greenwich apparent sidereal time GAST = GMST + Δψ cos ε (Meeus, 1998, eq. 12.4 and ch. 22), UT1 taken as UTC (under 0.9 s). The ground stays still; every star turns east to west about the polar axis at 360.98565° per day of UT.</li>
+<li><b>Stars.</b> Hipparcos positions and proper motions (ESA, 1997), carried to the date; precession from J2000 (Meeus, 1998, eq. 21.3); nutation (Meeus, 1998, ch. 22, short series); annual aberration (Meeus, 1998, ch. 23). The result is the apparent place of date that the Nautical Almanac lists as SHA = 360° − RA and Dec. Check (<code>scripts/check_core.py</code>): the 57 navigational stars and Polaris on five dates in 2026 lie within 0.23″ of astropy's apparent place; GAST within 0.012 s of astropy. The Sun: Meeus (1998, ch. 25), within 0.007° of astropy.</li>
+<li><b>GP.</b> Latitude = Dec; east longitude = −GHA, with GHA = GAST − RA = GHA♈︎ + SHA.</li>
+<li><b>The two grounds.</b> Sphere: R = 6,371 km, distance = R × great-circle angle, 111.195 km per degree. Disc: ρ = R (90° − φ) in radians, X = ρ sin λ, Y = −ρ cos λ, distance = √(ΔX² + ΔY²); north points to the centre. Both have 111.195 km per degree along every meridian.</li>
+<li><b>GP ground speed.</b> Sphere v = ω R cos φ. Disc v = ω R (π/2 − φ). The four cases: A, every GP turns at the sky rate on the sphere. B, on the sphere at the disc speed, a turn rate ω (π/2 − φ)/cos φ. C, every GP turns at the sky rate on the disc. D, on the disc at the sphere speed, a turn rate ω cos φ/(π/2 − φ). In B and D each GP starts from its observed place at the "cases agree" moment.</li>
+<li><b>The dome.</b> Zenith angle z = (ground distance from the observer to the GP) ÷ 111.195 km per degree, the same rule on both grounds; altitude = 90° − z; azimuth = direction of the GP from the observer. On the sphere this gives sin h = sin φ sin δ + cos φ cos δ cos LHA, the almanac formula (Meeus, 1998, eq. 13.6), to 10⁻¹²°. On the disc the same rule is applied to the straight-line disc distance.</li>
+<li><b>Events.</b> Rising and setting: z = 90° (geometric horizon, no refraction). Highest: the smallest z. Found by steps of 2 min, then halving to under 1 s.</li>
+<li><b>Eclipses.</b> Besselian elements from NASA (Espenak). Shadow centre: the closed-form intersection of the shadow axis with the WGS84 ellipsoid (Meeus, 1989). A ground point is in totality while its distance from the shadow axis in the fundamental plane is less than |l₂ − ζ tan f₂|. Check: for all eight eclipses the centre line is within 0.21′ of NASA's path tables (printed to 0.1′) and the central duration within 0.16 s.</li>
+<li><b>Shadow ground speed.</b> Distance between two centre points 20 s apart on each ground ÷ 20 s. In case B the shadow moves along the observed track at the disc's km per second over globe distances; in case D at the sphere's km per second over disc distances. Both start from the observed place at the sync moment (1973: Concorde's 2nd contact, 10:53:14 UT; other eclipses: greatest eclipse). The outline drawn is the observed outline at the matching place on the track.</li>
+<li><b>Concorde 001.</b> The aircraft leaves the printed 2nd-contact point at 10:53:14 UT on the shortest route to the printed 3rd-contact point (great circle on the sphere, straight line on the disc), at a set ground speed over the case's ground, climbing from 16,170 m to 17,600 m. It is inside the umbra when the test in step 8, at its height, is met for the case's shadow.</li>
+</ol>
+Not modelled: atmospheric refraction (about 0.5° at the horizon), star parallax (under 0.8″), the Moon's limb profile (a few seconds of contact time), winds. The Sun's place is the low-accuracy one (0.01°).<br>
+References: Beckman, J., Begot, J., Charvin, P., Hall, D., Léna, P., Soufflot, A., Liebenberg, D., &amp; Wraight, P. (1973). Eclipse flight of Concorde 001. <i>Nature, 246</i>, 72–74. Espenak, F. (n.d.). <i>Besselian elements and path tables</i> [NASA GSFC eclipse web site]. European Space Agency. (1997). <i>The Hipparcos and Tycho catalogues</i> (ESA SP-1200). Léna, P. (2015). <i>Racing the Moon's shadow with Concorde 001</i>. Springer. Meeus, J. (1989). <i>Elements of solar eclipses 1951–2200</i>. Willmann-Bell. Meeus, J. (1998). <i>Astronomical algorithms</i> (2nd ed.). Willmann-Bell. Mori, T., &amp; Ganeko, Y. (1975). Observation of the 1973 solar eclipse in Mauritania. <i>Report of Hydrographic Researches, 11</i>, 43–52. National Imagery and Mapping Agency. (2000). <i>Department of Defense World Geodetic System 1984</i> (TR8350.2, 3rd ed.). Stellarium "modern" sky culture constellation lines (CC BY-SA 4.0). Natural Earth land outlines (public domain).
+</div></div></div>
+<div id="tip"></div>
+
+<script src="js/sky_ground_core.js"></script>
+<script src="data/sky.js"></script>
+<script src="data/eclipses.js"></script>
+<script src="../doris-sim/data/land.js"></script>
+<script>
+"use strict";
+const S = window.SGC, DEG = S.DEG, KM = S.KM_PER_DEG, UNIT = KM * 90;          // disc drawing unit: 90 deg of ground (10,007.5 km)
+const COL = {sph: "#338ced", disc: "#e76624", rec: "#00a888", sun: "#ffd34d", pink: "#ff78c8", land: "#c9b98f"};
+const caseCol = m => (m === "B" || m === "C") ? COL.disc : COL.sph;
+const TURN_H = 360 / S.OMEGA, hT = (m, la) => (TURN_H / S.MODES[m].rate(la)).toFixed(1) + " h", kmh = la => Math.round(S.vDisc(la)).toLocaleString("en-US");
+const CASE_TXT = {
+  A: `Case A. Globe ground, one turning sky. Every GP goes round its parallel in one sidereal day, so its speed is ω R cos φ (${Math.round(S.vSphere(0)).toLocaleString("en-US")} km/h at the equator). The dome reads 1° per 111.195 km of great-circle distance, which is the almanac formula: the case's sky sits on the white (observed) sky.`,
+  B: `Case B. Globe ground, but every GP keeps the speed it has on the disc, ω R (90° − φ). On the sphere's shorter parallels it laps faster than the sky: the equator in ${hT("B", 0)}, 30° S in ${hT("B", -30)}, 60° S in ${hT("B", -60)}. The star patterns shear and the timing runs ahead of the observed sky.`,
+  C: `Case C. Flat disc ground, one rigid star disc. Every GP turns at the sky rate, so the speed is ω R (90° − φ): ${kmh(0)} km/h at the equator, ${kmh(-30)} km/h at 30° S, ${kmh(-60)} km/h at 60° S. The dome, read at 1° per 111.195 km of disc distance, puts the stars at other altitudes and gives other rising and setting times.`,
+  D: `Case D. Flat disc ground, every GP keeps its globe speed ω R cos φ. On the disc's longer circles each declination then needs its own turn time: the equator ${hT("D", 0)}, 30° S ${hT("D", -30)}, 60° S ${hT("D", -60)}. The radial disc of stars cannot stay one piece: the patterns shear.`,
+};
+const ECL = {
+  "1973 Jun 30": {label: "1973 Jun 30: Concorde 001 (Atlantic, Sahara, Kenya)", sync: "10:53:14", syncName: "Concorde 001 2nd contact, 10:53:14 UT", st: [["Akjoujt, Mauritania", 19.7469, -14.3854, 0], ["Atar, Mauritania (Mori & Ganeko site, 278 m)", 20.50492, -13.04686, 278], ["Chinguetti, Mauritania", 20.4597, -12.3628, 0], ["Agadez, Niger", 16.9742, 7.9865, 0], ["Loiyangalani, Kenya", 2.7586, 36.7181, 0]]},
+  "2017 Aug 21": {label: "2017 Aug 21: United States", st: [["Madras, Oregon", 44.6335, -121.1295, 0], ["Casper, Wyoming", 42.8666, -106.3131, 0], ["Carbondale, Illinois", 37.7273, -89.2168, 0], ["Columbia, South Carolina", 34.0007, -81.0348, 0]]},
+  "2019 Jul 02": {label: "2019 Jul 02: South Pacific, Chile, Argentina", st: [["La Serena, Chile", -29.9027, -71.2519, 0], ["Vicuña, Chile", -30.0319, -70.7081, 0]]},
+  "2021 Dec 04": {label: "2021 Dec 04: Antarctica", st: []},
+  "2024 Apr 08": {label: "2024 Apr 08: Mexico, United States, Canada", st: [["Mazatlán, Mexico", 23.2494, -106.4111, 0], ["Torreón, Mexico", 25.5428, -103.4068, 0], ["Dallas, Texas", 32.7767, -96.797, 0], ["Indianapolis, Indiana", 39.7684, -86.1581, 0], ["Burlington, Vermont", 44.4759, -73.2121, 0]]},
+  "2026 Aug 12": {label: "2026 Aug 12: Greenland, Iceland, Spain", st: [["Reykjavík, Iceland", 64.1466, -21.9426, 0], ["Oviedo, Spain", 43.3614, -5.8593, 0], ["Zaragoza, Spain", 41.6488, -0.8891, 0]]},
+  "2003 Nov 23": {label: "2003 Nov 23: Antarctica", st: []},
+  "2012 Nov 13": {label: "2012 Nov 13: Australia, South Pacific", st: [["Port Douglas, Australia", -16.4836, 145.4653, 0], ["Cairns, Australia", -16.9186, 145.7781, 0]]},
+};
+const CONC = {c2: {lat: 20 + 35 / 60, lon: -(9 + 6 / 60), h: 16170, ms: Date.UTC(1973, 5, 30, 10, 53, 14)}, c3: {lat: 16 + 6 / 60, lon: 14 + 15 / 60, h: 17600, ms: Date.UTC(1973, 5, 30, 12, 7, 13)}, v: 568};
+
+/* ---------------- state ---------------- */
+const st = {t: Date.now(), tRef: Date.now(), play: true, rate: 600, mode: "A", obs: {lat: 20.505, lon: -13.047}, star: "Sirius",
+  camG: {az: -25, el: 22, dist: 7.2}, camD: {az: -90, el: 42, dist: 6.6, tgt: [0, 0, 0.5]}, dcam: {az: 200, el: 26}, dview: "3d", mag: 4.5, trail: 3, walk: null, ecl: "1973 Jun 30"};
+const $ = id => document.getElementById(id);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const n = Math.hypot(a[0], a[1], a[2]); return a.map(c => c / n); };
+const ll = (lat, lon, r = 1) => [r * Math.cos(lat * DEG) * Math.cos(lon * DEG), r * Math.cos(lat * DEG) * Math.sin(lon * DEG), r * Math.sin(lat * DEG)];
+const enuDir = (alt, az) => [Math.cos(alt * DEG) * Math.sin(az * DEG), Math.cos(alt * DEG) * Math.cos(az * DEG), Math.sin(alt * DEG)];
+
+/* ---------------- stars, Sun ---------------- */
+const STARS = window.STARS.map(r => ({hip: r[0], raw: r, v: r[5], name: window.NAV[r[0]] || null, ra: 0, dec: 0, olon: 0, mlon: 0}));
+const BY = {}; STARS.forEach(s => { if (s.name) BY[s.name] = s; });
+const SUN = {name: "Sun", v: -26.7, sun: true, ra: 0, dec: 0, olon: 0, mlon: 0};
+let appDay = null;
+function updateApparent() {
+  const day = Math.floor(st.t / 864e5); if (day === appDay) return; appDay = day;
+  for (const s of STARS) [s.ra, s.dec] = S.apparent(s.raw, (day + 0.5) * 864e5);
+}
+const body = () => st.star === "Sun" ? SUN : BY[st.star];
+const turnRate = b => b.sun ? S.OMEGA - 360 / 365.2422 / 24 : S.OMEGA;     // the Sun's GP turns at the solar rate
+let G = 0, GREF = 0;
+function obsLonAt(b, t) { return S.wrap180(b.ra - (t === st.t ? G : S.gast(t))); }
+function caseLon(m, b, t) {
+  if (m === "A" || m === "C") return obsLonAt(b, t);
+  return S.modelLon(m, b.dec, S.wrap180(b.ra - GREF), (t - st.tRef) / 3.6e6, turnRate(b));
+}
+function updateSky() {
+  G = S.gast(st.t); GREF = S.gast(st.tRef);
+  const sp = S.sun(st.t); SUN.ra = sp.ra; SUN.dec = sp.dec;
+  for (const s of STARS) { s.olon = obsLonAt(s, st.t); s.mlon = caseLon(st.mode, s, st.t); }
+  SUN.olon = obsLonAt(SUN, st.t); SUN.mlon = caseLon(st.mode, SUN, st.t);
+}
+const flat = () => S.MODES[st.mode].flat;
+const domeObs = (b, lon = b.olon) => S.dome(false, st.obs.lat, st.obs.lon, b.dec, lon);
+const domeCase = (b, lon = b.mlon) => S.dome(flat(), st.obs.lat, st.obs.lon, b.dec, lon);
+
+/* ---------------- eclipse ---------------- */
+let EC = null;
+function loadEclipse(key) {
+  const E = window.BESSEL[key], info = ECL[key], tr = S.track(E, 20), day = S.eclDay(E);
+  const hms = s => { const [h, m, x] = s.split(":").map(Number); return day + ((h * 60 + m) * 60 + x) * 1000; };
+  const great = hms(E.greatest), sync = info.sync ? hms(info.sync) : great;
+  const spd = tr.slice(1).map((p, i) => ({ms: (p.ms + tr[i].ms) / 2, sph: (p.G - tr[i].G) / 20 * 3600, dsc: (p.D - tr[i].D) / 20 * 3600}));
+  const toMs = t => day + (t + E.t0 - E.dT / 3600) * 3.6e6;
+  const stations = info.st.map(([name, lat, lon, h]) => {
+    let best = null; for (const p of tr) { const m = S.umbraMiss(E, p.t, lat, lon, h); if (!best || m < best[0]) best = [m, p.t]; }
+    const c = S.contacts(E, lat, lon, h, best[1]); if (!c) return {name, out: true};
+    const obs = c.map(toMs), cs = {};
+    for (const m of "BD") cs[m] = obs.map(x => S.caseTimeAt(m, tr, x, sync));
+    return {name, lat, lon, obs, cs};
+  });
+  let conc = null;
+  if (key === "1973 Jun 30") {
+    conc = {legS: (CONC.c3.ms - CONC.c2.ms) / 1000, sph: S.routeKm(false, CONC.c2, CONC.c3), dsc: S.routeKm(true, CONC.c2, CONC.c3), cases: {}};
+    for (const m of "ABCD") conc.cases[m] = S.timeInUmbra(E, tr, m, CONC.c2, CONC.c3, CONC.v, sync, Date.UTC(1973, 5, 30, 10, 30), Date.UTC(1973, 5, 30, 13, 0), 2);
+  }
+  EC = {key, E, info, tr, spd, great, sync, stations, conc, minSph: Math.min(...spd.map(p => p.sph))};
+  renderEclipseText();
+}
+
+/* ---------------- formatting ---------------- */
+const pad = (n, w = 2) => String(n).padStart(w, "0");
+const utc = ms => { const d = new Date(ms); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`; };
+const utcm = ms => { const d = new Date(Math.round(ms / 6e4) * 6e4); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
+const dur = s => { const a = Math.round(Math.abs(s)), h = Math.floor(a / 3600), m = Math.floor(a % 3600 / 60), x = a % 60; return (s < 0 ? "−" : "") + (h ? `${h} h ${pad(m)} min` : m ? `${m} min ${pad(x)} s` : `${x} s`); };
+const sgn = s => (s > 0.5 ? "+" : s < -0.5 ? "−" : "±") + dur(Math.abs(s)).replace("−", "");
+const dm = (d, p = 1) => { const a = Math.abs(d), g = Math.floor(a), m = (a - g) * 60; return `${g}°${m.toFixed(p).padStart(p + 3, "0")}′`; };
+const latS = x => `${x >= 0 ? "N" : "S"} ${dm(x)}`, lonS = x => `${x >= 0 ? "E" : "W"} ${dm(x)}`;
+const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2), f4 = x => x.toFixed(4), km = x => Math.round(x).toLocaleString("en-US");
+
+/* ---------------- cameras ---------------- */
+function cam(pos, tgt, W, H, fov) {
+  const f = norm(sub(tgt, pos)), r = norm(cross(f, [0, 0, 1])), u = cross(r, f);
+  return {pos, f, r, u, F: Math.min(W, H) / 2 / Math.tan(fov / 2 * DEG), W, H};   // fov across the shorter side
+}
+function pj(C, X) { const q = sub(X, C.pos), z = dot(q, C.f); if (z < 0.05) return null; return [C.W / 2 + dot(q, C.r) / z * C.F, C.H / 2 - dot(q, C.u) / z * C.F, z]; }
+function unpj(C, sx, sy) { return norm([0, 1, 2].map(i => C.f[i] + (sx - C.W / 2) / C.F * C.r[i] - (sy - C.H / 2) / C.F * C.u[i])); }
+
+/* ---------------- god's-eye view ---------------- */
+const g = $("g"), gx = g.getContext("2d"), RS = 2.3, HS = 1.5;
+const camNow = () => flat() ? st.camD : st.camG;
+let GC = null;
+function gcam() {
+  const c = camNow(), tgt = flat() ? c.tgt : [0, 0, 0], a = c.az * DEG, e = c.el * DEG, d = c.dist;
+  return cam([tgt[0] + d * Math.cos(e) * Math.cos(a), tgt[1] + d * Math.cos(e) * Math.sin(a), tgt[2] + d * Math.sin(e)], tgt, g.width, g.height, 38);
+}
+// visibility on the globe: a ground point faces the camera; a point above the ground is not behind the ball
+function visG(C, X) {
+  const r2 = dot(X, X);
+  if (r2 < 1.0001) return dot(X, C.pos) > 1;
+  const d = sub(X, C.pos), a = dot(d, d), b = 2 * dot(C.pos, d), c = dot(C.pos, C.pos) - 1, q = b * b - 4 * a * c;
+  if (q < 0) return true; const s1 = (-b - Math.sqrt(q)) / (2 * a); return !(s1 > 0 && s1 < 1);
+}
+const discP = (lat, lon, z = 0) => { const [x, y] = S.discXY(lat, lon); return [x / UNIT, y / UNIT, z]; };
+const groundP = (lat, lon, h = 0) => flat() ? discP(lat, lon, h) : ll(lat, lon, 1 + h);
+function line(ctx, C, pts, vis, style, w = 1, dash = []) {
+  ctx.strokeStyle = style; ctx.lineWidth = w; ctx.setLineDash(dash); ctx.beginPath(); let on = false, prev = null;
+  for (const X of pts) { const p = X && (!vis || vis(X)) ? pj(C, X) : null;
+    if (p && on && Math.hypot(p[0] - prev[0], p[1] - prev[1]) < C.W / 2) ctx.lineTo(p[0], p[1]); else if (p) ctx.moveTo(p[0], p[1]); on = !!p; prev = p; }
+  ctx.stroke(); ctx.setLineDash([]);
+}
+function label(ctx, p, txt, col, font = "11px system-ui", dx = 6, dy = -5) { if (!p) return; ctx.font = font; ctx.fillStyle = col; ctx.fillText(txt, p[0] + dx, p[1] + dy); }
+// small circle of angular radius rho (deg) about the observer on the sphere, as lat/lon points
+function smallCircle(lat, lon, rho, n = 120) {
+  const O = ll(lat, lon), e = norm(Math.abs(O[2]) > 0.9999 ? [0, 1, 0] : cross([0, 0, 1], O)), nn = cross(O, e), out = [];
+  for (let k = 0; k <= n; k++) { const a = k / n * 2 * Math.PI, v = [0, 1, 2].map(i => Math.cos(rho * DEG) * O[i] + Math.sin(rho * DEG) * (Math.cos(a) * e[i] + Math.sin(a) * nn[i]));
+    out.push({lat: Math.asin(Math.max(-1, Math.min(1, v[2]))) / DEG, lon: Math.atan2(v[1], v[0]) / DEG}); }
+  return out;
+}
+function observerFrame() {   // world position of the observer and local east, north, up
+  const {lat, lon} = st.obs;
+  if (!flat()) { const up = ll(lat, lon), east = [-Math.sin(lon * DEG), Math.cos(lon * DEG), 0], north = [-Math.sin(lat * DEG) * Math.cos(lon * DEG), -Math.sin(lat * DEG) * Math.sin(lon * DEG), Math.cos(lat * DEG)];
+    return {O: up, east, north, up, rd: Math.min(0.32, 0.045 * st.camG.dist)}; }   // dome drawn smaller when zoomed in
+  const O = discP(lat, lon), r = Math.hypot(O[0], O[1]), n2 = r < 1e-9 ? [0, 1] : [-O[0] / r, -O[1] / r];
+  return {O, north: [n2[0], n2[1], 0], east: [n2[1], -n2[0], 0], up: [0, 0, 1], rd: Math.min(0.3, 0.05 * st.camD.dist)};
+}
+const toWorld = (F, v, s = 1) => [0, 1, 2].map(i => F.O[i] + s * F.rd * (v[0] * F.east[i] + v[1] * F.north[i] + v[2] * F.up[i]));
+function skyP(b, lon) { return flat() ? discP(b.dec, lon, HS) : ll(b.dec, lon, RS); }
+
+function drawGod() {
+  const C = GC = gcam(), W = g.width, H = g.height, fl = flat(), cc = caseCol(st.mode), ctx = gx;
+  ctx.fillStyle = "#02040a"; ctx.fillRect(0, 0, W, H);
+  const vis = fl ? null : X => visG(C, X);
+  const o = pj(C, fl ? [0, 0, 0] : [0, 0, 0]);
+  if (!fl) {   // the sky shell and the ball
+    const d = Math.hypot(...C.pos), rs = C.F * RS / Math.sqrt(d * d - RS * RS), re = C.F / Math.sqrt(d * d - 1);
+    ctx.fillStyle = "rgba(60,80,130,.08)"; ctx.beginPath(); ctx.arc(o[0], o[1], rs, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = "rgba(120,140,190,.25)"; ctx.lineWidth = 1; ctx.stroke();
+    const gr = ctx.createRadialGradient(o[0] - re * .3, o[1] - re * .3, re * .1, o[0], o[1], re);
+    gr.addColorStop(0, "#245a86"); gr.addColorStop(1, "#0f2c47"); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(o[0], o[1], re, 0, 2 * Math.PI); ctx.fill();
+  } else {     // the ground disc and the star disc
+    const rim = (z, n = 180) => Array.from({length: n + 1}, (_, k) => [2 * Math.cos(k / n * 2 * Math.PI), 2 * Math.sin(k / n * 2 * Math.PI), z]);
+    ctx.fillStyle = "#123150"; ctx.beginPath(); rim(0).forEach((X, i) => { const p = pj(C, X); if (p) i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.fill();
+  }
+  // graticule and land
+  const grat = [];
+  for (let la = -75; la <= 75; la += 15) grat.push([Array.from({length: 181}, (_, k) => groundP(la, -180 + 2 * k)), la === 0 ? "rgba(255,255,255,.35)" : "rgba(160,190,230,.16)"]);
+  for (let lo = -180; lo < 180; lo += 30) grat.push([Array.from({length: 91}, (_, k) => groundP(-90 + 2 * k, lo)), lo === 0 ? "rgba(255,255,255,.3)" : "rgba(160,190,230,.16)"]);
+  for (const [pts, c] of grat) line(ctx, C, pts, vis, c, 1);
+  for (const ring of window.LAND) line(ctx, C, ring.map(([lo, la]) => groundP(la, lo)), vis, COL.land, 1);
+
+  // dome rings on the ground (circles of equal altitude): the case's rule, and the observed sky's circles when they differ
+  const F = observerFrame();
+  if ($("rings").checked) {
+    for (let z = 10; z <= 90; z += 10) {
+      const obsRing = smallCircle(st.obs.lat, st.obs.lon, z).map(p => groundP(p.lat, p.lon, 0.002));
+      if (fl) { const n = 120, R = z * KM / UNIT, pts = Array.from({length: n + 1}, (_, k) => [F.O[0] + R * Math.cos(k / n * 2 * Math.PI), F.O[1] + R * Math.sin(k / n * 2 * Math.PI), 0.004]);
+        line(ctx, C, pts.filter(X => Math.hypot(X[0], X[1]) <= 2.0001), null, z === 90 ? cc : "rgba(231,102,36,.45)", z === 90 ? 1.6 : 1);
+        line(ctx, C, obsRing, null, z === 90 ? "rgba(255,255,255,.8)" : "rgba(255,255,255,.3)", 1, [4, 4]); }
+      else line(ctx, C, obsRing, vis, z === 90 ? "rgba(255,255,255,.75)" : "rgba(255,255,255,.28)", z === 90 ? 1.6 : 1);
+    }
+  }
+
+  // eclipse: track, shadow of the case, observed shadow, Concorde
+  drawShadowGod(C, vis);
+
+  // GP trails and GPs
+  const trailMs = st.trail * 3.6e6, nav = STARS.filter(s => s.name);
+  const gpList = $("allgp").checked ? nav.concat([SUN]) : [body()];
+  for (const b of gpList) {
+    const sel = b === body();
+    if (trailMs > 0) { const n = Math.max(4, Math.ceil(st.trail * 12)), pts = [];
+      for (let k = 0; k <= n; k++) { const t = st.t - trailMs + trailMs * k / n; pts.push(groundP(b.dec, caseLon(st.mode, b, t), 0.003)); }
+      line(ctx, C, pts, vis, sel ? cc : b.sun ? "rgba(255,211,77,.6)" : (st.mode === "B" || st.mode === "C") ? "rgba(231,102,36,.45)" : "rgba(51,140,237,.5)", sel ? 2.2 : 1.2); }
+    const X = groundP(b.dec, b.mlon, 0.003); if (vis && !vis(X)) continue; const p = pj(C, X); if (!p) continue;
+    ctx.fillStyle = b.sun ? COL.sun : sel ? "#fff" : cc; ctx.beginPath(); ctx.arc(p[0], p[1], sel ? 4.5 : b.sun ? 4 : 2.4, 0, 2 * Math.PI); ctx.fill();
+    if (sel) { ctx.strokeStyle = cc; ctx.lineWidth = 2; ctx.stroke(); label(ctx, p, `GP of ${b.name}`, "#fff", "bold 12px system-ui"); }
+  }
+
+  // sky: stars, constellation lines, labels (the star disc is left out when the camera is under it)
+  const showSky = $("sk").checked && !(fl && C.pos[2] < HS + 0.05);
+  if (fl && showSky) { ctx.fillStyle = "rgba(90,110,170,.10)"; ctx.strokeStyle = "rgba(150,170,220,.35)"; ctx.lineWidth = 1; ctx.beginPath();
+    for (let k = 0; k <= 180; k++) { const p = pj(C, [2 * Math.cos(k / 90 * Math.PI), 2 * Math.sin(k / 90 * Math.PI), HS]); if (p) k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.fill(); ctx.stroke(); }
+  // celestial equator and the polar axis
+  const ceq = Array.from({length: 181}, (_, k) => fl ? discP(0, -180 + 2 * k, HS) : ll(0, -180 + 2 * k, RS));
+  line(ctx, C, ceq, vis, "rgba(255,120,200,.5)", 1.2, [6, 5]);
+  if (!fl) line(ctx, C, [[0, 0, RS * 1.15], [0, 0, 1], null, [0, 0, -1], [0, 0, -RS * 1.15]], vis, "rgba(200,220,255,.45)", 1, [4, 5]);
+  else line(ctx, C, [[0, 0, 0], [0, 0, HS + 0.4]], null, "rgba(200,220,255,.45)", 1, [4, 5]);
+  if (showSky && $("cl").checked) { ctx.lineWidth = 1; ctx.strokeStyle = st.mode === "A" ? "rgba(140,170,230,.45)" : st.mode === "D" ? "rgba(51,140,237,.55)" : "rgba(231,102,36,.55)"; ctx.beginPath();
+    for (const [i, j] of window.CLINES) { const a = STARS[i], b = STARS[j], A = skyP(a, a.mlon), B = skyP(b, b.mlon);
+      if (vis && (!vis(A) || !vis(B))) continue; const p = pj(C, A), q = pj(C, B); if (!p || !q) continue; ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); } ctx.stroke(); }
+  if (showSky) for (const s of STARS) { if (s.v > st.mag) continue; const X = skyP(s, s.mlon); if (vis && !vis(X)) continue; const p = pj(C, X); if (!p) continue;
+    const r = Math.max(.6, 2.6 - s.v * .38); ctx.fillStyle = "#fff"; ctx.fillRect(p[0] - r / 2, p[1] - r / 2, r, r);
+    if (s.name && $("nm").checked && s !== body()) label(ctx, p, s.name, "rgba(255,230,160,.75)", "10px system-ui", 4, -3); }
+  // the Sun on the sky
+  { const X = skyP(SUN, SUN.mlon), p = (!vis || vis(X)) && pj(C, X); if (p) { ctx.fillStyle = COL.sun; ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 2 * Math.PI); ctx.fill(); label(ctx, p, "Sun", COL.sun, "11px system-ui", 8, 4); } }
+  // the selected star, its line down to its GP
+  const b = body(), Xs = skyP(b, b.mlon), Xg = groundP(b.dec, b.mlon, 0.003);
+  line(ctx, C, Array.from({length: 21}, (_, k) => Xs.map((c, i) => c + (Xg[i] - c) * k / 20)), vis, "rgba(255,255,255,.7)", 1.4, [3, 3]);
+  const ps = (!vis || vis(Xs)) && pj(C, Xs); if (ps) { ctx.strokeStyle = cc; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ps[0], ps[1], 7, 0, 2 * Math.PI); ctx.stroke(); label(ctx, ps, b.name, "#fff", "bold 13px system-ui", 9, -6); }
+  // east-to-west arrow on the celestial equator
+  { const a0 = S.wrap180(-G + 20), A = fl ? discP(0, a0, HS) : ll(0, a0, RS), B = fl ? discP(0, a0 - 22, HS) : ll(0, a0 - 22, RS), p = (!vis || vis(A)) && pj(C, A), q = (!vis || vis(B)) && pj(C, B);
+    if (p && q) { ctx.strokeStyle = COL.pink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      const an = Math.atan2(q[1] - p[1], q[0] - p[0]); ctx.fillStyle = COL.pink; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] - 10 * Math.cos(an - .5), q[1] - 10 * Math.sin(an - .5)); ctx.lineTo(q[0] - 10 * Math.cos(an + .5), q[1] - 10 * Math.sin(an + .5)); ctx.fill();
+      label(ctx, q, "sky turns east to west", "#ff9fd8", "12px system-ui", 8, -8); } }
+  // the observer and the dome of vision
+  drawDomeInWorld(ctx, C, F, vis);
+  // readout
+  const vS = S.vSphere(b.dec), vD = S.vDisc(b.dec), vC = S.groundSpeed(st.mode, b.dec) * (b.sun ? turnRate(b) / S.OMEGA : 1);
+  ctx.font = "12px system-ui"; ctx.fillStyle = "#cfe3ff";
+  const lines = [`${new Date(st.t).toISOString().slice(0, 19).replace("T", " ")} UTC`, `Case ${st.mode}: ${S.MODES[st.mode].name}`,
+    `${b.name}: GP ${latS(b.dec)}, ${lonS(b.mlon)}`, `GP speed in this case: ${km(vC)} km/h (${km(vC / 3.6)} m/s)`,
+    `sphere scaling ${km(vS * (b.sun ? turnRate(b) / S.OMEGA : 1))} km/h · disc scaling ${km(vD * (b.sun ? turnRate(b) / S.OMEGA : 1))} km/h`];
+  if (st.mode !== "A") lines.push(`cases agreed ${dur((st.t - st.tRef) / 1000)} ago`);
+  lines.forEach((t, i) => { ctx.fillStyle = i === 3 ? cc : "#cfe3ff"; ctx.fillText(t, 10, 18 + i * 16); });
+}
+function drawDomeInWorld(ctx, C, F, vis) {
+  const p0 = pj(C, F.O); if (vis && !vis(F.O)) return;
+  ctx.strokeStyle = "rgba(170,255,190,.55)"; ctx.lineWidth = 1;
+  for (const alt of [0, 30, 60]) line(ctx, C, Array.from({length: 61}, (_, k) => toWorld(F, enuDir(alt, k * 6))), vis, alt ? "rgba(170,255,190,.35)" : "rgba(170,255,190,.8)", 1);
+  for (const az of [0, 90]) line(ctx, C, Array.from({length: 37}, (_, k) => toWorld(F, enuDir(k * 5, az))), vis, "rgba(170,255,190,.3)", 1);   // horizon, over the zenith, to the opposite horizon
+  const b = body(), o = domeObs(b), m = domeCase(b);
+  for (const [d, col, r] of [[o, "#fff", 4], [m, caseCol(st.mode), 3.5]]) { if (d.alt < 0) continue; const X = toWorld(F, enuDir(d.alt, d.az)); if (vis && !vis(X)) continue; const p = pj(C, X); if (!p) continue;
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 2 * Math.PI); ctx.fill(); }
+  if (p0) { ctx.fillStyle = "#9ff0b0"; ctx.beginPath(); ctx.arc(p0[0], p0[1], 3.5, 0, 2 * Math.PI); ctx.fill(); label(ctx, p0, "observer", "#9ff0b0", "bold 11px system-ui", 6, 14); }
+}
+function drawShadowGod(C, vis) {
+  if (!EC) return; const ctx = gx, fl = flat(), E = EC.E;
+  if (st.t < EC.tr[0].ms - 3.6e6 || st.t > EC.tr[EC.tr.length - 1].ms + 3.6e6) return;
+  line(ctx, C, EC.tr.map(p => groundP(p.lat, p.lon, 0.002)), vis, "rgba(255,255,255,.35)", 1);
+  const outline = (ms, k, col, w, dash) => { const pts = S.shadowOutline(E, S.besT(E, ms), k, 72).map(p => p && groundP(p.lat, p.lon, 0.004)); line(ctx, C, pts, vis, col, w, dash); return pts; };
+  const ts = S.shadowTime(st.mode, EC.tr, st.t, EC.sync);
+  if (st.mode === "B" || st.mode === "D") outline(st.t, 2, "rgba(255,255,255,.7)", 1.2, [3, 3]);
+  if (ts !== null) { outline(ts, 1, "rgba(255,230,150,.35)", 1); const pts = outline(ts, 2, caseCol(st.mode), 2.4);
+    const c = S.axisPoint(E, S.besT(E, ts)); if (c) { const p = pj(C, groundP(c.lat, c.lon, 0.004)); if (p && (!vis || vis(groundP(c.lat, c.lon, 0.004)))) { ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, 2 * Math.PI); ctx.fill(); label(ctx, p, "umbra", caseCol(st.mode), "bold 11px system-ui", 8, -8); } } }
+  if (EC.conc) {
+    for (const c of [CONC.c2, CONC.c3]) { const X = groundP(c.lat, c.lon, 0.004), p = (!vis || vis(X)) && pj(C, X); if (p) { ctx.strokeStyle = COL.rec; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p[0] - 5, p[1] - 5); ctx.lineTo(p[0] + 5, p[1] + 5); ctx.moveTo(p[0] + 5, p[1] - 5); ctx.lineTo(p[0] - 5, p[1] + 5); ctx.stroke();
+      label(ctx, p, c === CONC.c2 ? "2nd contact 10:53:14" : "3rd contact 12:07:13", COL.rec, "10px system-ui", 7, 12); } }
+    if (st.t > CONC.c2.ms - 6e5 && st.t < CONC.c3.ms + 36e5) { const a = S.aircraft(E, EC.tr, st.mode, CONC.c2, CONC.c3, CONC.v, EC.sync, st.t), X = groundP(a.lat, a.lon, 0.006), p = (!vis || vis(X)) && pj(C, X);
+      if (p) { ctx.fillStyle = a.inside ? COL.rec : "#8792a0"; ctx.beginPath(); ctx.moveTo(p[0] + 8, p[1]); ctx.lineTo(p[0] - 6, p[1] - 5); ctx.lineTo(p[0] - 6, p[1] + 5); ctx.fill();
+        label(ctx, p, `Concorde 001 at ${CONC.v} m/s: ${a.inside ? "in totality" : "outside the umbra"}`, a.inside ? COL.rec : "#c0c8d2", "bold 11px system-ui", 10, 16); } }
+  }
+}
+
+/* ---------------- the dome panel ---------------- */
+const dcv = $("d"), dx = dcv.getContext("2d");
+function drawDome() {
+  const W = dcv.width, H = dcv.height, ctx = dx; ctx.fillStyle = "#03060c"; ctx.fillRect(0, 0, W, H);
+  const cc = caseCol(st.mode), b = body(), vis4 = STARS.filter(s => s.v <= Math.min(st.mag, 5));
+  const obsD = new Map(), casD = new Map();
+  for (const s of vis4) { obsD.set(s, domeObs(s)); if (st.mode !== "A") casD.set(s, domeCase(s)); }
+  for (const s of [SUN, b]) { obsD.set(s, domeObs(s)); casD.set(s, domeCase(s)); }
+  let P, front = () => true;
+  if (st.dview === "3d") {
+    const A = st.dcam.az * DEG, e = st.dcam.el * DEG, d = 4.1, tgt = [0, 0, .22], pos = [d * Math.cos(e) * Math.sin(A), d * Math.cos(e) * Math.cos(A), .22 + d * Math.sin(e)];
+    const C = cam(pos, tgt, W, H, 40), vd = norm(pos);
+    P = (alt, az, r = 1) => pj(C, enuDir(alt, az).map(c => c * r)); front = (alt, az) => dot(enuDir(alt, az), vd) > -0.05;
+    // ground
+    ctx.fillStyle = "#15301f"; ctx.beginPath(); for (let k = 0; k <= 90; k++) { const p = pj(C, [1.15 * Math.sin(k / 45 * Math.PI), 1.15 * Math.cos(k / 45 * Math.PI), 0]); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.fill();
+    ctx.fillStyle = "rgba(40,70,120,.10)"; ctx.beginPath(); for (let k = 0; k <= 90; k++) { const p = P(0, k * 4); k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.fill();
+  } else {
+    const R = Math.min(W, H) / 2 - 26, cx = W / 2, cy = H / 2;
+    P = (alt, az) => { const z = 90 - alt, r = z / 90 * R; return [cx - r * Math.sin(az * DEG), cy - r * Math.cos(az * DEG)]; };   // looking up: north at the top, east on the left
+    ctx.fillStyle = "#070d18"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
+  }
+  const pathAA = (pts, col, w = 1, dash = []) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash); ctx.beginPath(); let on = false;
+    for (const [alt, az] of pts) { const p = alt >= -0.01 ? P(alt, az) : null; if (p) { on ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); on = true; } else on = false; } ctx.stroke(); ctx.setLineDash([]); };
+  // rings every 10 deg from the zenith, meridians, labels
+  for (let alt = 0; alt < 90; alt += 10) {
+    if (st.dview === "3d") { for (let k = 0; k < 72; k++) { const a0 = k * 5, a1 = a0 + 5, fr = front(alt, a0 + 2.5); pathAA([[alt, a0], [alt, a1]], alt === 0 ? "rgba(150,255,180,.9)" : fr ? "rgba(150,255,180,.32)" : "rgba(150,255,180,.12)", alt === 0 ? 1.6 : 1); } }
+    else pathAA(Array.from({length: 73}, (_, k) => [alt, k * 5]), alt === 0 ? "rgba(150,255,180,.9)" : "rgba(150,255,180,.22)", alt === 0 ? 1.6 : 1);
+  }
+  for (const az of [0, 45, 90, 135]) for (const a of [az, az + 180]) for (let k = 0; k < 18; k++) { const fr = front(k * 5 + 2.5, a); pathAA([[k * 5, a], [k * 5 + 5, a]], fr ? "rgba(150,255,180,.2)" : "rgba(150,255,180,.08)", 1); }
+  ctx.font = "10.5px system-ui"; ctx.fillStyle = "rgba(190,255,205,.85)";
+  const labAz = st.dview === "3d" ? st.dcam.az + 18 : 200;
+  for (let z = 10; z <= 90; z += 10) { const p = P(90 - z, labAz); if (p) ctx.fillText(`${z}° · ${km(z * KM)} km`, p[0] + 3, p[1] - 2); }
+  ctx.font = "bold 15px system-ui"; ctx.fillStyle = "#9ff0b0";
+  for (const [a, t] of [[0, "N"], [90, "E"], [180, "S"], [270, "W"]]) { const p = st.dview === "3d" ? P(0, a, 1.13) : P(-3.5, a); if (p) ctx.fillText(t, p[0] - 5, p[1] + 5); }
+  // constellation lines and stars: observed (white) and the case (colour)
+  const segs = (map, col) => { ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+    for (const [i, j] of window.CLINES) { const A = map.get(STARS[i]), B = map.get(STARS[j]); if (!A || !B || A.alt < 0 || B.alt < 0) continue; if (Math.abs(S.wrap180(A.az - B.az)) > 90 && A.alt < 60 && B.alt < 60) continue;
+      const p = P(A.alt, A.az), q = P(B.alt, B.az); if (!p || !q) continue; ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); } ctx.stroke(); };
+  if ($("cl").checked) { segs(obsD, "rgba(255,255,255,.28)"); if (st.mode !== "A") segs(casD, st.mode === "D" ? "rgba(51,140,237,.6)" : "rgba(231,102,36,.6)"); }
+  for (const [s, d] of obsD) { if (s === SUN || d.alt < 0) continue; const p = P(d.alt, d.az); if (!p) continue; const r = Math.max(.7, 3 - s.v * .45), fr = st.dview !== "3d" || front(d.alt, d.az);
+    ctx.fillStyle = fr ? "#fff" : "rgba(255,255,255,.4)"; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 2 * Math.PI); ctx.fill(); }
+  if (st.mode !== "A") for (const [s, d] of casD) { if (s === SUN || d.alt < 0 || !s.name) continue; const p = P(d.alt, d.az); if (!p) continue; ctx.strokeStyle = cc; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, 2 * Math.PI); ctx.stroke(); }
+  // Sun
+  { const d = obsD.get(SUN); if (d.alt > 0) { const p = P(d.alt, d.az); if (p) { ctx.fillStyle = COL.sun; ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 2 * Math.PI); ctx.fill(); } } }
+  // the selected star: observed and the case, joined along the dome
+  const o = obsD.get(b), m = casD.get(b), sep = S.sphereAngle(o.alt, -o.az, m.alt, -m.az);
+  if (o.alt > 0 || m.alt > 0) { const n = 40, pts = [], vo = enuDir(o.alt, o.az), vm = enuDir(m.alt, m.az), om = Math.acos(Math.max(-1, Math.min(1, dot(vo, vm))));
+    for (let k = 0; k <= n; k++) { const f = k / n, s1 = om < 1e-6 ? 1 - f : Math.sin((1 - f) * om) / Math.sin(om), s2 = om < 1e-6 ? f : Math.sin(f * om) / Math.sin(om), v = [0, 1, 2].map(i => vo[i] * s1 + vm[i] * s2);
+      pts.push([Math.asin(v[2] / Math.hypot(...v)) / DEG, S.wrap360(Math.atan2(v[0], v[1]) / DEG)]); }
+    pathAA(pts, "#ffd36b", 2, [4, 3]); }
+  for (const [d, col, txt] of [[m, cc, `${b.name} (case ${st.mode})`], [o, "#fff", `${b.name} (observed)`]]) { if (d.alt < 0) continue; const p = P(d.alt, d.az); if (!p) continue;
+    ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 2 * Math.PI); ctx.stroke(); ctx.font = "bold 12px system-ui"; ctx.fillStyle = col; const tw = ctx.measureText(txt).width; ctx.fillText(txt, p[0] + 11 + tw > W - 4 ? p[0] - 11 - tw : p[0] + 11, p[1] + (col === "#fff" ? -8 : 14)); }
+  // the observer (3D view)
+  if (st.dview === "3d") { const pf = P(0, 0, 0), ph = P(90, 0, .17), pa = P(90, 0, .11);
+    if (pf && ph) { ctx.strokeStyle = "#9ff0b0"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(pf[0], pf[1]); ctx.lineTo(pa[0], pa[1]); ctx.stroke(); ctx.fillStyle = "#9ff0b0"; ctx.beginPath(); ctx.arc(ph[0], ph[1], 4, 0, 2 * Math.PI); ctx.fill(); } }
+  $("dread").innerHTML = `${b.name}: observed altitude <b>${f2(o.alt)}°</b>, azimuth ${f1(o.az)}° · case ${st.mode}: <b style="color:${cc}">${f2(m.alt)}°</b>, ${f1(m.az)}° · apart on the dome <b class="warn">${f2(sep)}°</b> (${km(sep * KM)} km at 111.195 km per degree)`;
+}
+
+/* ---------------- text panels ---------------- */
+function zAt(m, b, t) { return S.dome(S.MODES[m].flat, st.obs.lat, st.obs.lon, b.dec, caseLon(m, b, t)); }
+function events(m, b, t0) {
+  const step = 120e3, N = 40 * 30, zs = [], z = t => zAt(m, b, t).z;
+  for (let i = 0; i <= N; i++) zs.push(z(t0 + i * step));
+  const root = (a, c, lev) => { let fa = z(a) - lev; for (let k = 0; k < 24; k++) { const mid = (a + c) / 2, fm = z(mid) - lev; if ((fm > 0) === (fa > 0)) { a = mid; fa = fm; } else c = mid; } return (a + c) / 2; };
+  const gold = (a, c) => { for (let k = 0; k < 40; k++) { const m1 = a + (c - a) * .382, m2 = a + (c - a) * .618; if (z(m1) < z(m2)) c = m2; else a = m1; } return (a + c) / 2; };
+  const out = {};
+  for (let i = 1; i <= N; i++) {
+    const t = t0 + i * step;
+    if (out.rise === undefined && zs[i - 1] > 90 && zs[i] <= 90) out.rise = root(t - step, t, 90);
+    if (out.set === undefined && zs[i - 1] < 90 && zs[i] >= 90) out.set = root(t - step, t, 90);
+    if (out.top === undefined && i < N && zs[i] <= zs[i - 1] && zs[i] < zs[i + 1]) out.top = gold(t - step, t + step);
+  }
+  if (out.rise !== undefined) { const r = out.rise; for (let i = Math.ceil((r - t0) / step); i <= N; i++) if (zs[i - 1] < 90 && zs[i] >= 90) { out.up = root(t0 + (i - 1) * step, t0 + i * step, 90) - r; break; } }
+  const a1 = zAt(m, b, t0 + 3e4).alt, a0 = zAt(m, b, t0 - 3e4).alt; out.climb = (a1 - a0) * 60;
+  if (out.top !== undefined) { out.topAlt = 90 - z(out.top);
+    if (z(out.top) < 1) { const far = z(out.top - 6 * 3.6e6) < 1 && z(out.top + 6 * 3.6e6) < 1;
+      out.zen = far ? Infinity : root(out.top, out.top + 6 * 3.6e6, 1) - root(out.top - 6 * 3.6e6, out.top, 1); } else out.zen = null; }
+  return out;
+}
+function renderTiming() {
+  const b = body(), cols = ["A", "B", "C", "D"], ev = {}; for (const m of cols) ev[m] = events(m, b, st.t);
+  const cell = (m, key, fmt) => { const v = ev[m][key], o = ev.A[key]; if (v === undefined) return `<span class="dim">not in 40 h</span>`;
+    const base = fmt(v); if (m === "A" || o === undefined || typeof v !== "number" || key === "climb" || key === "topAlt") return base;
+    return `${base} <span class="${Math.abs(v - o) > 30e3 ? "warn" : "dim"}">(${sgn((v - o) / 1000)})</span>`; };
+  const hdr = m => m === "A" ? "Observed sky = case A" : `Case ${m}`;
+  const rows = [["Next rise", "rise", v => `${utcm(v)} UT`], ["Highest (transit)", "top", v => `${utcm(v)} UT`], ["Altitude at highest", "topAlt", v => `${f2(v)}°`], ["Next set", "set", v => `${utcm(v)} UT`],
+    ["Above the horizon per pass", "up", v => dur(v / 1000)], ["Climb rate now", "climb", v => `${v >= 0 ? "+" : "−"}${f2(Math.abs(v))}° per h`]];
+  let h = `<table><tr><th>${b.name} from ${latS(st.obs.lat)}, ${lonS(st.obs.lon)}</th>${cols.map(m => `<th style="color:${m === "A" ? "#fff" : caseCol(m)}">${hdr(m)}</th>`).join("")}</tr>`;
+  for (const [n, k, f] of rows) h += `<tr><td>${n}</td>${cols.map(m => `<td>${cell(m, k, f)}</td>`).join("")}</tr>`;
+  h += `<tr><td>Within 1° of the zenith</td>${cols.map(m => { const v = ev[m].zen; return `<td>${v === undefined || v === null ? '<span class="dim">does not come within 1°</span>' : v === Infinity ? "all day" : dur(v / 1000)}${m !== "A" && v && ev.A.zen && v !== Infinity ? ` <span class="warn">(×${f2(v / ev.A.zen)})</span>` : ""}</td>`; }).join("")}</tr></table>`;
+  if (b.name !== "Polaris" && Math.abs(b.dec - st.obs.lat) > 1) h += `<div class="n">To see the zenith timing, press "Stand on its GP path": the observer moves to latitude ${f2(b.dec)}°, where ${b.name} passes overhead.</div>`;
+  $("timing").innerHTML = h;
+}
+function renderCalc() {
+  const b = body(), {lat, lon} = st.obs, sha = S.wrap360(360 - b.ra), ghaA = S.wrap360(G), gha = S.wrap360(ghaA + sha), lha = S.wrap360(gha + lon);
+  const sh = Math.sin(lat * DEG) * Math.sin(b.dec * DEG) + Math.cos(lat * DEG) * Math.cos(b.dec * DEG) * Math.cos(lha * DEG), hc = Math.asin(sh) / DEG, z = 90 - hc;
+  const ro = (90 - lat) * KM, rg = (90 - b.dec) * KM, dl = lha, d = Math.sqrt(Math.max(0, ro * ro + rg * rg - 2 * ro * rg * Math.cos(dl * DEG))), zf = d / KM;
+  $("calc").innerHTML = `${b.name}${b.sun ? "" : " (apparent place of date)"}: SHA ${dm(sha)}, Dec ${latS(b.dec)}
+GHA♈︎ = GAST = ${dm(ghaA)}
+GHA = GHA♈︎ + SHA = ${dm(gha)}
+LHA = GHA + longitude = ${dm(gha)} ${lon >= 0 ? "+" : "−"} ${dm(Math.abs(lon))} = ${dm(lha)}
+<span class="sph">(1) Sphere, the almanac formula:</span>
+sin Hc = sin φ sin δ + cos φ cos δ cos LHA
+       = sin(${f4(lat)}°) sin(${f4(b.dec)}°) + cos(${f4(lat)}°) cos(${f4(b.dec)}°) cos(${f4(lha)}°)
+       = ${sh.toFixed(6)}
+Hc = <b>${f2(hc)}°</b>   z = 90° − Hc = ${f2(z)}°   distance to the GP = z × 111.195 km = ${km(z * KM)} km
+<span class="dsc">(2) Disc, the same dome (1° per 111.195 km):</span>
+r_obs = (90° − φ) × 111.195 km = ${km(ro)} km    r_GP = (90° − δ) × 111.195 km = ${km(rg)} km    Δλ = LHA = ${f2(dl)}°
+d = √(r_obs² + r_GP² − 2 r_obs r_GP cos Δλ) = ${km(d)} km
+z = d ÷ 111.195 km = ${f2(zf)}°   Hc = 90° − z = <b>${f2(90 - zf)}°</b>
+Difference (2) − (1): <b class="warn">${(90 - zf - hc >= 0 ? "+" : "−") + f2(Math.abs(90 - zf - hc))}°</b>, ${km(Math.abs(d - z * KM))} km of ground at the same GP.`;
+}
+function renderSpeeds() {
+  const b = body(), rows = [[`${b.name}`, b.dec]].concat([80, 60, 30, 0, -30, -60, -80].map(x => [`${x > 0 ? x + "° N" : x < 0 ? -x + "° S" : "Equator"}`, x]));
+  const T = 360 / S.OMEGA;
+  let h = `<table><tr><th>GP latitude</th><th class="sph">Sphere km/h</th><th class="dsc">Disc km/h</th><th>Disc ÷ sphere</th><th class="dsc">One turn on the sphere at disc speed (B)</th><th class="sph">One turn on the disc at sphere speed (D)</th></tr>`;
+  for (const [n, la] of rows) { const vs = S.vSphere(la), vd = S.vDisc(la);
+    h += `<tr${n === b.name ? ' style="background:#1d2633"' : ""}><td>${n} (${f2(la)}°)</td><td>${km(vs)}</td><td>${km(vd)}</td><td>×${f2(vd / vs)}</td><td>${dur(T / S.MODES.B.rate(la) * 3600)}</td><td>${dur(T / S.MODES.D.rate(la) * 3600)}</td></tr>`; }
+  $("speeds").innerHTML = h + `</table><div class="n">The observed sky: one turn in ${dur(T * 3600)} for every star at every declination.</div>`;
+}
+function renderEclipseText() {
+  if (!EC) return;
+  let h = "", hc = "";
+  if (EC.stations.length) {
+    h += `<h2 style="margin-top:8px">Totality at places on the path: the published elements against cases B and D</h2><table><tr><th>Place</th><th>Elements (NASA): 2nd to 3rd contact, UT</th><th>Duration</th><th class="dsc">Case B: shadow at disc speed over the globe</th><th class="sph">Case D: shadow at sphere speed over the disc</th></tr>`;
+    for (const s of EC.stations) { if (s.out) continue;
+      const c = m => { const [a, z] = s.cs[m]; if (a === null || z === null) return '<span class="dim">shadow not on the ground then</span>';
+        return `${utc(a)} to ${utc(z)}, ${dur((z - a) / 1000)} <span class="warn">(arrives ${sgn((a - s.obs[0]) / 1000)})</span>`; };
+      h += `<tr><td>${s.name}</td><td>${utc(s.obs[0])} to ${utc(s.obs[1])}</td><td>${dur((s.obs[1] - s.obs[0]) / 1000)}</td><td>${c("B")}</td><td>${c("D")}</td></tr>`; }
+    h += `</table><div class="n">Cases A and C keep the observed places and times, so their contact times are the elements' times. Sync moment: ${EC.info.syncName || "greatest eclipse, " + utc(EC.great) + " UT"}. Places are city centres at sea level, except Atar.${EC.key === "1973 Jun 30" ? " Atar, recorded (Mori &amp; Ganeko, 1975, pp. 45–49): site 20°30′17.70″ N, 13°02′48.71″ W, 278 m, fixed from 84 satellite passes; their prediction 10:44:12.27 and 10:50:19.09 UTC; observed 3rd contact around the Moon's limb 10:50:16.7 to 10:50:21.4 UTC." : ""}</div>`;
+  }
+  if (EC.conc) { const c = EC.conc, cs = c.cases, arr = fl => CONC.c2.ms + S.routeKm(fl, CONC.c2, CONC.c3) / CONC.v * 1e6;
+    hc += `<h2 style="margin-top:10px">Concorde 001, 30 June 1973: the recorded flight</h2><table>
+<tr><th>Recorded</th><th>Value</th><th>Source</th></tr>
+<tr><td>2nd contact (entering totality)</td><td>10:53:14 UT, 20°35′ N 9°06′ W, 16,170 m</td><td>Léna (2015), Fig. 4.4, p. 35</td></tr>
+<tr><td>3rd contact (leaving totality)</td><td>12:07:13 UT, 16°06′ N 14°15′ E, 17,600 m</td><td>Léna (2015), Fig. 4.4, p. 35</td></tr>
+<tr><td>Time in totality</td><td>74 min (contacts 73 min 59 s apart)</td><td>Beckman et al. (1973)</td></tr>
+<tr><td>Average ground speed in totality</td><td class="rec">568 m/s (2,045 km/h)</td><td>Léna (2015), p. 56</td></tr>
+<tr><td>Flight recorder, 11:35:10 UT</td><td>Mach 2.10, air 180.1 K, ground speed 551 m/s</td><td>Léna (2015), Fig. 5.8, p. 56</td></tr></table>
+<table style="margin-top:6px"><tr><th>Worked out here</th><th class="sph">Sphere</th><th class="dsc">Disc</th></tr>
+<tr><td>Leg between the two printed contact points (shortest route)</td><td>${km(c.sph)} km → <b>${f1(c.sph * 1000 / c.legS)} m/s</b> (×${f2(c.sph * 1000 / c.legS / 568)} of 568)</td><td>${km(c.dsc)} km → <b>${f1(c.dsc * 1000 / c.legS)} m/s</b> (×${f2(c.dsc * 1000 / c.legS / 568)} of 568)</td></tr>
+<tr><td>Slowest point of the shadow centre</td><td>${f1(EC.minSph / 3.6)} m/s</td><td>${f1(Math.min(...EC.spd.map(p => p.dsc)) / 3.6)} m/s</td></tr>
+<tr><td>At 568 m/s from the 2nd-contact point, reaches the 3rd-contact point at</td><td>${utc(arr(false))} UT</td><td>${utc(arr(true))} UT</td></tr></table>
+<table style="margin-top:6px"><tr><th>At 568 m/s, time inside the umbra (shadow and aircraft start together at 10:53:14 UT)</th>${"ABCD".split("").map(m => `<th style="color:${caseCol(m)}">Case ${m}</th>`).join("")}</tr>
+<tr><td>Minutes in totality (recorded: 74)</td>${"ABCD".split("").map(m => `<td><b>${f1(cs[m].s / 60)} min</b>${cs[m].first ? `<br><span class="dim">${utc(cs[m].first)} to ${utc(cs[m].last)}</span>` : ""}</td>`).join("")}</tr></table>
+<div class="n">Case D keeps the aircraft in the shadow for a long time because both move at sphere speeds over disc distances; both then reach the 3rd-contact point ${dur((arr(true) - CONC.c3.ms) / 1000)} after the recorded 12:07:13, and the shadow reaches Atar at other times than the ones recorded there (table above).</div>`; }
+  $("stations").innerHTML = h; $("concorde").innerHTML = hc;
+  $("conckey").style.display = EC.conc ? "" : "none";
+}
+function renderEclipseLive() {
+  if (!EC) return; const tr = EC.tr, ts = S.shadowTime(st.mode, tr, st.t, EC.sync);
+  const r = EC.spd.find((p, i) => p.ms >= st.t && (i === 0 || EC.spd[i - 1].ms < st.t));
+  let t = `Totality track ${utc(tr[0].ms)} to ${utc(tr[tr.length - 1].ms)} UT on ${EC.key}. `;
+  const c0 = S.axisPoint(EC.E, S.besT(EC.E, st.t));
+  if (r && c0 && st.t >= tr[0].ms && st.t <= tr[tr.length - 1].ms) { const c = c0, cc = S.contacts(EC.E, c.lat, c.lon, 0, S.besT(EC.E, st.t));
+    t += `Now: centre ${latS(c.lat)}, ${lonS(c.lon)} · sphere ${km(r.sph)} km/h · disc ${km(r.dsc)} km/h (×${f2(r.dsc / r.sph)})${cc ? ` · totality on the centre line ${dur((cc[1] - cc[0]) * 3600)}` : ""}`; }
+  else t += "The shadow is not on the ground at the time shown.";
+  if ((st.mode === "B" || st.mode === "D") && ts === null && st.t > tr[0].ms && st.t < tr[tr.length - 1].ms) t += ` · case ${st.mode}: shadow off the track`;
+  $("eread").textContent = t;
+}
+
+/* ---------------- speed chart ---------------- */
+const sc = $("sc"), sx = sc.getContext("2d"); let chartHover = null;
+function chartGeom() { const W = sc.width, H = sc.height, L = 64, R = 16, T = 10, B = 26, tr = EC.tr, x0 = tr[0].ms, x1 = tr[tr.length - 1].ms;
+  const ymax = Math.ceil(EC.minSph * 2.4 / 1000) * 1000; return {W, H, L, R, T, B, x0, x1, ymax, X: ms => L + (ms - x0) / (x1 - x0) * (W - L - R), Y: v => H - B - v / ymax * (H - T - B)}; }
+function drawChart() {
+  if (!EC) return; const c = chartGeom(), ctx = sx; ctx.fillStyle = "#0b1018"; ctx.fillRect(0, 0, c.W, c.H);
+  ctx.font = "11px system-ui"; ctx.strokeStyle = "rgba(160,180,210,.14)"; ctx.fillStyle = "#8792a0"; ctx.lineWidth = 1;
+  const step = c.ymax > 8000 ? 2000 : 1000;
+  for (let v = 0; v <= c.ymax; v += step) { const y = c.Y(v); ctx.beginPath(); ctx.moveTo(c.L, y); ctx.lineTo(c.W - c.R, y); ctx.stroke(); ctx.fillText(km(v), 8, y + (v === c.ymax ? 9 : 4)); }
+  for (let m = Math.ceil(c.x0 / 9e5) * 9e5; m <= c.x1; m += 9e5) { const x = c.X(m); ctx.beginPath(); ctx.moveTo(x, c.T); ctx.lineTo(x, c.H - c.B); ctx.stroke(); ctx.fillText(utcm(m), x - 14, c.H - 8); }
+  ctx.fillStyle = "#a9b4c0"; ctx.fillText("km/h", c.L + 6, c.T + 12);
+  ctx.save(); ctx.beginPath(); ctx.rect(c.L, c.T, c.W - c.L - c.R, c.H - c.T - c.B); ctx.clip();
+  if (EC.conc) { ctx.strokeStyle = COL.rec; ctx.setLineDash([6, 4]); ctx.lineWidth = 2; const y = c.Y(568 * 3.6); ctx.beginPath(); ctx.moveTo(c.X(CONC.c2.ms), y); ctx.lineTo(c.X(CONC.c3.ms), y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#cfe3ff"; ctx.fillText("Concorde 001, 568 m/s", c.X(CONC.c2.ms) + 4, y + 14); }
+  for (const [k, col] of [["sph", COL.sph], ["dsc", COL.disc]]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); let on = false;
+    for (const p of EC.spd) { const x = c.X(p.ms), y = c.Y(Math.min(p[k], c.ymax * 3)); on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } ctx.stroke(); }
+  ctx.restore();
+  if (st.t >= c.x0 && st.t <= c.x1) { const x = c.X(st.t); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, c.T); ctx.lineTo(x, c.H - c.B); ctx.stroke(); }
+  if (chartHover !== null) { const x = c.X(chartHover.ms); ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x, c.T); ctx.lineTo(x, c.H - c.B); ctx.stroke(); ctx.setLineDash([]);
+    for (const [k, col] of [["sph", COL.sph], ["dsc", COL.disc]]) { ctx.fillStyle = col; ctx.strokeStyle = "#0b1018"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, c.Y(chartHover[k]), 4.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); } }
+}
+sc.addEventListener("pointermove", e => { if (!EC) return; const c = chartGeom(), r = sc.getBoundingClientRect(), x = (e.clientX - r.left) * sc.width / r.width;
+  const ms = c.x0 + (x - c.L) / (c.W - c.L - c.R) * (c.x1 - c.x0); let best = null; for (const p of EC.spd) if (!best || Math.abs(p.ms - ms) < Math.abs(best.ms - ms)) best = p;
+  chartHover = best; const tip = $("tip"); tip.style.display = "block"; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY - 10 + "px";
+  tip.innerHTML = `${utc(best.ms)} UT<br><span class="sph">sphere ${km(best.sph)} km/h (${km(best.sph / 3.6)} m/s)</span><br><span class="dsc">disc ${km(best.dsc)} km/h (${km(best.dsc / 3.6)} m/s)</span><br>disc ÷ sphere ×${f2(best.dsc / best.sph)}<br><span class="dim">click to go to this moment</span>`; });
+sc.addEventListener("pointerleave", () => { chartHover = null; $("tip").style.display = "none"; });
+sc.addEventListener("click", () => { if (chartHover) setTime(chartHover.ms, false); });
+
+/* ---------------- layout ---------------- */
+function resize() {
+  const avail = Math.max(900, document.documentElement.clientWidth - 40), h = Math.max(480, Math.min(window.innerHeight - 200, avail * 0.48));
+  g.width = Math.round(avail * 0.6) - 18; g.height = Math.round(h); dcv.width = avail - g.width - 46; dcv.height = Math.round(h);
+  $("gp").style.width = g.width + 18 + "px"; $("dp").style.width = dcv.width + 18 + "px";
+  sc.width = avail - 18; ["gp", "dp"].forEach(id => $(id).querySelectorAll(".n").forEach(n => n.style.maxWidth = (id === "gp" ? g.width : dcv.width) + "px"));
+}
+resize(); window.addEventListener("resize", resize);
+
+/* ---------------- controls ---------------- */
+function setTime(ms, sync = true) { st.t = ms; if (sync) st.tRef = ms; appDay = null; }
+function setMode(m) { st.mode = m; st.tRef = st.t; document.querySelectorAll(".case").forEach(b => b.classList.toggle("on", b.dataset.mode === m)); $("cdesc").textContent = CASE_TXT[m];
+  renderEclipseText(); }
+function setObs(lat, lon) { st.obs.lat = Math.max(-90, Math.min(90, +lat)); st.obs.lon = S.wrap180(+lon); $("olat").value = f2(st.obs.lat); $("olon").value = f2(st.obs.lon); }
+document.querySelectorAll(".case").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$("now").onclick = () => setTime(Date.now());
+$("play").onclick = e => { st.play = !st.play; e.target.textContent = st.play ? "Pause" : "Play"; };
+$("rate").onchange = e => st.rate = +e.target.value;
+document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => setTime(st.t + 1000 * b.dataset.step, false));
+$("sync").onclick = () => { st.tRef = st.t; };
+$("time").onchange = e => { const v = Date.parse(e.target.value + "Z"); if (!isNaN(v)) setTime(v); };
+$("olat").onchange = e => setObs(e.target.value, st.obs.lon); $("olon").onchange = e => setObs(st.obs.lat, e.target.value);
+document.querySelectorAll("[data-obs]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.obs.split(","); setObs(a, c); });
+const sel = $("star"); for (const n of Object.values(window.NAV).sort().concat(["Sun"])) { const o = document.createElement("option"); o.value = o.textContent = n; sel.appendChild(o); }
+sel.value = st.star; sel.onchange = e => st.star = e.target.value;
+$("under").onclick = () => { const b = body(); setObs(b.dec, S.wrap180(b.olon - 30)); };   // 30 deg west of the GP: it arrives in about 2 h
+$("walk").onclick = () => { st.star = "Polaris"; sel.value = "Polaris"; st.walk = {t0: performance.now(), lon: st.obs.lon}; st.play = false; $("play").textContent = "Play"; };
+$("dv3").onclick = () => { st.dview = "3d"; $("dv3").classList.add("on"); $("dvc").classList.remove("on"); };
+$("dvc").onclick = () => { st.dview = "chart"; $("dvc").classList.add("on"); $("dv3").classList.remove("on"); };
+const mg = $("mag"), setMag = x => { st.mag = +x; $("magv").textContent = (+x).toFixed(1); }; mg.oninput = e => setMag(e.target.value);
+const tl = $("trail"), setTrail = x => { st.trail = +x; $("trailv").textContent = `${(+x).toFixed(1)} h`; }; tl.oninput = e => setTrail(e.target.value);
+const es = $("ecl"); for (const k of ["1973 Jun 30", "2017 Aug 21", "2019 Jul 02", "2021 Dec 04", "2024 Apr 08", "2026 Aug 12", "2003 Nov 23", "2012 Nov 13"]) { const o = document.createElement("option"); o.value = k; o.textContent = ECL[k].label; es.appendChild(o); }
+es.onchange = e => { st.ecl = e.target.value; loadEclipse(st.ecl); };
+const goEcl = ms => { setTime(ms, false); st.tRef = EC.sync; st.rate = 60; $("rate").value = "60"; st.play = true; $("play").textContent = "Pause"; };
+$("eStart").onclick = () => goEcl(EC.tr[0].ms); $("eSync").onclick = () => goEcl(EC.sync); $("eGreat").onclick = () => goEcl(EC.great);
+// drag, zoom, click on the god's-eye view
+function drag(el, onMove, onClick) { let p = null, moved = 0;
+  el.addEventListener("pointerdown", e => { p = [e.clientX, e.clientY]; moved = 0; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
+  el.addEventListener("pointermove", e => { if (!p) return; moved += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); onMove(e.clientX - p[0], e.clientY - p[1]); p = [e.clientX, e.clientY]; });
+  el.addEventListener("pointerup", e => { if (p && moved < 4 && onClick) { const r = el.getBoundingClientRect(); onClick((e.clientX - r.left) * el.width / r.width, (e.clientY - r.top) * el.height / r.height); } p = null; el.style.cursor = "grab"; }); }
+function zoomTo(lat, lon) { if (flat()) { const p = discP(lat, lon); Object.assign(st.camD, {tgt: [p[0], p[1], 0], dist: 2.4, el: 58}); } else Object.assign(st.camG, {az: lon, el: Math.max(-80, Math.min(80, lat)), dist: 2.9}); }
+$("zsh").onclick = () => { if (!EC) return; let ms = S.shadowTime(st.mode, EC.tr, st.t, EC.sync); if (ms === null) ms = EC.sync; const c = S.axisPoint(EC.E, S.besT(EC.E, ms)) || EC.tr[0]; zoomTo(c.lat, c.lon); };
+$("zob").onclick = () => zoomTo(st.obs.lat, st.obs.lon);
+$("zall").onclick = () => { Object.assign(st.camG, {az: -25, el: 22, dist: 7.2}); Object.assign(st.camD, {az: -90, el: 42, dist: 6.6, tgt: [0, 0, 0.5]}); };
+drag(g, (dX, dY) => { const c = camNow(); c.az -= dX * .35; c.el = Math.max(flat() ? 12 : -89, Math.min(89, c.el + dY * .35)); }, (x, y) => {
+  if (!GC) return; const d = unpj(GC, x, y), P0 = GC.pos;
+  if (!flat()) { const b = 2 * dot(P0, d), c = dot(P0, P0) - 1, q = b * b - 4 * c; if (q < 0) return; const s = (-b - Math.sqrt(q)) / 2, X = P0.map((v, i) => v + s * d[i]);
+    setObs(Math.asin(X[2]) / DEG, Math.atan2(X[1], X[0]) / DEG); }
+  else { if (Math.abs(d[2]) < 1e-6) return; const s = -P0[2] / d[2]; if (s < 0) return; const X = P0.map((v, i) => v + s * d[i]); if (Math.hypot(X[0], X[1]) > 2) return;
+    const p = S.discLatLon(X[0] * UNIT, X[1] * UNIT); setObs(p.lat, p.lon); } });
+g.addEventListener("wheel", e => { e.preventDefault(); const c = camNow(); c.dist = Math.max(flat() ? 0.8 : 1.6, Math.min(20, c.dist * (e.deltaY > 0 ? 1.08 : 1 / 1.08))); }, {passive: false});
+drag(dcv, (dX, dY) => { st.dcam.az -= dX * .4; st.dcam.el = Math.max(2, Math.min(89, st.dcam.el + dY * .4)); });
+
+/* ---------------- hash parameters ---------------- */
+{ const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get("t")) { const v = Date.parse(q.get("t")); if (!isNaN(v)) setTime(v); }
+  if (q.get("lat") || q.get("lon")) setObs(q.get("lat") ?? st.obs.lat, q.get("lon") ?? st.obs.lon); else setObs(st.obs.lat, st.obs.lon);
+  if (q.get("star") && (BY[q.get("star")] || q.get("star") === "Sun")) { st.star = q.get("star"); sel.value = st.star; }
+  if (q.get("ecl") && ECL[q.get("ecl")]) { st.ecl = q.get("ecl"); es.value = st.ecl; }
+  if (q.get("pause")) { st.play = false; $("play").textContent = "Play"; }
+  if (q.get("dome") === "chart") $("dvc").onclick();
+  if (q.get("rate")) { st.rate = +q.get("rate"); $("rate").value = q.get("rate"); }
+  setMode(q.get("mode") && S.MODES[q.get("mode")] ? q.get("mode") : "A");
+  if (q.get("sync")) { const v = Date.parse(q.get("sync")); if (!isNaN(v)) st.tRef = v; } }
+setMag(4.5); setTrail(3); loadEclipse(st.ecl);
+{ const z = new URLSearchParams(location.hash.slice(1)).get("zoom"); if (z === "shadow") $("zsh").onclick(); if (z === "obs") $("zob").onclick(); }
+
+/* ---------------- loop ---------------- */
+let last = performance.now(), lastText = -1e9;
+function frame(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (st.walk) { const f = Math.min(1, (now - st.walk.t0) / 10000); setObs(90 - 90 * f, st.walk.lon); if (f >= 1) st.walk = null; }
+  if (st.play) st.t += dt * st.rate * 1000;
+  updateApparent(); updateSky();
+  drawGod(); drawDome(); drawChart();
+  if (now - lastText > 250) { lastText = now; renderCalc(); renderTiming(); renderSpeeds(); renderEclipseLive();
+    if (document.activeElement !== $("time")) $("time").value = new Date(st.t).toISOString().slice(0, 19);
+    $("syncv").textContent = st.mode === "A" ? "" : `cases agree at ${new Date(st.tRef).toISOString().slice(0, 16).replace("T", " ")} UTC`;
+    $("gtitle").textContent = `· case ${st.mode}`; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

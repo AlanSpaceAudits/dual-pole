@@ -1,0 +1,99 @@
+{
+ "stars": {
+  "compared": 290,
+  "dates_utc": [
+   "2026-01-01 00:00",
+   "2026-04-01 06:00",
+   "2026-07-01 12:00",
+   "2026-10-01 18:00",
+   "2026-12-14 03:30"
+  ],
+  "max_diff_arcsec": 0.23,
+  "worst_star": "Antares",
+  "median_diff_arcsec": 0.1,
+  "reference": "astropy TETE (IAU 2006/2000A precession-nutation, aberration, light deflection), proper motion from the same Hipparcos rows"
+ },
+ "gast_max_diff_s": 0.012,
+ "sun_max_diff_deg": 0.0072,
+ "eclipses_vs_nasa_path_tables": {
+  "1973 Jun 30": {
+   "rows": 205,
+   "max_position_diff_arcmin": 0.208,
+   "max_duration_diff_s": 0.1
+  },
+  "2003 Nov 23": {
+   "rows": 22,
+   "max_position_diff_arcmin": 0.06,
+   "max_duration_diff_s": 0.05
+  },
+  "2012 Nov 13": {
+   "rows": 95,
+   "max_position_diff_arcmin": 0.076,
+   "max_duration_diff_s": 0.08
+  },
+  "2017 Aug 21": {
+   "rows": 96,
+   "max_position_diff_arcmin": 0.102,
+   "max_duration_diff_s": 0.1
+  },
+  "2019 Jul 02": {
+   "rows": 80,
+   "max_position_diff_arcmin": 0.111,
+   "max_duration_diff_s": 0.06
+  },
+  "2021 Dec 04": {
+   "rows": 28,
+   "max_position_diff_arcmin": 0.083,
+   "max_duration_diff_s": 0.05
+  },
+  "2024 Apr 08": {
+   "rows": 96,
+   "max_position_diff_arcmin": 0.1,
+   "max_duration_diff_s": 0.16
+  },
+  "2026 Aug 12": {
+   "rows": 45,
+   "max_position_diff_arcmin": 0.061,
+   "max_duration_diff_s": 0.07
+  }
+ },
+ "concorde_1973": {
+  "leg": {
+   "seconds": 4439,
+   "sphere_km": 2511.9,
+   "disc_km": 3261.6,
+   "sphere_m_s": 565.9,
+   "disc_m_s": 734.8
+  },
+  "edge_at_c2": "10:53:18.1",
+  "edge_at_c3": "12:07:14.3",
+  "slowest_shadow_m_s": {
+   "sphere": 602.6,
+   "disc": 778.8
+  },
+  "minutes_in_umbra_at_568": {
+   "A": 74.9,
+   "B": 13.97,
+   "C": 19.7,
+   "D": 84.42
+  },
+  "atar_contacts": [
+   "10:44:15.4",
+   "10:50:18.5"
+  ]
+ },
+ "bearings": {
+  "equator_10E": {
+   "sphere": 90,
+   "disc": 85
+  },
+  "pole_to_90E": {
+   "sphere": 90,
+   "disc": 90
+  },
+  "equator_10N": {
+   "sphere": 0,
+   "disc": 0
+  }
+ }
+}
