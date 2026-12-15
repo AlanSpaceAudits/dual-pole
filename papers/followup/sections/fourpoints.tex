@@ -1,0 +1,62 @@
+% ================================================================ FOUR POINTS
+\clearpage
+\section{Four places the same distance apart: the distances fix the shape}
+\label{sec:four}
+In \vtitle{EA} (\vdate{EA}), the presenter of the dual-pole model answers questions. A participant (Tony, named in the
+conversation) puts a test to the presenter's map: four places on the Earth that are all the same distance from each other.
+
+\q{``are there four points that are all equidistant from one another. For instance, on Earth I can identify four points where the spherical distance formula says these points are an equal distance'' (\yt{EA}{18717}{[5:11:57]})}
+  {Speaker: Tony, a participant}{\vsrc{EA}}
+\q{``Now try and introduce a fourth point that is an equal distance from all the other three points. you can't do it in the plane.'' (\yt{EA}{18755}{[5:12:35]}) ``If there if there are four points on earth that are an equal distance away from one another um then that proves that the earth can't be can't be planer'' (\yt{EA}{18777}{[5:12:57]})}
+  {Speaker: Tony}{Same video}
+\q{``move 90° this point move 90° this point and put those four points like you were saying and each one of them will be exactly the same distance as long is I'm on the 45th parallel.'' (\yt{EA}{18825}{[5:13:45]})}
+  {Speaker: the presenter (E One)}{Same video}
+\q{``Are you saying that it's possible to have four equidistant points in a plane'' (\yt{EA}{18872}{[5:14:32]}) ``well that's mathematically wrong.'' (\yt{EA}{18884}{[5:14:44]}) ``the maximum number of points you can have is n + one. So if you're on a two-dimensional um uh if you're in a well if you're in a a flat plane um uh you can only have three points'' (\yt{EA}{18892}{[5:14:52]})}
+  {Speaker: Tony}{Same video}
+\q{``I got I got I understand. You're right. You're right. I can't do that on mine.'' (\yt{EA}{18926}{[5:15:26]})}
+  {Speaker: the presenter, after Tony makes clear that the four distances are between the points, not from a centre}{Same video}
+\q{``So if the Earth were actually planer, it should be possible to map locations without introducing distortions, shouldn't it?'' (\yt{EA}{18969}{[5:16:09]})}
+  {Speaker: Tony}{Same video}
+\q{``Well, we we're mapping with with the stars and they're following the field. The field is curved. It's I don't know. We're dealing with what we can do with'' (\yt{EA}{18978}{[5:16:18]})}
+  {Speaker: the presenter}{Same video}
+\q{``The formula is the exact same on my map as it is on the ball map.'' (\yt{EA}{19486}{[5:24:46]})}
+  {Speaker: the presenter, eight minutes later in the same exchange}{Same video}
+
+\textbf{The geometry.} Four points that are all the same distance from each other are the corners of a regular tetrahedron. A
+plane holds at most three such points: the corners of an equilateral triangle. A sphere holds four. From each corner, the other
+three are at the same angle at the centre of the sphere:
+\begin{equation}\label{eq:tet}
+d = R\,\arccos\!\left(-\tfrac{1}{3}\right)
+\end{equation}
+\begin{where}
+\item $d$: distance along the surface between any two of the four points, km.
+\item $R$: radius of the sphere, 6371~km.
+\item $\arccos(-1/3)$: the angle at the centre between any two corners, 109.4712°, in radians.
+\end{where}
+Equation~\ref{eq:tet} gives $d = \mo{\qty{12172.6}{km}}$. With one corner at the North Pole, the other three are at latitude
+19.4712°~S, at longitudes \ang{0}, \ang{120}~E and \ang{120}~W.
+
+\textbf{The four places on the presenter's sheet.} Table~\ref{tab:four} gives the six distances between the four places, by the
+spherical distance formula and as straight lines on the presenter's sheet.
+
+\begin{tbl}{The four corners A (North Pole), B (19.4712°~S, \ang{0}), C (19.4712°~S, \ang{120}~E) and D (19.4712°~S, \ang{120}~W). Sphere: spherical law of cosines, $R = 6371$~km (computed). Sheet: straight line between the projected points (computed). Source: \gh{papers/followup/scripts/c6_four_points.py}{script c6}\_four\_points.}{tab:four}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pair & Sphere, km & Sheet, km & Sheet $\div$ sphere\\
+\midrule
+A--B & \mo{12,172.6} & \sh{12,105.4} & 0.994\\
+A--C & \mo{12,172.6} & \sh{28,385.0} & 2.332\\
+A--D & \mo{12,172.6} & \sh{28,846.7} & 2.370\\
+B--C & \mo{12,172.6} & \sh{17,561.6} & 1.443\\
+B--D & \mo{12,172.6} & \sh{18,096.6} & 1.487\\
+C--D & \mo{12,172.6} & \sh{20,354.2} & 1.672\\
+\bottomrule
+\end{tabular}
+\end{tbl}
+
+\textbf{Result.} The six distances between places fix the shape of the surface the places lie on. Six equal distances between four
+places can be laid out on a sphere and not on a plane. On the presenter's sheet the six distances run from \sh{12,105.4}~km to
+\sh{28,846.7}~km; the longest is 2.38 times the shortest. A sheet that gives the spherical distance for every pair of places would
+have to hold these four places at one distance. No flat sheet can, and the presenter agrees that his cannot
+(\yt{EA}{18926}{[5:15:26]}). The statement that the formula on the sheet is the same as on the globe (\yt{EA}{19486}{[5:24:46]}) does
+not hold for these four places.

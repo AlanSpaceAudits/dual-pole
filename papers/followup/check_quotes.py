@@ -9,7 +9,8 @@ import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "scripts"))
 from vtt_words import words, hms
-VTT = {"FN": os.path.join(HERE, "..", "..", "sources", "transcripts", "20261212_foIN7Sh8Lvc.en-orig.vtt")}
+VTT = {"FN": os.path.join(HERE, "..", "..", "sources", "transcripts", "20261212_foIN7Sh8Lvc.en-orig.vtt"),
+       "EA": os.path.join(HERE, "..", "..", "sources", "transcripts", "20260130_CTgxNmDjO60.en-orig.vtt")}
 NON_VIDEO = {"Model": "word in the stream title (video table)",
              "Conditions for falsifiability of \\HO{}": "test framework label", "\\HO{} falsified": "test framework label", "Failed to falsify \\HO{}": "test framework label",
              "Speed around the world over both": "FAI record type (database)", "km": "unit as printed by the FAI",

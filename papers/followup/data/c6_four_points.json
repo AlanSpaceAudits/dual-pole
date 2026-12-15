@@ -1,0 +1,63 @@
+{
+ "points": {
+  "A": {
+   "lat": 90.0,
+   "lon": 0.0
+  },
+  "B": {
+   "lat": -19.4712,
+   "lon": 0.0
+  },
+  "C": {
+   "lat": -19.4712,
+   "lon": 120.0
+  },
+  "D": {
+   "lat": -19.4712,
+   "lon": -120.0
+  }
+ },
+ "angle_deg": 109.4712,
+ "radius_km": 6371.0,
+ "pairs": [
+  {
+   "pair": "A-B",
+   "sphere_km": 12172.6,
+   "sheet_km": 12105.4,
+   "ratio": 0.994
+  },
+  {
+   "pair": "A-C",
+   "sphere_km": 12172.6,
+   "sheet_km": 28385.0,
+   "ratio": 2.332
+  },
+  {
+   "pair": "A-D",
+   "sphere_km": 12172.6,
+   "sheet_km": 28846.7,
+   "ratio": 2.37
+  },
+  {
+   "pair": "B-C",
+   "sphere_km": 12172.6,
+   "sheet_km": 17561.6,
+   "ratio": 1.443
+  },
+  {
+   "pair": "B-D",
+   "sphere_km": 12172.6,
+   "sheet_km": 18096.6,
+   "ratio": 1.487
+  },
+  {
+   "pair": "C-D",
+   "sphere_km": 12172.6,
+   "sheet_km": 20354.2,
+   "ratio": 1.672
+  }
+ ],
+ "sheet_min_km": 12105.4,
+ "sheet_max_km": 28846.7,
+ "method": "spherical law of cosines, R = 6371 km; sheet: straight line between presenter_proj points"
+}
