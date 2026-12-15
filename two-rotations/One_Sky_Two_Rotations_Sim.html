@@ -14,7 +14,7 @@ button:hover{background:#34506c}button.on{background:#2f6f4f;border-color:#4fa37
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
 label{color:#c7d0da}input[type=range]{vertical-align:middle}
 #read{font-variant-numeric:tabular-nums;color:#cfe3ff}
-.panel>.n{max-width:760px}#opanel>.n{max-width:480px}
+
 </style></head><body>
 <header><h1>One sky, two rotations</h1>
 <div class="n">The celestial sphere turns east to west around one axis, once every 23 h 56 min. The observer stands on a ball inside it. At the North Pole every trail circles one point overhead. At the South Pole the same, the other way round. On the equator the same single turning sky gives two centres of rotation: looking north the stars circle the north celestial pole counter-clockwise, looking south they circle the south celestial pole clockwise, and overhead they cross in straight lines. One rotation; the two centres come from where you look (perspective).</div></header>
@@ -22,9 +22,9 @@ label{color:#c7d0da}input[type=range]{vertical-align:middle}
 <div class="panel"><h2>What the observer sees</h2>
 <canvas id="v" width="760" height="560"></canvas>
 <div class="row"><span>Look:</span><button data-az="0">N</button><button data-az="90">E</button><button data-az="180">S</button><button data-az="270">W</button><button id="up">Up (zenith)</button>
-<label>Lens <select id="lens"><option value="rect">Rectilinear (normal camera)</option><option value="fish" selected>Fisheye (all-sky)</option><option value="eye">Human eye (both eyes)</option></select></label>
+<label>Lens <select id="lens"><option value="rect" selected>Pinhole (straight-line perspective, no mapping)</option><option value="fish">Fisheye mapping (all-sky)</option><option value="eye">Human-eye field mapping (both eyes)</option></select></label>
 <span id="read"></span></div>
-<div class="n">Drag to look around; mouse wheel to zoom. Fisheye at 180° shows the whole sky at once. Human eye: the field of both eyes, about 200° wide, 60° up and 75° down from the centre of gaze (Spector, 1990), drawn with angles from the centre of gaze kept to scale; it does not zoom. The eye records no trails: set the trail length to 0 to see the stars at one moment, as the eye does. At the North and South Poles, N, E, S and W follow the 0° meridian.</div></div>
+<div class="n">Drag to look around; mouse wheel to zoom. Pinhole: each star is drawn where the straight line from the eye to the star meets a flat screen in front of the eye (x = side ÷ forward, y = up ÷ forward); straight lines in space stay straight, as in a pinhole camera. Nothing else is applied. A pinhole cannot show 180° or more, so two mappings are offered for wider views; they bend straight lines but leave every star in its direction from the observer, and the two points the trails turn around are the two directions that do not move, so they sit in the same place in every mode. Fisheye at 180° shows the whole sky at once. Human eye: the field of both eyes, about 200° wide, 60° up and 75° down from the centre of gaze (Spector, 1990), drawn with angles from the centre of gaze kept to scale; it does not zoom. The eye records no trails: set the trail length to 0 to see the stars at one moment, as the eye does. At the North and South Poles, N, E, S and W follow the 0° meridian.</div></div>
 <div class="panel" id="opanel"><h2>Outside view: the ball, the observer and the celestial sphere</h2>
 <canvas id="o" width="480" height="560"></canvas>
 <div class="n">Drag to turn; wheel to zoom. Green disc: the observer's horizon. Yellow arrow: where the observer is looking. Bright stars are above the observer's horizon. Arrow on the celestial equator: the sky's east-to-west turn.</div></div>
@@ -39,6 +39,19 @@ label{color:#c7d0da}input[type=range]{vertical-align:middle}
 <label><input id="ceq" type="checkbox" checked> Celestial equator</label></div>
 <div class="n">Stars: Yale Bright Star Catalogue, 5th revised edition (Hoffleit &amp; Warren, 1991; CDS V/50), 2,887 stars to magnitude 5.5, J2000 positions. Land outlines: Natural Earth. Field of view of the eyes: Spector, R. H. (1990). Visual fields. In H. K. Walker, W. D. Hall, &amp; J. W. Hurst (Eds.), <i>Clinical methods: The history, physical, and laboratory examinations</i> (3rd ed., ch. 116). Butterworths. The sky turns at the sidereal rate (360° in 23 h 56 min 4 s) about the celestial poles. Trails are the path each star has taken over the trail length.</div>
 </div></div>
+<div class="wrap"><div class="panel" style="flex:1"><h2>Method (what the code computes)</h2><div class="n" style="max-width:none">
+<ol>
+<li>Stars: right ascension α and declination δ from the catalogue (J2000), unit direction on the celestial sphere.</li>
+<li>Turn of the sky: local sidereal angle θ grows at 360° per 23 h 56 min 4.09 s. Hour angle H = θ − α. H grows with time, so every star moves east to west about the polar axis.</li>
+<li>Direction seen by an observer at latitude φ (east, north, up): e = −cos δ sin H; n = sin δ cos φ − cos δ cos H sin φ; u = sin δ sin φ + cos δ cos H cos φ. Altitude = asin u; azimuth = atan2(e, n), from north through east (Meeus, 1998, ch. 13). A star is above the horizon when u &gt; 0.</li>
+<li>Pinhole view: camera forward f, right r, up s (from the look azimuth and altitude). Screen x = (d·r)/(d·f), y = (d·s)/(d·f), scaled so the chosen field fits the width. Fisheye mapping: distance from the centre ∝ 2 tan(θ/2), θ the angle from the centre of view (stereographic). Human-eye field mapping: distance ∝ θ (equidistant), field 100° to each side, 60° up, 75° down (Spector, 1990), drawn as two half-ellipses through those limits.</li>
+<li>Trails: the direction of each star at 6 samples per hour over the trail length, joined by lines.</li>
+<li>Outside view: the same star directions (stars to magnitude 4.5 at most) placed on a sphere 5.2 times the radius of the ball (not to scale), seen by a perspective camera.</li>
+</ol>
+Not modelled: atmospheric refraction (near the horizon a star appears about 0.5° higher), precession and nutation since 2000 (the positions are J2000; in 2026 this moves stars by up to 0.4°), aberration, light loss near the horizon, star colours. The ground is the geometric horizon (altitude 0°). Star size on screen is set by magnitude for display only.<br>
+Check: <code>scripts/check_sim_math.py</code> compares the formula in step 3 with astropy's full altitude-azimuth transformation for all 2,887 stars at five latitudes: largest difference 0.008° at the catalogue epoch (2000), 0.38° in 2026 (the precession not modelled).<br>
+References: Hoffleit, D., &amp; Warren, W. H. (1991). <i>The Bright Star Catalogue</i> (5th rev. ed.). NASA HEASARC / CDS catalogue V/50. Meeus, J. (1998). <i>Astronomical algorithms</i> (2nd ed.). Willmann-Bell. Spector, R. H. (1990). Visual fields. In H. K. Walker, W. D. Hall, &amp; J. W. Hurst (Eds.), <i>Clinical methods: The history, physical, and laboratory examinations</i> (3rd ed., ch. 116). Butterworths. Natural Earth land outlines (public domain).
+</div></div></div>
 <script src="data/stars.js"></script>
 <script src="../doris-sim/data/land.js"></script>
 <script>
@@ -46,7 +59,7 @@ label{color:#c7d0da}input[type=range]{vertical-align:middle}
 const DEG = Math.PI / 180, SID_H = 23.9344696;
 const NAMED = {424: "Polaris", 7228: "Sigma Octantis", 1903: "Orion's belt", 2491: "Sirius", 2326: "Canopus", 4730: "Southern Cross", 2061: "Betelgeuse", 7001: "Vega"};
 const st = {lat: 0, theta: 84, play: true, spd: 1, trail: 3, mag: 4.5, ceq: true,
-  cam: {az: 0, alt: 10, fov: 180, lens: "fish"}, orb: {az: -50, el: 20, dist: 18}};
+  cam: {az: 0, alt: 15, fov: 100, lens: "rect"}, orb: {az: -50, el: 20, dist: 18}};
 const S = window.STARS.map(([ra, dec, m, hr]) => ({ra: ra * DEG, dec: dec * DEG, m, hr, sd: Math.sin(dec * DEG), cd: Math.cos(dec * DEG)}));
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -56,8 +69,8 @@ function enu(s, H, sp, cp) { const ch = Math.cos(H);
   return [-s.cd * Math.sin(H), s.sd * cp - s.cd * ch * sp, s.sd * sp + s.cd * ch * cp]; }
 
 /* ---------------- observer view ---------------- */
-const v = document.getElementById("v"), vx = v.getContext("2d"), W = v.width, H = v.height, CX = W / 2, CY = H / 2;
-const gw = W >> 2, gh = H >> 2, gimg = vx.createImageData(gw, gh), gcan = document.createElement("canvas"); gcan.width = gw; gcan.height = gh;
+const v = document.getElementById("v"), vx = v.getContext("2d");
+let W, H, CX, CY, gw, gh, gimg; const gcan = document.createElement("canvas");
 function basis() { const y = st.cam.az * DEG, p = st.cam.alt * DEG;
   const f = [Math.cos(p) * Math.sin(y), Math.cos(p) * Math.cos(y), Math.sin(p)], r = [Math.cos(y), -Math.sin(y), 0];
   return {f, r, u: cross(r, f)}; }
@@ -119,11 +132,21 @@ function drawView() {
     vx.strokeStyle = "rgba(255,255,255,.25)"; vx.lineWidth = 1; vx.beginPath(); vx.ellipse(CX, CY, ax, up, 0, Math.PI, 2 * Math.PI); vx.ellipse(CX, CY, ax, dn, 0, 0, Math.PI); vx.stroke();
     vx.fillStyle = "rgba(255,255,255,.5)"; vx.font = "11px system-ui"; vx.fillText("edge of what both eyes see", CX - 70, CY - up - 6); }
   const lst = ((st.theta % 360) + 360) % 360 / 15;
-  document.getElementById("read").textContent = `looking az ${(((st.cam.az % 360) + 360) % 360).toFixed(0)}°, alt ${st.cam.alt.toFixed(0)}°, field ${st.cam.fov.toFixed(0)}° · sidereal time ${Math.floor(lst)}h${String(Math.floor(lst % 1 * 60)).padStart(2, "0")}`;
+  const rd = document.getElementById("read"); if (rd) rd.textContent = `looking az ${(((st.cam.az % 360) + 360) % 360).toFixed(0)}°, alt ${st.cam.alt.toFixed(0)}°, field ${st.cam.fov.toFixed(0)}° · sidereal time ${Math.floor(lst)}h${String(Math.floor(lst % 1 * 60)).padStart(2, "0")}`;
 }
 
 /* ---------------- outside view ---------------- */
-const o = document.getElementById("o"), ox = o.getContext("2d"), OW = o.width, OH = o.height, RS = 5.2;
+const o = document.getElementById("o"), ox = o.getContext("2d"), RS = 5.2; let OW, OH;
+const SHOT = new URLSearchParams(location.hash.slice(1)).get("shot");
+function resize() {   // fill the window: observer view about 62% of the width, outside view the rest
+  if (SHOT) { const [a, b] = SHOT.split("x").map(Number); v.width = a; v.height = b; }
+  else { const avail = Math.max(900, document.documentElement.clientWidth - 60), h = Math.max(480, Math.min(window.innerHeight - 250, avail * 0.5));
+    v.width = Math.round(avail * 0.62); v.height = Math.round(h); o.width = avail - v.width - 30; o.height = Math.round(h); }
+  W = v.width; H = v.height; CX = W / 2; CY = H / 2; gw = W >> 2; gh = H >> 2; gimg = vx.createImageData(gw, gh); gcan.width = gw; gcan.height = gh;
+  OW = o.width; OH = o.height;
+  document.querySelectorAll(".panel>.n").forEach(n => n.style.maxWidth = (n.closest("#opanel") ? OW : W) + "px"); }
+resize(); window.addEventListener("resize", resize);
+
 function oCam() { const a = st.orb.az * DEG, e = st.orb.el * DEG, d = st.orb.dist;
   const pos = [d * Math.cos(e) * Math.cos(a), d * Math.cos(e) * Math.sin(a), d * Math.sin(e)];
   const f = pos.map(c => -c / d), r0 = cross(f, [0, 0, 1]), rn = Math.hypot(...r0), r = r0.map(c => c / rn), u = cross(r, f);
@@ -182,7 +205,7 @@ function drawOutside() {
 let last = performance.now();
 function frame(t) { const dt = Math.min(.1, (t - last) / 1000); last = t;
   if (st.play) st.theta += dt * st.spd * 360 / SID_H;
-  drawView(); drawOutside(); requestAnimationFrame(frame); }
+  drawView(); if (!SHOT) drawOutside(); requestAnimationFrame(frame); }
 function drag(el, onMove) { let p = null;
   el.addEventListener("pointerdown", e => { p = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
   el.addEventListener("pointermove", e => { if (!p) return; onMove(e.clientX - p[0], e.clientY - p[1]); p = [e.clientX, e.clientY]; });
@@ -206,6 +229,7 @@ setLat(0); setTr(3); setMg(4.5);
 const q = new URLSearchParams(location.hash.slice(1));
 if (q.get("lat")) setLat(+q.get("lat")); if (q.get("az")) st.cam.az = +q.get("az"); if (q.get("alt")) st.cam.alt = +q.get("alt");
 if (q.get("fov")) st.cam.fov = +q.get("fov"); if (q.get("lens")) { st.cam.lens = q.get("lens"); document.getElementById("lens").value = q.get("lens"); if (st.cam.lens === "eye") st.cam.fov = 200; }
-if (q.get("pause")) st.play = false;
+if (q.get("pause")) st.play = false; if (q.get("theta")) st.theta = +q.get("theta"); if (q.get("trail")) setTr(q.get("trail"));
+if (SHOT) { document.body.innerHTML = ""; document.body.style.margin = "0"; document.body.appendChild(v); v.style.borderRadius = "0"; }
 requestAnimationFrame(frame);
 </script></body></html>
