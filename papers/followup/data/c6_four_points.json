@@ -59,5 +59,71 @@
  ],
  "sheet_min_km": 12105.4,
  "sheet_max_km": 28846.7,
+ "orientation_search": {
+  "method": "20,000 random rotations of the four corners (uniform random unit quaternions, numpy seed 1), then 4,000 random-step refinements from the best one for each measure",
+  "random_spread_min": 1.477,
+  "random_spread_median": 2.257,
+  "random_worst_pair_error_pct_min": 107.4,
+  "best_spread": {
+   "points": [
+    {
+     "lat": -0.7735,
+     "lon": -54.2507
+    },
+    {
+     "lat": -0.0267,
+     "lon": 55.2227
+    },
+    {
+     "lat": 55.4259,
+     "lon": -178.8523
+    },
+    {
+     "lat": -54.0401,
+     "lon": 179.8538
+    }
+   ],
+   "sheet_km": [
+    28622.4,
+    19943.1,
+    20908.2,
+    20163.3,
+    19945.7,
+    28626.4
+   ],
+   "spread_max_over_min": 1.435,
+   "worst_pair_error_pct": 135.2
+  },
+  "best_worst_pair": {
+   "points": [
+    {
+     "lat": -54.8022,
+     "lon": 3.9432
+    },
+    {
+     "lat": 0.0112,
+     "lon": -121.3684
+    },
+    {
+     "lat": 0.0657,
+     "lon": 129.1603
+    },
+    {
+     "lat": 54.6689,
+     "lon": 3.8489
+    }
+   ],
+   "sheet_km": [
+    25138.1,
+    25137.4,
+    12689.4,
+    19314.8,
+    14598.1,
+    13981.9
+   ],
+   "spread_max_over_min": 1.981,
+   "worst_pair_error_pct": 106.5
+  }
+ },
  "method": "spherical law of cosines, R = 6371 km; sheet: straight line between presenter_proj points"
 }

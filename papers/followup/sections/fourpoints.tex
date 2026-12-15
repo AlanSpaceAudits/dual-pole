@@ -54,6 +54,10 @@ C--D & \mo{12,172.6} & \sh{20,354.2} & 1.672\\
 \end{tabular}
 \end{tbl}
 
+\fig{c6_four_points.png}{0.98}{The four corners A, B, C and D on the globe (left; view from 19.47° N, 60° E, so that D is on the far side behind the centre) and on the presenter's sheet (right; the presenter's map scan with the six straight lines). On the globe all six distances are 12,172.6~km; on the sheet they run from 12,105~km to 28,847~km. Map: the presenter's scan. Land: Natural Earth. Source: \gh{papers/followup/scripts/c6_four_points.py}{script c6}\_four\_points.}{fig:c6four}
+
+\textbf{Every orientation.} The four corners can sit anywhere on the globe, as long as they keep their shape. The script turns them into 20,000 random orientations and then searches near the best ones. In the orientation that brings the six sheet distances closest together, the longest is still 1.435 times the shortest (19,943 to 28,626~km). In the orientation that brings the worst pair closest to the globe value, that pair is still 106.5\% longer on the sheet (25,138~km against 12,172.6~km). No orientation found puts the six sheet distances near one value. The four corners can be moved on the globe in the \pg{four-points/Four_Equidistant_Points_Sim.html}{four-points sim}, which measures the six sheet distances for each position.
+
 \textbf{Result.} The six distances between places fix the shape of the surface the places lie on. Six equal distances between four
 places can be laid out on a sphere and not on a plane. On the presenter's sheet the six distances run from \sh{12,105.4}~km to
 \sh{28,846.7}~km; the longest is 2.38 times the shortest. A sheet that gives the spherical distance for every pair of places would
