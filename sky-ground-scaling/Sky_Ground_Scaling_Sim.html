@@ -60,6 +60,11 @@ ol li{margin-bottom:4px}
 <b style="margin-left:12px">Star</b> <select id="star"></select> <button id="under" title="Put the observer on the star's path so it passes through the zenith">Stand on its GP path</button></div>
 </div></div>
 
+<div class="wrap"><div class="panel" style="flex:1"><h2>Speed race: the same sky over each ground</h2>
+<div class="row"><span><span class="key" style="background:#338ced"></span>Sphere ground</span><span><span class="key" style="background:#e76624"></span>Disc ground</span><span class="dim">Each bar is one full parallel at that GP latitude, unrolled and drawn to one km scale. Both dots sit at the star's GP longitude now; the bright segment is the ground each one crossed in the last hour of sky turn. The dots move to the right (west).</span></div>
+<canvas id="race" width="1200" height="300"></canvas>
+<div class="n">The sky turns the same angle over both grounds in the same time: both dots stay on the same meridian and finish each lap together. The disc's parallels are longer, so its GPs must cover more km in the same hour. Sphere lap = 2πR cos φ; disc lap = 2πR (90° − φ) in radians.</div></div></div>
+
 <div class="wrap">
 <div class="panel" style="flex:1 1 30em"><h2>Predict the angle to the star</h2><div class="mono" id="calc"></div></div>
 <div class="panel" style="flex:1 1 34em"><h2>Timing: the observed sky against each case</h2><div id="timing"></div>
@@ -546,12 +551,36 @@ sc.addEventListener("pointermove", e => { if (!EC) return; const c = chartGeom()
 sc.addEventListener("pointerleave", () => { chartHover = null; $("tip").style.display = "none"; });
 sc.addEventListener("click", () => { if (chartHover) setTime(chartHover.ms, false); });
 
+/* ---------------- speed race ---------------- */
+const rc = $("race"), rx = rc.getContext("2d");
+function drawRace() {
+  const b = body(), rows = [[b.name, b.dec], ["45° N", 45], ["Equator", 0], ["30° S", -30], ["60° S", -60]];
+  const W = rc.width, L = 118, R = 250, RH = 56, LH = 12, Rkm = 6371, lap = la => [2 * Math.PI * Rkm * Math.cos(la * DEG), 2 * Math.PI * Rkm * (90 - la) * DEG];
+  rc.height = rows.length * RH + 26; const H = rc.height, ctx = rx;
+  const kmMax = Math.max(...rows.map(r => lap(r[1])[1])), X = k => L + k / kmMax * (W - L - R);
+  ctx.fillStyle = "#0b1018"; ctx.fillRect(0, 0, W, H); ctx.font = "11px system-ui";
+  ctx.strokeStyle = "rgba(160,180,210,.12)"; ctx.fillStyle = "#8792a0"; ctx.lineWidth = 1;
+  for (let k = 0; k <= kmMax; k += 10000) { const x = X(k); ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, H - 18); ctx.stroke(); ctx.fillText(k ? `${k / 1000}k km` : "0", x - 10, H - 5); }
+  const f = S.wrap360(180 - b.olon) / 360, fh = S.wrap360(180 - S.wrap180(b.olon + turnRate(b))) / 360, k = turnRate(b) / S.OMEGA;   // GP now and 1 h of sky turn ago
+  rows.forEach(([n, la], i) => { const y0 = 6 + i * RH, ls = lap(la);
+    ctx.fillStyle = i === 0 ? "#fff" : "#c7d0da"; ctx.font = (i === 0 ? "bold " : "") + "12px system-ui"; ctx.fillText(n, 8, y0 + 18); ctx.font = "11px system-ui"; ctx.fillStyle = "#8792a0"; ctx.fillText(`${f2(la)}°`, 8, y0 + 33);
+    const v = [S.vSphere(la) * k, S.vDisc(la) * k];
+    [[ls[0], COL.sph, y0 + 6], [ls[1], COL.disc, y0 + 6 + LH + 8]].forEach(([len, col, y], j) => {
+      ctx.fillStyle = col + "40"; ctx.fillRect(L, y, X(len) - L, LH);
+      const x = X(len * f), xh = X(len * fh);
+      if (xh <= x) { ctx.fillStyle = col; ctx.fillRect(xh, y, x - xh, LH); }   // last hour (skip when the lap wraps inside it)
+      ctx.fillStyle = "#fff"; ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y + LH / 2, 5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#e6e6e6"; ctx.font = "12px system-ui"; ctx.fillText(`${km(v[j])} km/h`, W - R + 10, y + LH - 1); });
+    ctx.fillStyle = "#ffcf6b"; ctx.font = "bold 12px system-ui"; ctx.fillText(la > -89.99 && la < 89.99 ? `disc ×${f2(v[1] / v[0])}` : "", W - R + 110, y0 + 24);
+    ctx.font = "11px system-ui"; ctx.fillStyle = "#8792a0"; ctx.fillText(`+${km(v[1] - v[0])} km per hour`, W - R + 110, y0 + 38); });
+}
+
 /* ---------------- layout ---------------- */
 function resize() {
   const avail = Math.max(900, document.documentElement.clientWidth - 40), h = Math.max(480, Math.min(window.innerHeight - 200, avail * 0.48));
   g.width = Math.round(avail * 0.6) - 18; g.height = Math.round(h); dcv.width = avail - g.width - 46; dcv.height = Math.round(h);
   $("gp").style.width = g.width + 18 + "px"; $("dp").style.width = dcv.width + 18 + "px";
-  sc.width = avail - 18; ["gp", "dp"].forEach(id => $(id).querySelectorAll(".n").forEach(n => n.style.maxWidth = (id === "gp" ? g.width : dcv.width) + "px"));
+  sc.width = avail - 18; rc.width = avail - 18; ["gp", "dp"].forEach(id => $(id).querySelectorAll(".n").forEach(n => n.style.maxWidth = (id === "gp" ? g.width : dcv.width) + "px"));
 }
 resize(); window.addEventListener("resize", resize);
 
@@ -620,7 +649,7 @@ function frame(now) {
   if (st.walk) { const f = Math.min(1, (now - st.walk.t0) / 10000); setObs(90 - 90 * f, st.walk.lon); if (f >= 1) st.walk = null; }
   if (st.play) st.t += dt * st.rate * 1000;
   updateApparent(); updateSky();
-  drawGod(); drawDome(); drawChart();
+  drawGod(); drawDome(); drawChart(); drawRace();
   if (now - lastText > 250) { lastText = now; renderCalc(); renderTiming(); renderSpeeds(); renderEclipseLive();
     if (document.activeElement !== $("time")) $("time").value = new Date(st.t).toISOString().slice(0, 19);
     $("syncv").textContent = st.mode === "A" ? "" : `cases agree at ${new Date(st.tRef).toISOString().slice(0, 16).replace("T", " ")} UTC`;
