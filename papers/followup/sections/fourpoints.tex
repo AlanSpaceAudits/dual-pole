@@ -58,6 +58,30 @@ C--D & \mo{12,172.6} & \sh{20,354.2} & 1.672\\
 
 \textbf{Every orientation.} The four corners can sit anywhere on the globe, as long as they keep their shape. The script turns them into 20,000 random orientations and then searches near the best ones. In the orientation that brings the six sheet distances closest together, the longest is still 1.435 times the shortest (19,943 to 28,626~km). In the orientation that brings the worst pair closest to the globe value, that pair is still 106.5\% longer on the sheet (25,138~km against 12,172.6~km). No orientation found puts the six sheet distances near one value. The four corners can be moved on the globe in the \pg{four-points/Four_Equidistant_Points_Sim.html}{four-points sim}, which measures the six sheet distances for each position.
 
+\textbf{The angles.} The four places make four triangles (ABC, ABD, ACD and BCD), each with three sides of 12,172.6~km on the globe.
+On the globe every corner of these triangles is 120°: three triangles meet at each place, and $3 \times 120° = 360°$. Each triangle's
+angles add to 360°, and the four triangles cover the globe exactly, a quarter each. On a flat sheet the angles of every triangle
+add to 180°, so the sides cannot all stay equal. Table~\ref{tab:c6ang} gives the angles of the four triangles on the globe and on
+the presenter's sheet.
+
+\begin{tbl}{Angles of the four triangles. Globe: angle between the two great circles at each corner (computed). Sheet: angle between the two straight sides at each corner (computed). Angles in the order of the letters. Source: \gh{papers/followup/scripts/c6_four_points.py}{script c6}\_four\_points.}{tab:c6ang}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Triangle & Globe angles & Globe sum & Sheet angles & Sheet sum\\
+\midrule
+ABC & \mo{120.0°, 120.0°, 120.0°} & \mo{360.0°} & \sh{20.5°, 145.6°, 13.9°} & \sh{180.0°}\\
+ABD & \mo{120.0°, 120.0°, 120.0°} & \mo{360.0°} & \sh{21.2°, 144.8°, 14.0°} & \sh{180.0°}\\
+ACD & \mo{120.0°, 120.0°, 120.0°} & \mo{360.0°} & \sh{41.7°, 70.4°, 68.0°} & \sh{180.0°}\\
+BCD & \mo{120.0°, 120.0°, 120.0°} & \mo{360.0°} & \sh{69.6°, 56.4°, 54.0°} & \sh{180.0°}\\
+\bottomrule
+\end{tabular}
+\end{tbl}
+
+On the sheet, B sits almost on the line from A to C (an angle of 145.6° at B in ABC), and A--C and A--D stretch to 28,385 and
+28,847~km. The \pg{four-points/Triangle_Angles_Globe_vs_Sheet_Sim.html}{triangle-angles sim} draws the four places on the
+presenter's own map scan, at the positions from the digitised grid of that scan, and gives the angles and sides of each triangle
+on the globe and on the sheet as the places are moved.
+
 \textbf{Result.} The six distances between places fix the shape of the surface the places lie on. Six equal distances between four
 places can be laid out on a sphere and not on a plane. On the presenter's sheet the six distances run from \sh{12,105.4}~km to
 \sh{28,846.7}~km; the longest is 2.38 times the shortest. A sheet that gives the spherical distance for every pair of places would

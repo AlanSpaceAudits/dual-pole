@@ -57,6 +57,68 @@
    "ratio": 1.672
   }
  ],
+ "triangles": [
+  {
+   "triangle": "ABC",
+   "globe_angles_deg": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "globe_sum_deg": 360.0,
+   "sheet_angles_deg": [
+    20.47,
+    145.58,
+    13.95
+   ],
+   "sheet_sum_deg": 180.0
+  },
+  {
+   "triangle": "ABD",
+   "globe_angles_deg": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "globe_sum_deg": 360.0,
+   "sheet_angles_deg": [
+    21.19,
+    144.82,
+    13.99
+   ],
+   "sheet_sum_deg": 180.0
+  },
+  {
+   "triangle": "ACD",
+   "globe_angles_deg": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "globe_sum_deg": 360.0,
+   "sheet_angles_deg": [
+    41.66,
+    70.39,
+    67.96
+   ],
+   "sheet_sum_deg": 180.01
+  },
+  {
+   "triangle": "BCD",
+   "globe_angles_deg": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "globe_sum_deg": 360.0,
+   "sheet_angles_deg": [
+    69.6,
+    56.44,
+    53.97
+   ],
+   "sheet_sum_deg": 180.01
+  }
+ ],
  "sheet_min_km": 12105.4,
  "sheet_max_km": 28846.7,
  "orientation_search": {

@@ -2160,6 +2160,52 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"/></svg></span></span
 <p class="figcap"><span class="cl">Figure 24.</span> The four corners A, B, C and D on the globe (left; view from 19.47° N, 60° E, so that D is on the far side behind the centre) and on the presenter’s sheet (right; the presenter’s map scan with the six straight lines). On the globe all six distances are 12,172.6 km; on the sheet they run from 12,105 km to 28,847 km. Map: the presenter’s scan. Land: Natural Earth. Source: <a href="https://github.com/AlanSpaceAudits/dual-pole/tree/main/papers/followup/scripts/c6_four_points.py">script c6</a>_four_points.</p>
 </figure>
 <p><strong>Every orientation.</strong> The four corners can sit anywhere on the globe, as long as they keep their shape. The script turns them into 20,000 random orientations and then searches near the best ones. In the orientation that brings the six sheet distances closest together, the longest is still 1.435 times the shortest (19,943 to 28,626 km). In the orientation that brings the worst pair closest to the globe value, that pair is still 106.5% longer on the sheet (25,138 km against 12,172.6 km). No orientation found puts the six sheet distances near one value. The four corners can be moved on the globe in the <a href="https://alanspaceaudits.github.io/dual-pole/four-points/Four_Equidistant_Points_Sim.html">four-points sim</a>, which measures the six sheet distances for each position.</p>
+<p><strong>The angles.</strong> The four places make four triangles (ABC, ABD, ACD and BCD), each with three sides of 12,172.6 km on the globe. On the globe every corner of these triangles is 120°: three triangles meet at each place, and <span class="math inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>120</mn><mi mathvariant="normal">°</mi><mo>=</mo><mn>360</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">3 \times 120° = 360°</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">120°</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">360°</span></span></span></span></span>. Each triangle’s angles add to 360°, and the four triangles cover the globe exactly, a quarter each. On a flat sheet the angles of every triangle add to 180°, so the sides cannot all stay equal. Table <a class="ref" href="#tab-c6ang">21</a> gives the angles of the four triangles on the globe and on the presenter’s sheet.</p>
+<div class="tbl" id="tab-c6ang">
+<p class="tcap"><span class="cl">Table 21.</span> Angles of the four triangles. Globe: angle between the two great circles at each corner (computed). Sheet: angle between the two straight sides at each corner (computed). Angles in the order of the letters. Source: <a href="https://github.com/AlanSpaceAudits/dual-pole/tree/main/papers/followup/scripts/c6_four_points.py">script c6</a>_four_points.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Triangle</th>
+<th style="text-align: left;">Globe angles</th>
+<th style="text-align: left;">Globe sum</th>
+<th style="text-align: left;">Sheet angles</th>
+<th style="text-align: left;">Sheet sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ABC</td>
+<td style="text-align: left;"><span style="color:#1F5FAD">120.0°, 120.0°, 120.0°</span></td>
+<td style="text-align: left;"><span style="color:#1F5FAD">360.0°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">20.5°, 145.6°, 13.9°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">180.0°</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">ABD</td>
+<td style="text-align: left;"><span style="color:#1F5FAD">120.0°, 120.0°, 120.0°</span></td>
+<td style="text-align: left;"><span style="color:#1F5FAD">360.0°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">21.2°, 144.8°, 14.0°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">180.0°</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">ACD</td>
+<td style="text-align: left;"><span style="color:#1F5FAD">120.0°, 120.0°, 120.0°</span></td>
+<td style="text-align: left;"><span style="color:#1F5FAD">360.0°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">41.7°, 70.4°, 68.0°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">180.0°</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">BCD</td>
+<td style="text-align: left;"><span style="color:#1F5FAD">120.0°, 120.0°, 120.0°</span></td>
+<td style="text-align: left;"><span style="color:#1F5FAD">360.0°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">69.6°, 56.4°, 54.0°</span></td>
+<td style="text-align: left;"><span style="color:#B3261E">180.0°</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On the sheet, B sits almost on the line from A to C (an angle of 145.6° at B in ABC), and A–C and A–D stretch to 28,385 and 28,847 km. The <a href="https://alanspaceaudits.github.io/dual-pole/four-points/Triangle_Angles_Globe_vs_Sheet_Sim.html">triangle-angles sim</a> draws the four places on the presenter’s own map scan, at the positions from the digitised grid of that scan, and gives the angles and sides of each triangle on the globe and on the sheet as the places are moved.</p>
 <p><strong>Result.</strong> The six distances between places fix the shape of the surface the places lie on. Six equal distances between four places can be laid out on a sphere and not on a plane. On the presenter’s sheet the six distances run from <span style="color:#B3261E">12,105.4</span> km to <span style="color:#B3261E">28,846.7</span> km; the longest is 2.38 times the shortest. A sheet that gives the spherical distance for every pair of places would have to hold these four places at one distance. No flat sheet can, and the presenter agrees that his cannot (<a href="https://www.youtube.com/watch?v=CTgxNmDjO60&amp;t=18926s">[5:15:26]</a>). The statement that the formula on the sheet is the same as on the globe (<a href="https://www.youtube.com/watch?v=CTgxNmDjO60&amp;t=19486s">[5:24:46]</a>) does not hold for these four places.</p>
 <h1 data-number="8" id="sec-tworot"><span class="header-section-number">8</span> One turning sky: one centre at each pole, two on the equator</h1>
 <p>The stream treats the two centres the stars turn around, the north celestial pole and the south celestial pole, as two separate wheels of stars:</p>
@@ -2197,7 +2243,7 @@ u &amp;= \sin\delta\,\sin\phi + \cos\delta\,\cos H\,\cos\phi
 <h1 data-number="9" id="sec-context"><span class="header-section-number">9</span> Context: claims in the stream that the main review answers</h1>
 <p>The stream repeats three claims that the main review, <em>A Measurement Review of the Dual-Pole Flat Earth Model’s Key Claims</em> (Aether Cosmology Research Group, 2026), already tests. They are listed here with their timestamps and a pointer; they are not tested again.</p>
 <div class="tbl" id="tab-ctx">
-<p class="tcap"><span class="cl">Table 21.</span> Claims in the stream already answered by the main review.</p>
+<p class="tcap"><span class="cl">Table 22.</span> Claims in the stream already answered by the main review.</p>
 <table>
 <thead>
 <tr>
@@ -2225,7 +2271,7 @@ u &amp;= \sin\delta\,\sin\phi + \cos\delta\,\cos H\,\cos\phi
 <p>All measured data in this review come from the public archives and published sources listed in the references. The table states, claim by claim, what could not be obtained.</p>
 <p>The data, scripts and pages of this follow-up are in the public repository <a href="https://github.com/AlanSpaceAudits/dual-pole/tree/main/">dual-pole</a>. The repository holds the <a href="https://github.com/AlanSpaceAudits/dual-pole/tree/main/papers/followup/scripts/">follow-up scripts</a>, their <a href="https://github.com/AlanSpaceAudits/dual-pole/tree/main/papers/followup/data/">derived data</a>, the <a href="https://github.com/AlanSpaceAudits/dual-pole/tree/main/data/README.md">data index</a>, the <a href="https://alanspaceaudits.github.io/dual-pole/gallery/Star_Trails_Before_After_Gallery.html">Star Trails before-and-after gallery</a>, the <a href="https://alanspaceaudits.github.io/dual-pole/pair-explorer/Pacific_Pair_Evidence_Explorer.html">Pacific pair explorer</a> and the <a href="https://github.com/AlanSpaceAudits/dual-pole/tree/main/apps/">source code of the apps</a>.</p>
 <div class="tbl" id="tab-missing">
-<p class="tcap"><span class="cl">Table 22.</span> What could not be obtained, by claim.</p>
+<p class="tcap"><span class="cl">Table 23.</span> What could not be obtained, by claim.</p>
 <table>
 <thead>
 <tr>

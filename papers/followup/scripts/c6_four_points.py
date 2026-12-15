@@ -75,8 +75,27 @@ for k, name in ((0, "spread"), (1, "worst_pair")):
                         spread_max_over_min=round(r, 3), worst_pair_error_pct=round(100 * e, 1))
 rand_spread = [m[0] for m in M]; rand_err = [m[1] for m in M]
 
+# angles of the four triangles: globe (between great circles) and sheet (between straight sides)
+def ang_globe(p, q, r):
+    P, Q, Rr = [np.array([math.cos(math.radians(a)) * math.cos(math.radians(b)), math.cos(math.radians(a)) * math.sin(math.radians(b)), math.sin(math.radians(a))]) for a, b in (p, q, r)]
+    tq = Q - (P @ Q) * P; tr = Rr - (P @ Rr) * P
+    return math.degrees(math.acos(np.clip(tq @ tr / np.linalg.norm(tq) / np.linalg.norm(tr), -1, 1)))
+
+
+def ang_sheet(p, q, r):
+    (x0, y0), (x1, y1), (x2, y2) = proj(*p), proj(*q), proj(*r)
+    a = np.array([x1 - x0, y1 - y0]); b = np.array([x2 - x0, y2 - y0])
+    return math.degrees(math.acos(np.clip(a @ b / np.linalg.norm(a) / np.linalg.norm(b), -1, 1)))
+
+
+triangles = []
+for tri in ("ABC", "ABD", "ACD", "BCD"):
+    pts = [PTS[k] for k in tri]; rot3 = [(0, 1, 2), (1, 2, 0), (2, 0, 1)]
+    ga = [round(ang_globe(pts[i], pts[j], pts[k]), 2) for i, j, k in rot3]; sa = [round(ang_sheet(pts[i], pts[j], pts[k]), 2) for i, j, k in rot3]
+    triangles.append(dict(triangle=tri, globe_angles_deg=ga, globe_sum_deg=round(sum(ga), 2), sheet_angles_deg=sa, sheet_sum_deg=round(sum(sa), 2)))
+
 out = dict(points={k: dict(lat=round(v[0], 4), lon=v[1]) for k, v in PTS.items()},
-           angle_deg=round(math.degrees(math.acos(-1 / 3)), 4), radius_km=R, pairs=pairs,
+           angle_deg=round(math.degrees(math.acos(-1 / 3)), 4), radius_km=R, pairs=pairs, triangles=triangles,
            sheet_min_km=min(p["sheet_km"] for p in pairs), sheet_max_km=max(p["sheet_km"] for p in pairs),
            orientation_search=dict(
                method="20,000 random rotations of the four corners (uniform random unit quaternions, numpy seed 1), then 4,000 random-step refinements from the best one for each measure",
