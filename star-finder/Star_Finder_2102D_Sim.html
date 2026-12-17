@@ -38,7 +38,7 @@ a{color:#7cc0ff}
 <div class="panel" id="bp"><h2>The star base and the template <span class="dim" id="btitle"></span></h2><canvas id="b" width="600" height="600"></canvas>
 <div class="row"><label>Stars <select id="hemi"><option value="all">all</option><option value="N">north (δ above 0°)</option><option value="S">south (δ below 0°)</option></select></label> <button id="prev">◀ Previous</button><button id="next">Next ▶</button><button id="cyc">Auto-cycle</button> <span class="dim" id="cycv"></span></div>
 <div class="row"><label>Template <select id="tmode"><option value="sphere">sphere (as printed)</option><option value="flat">flat ground, 1:1</option><option value="both">both</option></select></label> <label><input type="checkbox" id="scan"> 1977 scan under the base</label></div>
-<div class="n">Ctrl + mouse wheel zooms the base at the cursor; drag to move it, double-click to reset. Seen from outside the sphere, above the pole, as in the 3D view. Each side shows the whole sky, out to the opposite pole at the rim. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. <span class="tpl">Blue: the template worked out on a sphere.</span> <span class="flt">Orange: a template for a flat ground at 1:1 (111.195 km per degree in every direction).</span> Click a star to read it.</div></div>
+<div class="n">Ctrl + mouse wheel zooms the base at the cursor; drag to move it, double-click to reset. Seen from outside the sphere, above the pole, as in the 3D view. Each side shows the whole sky, out to the opposite pole at the rim. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. On the template, N points from the zenith cross toward the pole and S out along the arrow; bearings are read from the curves. <span class="tpl">Blue: the template worked out on a sphere.</span> <span class="flt">Orange: a template for a flat ground at 1:1 (111.195 km per degree in every direction).</span> Click a star to read it.</div></div>
 </div>
 
 <div class="wrap"><div class="panel" style="flex:1">
@@ -188,6 +188,7 @@ function drawB() {
   const tm = $("tmode").value;
   if (tm !== "flat") for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.1);
   if (tm !== "sphere") drawFlat2D(ctx, L);
+
   const z = bxy(st.obs.lat, L), a = L * DEG, ex = cx + R * Math.cos(a), ey = cx + (N ? -1 : 1) * R * Math.sin(a);
   ctx.strokeStyle = C.tplHi; ctx.lineWidth = (2) / BZ.k; ctx.beginPath(); ctx.moveTo(cx, cx); ctx.lineTo(ex, ey); ctx.stroke();
   ctx.fillStyle = C.tplHi; ctx.beginPath(); ctx.arc(ex, ey, 5 / BZ.k, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(z[0], z[1], 4 / BZ.k, 0, 7); ctx.fill();
@@ -199,6 +200,14 @@ function drawB() {
   for (const t of STARS) { if ((!t.name && t.v > 3) || !inHemi(t)) continue; const p = bxy(t.dec, t.ra); if (!p[2]) continue;
     ctx.fillStyle = t === s ? C.sel : C.sky; ctx.beginPath(); ctx.arc(p[0], p[1], (t === s ? 4.5 : Math.max(1, 3.4 - t.v * .6)) / BZ.k, 0, 7); ctx.fill();
     if (t.name) { ctx.fillStyle = t === s ? C.sel : "rgba(232,217,168,.75)"; ctx.font = `${10.5 / BZ.k}px system-ui`; ctx.fillText(t.name, p[0] + 5 / BZ.k, p[1] - 3 / BZ.k); } }
+  // bearing labels just above the horizon: N toward the pole, E, S out along the arrow, W
+  const ZL = Z => ({0: "N", 90: "E", 180: "S", 270: "W"})[Z] || `${Z}°`;
+  ctx.font = `bold ${12 / BZ.k}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.strokeStyle = "#070a10"; ctx.lineWidth = 3.5 / BZ.k; ctx.lineJoin = "round";
+  for (let Z = 0; Z < 360; Z += 30) {
+    if (tm !== "flat") { const e = hz2eq(4, Z, st.obs.lat), q = bxy(e.dec, L - e.H); if (q[2]) { ctx.fillStyle = C.tplHi; ctx.strokeText(ZL(Z), q[0], q[1]); ctx.fillText(ZL(Z), q[0], q[1]); } }
+    if (tm !== "sphere") { const F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, X = F.Z[0] + 86 * (F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG)), Y = F.Z[1] + 86 * (F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG));
+      ctx.fillStyle = C.pol; ctx.strokeText(ZL(Z), cx + sc * X, cx + (N ? -1 : 1) * sc * Y); ctx.fillText(ZL(Z), cx + sc * X, cx + (N ? -1 : 1) * sc * Y); } }
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   const pp = polPlace(), q = bxy(pp.dec, pp.ra); ctx.strokeStyle = C.pol; ctx.lineWidth = (2) / BZ.k; ctx.beginPath(); ctx.arc(q[0], q[1], 6 / BZ.k, 0, 7); ctx.stroke();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   $("btitle").textContent = `${BZ.k > 1.01 ? `· zoom ×${BZ.k.toFixed(1)} (double-click to reset) ` : ""}· ${N ? "north" : "south"} side · template for ${f1(st.obs.lat)}° · LHA♈︎ ${f2(L)}°`;
@@ -254,7 +263,7 @@ sin Hc = sin φ sin δ + cos φ cos δ cos LHA
 east  = −cos δ sin LHA                       = ${n5(sE)}
 north = sin δ cos φ − cos δ cos LHA sin φ    = ${n5(sN)}
 Zn = atan2(east, north)
-<span class="tpl">Hc = ${dm(A.alt)}   Zn = ${f1(A.az)}°</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
+<span class="tpl">Hc = ${dm(A.alt)}   zenith distance = 90° − Hc = ${f2(90 - A.alt)}°   Zn = ${f1(A.az)}° (bearing from north, clockwise)</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
 
 <span class="flt"><b>Flat ground at 1:1</b> (111.195 km per degree, no cos φ)</span>
 r_obs = (${P} φ) × 111.195 km = ${km(ro)} km   r_GP = (${P} δ) × 111.195 km = ${km(rs)} km
@@ -262,7 +271,7 @@ east  = −r_GP sin LHA                        = ${km(fE)} km
 north = ${Nside ? "r_obs − r_GP cos LHA" : "r_GP cos LHA − r_obs"}                 = ${km(fN)} km
 d = √(east² + north²) = ${km(dk)} km   z = d ÷ 111.195 km = ${f2(dk / K)}°
 Hc = 90° − z    Zn = atan2(east, north)
-<span class="flt">Hc = ${dm(FR.alt)}   Zn = ${f1(FR.az)}°</span>
+<span class="flt">Hc = ${dm(FR.alt)}   zenith distance = ${f2(90 - FR.alt)}°   Zn = ${f1(FR.az)}°</span>
 
 <span class="flt">Flat − sphere: ${sg2(FR.alt - A.alt)}° in altitude, ${sg2(w180(FR.az - A.az))}° in azimuth</span>
 <span class="dim">On the sphere the east and north parts carry the cos and sin factors of φ and δ. On the flat disc they are plain lengths, with no cos φ. That changes both Hc and Zn.</span>`;
