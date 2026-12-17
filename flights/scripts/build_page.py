@@ -371,7 +371,7 @@ page = f"""<!DOCTYPE html>
 <div class="view" id="v-flights">
  <div id="listwrap"><div id="filters"><label for="froute">Route</label><select id="froute"></select><label for="fdate">Date</label><select id="fdate"></select>
   <label for="fmin">DP speed needed from</label><input id="fmin" type="number" step="100"><label for="fmax">to</label><input id="fmax" type="number" step="100"><span class="u">km/h</span>
-  <label for="ftext">Callsign, hex</label><input id="ftext" type="text"><label><input id="fnamed" type="checkbox"> review table only</label><span id="count"></span></div>
+  <label for="ftext">Callsign, hex</label><input id="ftext" type="text"><label for="fareas" title="Separate receiver areas that heard the flight: the departure coverage, each island in mid-ocean heard between two blind stretches, and the arrival coverage">Heard by</label><select id="fareas"><option value="0">any</option><option value="3">3 or more areas (an island in the middle)</option><option value="4">4 or more areas</option></select><label><input id="fnamed" type="checkbox"> review table only</label><span id="count"></span></div>
   <div id="tablewrap"><table id="ftab"><thead id="fhead"></thead><tbody id="fbody"></tbody></table></div></div>
  <div class="hgrip" id="g-list" title="Drag to resize"></div>
  <div id="panes">
