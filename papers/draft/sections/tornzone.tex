@@ -1,0 +1,161 @@
+% ================================================================ CLAIM B: THE TORN ZONE
+\clearpage
+\section{Claim B. The torn zone at the 180° line: satellites, two islands and the flights across \FTF}
+\label{sec:tz}
+
+\begin{claimbox}
+\q{Caller: +1° and $-1$° latitude are close near Africa but far apart at the date line, is that accurate? Reply: ``Yes. [...] one north and one south, as you get to the international day, you're going to be very far away from each other. Yes.'' (\yt{S17}{2481}{S17 41:21} to \yt{S17}{2493}{S17 41:33}) Caller: ``And so if we could show that that's not the case, then that would falsify that map.'' (\yt{S17}{2497}{S17 41:37}) Reply: ``Oh, yeah, for sure.'' (\yt{S17}{2503}{S17 41:43})}
+  {Speakers: a caller and the presenter (reply)}{\vsrc{S17}, \yt{S17}{2481}{41:21} to \yt{S17}{2493}{41:33}}
+\q{``the fossil viable uh data is going to be when you get to those positions like where um above let's say Tonga on the east and then on the west let's say uh French Polynesian up towards uh [...] Jarvis and Kabati in those areas that's where it's going to be''}
+  {Speaker: the presenter; ``fossil viable'' and ``Kabati'' are caption errors for ``falsifiable'' and ``Kiribati''}{\vsrc{S18}, \yt{S18}{5596}{1:33:16}}
+\q{``You can go you can go uh across the lines on the blue side of the ball, but you can't go over Kitty corner'' (\yt{FN}{4356}{[1:12:36]})}
+  {Speaker: a participant arguing for the dual-pole model}{\vsrc{FN}}
+\par\smallskip{\small\textbf{Reading of the claim.} On the presenter's sheet the 180° meridian runs from each pole away from the equator, so the sheet tears there: 1°~N near the 180° line sits at the top of the sheet and 1°~S at the bottom. The presenter names the zone (Tonga, French Polynesia, Jarvis, Kiribati) and the test: showing that places either side of the equator there are not far apart falsifies the map. This section applies that test with four independent kinds of record: a satellite timed at ground beacons, GPS at two island stations, and airliners that broadcast their own position, speed and direction of travel.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{Near the 180° line, places either side of the equator are very far apart, as on the presenter's sheet: what crosses the zone needs the sheet's distances and directions.}
+\Hzero{Near the 180° line, places either side of the equator are not far apart: what crosses the zone fits the globe's distances and directions.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item A satellite's measured times across the zone that fit the sheet's distances at the speed it keeps everywhere else.
+\item A measured distance from Tarawa to Nauru near the sheet's 39,853~km.
+\item Airliners heard before and after the zone whose own broadcast speed covers the sheet's distance on each leg, which reach the far side when the sheet predicts, and whose broadcast track follows the sheet's direction.
+\end{enumerate}
+\end{falsbox}
+
+\begin{testbox}
+\textbf{What was measured.} The moments Sentinel-6A passed each DORIS beacon on the two Pacific chains; the GPS closest approaches at the Pacific GNSS stations; the Tarawa to Nauru baseline; the position, ground speed and track reports of airliners heard on both sides of the zone.
+
+\textbf{Instruments and archives.} IDS/IGN DORIS data of 1 December 2026; Geoscience Australia raw RINEX of 1 November 2026 (21 Pacific stations); Nevada Geodetic Laboratory daily positions (main review, claims 1 and 4); ADS-B reports broadcast by the aircraft from their own GPS and stored by the open adsb.lol network, 29 November to 2 December 2026. Four maps: the globe (WGS84 for distances, sphere for directions); the usual one-pole flat disc (azimuthal equidistant about the North Pole); the dual-pole azimuthal equidistant layout; the presenter's own map scan, digitised (main review, ``Distances on the presenter's sheet''). Tools: the \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{Pacific Distance Measurements Simulator} and the \pg{flights/Pacific_Equator_Flights_ADSB.html}{Pacific equator flights page} (every flight's reports, speeds and raw archive records).
+
+\textbf{Method.}
+\begin{enumerate}
+\item For each satellite segment between two timed passes, divide each map's distance by the measured time (equation~\ref{eq:tzv}).
+\item For each airliner, cut the flight where receivers heard it mid-route, or, with no mid-route stretch, where receivers hear it again after the longest ocean gap. Apply equation~\ref{eq:tzv} to each leg on each map.
+\item From the take-off and landing times alone, predict on each map when the aircraft reaches the waypoint at one constant speed (equation~\ref{eq:tzeta}); compare with the time it was heard there.
+\item At each end of each ocean gap, set the aircraft's broadcast track against each map's direction between the two measured points.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{B.1 The zone on the presenter's sheet}
+\fig{pac_presenter_map.png}{0.66}{The presenter's map with the GNSS stations on Tarawa (KIRI, top) and Nauru (NAUR, bottom), and the GPS ranges each measured at 17:05 UTC on 1 November 2026 (red: drawn lengths that do not match the measured range on this map). On the globe the two stations are \mbx{700.1\ \mathrm{km}} apart; on the sheet, \cbx{39{,}853\ \mathrm{km}}. Source: \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{Pacific simulator}, Tarawa-Nauru live.}{fig:tzmap}
+
+\ahead{B.2 One satellite, one speed: Sentinel-6A across the zone}
+\bhead{Speed between two measured moments (standard definition used)}
+\begin{equation}\label{eq:tzv}
+v = \frac{d}{\Delta t}
+\end{equation}
+\begin{where}
+\item $v$: speed the map needs, km/s or km/h. $d$: distance on that map between the two points, km. $\Delta t$: measured time between them.
+\end{where}
+\begin{tbl}{Sentinel-6A on 1 December 2026: six of the nine segments of the two chains; closest-approach times measured at the DORIS beacons (main review, Table 27); sub-points from the element set.}{tab:tzdoris}
+\begin{tabularx}{\linewidth}{@{}llRRRRRl@{}}\toprule
+Chain & Segment & Time & Globe km & Globe km/s & Sheet km & Sheet km/s & Across the zone\\\midrule
+A & OWGC to FUUC & 544.28~s & 3,132.7 & 5.756 & 3,453 & 6.3 & no\\
+A & FUUC to BETB & 225.64~s & 1,299.9 & 5.761 & 699 & 3.1 & no\\
+A & BETB to KOLB & 566.11~s & 3,260.8 & \mbx{5.760} & \sh{37,227} & \sh{65.8} & yes\\
+B & KOLB to BETB & 219.92~s & 1,266.9 & 5.761 & 1,081 & 4.9 & no\\
+B & BETB to FUUC & 343.09~s & 1,976.5 & \mbx{5.761} & \sh{38,648} & \sh{112.6} & yes\\
+B & FUUC to NOXC & 67.42~s & 388.3 & 5.760 & 288 & 4.3 & no\\\bottomrule
+\end{tabularx}\end{tbl}
+One satellite on one orbit keeps 5.753 to 5.761~km/s on every segment on the globe. On the sheet the speed jumps to 65.8 and 112.6~km/s on exactly the two segments that cross the equator near the 180° line, and stays at 3.1 to 7.1~km/s on all the others. The 15 GPS segments that cross the zone at the 21 Pacific stations give the same result: 0.737 to 0.774~km/s on the globe, the median of all 740 segments being 0.752~km/s, against 27 to 225~km/s on the sheet (main review, Table 28).
+
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.49\linewidth]{figs/pac_doris_globe.png}\hfill\includegraphics[width=0.49\linewidth]{figs/pac_doris_presenter.png}\par\vspace{2pt}
+\captionof{figure}{Sentinel-6A at 04:58 UTC on 1 December 2026, over the zone, with the beacons it hears (cyan). Left: the globe, one smooth track. Right: the presenter's map, where the same track jumps from the top of the sheet to the bottom (red crosses). Source: \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{Pacific simulator}, DORIS passes.}\label{fig:tzdoris}\end{minipage}\par\addvspace{6pt}
+
+\ahead{B.3 Airliners heard before and after the zone}
+Airliners broadcast their own GPS position, altitude, ground speed and track over the ground about once a second. Receivers on land hear them within about 425~km at cruise height; over open ocean nobody hears them. Flights from Auckland to North America are heard leaving New Zealand, by island receivers on Hawaii in mid-ocean (with blind ocean on both sides), and at the destination. The Hawaii stretch is a measured point on the route, with its time, heard by receivers that cannot hear the departure or the arrival.
+\bhead{Arrival time at a waypoint at one constant speed (standard definition used)}
+\begin{equation}\label{eq:tzeta}
+t_{\mathrm{pred}} = T\times\frac{D_{\mathrm{so\ far}}}{D_{\mathrm{total}}}
+\end{equation}
+\begin{where}
+\item $t_{\mathrm{pred}}$: minutes after take-off at which the aircraft reaches the waypoint if it flies the whole trip at one speed on that map. $T$: airborne time, take-off to landing, measured.
+\item $D_{\mathrm{so\ far}}$, $D_{\mathrm{total}}$: distance on that map from take-off to the waypoint, and from take-off to landing, along the reports (straight on that map across a gap; great circle on the globe).
+\end{where}
+A speed is marked as fitting when it lies in the ground speeds airliners reach in these records: 726~km/h (the lowest median cruise of the 201 flights) to 1,110~km/h (the 99th percentile of 71,697 cruise reports at or above 25,000~ft).
+
+\begin{tbl}{Legs of two flights heard over Hawaii: distance on each map and the speed it needs over the measured time (equation~\ref{eq:tzv}). Own cruise: the median ground speed the aircraft broadcast at or above 25,000~ft.}{tab:tzlegs}
+\begin{tabularx}{\linewidth}{@{}LrRRRR@{}}\toprule
+Flight and leg & Time & Globe & Flat disc & Dual-pole AE & Presenter's map\\\midrule
+\multicolumn{6}{@{}l}{\textit{\pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-ANZ24-20261129}{ANZ24} Auckland to Vancouver, 29 November 2026, own cruise 916~km/h}}\\
+Take-off to Hawaii (21.96°, $-$158.66°, 35,000~ft) & 463~min & 7,163~km, \mbx{928} & 8,204~km, 1,063 & \sh{32,769~km, 4,246} & \sh{35,547~km, 4,606}\\
+Hawaii to landing & 268~min & 4,409~km, \mbx{988} & 4,749~km, 1,064 & 4,807~km, 1,077 & 3,782~km, 847\\
+\multicolumn{6}{@{}l}{\textit{\pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-UAL916-20261130}{UAL916} Auckland to San Francisco, 30 November 2026, own cruise 979~km/h}}\\
+Take-off to Hawaii (20.63°, $-$157.85°, 37,000~ft) & 460~min & 7,028~km, \mbx{916} & 8,201~km, 1,069 & \sh{32,561~km, 4,244} & \sh{35,590~km, 4,639}\\
+Hawaii to landing & 235~min & 4,019~km, \mbx{1{,}025} & 4,594~km, \sh{1,171} & 4,517~km, \sh{1,152} & 3,679~km, 938\\\bottomrule
+\end{tabularx}\end{tbl}
+
+\ahead{B.4 Auckland to New York: ten and a half hours unheard}
+Three flights from Auckland to New York (Air New Zealand ANZ2 and Qantas QFA3) leave New Zealand coverage and are not heard again for 589 to 628 minutes, until receivers on the California and Baja California coast pick them up at 39,000~ft. No island receiver hears them in mid-ocean, so these legs are split at the pick-up, 3,700~km or more from New York and beyond the reach of any receiver that hears the departure or the arrival:
+\begin{tbl}{Auckland to New York: legs split at the coastal pick-up, on each map (equation~\ref{eq:tzv}), km/h.}{tab:tzjfk}
+\begin{tabularx}{\linewidth}{@{}LrRRRR@{}}\toprule
+Flight and leg & Time & Globe & Flat disc & Dual-pole AE & Presenter's map\\\midrule
+\multicolumn{6}{@{}l}{\textit{\pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-ANZ2-20261130}{ANZ2}, 30 November 2026, own cruise 1,014~km/h}}\\
+Take-off to the coast (32.92°, $-$124.42°) & 630~min & 10,061~km, \mbx{958} & 12,613~km, \sh{1,201} & \sh{28,278~km, 2,693} & \sh{33,427~km, 3,183}\\
+Coast to landing & 288~min & 4,778~km, \mbx{994} & 5,462~km, \sh{1,137} & 5,006~km, 1,042 & \sh{9,315~km, 1,939}\\
+\multicolumn{6}{@{}l}{\textit{\pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-QFA3-20261130}{QFA3}, 30 November 2026, own cruise 1,027~km/h}}\\
+Take-off to the coast (31.91°, $-$121.94°) & 635~min & 10,128~km, \mbx{958} & 12,724~km, \sh{1,203} & \sh{27,647~km, 2,614} & \sh{33,419~km, 3,160}\\
+Coast to landing & 275~min & 4,497~km, \mbx{983} & 5,082~km, \sh{1,111} & 4,693~km, 1,026 & \sh{8,282~km, 1,810}\\
+\multicolumn{6}{@{}l}{\textit{\pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-QFA3-20261202}{QFA3}, 2 December 2026, own cruise 1,051~km/h}}\\
+Take-off to the coast (28.96°, $-$112.06°) & 667~min & 10,595~km, \mbx{953} & 14,272~km, \sh{1,284} & \sh{26,735~km, 2,405} & \sh{33,049~km, 2,973}\\
+Coast to landing & 238~min & 3,933~km, \mbx{990} & 4,400~km, 1,108 & 4,500~km, \sh{1,133} & \sh{6,948~km, 1,749}\\\bottomrule
+\end{tabularx}\end{tbl}
+
+\begin{tbl}{When each aircraft reaches the far side of the zone: measured, and predicted on each map from the take-off and landing times alone (equation~\ref{eq:tzeta}). Minutes after take-off; brackets: predicted minus measured.}{tab:tzeta}
+\begin{tabularx}{\linewidth}{@{}LrRRRR@{}}\toprule
+Flight, waypoint & Measured & Globe & Flat disc & Dual-pole AE & Presenter's map\\\midrule
+ANZ24, over Hawaii & 463 & 452 (\mbx{-11}) & 463 (0) & 637 (\sh{+174}) & 661 (\sh{+198})\\
+UAL916, over Hawaii & 460 & 443 (\mbx{-18}) & 446 ($-$14) & 611 (\sh{+151}) & 630 (\sh{+170})\\
+ANZ2, at the coast & 630 & 623 (\mbx{-7}) & 641 (+11) & 780 (\sh{+150}) & 718 (\sh{+88})\\
+QFA3 30 Nov, at the coast & 635 & 630 (\mbx{-5}) & 650 (+15) & 777 (\sh{+143}) & 729 (\sh{+94})\\
+QFA3 2 Dec, at the coast & 667 & 660 (\mbx{-7}) & 692 (+25) & 775 (\sh{+108}) & 748 (\sh{+81})\\\bottomrule
+\end{tabularx}\end{tbl}
+After 460 to 667 minutes of flight, most of it with no receiver in range, the globe places each aircraft at the far side within 5 to 18 minutes of when it was heard there: winds aloft change an airliner's ground speed by about $\pm$10\%. The presenter's map misses by 81 to 198 minutes.
+
+\ahead{B.5 The direction the aircraft flew}
+The track in each ADS-B report is the aircraft's direction over the ground in degrees true, from its own GPS. At the two ends of the ocean gap across the zone it is set against each map's direction between the same two measured points: the great circle on the globe; on a flat map the straight line, measured from that map's north at the point (the direction of increasing latitude there).
+\begin{tbl}{Direction of travel at the two ends of the ocean gap across the zone: the aircraft's broadcast track and each map's direction, degrees true; brackets: difference from the track.}{tab:tzdir}
+\begin{tabularx}{\linewidth}{@{}LrRRRR@{}}\toprule
+Flight, gap end & Own track & Globe & Flat disc & Dual-pole AE & Presenter's map\\\midrule
+ANZ24, leaving NZ & 29.3° & 26.6° (\mbx{3°}) & 25.7° (4°) & 189.6° (\sh{160°}) & 174.6° (\sh{145°})\\
+ANZ24, at Hawaii & 31.6° & 23.7° (\mbx{8°}) & 49.2° (18°) & 279.1° (\sh{112°}) & 196.3° (\sh{165°})\\
+UAL916, leaving NZ & 25.4° & 27.0° (\mbx{2°}) & 26.4° (1°) & 179.6° (\sh{154°}) & 174.5° (\sh{149°})\\
+UAL916, at Hawaii & 29.5° & 23.7° (\mbx{6°}) & 49.8° (20°) & 282.8° (\sh{107°}) & 196.5° (\sh{167°})\\
+ANZ2, leaving NZ & 39.8° & 45.2° (\mbx{5°}) & 27.5° (12°) & 174.2° (\sh{134°}) & 169.5° (\sh{130°})\\
+ANZ2, at the coast & 69.5° & 45.2° (\mbx{24°}) & 85.0° (16°) & 288.3° (\sh{141°}) & 212.7° (\sh{143°})\\
+QFA3 30 Nov, leaving NZ & 31.5° & 47.7° (\mbx{16°}) & 28.2° (3°) & 177.9° (\sh{146°}) & 168.9° (\sh{137°})\\
+QFA3 30 Nov, at the coast & 56.5° & 47.1° (\mbx{9°}) & 88.6° (32°) & 289.8° (\sh{127°}) & 211.6° (\sh{155°})\\
+QFA3 2 Dec, leaving NZ & 55.3° & 54.1° (\mbx{1°}) & 29.1° (26°) & 154.2° (\sh{99°}) & 166.4° (\sh{111°})\\
+QFA3 2 Dec, at the coast & 62.2° & 49.8° (\mbx{12°}) & 97.0° (35°) & 298.7° (\sh{123°}) & 241.7° (\sh{180°})\\\bottomrule
+\end{tabularx}\end{tbl}
+Every aircraft broadcast a north-easterly track the whole way. The globe's direction is within 1° to 24° of it: long-haul flights follow published track systems and winds, not an exact great circle. On the two dual-pole maps the straight line leaves New Zealand heading south to south-south-east and reaches the far side heading south-west or west, 99° to 180° from the direction the aircraft reported.
+
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.49\linewidth]{figs/pac_fl_anz2_globe.png}\hfill\includegraphics[width=0.49\linewidth]{figs/pac_fl_anz2_presenter.png}\par\vspace{2pt}
+\captionof{figure}{ANZ2, Auckland to New York, 30 November 2026. White: stretches heard by receivers; dotted: the ocean gap, joined straight on each map. Left: the globe. Right: the presenter's map, where the same flight runs from the bottom of the sheet to the top. Source: \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{Pacific simulator}, Flown; the flight's reports: \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-ANZ2-20261130}{flights page}.}\label{fig:tzanz2}\end{minipage}\par\addvspace{6pt}
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.49\linewidth]{figs/pac_fl_anz24_globe.png}\hfill\includegraphics[width=0.49\linewidth]{figs/pac_fl_anz24_presenter.png}\par\vspace{2pt}
+\captionof{figure}{ANZ24, Auckland to Vancouver past Hawaii, 29 November 2026, on the globe (left) and on the presenter's map (right). Source: \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{Pacific simulator}, Flown; the flight's reports: \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-ANZ24-20261129}{flights page}.}\label{fig:tzanz24}\end{minipage}\par\addvspace{6pt}
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad Everything measured across the zone fits the globe. One satellite keeps $\mbx{5.753}$ to $\mbx{5.761}$~km/s across it on the globe; the sheet needs \sh{65.8} and \sh{112.6}~km/s on exactly those segments. Tarawa to Nauru measures $\mbx{700.1}$~km against \sh{39,853}~km on the sheet. Airliners keep their own broadcast speed on every leg on the globe, while the sheet's leg across the zone needs 2,973 to 4,639~km/h. From take-off and landing times alone the globe places them at the far side within 5 to 18 minutes; the presenter's map misses by 81 to 198 minutes. Their broadcast track agrees with the globe within 1° to 24° and differs from the dual-pole maps by 99° to 180°.
+
+\begin{tbl}{Claim B: sub-claims, each with its own \HI{} and \HO{}.}{tab:tzv}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``one north and one south, as you get to the international day, you're going to be very far away from each other.'' (\yt{S17}{2481}{S17 41:21}) & 1°~N and 1°~S are very far apart near the date line. & They are not far apart. & \FTF & Tarawa to Nauru 700.1~km measured; satellites and flights cross at their normal speed on the globe.\\ \hline
+2 & ``Oh, yeah, for sure.'' (\yt{S17}{2503}{S17 41:43}) & Showing they are not far apart falsifies the map. & Showing they are not far apart does not falsify the map. & \HZF & The presenter's own test, applied in this section.\\ \hline
+3 & ``you can't go over Kitty corner'' (\yt{FN}{4356}{FN 1:12:36}) & No aircraft crosses the zone. & Aircraft cross the zone. & \FTF & ANZ24, UAL916, ANZ2 and QFA3 heard on both sides, with their own speed and track.\\ \hline
+\end{tabularx}\gridend
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 3. None is met. \FTF
+\Hconc
+\end{conclbox}

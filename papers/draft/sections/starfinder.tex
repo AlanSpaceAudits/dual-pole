@@ -1,0 +1,192 @@
+% ================================================================ CLAIM A: THE STAR FINDER
+\clearpage
+\section{Claim A. The Weems \& Plath star wheels: two rotations and a 33° meridian \FTF}
+\label{sec:sf}
+
+\begin{claimbox}
+\q{``the whole thing is corrected for with the Williams and PLA [...] Williams and Pla has those star wheels the north on one side and the south on on the other. [...] they're separate completely''}
+  {Speakers: the stream's speakers arguing for the model; ``Williams and PLA'' is the caption for Weems \& Plath}{\vsrc{S19}, \yt{S19}{10773}{2:59:33}}
+\q{``their side reel is 359 when it should be I'm sorry, 327 when it should be 360.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{445}{7:25}}
+\q{``what you see is uh uh Greenwich mean uh local hour or G ha and it'll say uh 327° [...] well that's 33° off of what it actually is from the vernal equinox not from Greenwich because they moved Greenwich''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{472}{7:52}}
+\q{``This is Polaris is sitting at 327° and you can see that's 33° off the vernal equinox.''}
+  {Speaker: the presenter}{\vsrc{S14}, \yt{S14}{1238}{20:38}}
+\q{``[...] 33° so that you would line up with Greenwich um and have it to where it it the sun was still sitting over Orion's um belt or within Orion's belt on March 21st. Otherwise, it doesn't work out.''}
+  {Speaker: the presenter}{\vsrc{S14}, \yt{S14}{1323}{22:03}}
+\q{``I can use their their their grid map exactly like it is latitude and longitude off by 33 degrees. Everything works fine in the stars. Everything works fine in the sun.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{842}{14:02}}
+\par\smallskip{\small\textbf{Reading of the claim.} The dual-pole model summary states that the prime meridian was moved 33° in 1747 and that Polaris sits at 327° on Weems \& Plath star wheels, 33° from the vernal equinox. The stream reads the wheel's two sides as two separate rotations. Three statements are tested: (a) the two sides of the star base are two separate skies; (b) the device works on a flat ground; (c) Polaris at 327° on the rim marks a meridian moved 33°.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{The 2102-D star finder shows the northern and southern skies as two separate rotations, its readings hold for a flat ground, and Polaris at 327° on its rim marks a prime meridian moved 33° in 1747.}
+\Hzero{The 2102-D star finder shows one celestial sphere seen from its two poles, its readings hold only with the sphere's scaling, and Polaris's rim value does not mark a moved meridian.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item The printed star bases do not fit one celestial sphere drawn from its pole, or the two sides need two different turning settings.
+\item A template for a flat ground at 1:1 gives the book's readings as well as the spherical template does.
+\item Polaris's SHA is 327° in every year, or a moved zero meridian changes the readings.
+\end{enumerate}
+\end{falsbox}
+
+\begin{testbox}
+\textbf{What was measured.} The star positions printed on the two 2102-D star bases in the \emph{American Practical Navigator}; the altitudes and azimuths the book reads off the 35°~N template in its worked example; the same readings computed on a sphere and on a flat ground at 1:1; Polaris's SHA by year.
+
+\textbf{Instruments and sources.} Bowditch (1977), \emph{American Practical Navigator}, Vol.~I, pp.~629--633 (Figs.~2210a, 2210b, 2210c and example 1), a U.S. government publication, scanned (archive.org, DTIC ADA082196); the Rude (1921) and Collins (1942) patents; Hipparcos star positions with proper motion, precession, nutation and aberration for the date (the sky-ground core, checked against astropy to 0.23″); the \pg{star-finder/Star_Finder_2102D_Sim.html}{Star Finder 2102-D sim}.
+
+\textbf{Method.}
+\begin{enumerate}
+\item Find the star dots in the two printed star bases and fit them to the catalogue on the polar azimuthal equidistant layout and on the stereographic layout.
+\item Recompute the book's example (1 June 1975, GMT 23:24, 34°~12.5′~N, 57°~40.0′~W) on a sphere (equation~\ref{eq:sfhc}) and on a flat ground at 1:1 (equation~\ref{eq:sfflat}).
+\item Compare the ring lengths of the two grounds (equation~\ref{eq:sfring}) and the distance to the star's ground point (equation~\ref{eq:sfgp}).
+\item Compute Polaris's SHA for each year from 1747 to 2026 and the reading of the template with the zero meridian moved 33°.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{A.1 What the device is and how it is used}
+The 2102-D is a white star base with the north celestial pole at the centre of one side and the south celestial pole at the centre of the other, and ten clear templates, one for each 10° of latitude. The book's instructions:
+\q{``All of the stars listed on the daily pages of the Nautical Almanac are shown on a polar azimuthal equidistant projection (art. 320) extending to the opposite pole.''}{Bowditch, 1977, p.~630}{}
+\q{``Each latitude template has a family of altitude curves at 5° intervals from the horizon [...] to 80°. A second family of curves, also at 5° intervals, indicates azimuth.''}{Bowditch, 1977, p.~630}{}
+\q{``Rotate the template relative to the star base until the arrow on the celestial meridian (the north-south azimuth line) is over LHA\ari{} on the star base graduations. The small cross at the origin of both families of curves now represents the zenith of the observer.''}{Bowditch, 1977, p.~631}{}
+The user enters the almanac with the time, forms LHA\ari{} = GHA\ari{} + longitude from the dead-reckoning position, picks the template for the nearest latitude, turns it to LHA\ari{}, and reads the altitude and azimuth of every star at once. The device gives a list of stars to observe, or names an unknown star (Bowditch, 1977, p.~632); the fix itself comes from the sextant sights.
+
+\fig{bowditch1977_fig2210c_template.jpg}{0.62}{The 35°~N template set over the star base for the book's example (Bowditch, 1977, Fig.~2210c, p.~632). The altitude curves are egg shapes whose centres move toward the pole as they grow. Source: \emph{American Practical Navigator}, U.S. government publication.}{fig:sf2210c}
+
+\ahead{A.2 The star base is one sphere flattened from its pole}
+On the polar azimuthal equidistant layout a star at declination $\delta$ sits at distance $k(90°-\delta)$ from the centre of the north side ($k(90°+\delta)$ on the south side), at the angle of its right ascension. Fitted to the star dots found in the scans (centre, scale, rotation and the scan's own stretch):
+\begin{tbl}{Printed star bases against the two layouts. Star dots found in the 1977 scans; catalogue places for 1975 (computed). Rms with the scan's own stretch fitted (1.6\% and 3.0\%), and on the same stars with centre, scale and rotation only.}{tab:sfscan}
+\begin{tabularx}{\linewidth}{@{}LRRRR@{}}\toprule
+Figure & Stars & Equidistant, with stretch & Equidistant, no stretch & Stereographic, no stretch\\\midrule
+Fig.~2210a, south side & 29 & \mbx{0.33°} & 3.3~px (0.78°) & 180~px\\
+Fig.~2210b, north side & 25 & \mbx{0.36°} & 1.49° & not fitted\\\bottomrule
+\end{tabularx}\end{tbl}
+Both sides fit one celestial sphere about one axis; each side shows every almanac star out to the opposite pole at the rim. One setting, LHA\ari{}, turns the template on either side. The north side seen from outside turns the other way to the south side seen from outside: one rotation seen from its two ends.
+
+\fig{sf_base_scan.png}{0.62}{The 1977 north-side figure (cream) laid under the sim's star base, fitted by its star dots. Source: Bowditch (1977), Fig.~2210b; \pg{star-finder/Star_Finder_2102D_Sim.html}{Star Finder 2102-D sim}.}{fig:sfscan}
+
+\ahead{A.3 The template is the sphere's altitude formula}
+\bhead{Altitude and azimuth on a sphere (Bowditch, 1977, art.~2109)}
+\begin{equation}\label{eq:sfhc}
+\sin H_c = \sin\varphi\sin\delta + \cos\varphi\cos\delta\cos t,\qquad Z_n = \operatorname{atan2}\left(-\cos\delta\sin t,\ \sin\delta\cos\varphi - \cos\delta\cos t\sin\varphi\right)
+\end{equation}
+\begin{where}
+\item $H_c$: altitude, degrees. $Z_n$: azimuth from north, clockwise, degrees.
+\item $\varphi$: observer's latitude. $\delta$: star's declination. $t$: the star's local hour angle, $t = \mathrm{LHA}\ari{} + \mathrm{SHA}$.
+\end{where}
+\bhead{The same reading on a flat ground at 1:1 (standard definition used)}
+\begin{equation}\label{eq:sfflat}
+r_{\mathrm{obs}} = (90°-\varphi)\,K,\quad r_{\mathrm{GP}} = (90°-\delta)\,K,\quad d = \sqrt{(r_{\mathrm{GP}}\sin t)^2 + (r_{\mathrm{obs}} - r_{\mathrm{GP}}\cos t)^2},\quad H = 90° - d/K
+\end{equation}
+\begin{where}
+\item $K$: 111.195~km per degree, in every direction. $r_{\mathrm{obs}}$, $r_{\mathrm{GP}}$: distances of the observer and of the star's ground point from the disc's pole, km.
+\item $d$: straight-line ground distance from the observer to the ground point, km. $H$: the altitude this gives, degrees; the azimuth is the direction of the same line from the observer's north (toward the pole).
+\end{where}
+On the base, equation~\ref{eq:sfhc} gives the printed egg shapes; equation~\ref{eq:sfflat} gives plain circles around the zenith (Fig.~\ref{fig:sfboth}).
+
+\fig{sf_base_both.png}{0.62}{The book's example on the north side: blue, the template from the sphere (equation~\ref{eq:sfhc}); orange, the template for a flat ground at 1:1 (equation~\ref{eq:sfflat}). Same zenith, same arrow at LHA\ari{} = 183.15°. Source: \pg{star-finder/Star_Finder_2102D_Sim.html}{Star Finder 2102-D sim}.}{fig:sfboth}
+
+\begin{tbl}{The book's worked example: readings off the 35°~N template (Bowditch, 1977, p.~633) against the sphere and a flat ground at 1:1, with the book's LHA\ari{} 183°~09.2′ and 1975 star places (computed). GHA\ari{} computed for the minute: 240°~49.1′ (book 240°~49.2′).}{tab:sfbook}
+\begin{tabularx}{\linewidth}{@{}LRRRRRRRR@{}}\toprule
+Star & \multicolumn{2}{c}{Book (by eye)} & \multicolumn{2}{c}{Sphere} & \multicolumn{2}{c}{Flat ground, 1:1} & \multicolumn{2}{c}{Flat $-$ sphere}\\
+ & $h$ & $Z_n$ & $h$ & $Z_n$ & $h$ & $Z_n$ & $h$ & $Z_n$\\\midrule
+Vega & 17° & 054° & 16.6° & 54.0° & \sh{10.5°} & \sh{39.9°} & $-6.1°$ & $-14.2°$\\
+Arcturus & 59° & 111° & 59.1° & 111.0° & \sh{53.8°} & \sh{98.1°} & $-5.4°$ & $-12.9°$\\
+Spica & 42° & 157° & 41.7° & 156.3° & \sh{39.1°} & \sh{142.6°} & $-2.6°$ & $-13.7°$\\
+Regulus & 53° & 240° & 53.9° & 239.8° & \sh{48.0°} & \sh{255.2°} & $-5.9°$ & $+15.4°$\\
+Procyon & 20° & 262° & 20.6° & 262.2° & \sh{7.2°} & \sh{287.5°} & $-13.3°$ & $+25.4°$\\
+Pollux & 33° & 284° & 33.2° & 283.6° & \sh{24.7°} & \sh{299.1°} & $-8.5°$ & $+15.5°$\\
+Capella & 15° & 316° & 15.1° & 315.8° & \sh{10.8°} & \sh{327.4°} & $-4.3°$ & $+11.6°$\\\bottomrule
+\end{tabularx}\end{tbl}
+The sphere matches all seven printed readings to within 1°, the reading step of the device. The flat ground at 1:1 misses them by 2.6° to 13.3° in altitude and 11.6° to 25.4° in azimuth.
+
+\ahead{A.4 Either side gives the same reading}
+The book matches the side to the observer: ``being careful that the correct sides (north or south to agree with the latitude) of both template and star base are used'' (Bowditch, 1977, pp.~630--631). On the matching side the observer's sky lies near the centre, where the flattening stretches it least. The sim draws the template on either side, so the rule can be tested: the same observer and the same moment, read on the north side and on the south side.
+\begin{tbl}{The book's observer (34°~12.5′~N, 57°~40.0′~W, 1 June 1975, 23:24~UTC) read on both sides of the base: altitude and azimuth (computed). Sphere: equation~\ref{eq:sfhc} drawn on that side. Flat ground at 1:1: equation~\ref{eq:sfflat} on the disc centred on that side's pole.}{tab:sfsides}
+\begin{tabularx}{\linewidth}{@{}LRRRR@{}}\toprule
+Star & Sphere, north side & Sphere, south side & Flat 1:1, north disc & Flat 1:1, south disc\\\midrule
+Vega & 16°~36.6′, 54.0° & 16°~36.6′, 54.0° & \sh{10°~28.5′, 39.9°} & \sh{$-$97°~50.6′, 137.0°}\\
+Arcturus & 59°~08.6′, 111.0° & 59°~08.6′, 111.0° & \sh{53°~46.1′, 98.1°} & \sh{26°~56.2′, 118.4°}\\
+Procyon & 20°~35.2′, 262.2° & 20°~35.2′, 262.2° & \sh{7°~15.0′, 287.5°} & \sh{$-$36°~03.1′, 224.8°}\\
+Capella & 15°~07.5′, 315.8° & 15°~07.5′, 315.8° & \sh{10°~46.8′, 327.4°} & \sh{$-$115°~45.7′, 219.8°}\\\bottomrule
+\end{tabularx}\end{tbl}
+The sphere gives the identical reading on either side: the side changes how the sky is drawn, not what is in it. If the two sides were two separate star fields, the south side could not give a northern observer the altitude of Vega or Arcturus; it gives the same one to the tenth of an arcminute, because both sides are drawings of one sphere. A flat ground at 1:1 gives a different answer for each pole it is flattened from, including altitudes below $-90°$, which no direction above or below a horizon can have. The side is a drawing choice for the sphere; for a flat ground it would change the sky.
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.49\linewidth]{figs/sf_side_N.png}\hfill\includegraphics[width=0.49\linewidth]{figs/sf_side_S.png}\par\vspace{2pt}
+\captionof{figure}{The same observer and moment on the north side (left) and on the south side (right). On the south side the observer's zenith lies 124° from the centre, near the rim, and the template is stretched; the stars sit on the same altitude and azimuth curves. Source: \pg{star-finder/Star_Finder_2102D_Sim.html}{Star Finder 2102-D sim}.}\label{fig:sfsides}\end{minipage}\par\addvspace{6pt}
+
+\ahead{A.5 The ring check: the whole difference is one ratio}
+\bhead{Ring length at declination or latitude $\delta$ (standard definition used)}
+\begin{equation}\label{eq:sfring}
+L_{\mathrm{sphere}} = 2\pi R\cos\delta,\qquad L_{\mathrm{flat}} = 2\pi R\,(90°-\delta)_{\mathrm{rad}},\qquad \frac{L_{\mathrm{flat}}}{L_{\mathrm{sphere}}} = \frac{(90°-\delta)_{\mathrm{rad}}}{\cos\delta}
+\end{equation}
+\begin{where}
+\item $R$: 6,371~km. $(90°-\delta)_{\mathrm{rad}}$: the distance from the pole in radians.
+\end{where}
+The east part of the line to a star is $-R\cos\delta\sin t$ on the sphere and $-r_{\mathrm{GP}}\sin t$ on the flat ground; $\sin t$ cancels, so their ratio is the ring ratio.
+\worked Capella, $\delta$ = 46.03°, from 35°~N, 95°~W at 05:24:52 UTC on 17 December 2026. Sphere ring $2\pi\times6371\times0.69434$ = \cbx{27{,}795\ \mathrm{km}}; flat ring $2\pi\times6371\times0.76751$ = \cbx{30{,}723\ \mathrm{km}}; ratio \cbx{\times1.1054}. East parts: flat 647~km, sphere $0.09188\times6371$ = 585~km; ratio \cbx{\times1.1054}, the same.
+
+\begin{tbl}{Per latitude: ring lengths, the stretch of the template circles, and the flat template's errors. Stars: the 57 navigational stars and Polaris above 10° altitude, every 15 min of one turn of the sky, places for 16 December 2026 (computed). Southern latitudes give the same ratios.}{tab:sfrings}
+\begin{tabularx}{\linewidth}{@{}LRRRRRRR@{}}\toprule
+Latitude & Ring, sphere km & Ring, flat km & Flat $\div$ sphere & 60° circle across $\div$ along (sphere template) & Largest altitude error & Mean altitude error & Largest azimuth error\\\midrule
+85°~N & 3,489 & 3,493 & $\times$1.00 & 1.001 & 0.1° & 0.0° & 2.7°\\
+65°~N & 16,917 & 17,466 & $\times$1.03 & 1.033 & 3.0° & 0.9° & 13.8°\\
+45°~N & 28,306 & 31,440 & $\times$1.11 & 1.113 & 10.4° & 3.2° & 26.8°\\
+35°~N & 32,791 & 38,426 & $\times$1.17 & 1.176 & 16.6° & 5.0° & 34.1°\\
+25°~N & 36,280 & 45,413 & $\times$1.25 & 1.258 & 24.8° & 7.4° & 43.5°\\
+15°~N & 38,666 & 52,399 & $\times$1.36 & 1.364 & 35.8° & 10.4° & 54.0°\\
+5°~N & 39,878 & 59,386 & $\times$1.49 & 1.503 & 53.4° & 15.8° & 68.3°\\\bottomrule
+\end{tabularx}\end{tbl}
+The printed template's stretch follows the ring ratio at every latitude. A template drawn for a flat ground at 1:1 has no stretch (across $\div$ along = 1.000) and its errors grow toward the equator, where the ring ratio is largest.
+
+\ahead{A.6 The distance to the star's ground point}
+\bhead{Zenith distance as a ground distance (Bowditch, 1977, p.~60: the nautical mile is 1$'$ of a great circle)}
+\begin{equation}\label{eq:sfgp}
+d_{\mathrm{NM}} = (90° - H_c)\times60
+\end{equation}
+\worked Capella from 35°~N, 95°~W (as above): $H_c$ = 77.57°, so $d$ = $12.43°\times60$ = \cbx{746.1\ \mathrm{NM}} (1,382~km). The great circle from the observer to the ground point (latitude $\delta$, longitude $-$GHA\stsym{}), computed from the coordinates alone: \cbx{746.1\ \mathrm{NM}}. The straight line on the flat disc: \cbx{769.1\ \mathrm{NM}}, 23.0~NM more. A navigator who turns an altitude into a distance gets the globe's distance.
+
+\ahead{A.7 Polaris at 327° and the 33° claim}
+SHA is counted west from the vernal equinox along the sky; Greenwich does not enter it. The almanac joins the two through GHA\stsym{} = GHA\ari{} + SHA\stsym{}, and the 2102-D rim counts 360° $-$ SHA with \ari{} at 0 (Bowditch, 1977, p.~630).
+\begin{tbl}{Polaris's SHA on 1 January (apparent place, computed) and the Nautical Almanac. 1962 and 1977: the mean value used for the Polaris tables; 2026: the daily page.}{tab:sfpol}
+\begin{tabularx}{\linewidth}{@{}LRRR@{}}\toprule
+Year & Polaris SHA & Rim value (360° $-$ SHA) & Nautical Almanac\\\midrule
+1747 & 349°~28.3′ & 10.53° & \\
+1884 & 340°~47.1′ & 19.21° & \\
+1962 & 330°~31.0′ & 29.48° & 330°~35′\\
+1977 & 327°~23.3′ & 32.61° & 327°~26′\\
+1980 & 326°~47.2′ & 33.21° & \\
+2000 & 321°~48.5′ & 38.19° & \\
+2026 & 313°~17.6′ & 46.71° & 313°~17.9′\\\bottomrule
+\end{tabularx}\end{tbl}
+327° is Polaris's SHA around 1977 to 1981. The value moves every year with the pole (precession), so it cannot mark one move made at one date. Greenwich was adopted as the world's zero meridian in 1884; no source on the history of the prime meridian records a 33° move in 1747. Polaris is not printed on the 2102-D (Bowditch, 1977, p.~631).
+
+Moving the zero meridian 33° east takes 33° off every longitude and adds 33° to every GHA: LHA\ari{} = (GHA\ari{} + 33°) + (λ $-$ 33°) = GHA\ari{} + λ. At 35°~N, 95°~W at 03:00 UTC on 16 December 2026, LHA\ari{} = \cbx{34.78°} either way: the template, the base and every reading are the same. The presenter's own longitude example reads solar noon at 12:24 Central time as 96°~W (\yt{S5}{1}{S5 0:01}), a longitude counted from Greenwich.
+
+On 21 March the Sun stands near \ari{}, in Pisces: 80.4° (1747), 81.4° (1884), 83.0° (2000) and 83.6° (2026) from Alnilam, the middle star of Orion's belt (computed: Sun, Meeus, 1998, ch.~25; Alnilam, Hipparcos).
+
+\ahead{A.8 The sphere, flattened}
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.49\linewidth]{figs/sf_3d_sphere.png}\hfill\includegraphics[width=0.49\linewidth]{figs/sf_3d_flat.png}\par\vspace{2pt}
+\captionof{figure}{The sky sphere over a globe, with the observer's altitude and azimuth grid (blue), before and after flattening. Each point keeps its distance from the pole and its angle around the pole; the sky becomes the star base and the grid becomes the template. Source: \pg{star-finder/Star_Finder_2102D_Sim.html}{Star Finder 2102-D sim}.}\label{fig:sf3d}\end{minipage}\par\addvspace{6pt}
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad The 2102-D star base is one celestial sphere flattened from its pole: the 1977 figures fit that layout to $\mbx{0.33°}$ and $\mbx{0.36°}$ one LHA\ari{} setting drives both sides, and either side gives the same reading. Its templates are the sphere's altitude circles: the book's seven readings match equation~\ref{eq:sfhc} to within 1°, and a flat ground at 1:1 misses them by up to 13.3° in altitude and 25.4° in azimuth. The difference is the ring ratio $(90°-\delta)_{\mathrm{rad}}\div\cos\delta$. Polaris's SHA is 327° only around 1977 to 1981, and a moved zero meridian cancels out of LHA\ari{}.
+
+\begin{tbl}{Claim A: sub-claims, each with its own \HI{} and \HO{}.}{tab:sfv}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``the north on one side and the south on on the other. [...] they're separate completely'' (\yt{S19}{10773}{S19 2:59:33}) & The two sides are two separate skies. & The two sides are one sphere seen from its two poles. & \FTF & Both scans fit one sphere's polar layout; one LHA\ari{} drives both sides; either side gives the same reading.\\ \hline
+2 & ``Everything works fine in the stars.'' (\yt{S13}{842}{S13 14:02}) & The device's readings hold on a flat ground. & The readings hold only with the sphere's scaling. & \FTF & Sphere within 1° of the book; flat 1:1 off by up to 13.3° and 25.4°.\\ \hline
+3 & ``Polaris is sitting at 327° and you can see that's 33° off the vernal equinox.'' (\yt{S14}{1238}{S14 20:38}) & 327° marks a meridian moved 33°. & 327° does not mark a moved meridian. & \FTF & 327° is Polaris's SHA around 1977 to 1981; the zero cancels out of LHA\ari{}.\\ \hline
+4 & ``the sun was still sitting over Orion's um belt or within Orion's belt on March 21st'' (\yt{S14}{1323}{S14 22:03}) & On 21 March the Sun is over Orion's belt. & On 21 March the Sun is not over Orion's belt. & \FTF & 80.4° to 83.6° from Alnilam, 1747 to 2026.\\ \hline
+\end{tabularx}\gridend
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 3. None is met. \FTF
+\Hconc
+\end{conclbox}
