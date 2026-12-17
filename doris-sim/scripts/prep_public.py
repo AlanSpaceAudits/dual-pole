@@ -170,15 +170,15 @@ south = json.load(open(FF / "flown_south.json"))["flights"]
 for setname, r in [("Equator crossings", r) for r in flown] + [("Southern routes", r) for r in south]:
     tr = json.loads(_gz.open(FF / r["raw_file"]).read()); ts0 = tr["timestamp"]
     u1 = _dt.datetime.fromisoformat(r["first_report_utc"]).timestamp(); u2 = _dt.datetime.fromisoformat(r["last_report_utc"]).timestamp()
-    rows = [(k, ts0 + x[0], x[1], x[2], x[3]) for k, x in enumerate(tr["trace"]) if u1 - 0.5 <= ts0 + x[0] <= u2 + 0.5 and x[1] is not None]
+    rows = [(k, ts0 + x[0], x[1], x[2], x[3], x[5] if len(x) > 5 else None) for k, x in enumerate(tr["trace"]) if u1 - 0.5 <= ts0 + x[0] <= u2 + 0.5 and x[1] is not None]
     keep, last, gaps = [], None, []
-    for n, (k, t, la, lo, al) in enumerate(rows):
+    for n, (k, t, la, lo, al, trk) in enumerate(rows):
         nxt = rows[n + 1][1] if n + 1 < len(rows) else None
         if last is not None and t - rows[n - 1][1] > 600:
             gaps.append(dict(start=rows[n - 1][1], end=t, minutes=round((t - rows[n - 1][1]) / 60, 1)))
         edge = (n > 0 and t - rows[n - 1][1] > 600) or (nxt is not None and nxt - t > 600)
         if last is None or t - last >= 60 or edge or n == len(rows) - 1:
-            keep.append([round(la, 4), round(lo, 4), al if isinstance(al, (int, float)) else 0, int(round(t - u1))]); last = t
+            keep.append([round(la, 4), round(lo, 4), al if isinstance(al, (int, float)) else 0, int(round(t - u1)), round(trk, 1) if isinstance(trk, (int, float)) else None]); last = t  # 5th: track over ground, deg true, as broadcast
     T_ = tr["trace"]
     def trans(i0, step):
         """Ground-flag change next to airborne row i0: step -1 = take-off (look back), +1 = landing (look forward); within 30 min."""

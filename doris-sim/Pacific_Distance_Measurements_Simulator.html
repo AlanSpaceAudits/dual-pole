@@ -1089,6 +1089,27 @@ function legCheck(x) {
     h += `</tr>`; }
   return h + `</table></div><p class="muted">Within 30 min of the measured time is marked green: winds aloft change an airliner's ground speed by roughly ±10%.</p>`;
 }
+// direction of travel: the aircraft's broadcast track at each end of an ocean gap, against each map's direction between the two measured points
+function gcBearing(a, b) { const f1 = a[0] * DEG, f2 = b[0] * DEG, dl = (b[1] - a[1]) * DEG;
+  return (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / DEG + 360) % 360; }
+function mapBearing(p, a, b) {   // straight line on map p from a toward b, measured clockwise from the map's north at a (the direction of increasing latitude there)
+  const A = S.projKm(p, a[0], a[1]), N = S.projKm(p, a[0] + 0.05, a[1]), E = S.projKm(p, a[0], a[1] + 0.05), B = S.projKm(p, b[0], b[1]);
+  const n = [N[0] - A[0], N[1] - A[1]], e = [E[0] - A[0], E[1] - A[1]], d = [B[0] - A[0], B[1] - A[1]], cr = (u, v) => u[0] * v[1] - u[1] * v[0];
+  const ang = Math.atan2(Math.abs(cr(n, d)), n[0] * d[0] + n[1] * d[1]) / DEG; return Math.sign(cr(n, d)) === Math.sign(cr(n, e)) ? ang : 360 - ang; }
+function dirCheck(x) {
+  const P = x.pts, r = x.r, maps = [["globe", "Globe"]].concat(MAPS), t0 = Date.parse(r.first_report_utc), TOL = 45;
+  const at = k => new Date(t0 + P[k][3] * 1000).toISOString().slice(11, 16) + " UTC";
+  const G = []; for (let k = 1; k < P.length; k++) if (P[k][3] - P[k - 1][3] >= 1800 && P[k - 1][4] != null && P[k][4] != null) G.push(k);
+  if (!G.length) return `<h3>Direction check</h3><p class="muted">No ocean gap of 30 min or more with a broadcast track at both ends.</p>`;
+  const dif = (u, v) => Math.abs(((u - v + 540) % 360) - 180);
+  const cell = (dir, own) => { const d = dif(dir, own), ok = d <= TOL; return `${fmt(dir, 1)}°<br><span class="${ok ? "ok" : "bad"}">${fmt(d, 0)}° off ${ok ? "✓" : "×"}</span>`; };
+  let h = `<h3>Direction check: the aircraft's own track against each map</h3><p class="muted">ADS-B carries the aircraft's track over the ground (degrees true, from its own GPS). At each end of an ocean gap, the track it broadcast is set against the direction each map gives between the same two measured points: the great circle on the globe; the straight line on a flat map, measured from that map's north at the point. ✓ within ${TOL}°: long-haul flights follow published track systems and winds, not an exact great circle.</p>
+  <div class="tw"><table><tr><th>Gap end</th><th class="n">own track</th>${maps.map(([p, n]) => `<th class="n c-${p}">${n}</th>`).join("")}</tr>`;
+  for (const k of G) { const a = [P[k - 1][0], P[k - 1][1]], b = [P[k][0], P[k][1]], mins = (P[k][3] - P[k - 1][3]) / 60;
+    h += `<tr><td>leaving coverage ${at(k - 1)} (${fmt(a[0], 2)}°, ${fmt(a[1], 2)}°), gap ${fmt(mins, 0)} min</td><td class="n"><b>${fmt(P[k - 1][4], 1)}°</b></td>${maps.map(([p]) => `<td class="n c-${p}">${cell(p === "globe" ? gcBearing(a, b) : mapBearing(p, a, b), P[k - 1][4])}</td>`).join("")}</tr>`;
+    h += `<tr><td>heard again ${at(k)} (${fmt(b[0], 2)}°, ${fmt(b[1], 2)}°)</td><td class="n"><b>${fmt(P[k][4], 1)}°</b></td>${maps.map(([p]) => `<td class="n c-${p}">${cell(p === "globe" ? (gcBearing(b, a) + 180) % 360 : (mapBearing(p, b, a) + 180) % 360, P[k][4])}</td>`).join("")}</tr>`; }
+  return h + `</table></div>`;
+}
 function detailFlown(x, i) {
   const r = x.r, hrs = r.airborne_min / 60; const gl = flownL("globe", i);
   let h = `<h2>${esc(r.callsigns)} ${esc(r.route)}</h2><div class="kv"><span>Aircraft</span><span>${esc(r.registration || "")} ${esc(r.type || "")}, hex ${esc(r.icao_hex)}</span><span>Date (UTC)</span><span>${esc(r.day)}</span>
@@ -1102,7 +1123,7 @@ function detailFlown(x, i) {
   <span>Equator crossed at</span><span>${r.equator_crossing_lon != null ? fmt(r.equator_crossing_lon, 1) + "°" : "n/a"}</span></div>`;
   const rows = MAPS.map(([p, n]) => { const d = flownL(p, i), dd = mapKm(p, x.a, x.b); return `<tr><td class="c-${p}">${n}</td><td class="n">${fmt(d, 0)}</td><td class="n">${fmt(dd, 0)}</td><td class="n">${fmt(d / hrs, 0)}</td><td class="n">${fmt((r.broadcast_gs_cruise_median_kmh * hrs) / d, 2)}</td></tr>`; }).join("");
   h += `${x.fals ? `<p><span class="pill a">crosses the equator near 180°</span></p>` : ""}<h3>On each flat map</h3><table><tr><th>Map</th><th class="n">along the reports km</th><th class="n">first to last, straight km</th><th class="n">speed needed km/h</th><th class="n">own speed × time ÷ map length</th></tr>${rows}</table>
-  <p class="muted">Along the reports: each reported step placed on the map; across a gap with no reports, the straight line on that map (the shortest path the map allows); on the globe, the great circle.</p>${legCheck(x)}<p><button class="btn" id="openraw">Open the archive record (${esc(x.raw.file)})</button></p>`;
+  <p class="muted">Along the reports: each reported step placed on the map; across a gap with no reports, the straight line on that map (the shortest path the map allows); on the globe, the great circle.</p>${legCheck(x)}${dirCheck(x)}<p><button class="btn" id="openraw">Open the archive record (${esc(x.raw.file)})</button></p>`;
   return h;
 }
 function flownExplain() {
