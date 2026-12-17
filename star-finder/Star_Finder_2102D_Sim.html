@@ -19,6 +19,7 @@ th,td{border-bottom:1px solid #263040;padding:3px 7px;text-align:left}th{color:#
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.5}
 .tpl{color:#5aa5f5}.sky{color:#e8d9a8}.pol{color:#f08a52}.ok{color:#2cc9a5}.dim{color:#8792a0}
 ol li{margin-bottom:4px}
+a{color:#7cc0ff}
 .tabs{padding:8px 10px 0}.tabs button{font-size:14px;padding:6px 14px}
 .flt{color:#f08a52}.fig{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.fig figure{margin:0;flex:1 1 300px;max-width:560px}.fig img{width:100%;background:#fff;border-radius:4px}.fig figcaption{font-size:12px;color:#a9b4c0}
 .steps li{margin-bottom:8px}.fig img{cursor:zoom-in}
@@ -27,7 +28,7 @@ ol li{margin-bottom:4px}
 </style></head><body>
 <header><h1>Star Finder 2102-D: the sky sphere flattened onto the star base</h1>
 <div class="n">The 2102-D star finder is a flat star base with a clear template for each 10° of latitude. The star base is the celestial sphere drawn on a polar azimuthal equidistant projection: the pole at the centre, every 10° of declination the same distance apart. The template carries the observer's altitude circles and azimuth lines, worked out on the sphere and drawn on the same projection. Flatten the sphere below to see both come off the sphere. The ground sits still; the sky turns east to west.</div></header>
-<div class="tabs"><button class="tab on" data-tab="sim">Sim</button><button class="tab" data-tab="how">How to use (Bowditch, 1977)</button><button class="tab" data-tab="flat">Sphere or flat ground</button></div>
+<div class="tabs"><button class="tab on" data-tab="sim">Sim</button><button class="tab" data-tab="how">How to use (Bowditch, 1977)</button><button class="tab" data-tab="flat">Sphere or flat ground</button><button class="tab" data-tab="c33">The 33° claim</button></div>
 <div id="tab-sim">
 <div class="wrap">
 <div class="panel" id="vp"><h2>3D: sky sphere, globe and template</h2><canvas id="v" width="900" height="600"></canvas>
@@ -73,6 +74,7 @@ ol li{margin-bottom:4px}
 </div>
 <div id="tab-how" style="display:none"></div>
 <div id="tab-flat" style="display:none"></div>
+<div id="tab-c33" style="display:none"></div>
 <div id="tip" style="display:none"></div>
 <div id="lb"><img id="lbimg" alt=""></div><div id="lbbar"><button id="lbin">+</button><button id="lbout">−</button><button id="lbfit">Fit</button><button id="lbx">✕ Close</button></div><div id="lbcap"></div>
 <script src="../sky-ground-scaling/js/sky_ground_core.js"></script>
@@ -325,8 +327,43 @@ function renderFlat() {
 <tr><th class="tpl">sphere</th><th class="flt">flat disc</th><th class="flt">flat ÷ sphere</th><th class="tpl">sphere template (as printed)</th><th class="flt">flat template</th><th class="flt">largest altitude error</th><th class="flt">mean altitude error</th><th class="flt">largest azimuth error</th></tr>${rows.join("")}</table>
 <div class="n">Stars: the 57 navigational stars and Polaris, at their places for ${new Date(st.t).toISOString().slice(0, 10)}, every 3.75° of LHA♈︎ (15 min). Flat ground: the pole-centred disc of the side used (north side for north latitudes, south side for south latitudes).</div></div></div>`;
 }
-function showTab(k) { updateApparent(); for (const t of ["sim", "how", "flat"]) $("tab-" + t).style.display = t === k ? "" : "none"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.tab === k));
-  if (k === "how") renderHow(); if (k === "flat") { flatDay = null; renderFlat(); } }
+const YT = (id, t, label) => { const [m, sec] = t.split(":").map(Number); return `<a href="https://www.youtube.com/watch?v=${id}&t=${m * 60 + sec}s" target="_blank" rel="noopener">${label || t}</a>`; };
+function sep(ra1, de1, ra2, de2) { const c = Math.sin(de1 * DEG) * Math.sin(de2 * DEG) + Math.cos(de1 * DEG) * Math.cos(de2 * DEG) * Math.cos((ra1 - ra2) * DEG); return Math.acos(Math.max(-1, Math.min(1, c))) / DEG; }
+function render33() {
+  const V1 = "CejUuLaoXmQ", V2 = "OiFwuwn59oU", V3 = "PCEfWukrbNo";
+  const T1 = "Rough straight cut screen record condensed edit of Nov 17th, part 4: E One model explanation session (18 December 2025)", T2 = "E One short prezie screen recorded straight cuts, part 1 (25 October 2025)";
+  const yrs = [[1747, ""], [1884, ""], [1962, "330° 35′"], [1977, "327° 26′"], [1980, ""], [2000, ""], [2026, "313° 17.9′"]];
+  const prow = yrs.map(([y, al]) => { const pp = polPlace(y), sha = w360(360 - pp.ra); return `<tr${Math.abs(sha - 327) < 0.6 ? ' style="background:#1d2633"' : ""}><td>${y}</td><td>${dm(sha)}</td><td>${f2(pp.ra)}°</td><td>${al}</td></tr>`; }).join("");
+  const G = gha(), lam = st.obs.lon, L0 = w360(G + lam), L1 = w360((G + 33) + (lam - 33));
+  const al = BY["Alnilam"], orow = [1747, 1884, 2000, 2026].map(y => { const ms = Date.UTC(y, 2, 21, 12), sn = S.sun(ms), [ra, de] = S.apparent(al.raw, ms);
+    return `<tr><td>21 March ${y}, 12:00 UT</td><td>${f2(sn.ra)}°</td><td>${f2(sn.dec)}°</td><td>${f1(sep(sn.ra, sn.dec, ra, de))}°</td></tr>`; }).join("");
+  $("tab-c33").innerHTML = `<div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>The 33° claim: Polaris at 327°</h2>
+<h2 style="margin-top:8px">What was said</h2>
+<div class="n" style="max-width:72em">The dual-pole model summary states that the prime meridian was moved 33° in 1747, and that Polaris sits at 327° on Weems &amp; Plath star wheels, 33° from the vernal equinox. In the videos:</div>
+<blockquote>"their side reel is 359 when it should be I'm sorry, 327 when it should be 360." (${YT(V1, "7:25")}, ${T1})</blockquote>
+<blockquote>"what you see is uh uh Greenwich mean uh local hour or G ha and it'll say uh 327° [...] well that's 33° off of what it actually is from the vernal equinox not from Greenwich because they moved Greenwich" (${YT(V1, "7:52")}, ${T1})</blockquote>
+<blockquote>"This is Polaris is sitting at 327° and you can see that's 33° off the vernal equinox." (${YT(V2, "20:38")}, ${T2})</blockquote>
+<blockquote>"[…] 33° so that you would line up with Greenwich um and have it to where it it the sun was still sitting over Orion's um belt or within Orion's belt on March 21st. Otherwise, it doesn't work out." (${YT(V2, "22:03")}, ${T2})</blockquote>
+<blockquote>"I can use their their their grid map exactly like it is latitude and longitude off by 33 degrees. Everything works fine in the stars. Everything works fine in the sun." (${YT(V1, "14:02")}, ${T1})</blockquote>
+<h2 style="margin-top:10px">1. 327° is an SHA, counted from ♈︎ in the sky</h2>
+<div class="n" style="max-width:72em">Sidereal hour angle (SHA) is counted west from the vernal equinox (♈︎) along the sky. Greenwich does not enter it; the almanac joins the two through GHA★ = GHA♈︎ + SHA★. The 2102-D rim counts the same thing, 360° − SHA, with ♈︎ at 0 (Bowditch, 1977, p. 630). Polaris's SHA changes every year as the pole moves (precession). Computed here for 1 January of each year (apparent place):</div>
+<table><tr><th>Year</th><th>Polaris SHA</th><th>Rim value (360° − SHA)</th><th>Nautical Almanac</th></tr>${prow}</table>
+<div class="n" style="max-width:72em">Almanac values: 1962 and 1977, the mean value used for the Polaris tables (Nautical Almanac, p. 256); 2026, the daily page for 1 January. 327° is the value of about 1977 to 1981. A single move of a meridian at one date would give one fixed number for every year. Greenwich was adopted as the world's zero meridian by the International Meridian Conference of 1884; no source on the history of the prime meridian records a 33° move in 1747. Polaris is not printed on the 2102-D (Bowditch, 1977, p. 631).</div>
+<h2 style="margin-top:10px">2. Moving the zero meridian changes nothing on the star finder</h2>
+<div class="mono">Now (sim): GHA♈︎ = ${f2(G)}°, longitude λ = ${f2(lam)}°
+  zero at Greenwich:      LHA♈︎ = GHA♈︎ + λ = ${f2(G)}° + (${f2(lam)}°) = <b>${f2(L0)}°</b>
+  zero moved 33° east:    GHA♈︎ = ${f2(w360(G + 33))}°, λ = ${f2(lam - 33)}°  →  LHA♈︎ = <b>${f2(L1)}°</b>
+SHA, RA and declination of every star: unchanged (counted from ♈︎ and the pole)
+The template turns to the same LHA♈︎ and every reading is the same.</div>
+<div class="n" style="max-width:72em">The same holds for any longitude difference between two places: (λA + 33°) − (λB + 33°) = λA − λB. A shift of the zero does not appear in any star reading. In the presenter's own longitude example, solar noon at 12:24 Central time gives 96° W (${YT(V3, "0:01", "Finding solar noon for estimated longitude, 0:01")}); that is a longitude counted from Greenwich.</div>
+<h2 style="margin-top:10px">3. The Sun on 21 March is not over Orion's belt</h2>
+<table><tr><th>Moment</th><th>Sun RA</th><th>Sun δ</th><th>Sun to Alnilam (middle star of the belt)</th></tr>${orow}</table>
+<div class="n" style="max-width:72em">Computed with the sky-ground core (Sun: Meeus, ch. 25; Alnilam: Hipparcos with proper motion and precession). On 21 March the Sun stands near ♈︎, in Pisces, 80° to 84° from the belt in every year shown. A 33° move of a ground meridian does not move the Sun or the stars.</div>
+<div class="row"><button id="go33">Show it in the sim: Polaris, the year slider and the 33° button</button></div></div></div>`;
+  $("go33").onclick = () => { showTab("sim"); document.getElementById("yr").scrollIntoView({behavior: "smooth", block: "center"}); };
+}
+function showTab(k) { updateApparent(); for (const t of ["sim", "how", "flat", "c33"]) $("tab-" + t).style.display = t === k ? "" : "none"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.tab === k));
+  if (k === "how") renderHow(); if (k === "flat") { flatDay = null; renderFlat(); } if (k === "c33") render33(); }
 document.querySelectorAll(".tab").forEach(x => x.onclick = () => showTab(x.dataset.tab));
 
 /* ---------------- image viewer: click to open, wheel to zoom at the cursor, drag to pan ---------------- */
