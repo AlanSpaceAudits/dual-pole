@@ -375,7 +375,7 @@ const SR = (() => { const all = [], med = []; for (const f of FL) { if (f.gs_cru
 for (const f of FL) { const m = f._mid = midCheck(f), w = m.wps[0];
   f.dv_ge = w && w.gs != null ? m.vge - w.gs : null; f.dv_dp = w && w.gs != null ? m.vdp - w.gs : null;   // derived constant speed (takeoff to landing) minus the speed broadcast at the island mid point, km/h
   f.areas = 2 + m.wps.length;   // departure coverage, each island stretch, arrival coverage
-  f.mid_heard_min = w ? w.tm : null; f.mid_ge_dmin = w ? w.dge : null; f.mid_dp_dmin = w ? w.ddp : null;
+  f.mid_heard_min = w ? w.tm : null; f.mid_gs = w ? w.gs : null; f.mid_ge_dmin = w ? w.dge : null; f.mid_dp_dmin = w ? w.ddp : null;
   const dd = m.dirs.map(d => [angDiff(d.leave.own, d.leave.ge), angDiff(d.arrive.own, d.arrive.ge)]).flat(), ds = m.dirs.map(d => [angDiff(d.leave.own, d.leave.dp), angDiff(d.arrive.own, d.arrive.dp)]).flat();
   f.dir_ge_max = dd.length ? Math.max(...dd) : null; f.dir_dp_max = ds.length ? Math.max(...ds) : null; }
 
@@ -390,7 +390,7 @@ const COLS = [   // [key, short name, unit, align, map colour, tag: M measured, 
   ["globe_airports_km", "GE d", "km", "", "co", "D", "Distance between the airports on the globe (WGS84 geodesic)"], ["globe_airports_kmh", "GE v", "km/h", "", "co", "D", "Constant speed the globe distance needs over the airborne time"],
   ["sheet_airports_km", "DP d", "km", "", "sh", "D", "Distance between the airports on the presenter's dual-pole sheet (straight line)"], ["sheet_airports_kmh", "DP v", "km/h", "", "sh", "D", "Constant speed the sheet distance needs over the airborne time"],
   ["globe_time_at_cruise_h", "GE t", "h", "", "co", "P", "Hours the globe distance takes at the aircraft's own reported speed"], ["sheet_time_at_cruise_h", "DP t", "h", "", "sh", "P", "Hours the sheet distance takes at the aircraft's own reported speed"],
-  ["areas", "Areas", "heard", "", "me", "M", "Separate receiver areas that heard the flight: departure coverage, each island in mid-ocean heard between two blind stretches, arrival coverage"], ["mid_heard_min", "Mid", "min", "", "me", "M", "Mid-route check: minutes after takeoff at which island receivers in mid-ocean heard the aircraft (the middle of a heard stretch with blind ocean on both sides)"],
+  ["areas", "Areas", "heard", "", "me", "M", "Separate receiver areas that heard the flight: departure coverage, each island in mid-ocean heard between two blind stretches, arrival coverage"], ["mid_heard_min", "Mid t", "h", "", "me", "M", "Hours from takeoff to the island mid point: the middle of the stretch heard by island receivers in mid-ocean, with blind ocean on both sides. It equals the departure coverage, plus the ocean gap before the island, plus part of the island stretch, so it is longer than that gap."], ["mid_gs", "Mid v", "km/h", "", "me", "M", "Ground speed the aircraft broadcast while the island receivers heard it (median over the island stretch)"],
   ["mid_ge_dmin", "GE Δ", "min", "", "co", "P", "Mid-route check: one constant speed from the takeoff and landing times alone, along the reports on the globe, puts the aircraft at that point this many minutes from when it was heard there"],
   ["mid_dp_dmin", "DP Δ", "min", "", "sh", "P", "Mid-route check: the same on the presenter's sheet"],
   ["dv_ge", "GE Δv", "km/h", "", "co", "P", "Island mid point: the one constant speed takeoff and landing give on the globe (distance along the reports ÷ airborne time) minus the ground speed the aircraft broadcast while the island receivers heard it"],
@@ -410,7 +410,8 @@ const cell = (f, k) => {
   if (k === "airborne_min") return fmt(v / 60, 2);
   if (k === "globe_time_at_cruise_h" || k === "sheet_time_at_cruise_h") return fmt(v, 2);
   if (k === "equator_crossing_lon") return fmt(v, 2);
-  if (k === "mid_heard_min") return v == null ? '<span class="na">none</span>' : fmt(v, 0);
+  if (k === "mid_heard_min") return v == null ? '<span class="na">none</span>' : fmt(v / 60, 2);
+  if (k === "mid_gs") return v == null ? "" : fmt(v, 1);
   if (k === "mid_ge_dmin" || k === "mid_dp_dmin") return v == null ? "" : `<span class="${Math.abs(v) <= 30 ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
   if (k === "dv_ge" || k === "dv_dp") return v == null ? "" : `<span class="${Math.abs(v) <= 0.15 * (f.gs_cruise_median_kmh || 900) ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
   if (k === "dir_ge_max" || k === "dir_dp_max") return v == null ? "" : `<span class="${v <= 45 ? "okc" : "badc"}">${fmt(v, 0)}</span>`;
