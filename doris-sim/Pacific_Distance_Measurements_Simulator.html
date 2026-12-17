@@ -87,7 +87,7 @@ body.wide{--aside:min(1100px,68vw)}
 #tip{position:absolute;display:none;pointer-events:none;background:#0d1320f2;border:1px solid #ffc428;border-radius:8px;padding:6px 10px;font-size:13.5px;z-index:6;max-width:320px}
 .sumbar{background:#0e1422;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
 .fits{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0}
-.fit b.ok,td.ok{color:#4fd18b} .fit b.bad,td.bad{color:#ff6b6b} .fit b.mid{color:#ffc428}
+.fit b.ok,td.ok,b.ok,span.ok{color:#4fd18b} .fit b.bad,td.bad,b.bad,span.bad{color:#ff6b6b} .fit b.mid{color:#ffc428}
 td.mc{min-width:118px} td.mc.ok{background:#0f2a1b} td.mc.bad{background:#2c1214} td.mc.na{color:var(--muted)}
 td.mc .need{font-size:13px}
 tr.row{cursor:pointer} tr.row:hover{background:#1b2438} tr.sel2{outline:2px solid #ffffff;background:#26324a!important}
@@ -116,7 +116,7 @@ ul.start li{margin:6px 0} .layers details summary{cursor:pointer;margin-top:4px}
 <div id="scanrow" style="display:none"><label><input type="checkbox" id="l_scan"> Scan: rings</label><label><input type="checkbox" id="l_scan2"> Scan: meridians</label></div></div>
 <div class="timebar"><div class="row"><button id="play">Play</button><select id="speed"><option value="1">1×</option><option value="10">10×</option><option value="60" selected>60×</option><option value="300">300×</option><option value="600">600×</option><option value="1200">1200×</option></select><span class="clock" id="clock"></span><span id="mnav" style="display:none;gap:6px"><button id="mprev" title="Previous matched window">◀ match</button><button id="mnext" title="Next matched window">match ▶</button></span><input type="range" id="slider" min="0" max="86399" step="1"></div><div id="ticks" title="Laser ranges and receptions on 1 December"></div><div id="mticks" title="DORIS + laser matched windows (click to jump)"></div><div class="satread" id="satread"></div></div>
 </div>
-<aside><div id="asidegrip" title="Drag to resize"></div><nav id="tabs" class="tabs"></nav><section id="dspanel" style="display:none"></section><section id="station"></section><section id="dist"></section><section id="beaconlist"></section><section id="stationtools"><button id="clear" style="background:#1a2234;color:#dde3ec;border:1px solid #263043;border-radius:7px;padding:4px 12px;cursor:pointer">Clear selection</button> <span class="muted">Drag to turn or move the map, wheel to zoom. Click a station; click a second one for the distance.</span></section></aside></div>
+<aside><div id="asidegrip" title="Drag to resize"></div><nav id="tabs" class="tabs"></nav><section id="dspanel" style="display:none"></section><section id="station"></section><section id="dist"></section><section id="beaconlist"></section><section id="stationtools"><button id="clear" style="background:#1a2234;color:#dde3ec;border:1px solid #263043;border-radius:7px;padding:4px 12px;cursor:pointer">Clear selection</button> <span class="muted">Drag to turn or move the map, Ctrl + mouse wheel to zoom. Click a station; click a second one for the distance.</span></section></aside></div>
 
 <main class="below">
 <h2>How the times are measured</h2>
@@ -495,7 +495,7 @@ window.addEventListener("mousemove", e => {
   else view.pan[view.proj] = [drag.pan[0] + dx, drag.pan[1] + dy];
   dirty = true;
 });
-cv.addEventListener("wheel", e => { e.preventDefault(); const f = Math.exp(-e.deltaY * 0.0012), p = view.proj, z0 = view.zoom[p], z1 = Math.max(p === "globe" ? .12 : .4, Math.min(40, z0 * f));
+cv.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); const f = Math.exp(-e.deltaY * 0.0012), p = view.proj, z0 = view.zoom[p], z1 = Math.max(p === "globe" ? .12 : .4, Math.min(40, z0 * f));
   const r = cv.getBoundingClientRect(), mx = e.clientX - r.left - W / 2, my = e.clientY - r.top - H / 2, pan = view.pan[p];
   if (p !== "globe") view.pan[p] = [mx - (mx - pan[0]) * z1 / z0, my - (my - pan[1]) * z1 / z0];
   view.zoom[p] = z1; dirty = true; }, {passive: false});
@@ -973,7 +973,7 @@ function readout() {
 }
 function panel(box) {
   const S = window.SIM;
-  box.innerHTML = `<h2>Tarawa-Nauru live</h2><p>Two GNSS stations, Tarawa (KIRI) and Nauru (NAUR), record every GPS satellite they receive, every 30 s, on 1 November 2026. Each line on the map is one signal: satellite to station. The label gives the measured pseudorange and its light time (pseudorange ÷ c), read from the raw RINEX line; hover a line to see that line. Gold: a satellite both stations receive. Satellite positions come from the broadcast orbit (computed). Drag to turn the view, wheel to zoom.</p>
+  box.innerHTML = `<h2>Tarawa-Nauru live</h2><p>Two GNSS stations, Tarawa (KIRI) and Nauru (NAUR), record every GPS satellite they receive, every 30 s, on 1 November 2026. Each line on the map is one signal: satellite to station. The label gives the measured pseudorange and its light time (pseudorange ÷ c), read from the raw RINEX line; hover a line to see that line. Gold: a satellite both stations receive. Satellite positions come from the broadcast orbit (computed). Drag to turn the view, Ctrl + mouse wheel to zoom.</p>
   <div class="seg" style="display:inline-flex;margin:4px 0"><button data-day="gps" class="${LV.day === "gps" ? "on" : ""}">1 Nov 2026: GPS at KIRI and NAUR</button><button data-day="s6" class="${LV.day === "s6" ? "on" : ""}">1 Dec 2026: Sentinel-6A over Betio</button></div>
   <div class="ctrl" style="margin:6px 0">${[1, 10, 60, 600].map(v => `<button class="btn" data-sp="${v}">${v}×</button>`).join("")}<button class="btn" data-sp="0">Pause</button></div><div id="livero">${LV.ready ? "" : "<p class='muted'>Reading the raw files…</p>"}</div>`;
   box.querySelectorAll("[data-day]").forEach(b => b.onclick = () => setDay(b.dataset.day));
@@ -1057,6 +1057,38 @@ function drawFlown(x, on) {
 function mapKm(p, a, b) { const A = S.projKm(p, a[0], a[1]), B = S.projKm(p, b[0], b[1]); return Math.hypot(A[0] - B[0], A[1] - B[1]); }
 function gcKm(a, b) { const f1 = a[0] * DEG, f2 = b[0] * DEG; return R * Math.acos(Math.max(-1, Math.min(1, Math.sin(f1) * Math.sin(f2) + Math.cos(f1) * Math.cos(f2) * Math.cos((b[1] - a[1]) * DEG)))); }
 const MAPS = [["disc", "Flat disc"], ["dualpole", "Dual-pole AE"], ["presenter", "Presenter's map"]];
+// legs between the stretches where receivers heard the aircraft: a mid-route stretch (3 or more reports, set off by gaps over 10 min) is a waypoint
+function flownLegs(x) {
+  const P = x.pts, cl = []; let cur = [0];
+  for (let k = 1; k < P.length; k++) { if (P[k][3] - P[k - 1][3] > 600) { cl.push(cur); cur = [k]; } else cur.push(k); } cl.push(cur);
+  const mids = cl.slice(1, -1).filter(c => c.length >= 3).map(c => c[c.length >> 1]); if (!mids.length) return null;
+  const W = [0].concat(mids, [P.length - 1]);
+  const len = (p, a, b) => { let d = 0; for (let k = a + 1; k <= b; k++) { const u = [P[k - 1][0], P[k - 1][1]], v = [P[k][0], P[k][1]]; d += p === "globe" ? gcKm(u, v) : mapKm(p, u, v); } return d; };
+  return {W, len};
+}
+function legCheck(x) {
+  const L = flownLegs(x), r = x.r; if (!L) return `<h3>Leg check</h3><p class="muted">No receiver heard this flight between its departure and arrival coverage, so it is one leg: the table above is the check.</p>`;
+  const P = x.pts, W = L.W, v = r.broadcast_gs_cruise_median_kmh, lo = SR.min_flight_median_kmh, hi = SR.p99_kmh, maps = [["globe", "Globe"]].concat(MAPS);
+  const t0 = Date.parse(r.first_report_utc), at = k => new Date(t0 + P[k][3] * 1000).toISOString().slice(11, 16) + " UTC";
+  const name = k => k === 0 ? "take-off" : k === P.length - 1 ? "landing" : `heard at ${fmt(P[k][0], 2)}°, ${fmt(P[k][1], 2)}°, ${P[k][2].toLocaleString("en-US")} ft`;
+  let h = `<h3>Leg check: D = v × t on each leg</h3><p class="muted">The flight is cut where receivers heard it mid-route. Each leg has its own measured time; each map gives its own distance along the reports (straight on that map across a gap; great circle on the globe). Speed needed = distance ÷ time. ✓ when it lies in the ground speeds airliners reach in these records (${fmt(lo, 0)} to ${fmt(hi, 0)} km/h). The aircraft's own cruise median: <b>${fmt(v, 0)} km/h</b>.</p>
+  <div class="tw"><table><tr><th>Leg</th><th class="n">time</th>${maps.map(([p, n]) => `<th class="n c-${p}">${n}</th>`).join("")}</tr>`;
+  const D = maps.map(() => []);
+  for (let k = 1; k < W.length; k++) { const a = W[k - 1], b = W[k], mins = (P[b][3] - P[a][3]) / 60;
+    h += `<tr><td>${name(a)} (${at(a)}) → ${name(b)} (${at(b)})</td><td class="n">${fmt(mins, 0)} min</td>`;
+    maps.forEach(([p], j) => { const d = L.len(p, a, b), sp = d / (mins / 60), ok = sp >= lo && sp <= hi; D[j].push(d);
+      h += `<td class="n c-${p}">${fmt(d, 0)} km<br><b class="${ok ? "ok" : "bad"}">${fmt(sp, 0)} km/h ${ok ? "✓" : "×"}</b></td>`; });
+    h += `</tr>`; }
+  h += `</table></div><h3>Arrival time at each heard waypoint, at one constant speed</h3><p class="muted">If the aircraft flew the whole trip at one speed, it reaches each waypoint at the airborne time × (distance so far ÷ whole distance) on that map. Measured: the time it was heard there.</p>
+  <div class="tw"><table><tr><th>Waypoint</th><th class="n">measured</th>${maps.map(([p, n]) => `<th class="n c-${p}">${n}</th>`).join("")}</tr>`;
+  const T = P[P.length - 1][3] / 60;
+  for (let k = 1; k < W.length - 1; k++) { const tm = P[W[k]][3] / 60;
+    h += `<tr><td>${name(W[k])} (${at(W[k])})</td><td class="n">${fmt(tm, 0)} min</td>`;
+    maps.forEach(([p], j) => { const tot = D[j].reduce((u, w) => u + w, 0), so = D[j].slice(0, k).reduce((u, w) => u + w, 0), pr = T * so / tot, df = pr - tm;
+      h += `<td class="n c-${p}">${fmt(pr, 0)} min<br><span class="${Math.abs(df) <= 30 ? "ok" : "bad"}">${df >= 0 ? "+" : "−"}${fmt(Math.abs(df), 0)} min</span></td>`; });
+    h += `</tr>`; }
+  return h + `</table></div><p class="muted">Within 30 min of the measured time is marked green: winds aloft change an airliner's ground speed by roughly ±10%.</p>`;
+}
 function detailFlown(x, i) {
   const r = x.r, hrs = r.airborne_min / 60; const gl = flownL("globe", i);
   let h = `<h2>${esc(r.callsigns)} ${esc(r.route)}</h2><div class="kv"><span>Aircraft</span><span>${esc(r.registration || "")} ${esc(r.type || "")}, hex ${esc(r.icao_hex)}</span><span>Date (UTC)</span><span>${esc(r.day)}</span>
@@ -1070,7 +1102,7 @@ function detailFlown(x, i) {
   <span>Equator crossed at</span><span>${r.equator_crossing_lon != null ? fmt(r.equator_crossing_lon, 1) + "°" : "n/a"}</span></div>`;
   const rows = MAPS.map(([p, n]) => { const d = flownL(p, i), dd = mapKm(p, x.a, x.b); return `<tr><td class="c-${p}">${n}</td><td class="n">${fmt(d, 0)}</td><td class="n">${fmt(dd, 0)}</td><td class="n">${fmt(d / hrs, 0)}</td><td class="n">${fmt((r.broadcast_gs_cruise_median_kmh * hrs) / d, 2)}</td></tr>`; }).join("");
   h += `${x.fals ? `<p><span class="pill a">crosses the equator near 180°</span></p>` : ""}<h3>On each flat map</h3><table><tr><th>Map</th><th class="n">along the reports km</th><th class="n">first to last, straight km</th><th class="n">speed needed km/h</th><th class="n">own speed × time ÷ map length</th></tr>${rows}</table>
-  <p class="muted">Along the reports: each reported step placed on the map; across a gap with no reports, the straight line on that map (the shortest path the map allows); on the globe, the great circle.</p><p><button class="btn" id="openraw">Open the archive record (${esc(x.raw.file)})</button></p>`;
+  <p class="muted">Along the reports: each reported step placed on the map; across a gap with no reports, the straight line on that map (the shortest path the map allows); on the globe, the great circle.</p>${legCheck(x)}<p><button class="btn" id="openraw">Open the archive record (${esc(x.raw.file)})</button></p>`;
   return h;
 }
 function flownExplain() {
