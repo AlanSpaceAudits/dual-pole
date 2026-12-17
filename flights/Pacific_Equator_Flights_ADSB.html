@@ -307,7 +307,7 @@ function presKm(lat, lon) {
   return [(1 - fi) * a + fi * b, (1 - fi) * c + fi * d];
 }
 // the comparison map: the presenter's sheet (DP) or the one-pole flat disc (AE: 111.195 km per degree north-south, each ring 2πR(90° − φ) around)
-function aeKm(lat, lon) { const c = 6371 * (90 - lat) * Math.PI / 180, l = lon * Math.PI / 180; return [c * Math.sin(l), -c * Math.cos(l)]; }
+function aeKm(lat, lon) { const c = 6371 * (90 - lat) * Math.PI / 180, l = lon * Math.PI / 180; return [c * Math.cos(l), c * Math.sin(l)]; }   // laid out as Gleason's map: Greenwich to the right, 90° E at the top, 180° to the left
 let projSheet = presKm;
 let SHEET_EXT = (() => { let m = 0; for (const A of [PG.x, PG.y]) for (const r of A) for (const v of r) m = Math.max(m, Math.abs(v)); return m * 1.03; })();
 let LAND_SHEET = LAND.map(r => r.map(p => presKm(p[0], p[1]))), BORD_SHEET = BORD.map(r => r.map(p => presKm(p[0], p[1])));
@@ -491,7 +491,7 @@ function selectFlight(id, push) {
   buildRaw(f); buildSpeedSummary(f); buildCoverage(f); buildMid(f);
   if (st.model === "ae") { const el = $("#speedsum"); el.innerHTML = el.innerHTML.replace(/\bDP\b/g, "AE").replace(/the presenter's (dual-pole )?sheet/g, "the AE flat disc"); }
   $("#gcap").innerHTML = `<b>Globe (orthographic view)</b>: ${esc(f.callsign)} ${f.route}, ${f.date_utc}. Every fix at its broadcast latitude and longitude.`;
-  $("#scap").innerHTML = st.model === "ae" ? `<b>AE flat disc</b>: the same fixes on the one-pole flat disc (111.195 km per degree north-south, each ring 2πR(90° − φ) around). Lines between fixes are straight on the disc (the lines the disc distance adds up).` : `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet (the lines the sheet distance adds up); the equator is drawn on both sides of the tear.`;
+  $("#scap").innerHTML = st.model === "ae" ? `<b>AE flat disc</b>: the same fixes on the one-pole flat disc (111.195 km per degree north-south, each ring 2πR(90° − φ) around), laid out as Gleason's map: Greenwich to the right, 180° to the left. Lines between fixes are straight on the disc (the lines the disc distance adds up).` : `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet (the lines the sheet distance adds up); the equator is drawn on both sides of the tear.`;
   setT(t0); draw();
 }
 function idxAt(f, t) { let lo = 0, hi = f.fixes.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (f.fixes[m][C.t_unix_s] <= t) lo = m; else hi = m - 1; } return lo; }
