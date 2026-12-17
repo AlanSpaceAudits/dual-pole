@@ -367,7 +367,7 @@ function slrStations() {
   return Object.values(m);
 }
 let SLR = slrStations();
-const sel = {a: null, b: null, pass: null};
+const sel = {a: null, b: null, pass: null, rawT: null};
 const KCOL = {beacon: "#ffc428", gnss: "#4fd18b", airport: "#38d6e0", slr: "#b48cff"};
 let MB = new Set(), ML = new Set();
 for (const w of MATCHED.windows) { w.beacons.forEach(b => MB.add(b)); w.stations.forEach(x => ML.add(x)); }
@@ -487,7 +487,10 @@ window.addEventListener("mouseup", e => {
   drag = null;
 });
 window.addEventListener("mousemove", e => {
-  if (!drag) { if (e.target === cv && window.SIM && SIM.hover) { const r = cv.getBoundingClientRect(); SIM.hover(e.clientX - r.left, e.clientY - r.top); } return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+  if (!drag) { if (e.target === cv && window.SIM && SIM.hover) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; SIM.hover(x, y);
+      const tip = $("#tip"), lk = tip.style.display === "block" ? null : linkAt(x, y); cv.style.cursor = lk ? "pointer" : "";
+      if (lk) { tip.style.display = "block"; tip.style.left = (x + 14) + "px"; tip.style.top = (y + 10) + "px"; tip.innerHTML = `<b>Sentinel-6A to ${esc(lk.code)}</b><br>${lk.kind === "doris" ? "DORIS beacon heard now" : "laser station ranging now"}<br><span class="muted">click to open its record and raw data</span>`; } }
+    return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
   if (view.proj === "globe") { const s = scaleOf("globe"); view.lam0 = drag.lam0 - dx / (R * s) / DEG; view.phi0 = Math.max(-89, Math.min(89, drag.phi0 + dy / (R * s) / DEG)); }
   else view.pan[view.proj] = [drag.pan[0] + dx, drag.pan[1] + dy];
   dirty = true;
@@ -496,8 +499,40 @@ cv.addEventListener("wheel", e => { e.preventDefault(); const f = Math.exp(-e.de
   const r = cv.getBoundingClientRect(), mx = e.clientX - r.left - W / 2, my = e.clientY - r.top - H / 2, pan = view.pan[p];
   if (p !== "globe") view.pan[p] = [mx - (mx - pan[0]) * z1 / z0, my - (my - pan[1]) * z1 / z0];
   view.zoom[p] = z1; dirty = true; }, {passive: false});
+/* live links from the satellite to the stations measuring it now: click one to open its record */
+function linkAt(x, y) {
+  if (!(!(window.SIM && SIM.satTab) || SIM.satTab())) return null;
+  const sat = satAt(T), cand = [];
+  if (L.links || L.match) for (const c of tracking(T)) { const b = D.beacons[c]; if (b) cand.push({kind: "doris", code: c, lat: b.lat, lon: b.lon}); }
+  const cw = curWin(); if (cw) for (const code of cw.stations) { const ls = MATCHED.laser_stations[code]; if (ls) cand.push({kind: "laser", code, lat: ls[1], lon: ls[2]}); }
+  for (const l of (window.SIM && SIM.laserNow) || []) cand.push({kind: l.kind, code: l.code, lat: l.to[0], lon: l.to[1]});
+  let best = null, bd = 7;
+  for (const c of cand) { const pts = gc([sat[0], sat[1]], [c.lat, c.lon], 24).map(p => scr(p[0], p[1]));
+    for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; if (!a[2] || !b[2]) continue; const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; if (L2 > 4e5) continue;
+      const t = L2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L2)) : 0, d = Math.hypot(a[0] + t * dx - x, a[1] + t * dy - y); if (d < bd) { bd = d; best = c; } } }
+  return best;
+}
+function openLink(c) {
+  const toStation = () => { if (window.SIM && SIM.tab && SIM.tab() !== "station") SIM.setTab("station"); };
+  if (c.kind === "doris") {
+    const s = STA.find(x => x.kind === "beacon" && x.code === c.code); if (!s) return;
+    sel.a = s; sel.b = null; sel.pass = D.passes.find(p => p.code === c.code && T >= p.start - 5 && T <= p.end + 5) || null; sel.rawT = T;
+    toStation(); showStation(); showDist(); dirty = true;
+    setTimeout(() => { const el = $("#rawsta") || $("#station"); el.scrollIntoView({behavior: "smooth", block: "center"}); }, 60);
+    return;
+  }
+  const s = SLR.find(x => x.code === c.code || x.name.split(" ")[0] === c.code); if (!s) return;
+  sel.a = s; sel.b = null; sel.pass = null; toStation(); showStation(); showDist(); dirty = true;
+  const now = Date.UTC(2026, 11, 1) + T * 1000; let bi = null, bdt = Infinity;
+  for (const e of s.items) { const dt = Math.abs(Date.parse(e.time_utc) - now); if (dt < bdt) { bdt = dt; bi = e; } }
+  if (bi) { const tr = $("#station").querySelector(`tr[data-crd="${CSS.escape(crdKey(s.code, bi.time_utc))}"]`);
+    if (tr) { tr.classList.add("sel"); tr.scrollIntoView({behavior: "smooth", block: "center"}); }
+    const k = crdLookup(crdKey(s.code, bi.time_utc)); if (k && SIM.openFile) SIM.openFile(k[0], {line: k[1]}); }
+}
 function pick(e) {
   const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 14;
+  { let onSta = false; for (const s of visibleSta()) { const q = scr(s.lat, s.lon); if (q[2] && Math.hypot(q[0] - x, q[1] - y) < 7) { onSta = true; break; } }
+    if (!onSta && !(window.SIM && SIM.tab && SIM.tab() === "laser" && SIM.pickLine && SIM.pickLine(x, y))) { const lk = linkAt(x, y); if (lk) { openLink(lk); return; } } }
   for (const s of visibleSta()) { const q = scr(s.lat, s.lon); if (!q[2]) continue; const d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = s; } }
   if (window.SIM && SIM.dsActive && SIM.dsActive()) { if (best) { SIM.stationClicked(best); return; } if (!SIM.pickLine(x, y)) SIM.clearSel(); return; }
   if (!best) return;
@@ -539,10 +574,14 @@ function showStation() {
       it.slice(0, 400).map(e => `<tr class="click" data-crd="${esc(crdKey(s.code, e.time_utc))}"><td>${esc(e.time_utc.slice(0, 19).replace("T", " "))}</td><td class="n">${fmt(e.value, 3)}</td><td class="n">${fmt(e.tle_range_km, 3)}</td><td class="n">${fmt(e.diff_km, 3)}</td></tr>`).join("") + `</table></div>`;
   }
   box.innerHTML = h;
-  box.querySelectorAll("tr.click[data-crd]").forEach(tr => tr.addEventListener("click", () => { const k = window.PUB && PUB.laser_crd_index && PUB.laser_crd_index[tr.dataset.crd]; if (k && SIM.openFile) SIM.openFile(k[0], {line: k[1]}); }));
+  box.querySelectorAll("tr.click[data-crd]").forEach(tr => tr.addEventListener("click", () => { const k = crdLookup(tr.dataset.crd); if (k && SIM.openFile) SIM.openFile(k[0], {line: k[1]}); }));
   box.querySelectorAll("tr.click[data-i]").forEach(tr => tr.addEventListener("click", () => { sel.pass = D.passes[+tr.dataset.i]; showStation(); if (sel.pass.tca != null) { T = sel.pass.tca; $("#slider").value = T; dirty = true; } }));
   if (s.kind === "beacon" && sel.pass && sel.pass.code === s.code) plotPass(sel.pass);
 }
+// the CRD index keys carry the record's own seconds of day; the times in the table can differ in the last digits, so take the nearest record within 0.1 s
+function crdLookup(key) { const ix = window.PUB && PUB.laser_crd_index; if (!ix || !key) return null; if (ix[key]) return ix[key];
+  const [c, d, t] = key.split("|"), pre = c + "|" + d + "|"; let best = null, bd = 0.1;
+  for (const k in ix) if (k.startsWith(pre)) { const dt = Math.abs(+k.slice(pre.length) - +t); if (dt < bd) { bd = dt; best = ix[k]; } } return best; }
 function crdKey(code, iso) { const d = new Date(iso); const sod = d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds() + (+(iso.match(/\.(\d+)/) || [0, "0"])[1].padEnd(6, "0").slice(0, 6)) / 1e6;
   return `${code}|${iso.slice(0, 10).replace(/-/g, "")}|${(Math.round(sod * 1000) / 1000)}`; }
 function plotPass(p) {
@@ -558,7 +597,8 @@ function plotPass(p) {
   if (p.tca != null) { g.strokeStyle = "#ffc428"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(p.tca), m.t); g.lineTo(X(p.tca), hh - m.b); g.stroke(); g.fillStyle = "#ffc428"; g.fillText("TCA " + hms(p.tca), Math.min(X(p.tca) + 4, w - 110), m.t + 10); }
   $("#rrnote").innerHTML = `Cyan: measured range rate, λ1 × ΔL1 / Δt from the raw phase (λ1 = ${fmt(D.lambda1_m * 100, 4)} cm), with the sign and a constant ${fmt(p.const_ms, 1)} m/s fitted. Violet dashes: element-set model. Gold: measured TCA, where the measured curve crosses zero (straight-line fit within ±40 s). ${p.tle_minus_meas_s != null ? `Element set minus measured TCA: ${fmt(p.tle_minus_meas_s, 3)} s.` : ""}`;
   c.onclick = ev => { const rr = c.getBoundingClientRect(); const x = ev.clientX - rr.left; let bi = 0, bd = 1e9; p.t.forEach((t, i) => { const d = Math.abs(X(t) - x); if (d < bd) { bd = d; bi = i; } }); showRawFor(p.code, p.t[bi], "#rawsta"); };
-  showRawFor(p.code, p.tca != null ? p.tca : p.t[Math.floor(p.t.length / 2)], "#rawsta");
+  const rt = sel.rawT != null ? sel.rawT : null; sel.rawT = null;
+  showRawFor(p.code, rt != null ? rt : p.tca != null ? p.tca : p.t[Math.floor(p.t.length / 2)], "#rawsta");
 }
 
 /* ---------------- raw RINEX ---------------- */
@@ -725,7 +765,7 @@ flat plane:                   h = ρ sin e</div><table><tr><th>Station</th><th>U
 }
 
 /* ---------------- init ---------------- */
-window.SIM = Object.assign(window.SIM || {}, {esc, fmt, hms, L, projKm, path, gc, scr, get ctx() { return ctx; }, view, redraw: () => { dirty = true; },
+window.SIM = Object.assign(window.SIM || {}, {linkAt, openLink, esc, fmt, hms, L, projKm, path, gc, scr, get ctx() { return ctx; }, view, redraw: () => { dirty = true; },
   setProjNow: p => { view.prev = null; view.proj = p; view.morph = 1; document.querySelectorAll("#projbtns button").forEach(b => b.classList.toggle("on", b.dataset.p === p)); dirty = true; if (SIM.onProj) SIM.onProj(); },
   drawNow: () => draw(), scr3, scale3: () => scaleOf("globe"), satAt, stationSelected: () => sel.a || sel.b, pause: () => { playing = false; $("#play").textContent = "Play"; }, time: () => T, tracking: t => tracking(t),
   play: sp => { speed = sp; $("#speed").value = String(sp); playing = true; $("#play").textContent = "Pause"; }, hiddenSta, showRawFor: (c, t, el) => showRawFor(c, t, el),
