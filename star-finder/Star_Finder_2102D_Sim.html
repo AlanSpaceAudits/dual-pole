@@ -33,6 +33,7 @@ ol li{margin-bottom:4px}
 <label><input type="checkbox" id="names" checked> Star names</label> <label><input type="checkbox" id="earth" checked> Globe</label></div>
 <div class="n" id="vread"></div></div>
 <div class="panel" id="bp"><h2>The star base and the template <span class="dim" id="btitle"></span></h2><canvas id="b" width="600" height="600"></canvas>
+<div class="row"><label>Stars <select id="hemi"><option value="all">all</option><option value="N">north (δ above 0°)</option><option value="S">south (δ below 0°)</option></select></label> <button id="prev">◀ Previous</button><button id="next">Next ▶</button><button id="cyc">Auto-cycle</button> <span class="dim" id="cycv"></span></div>
 <div class="row"><label>Template <select id="tmode"><option value="sphere">sphere (as printed)</option><option value="flat">flat ground, 1:1</option><option value="both">both</option></select></label> <label><input type="checkbox" id="scan"> 1977 scan under the base</label></div>
 <div class="n">Seen from outside the sphere, above the pole, as in the 3D view. Each side shows the whole sky, out to the opposite pole at the rim. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. <span class="tpl">Blue: the template worked out on a sphere.</span> <span class="flt">Orange: a template for a flat ground at 1:1 (111.195 km per degree in every direction).</span> Click a star to read it.</div></div>
 </div>
@@ -150,7 +151,7 @@ function drawV() {
   ctx.fillStyle = C.tplHi; ctx.font = "12px system-ui"; ctx.fillText("zenith", zen[0] + 6, zen[1] - 6);
   // stars
   const sel = BY[st.star];
-  for (const s of STARS) { const P = P3(s.dec, s.ra - G, RS, u), q = pj(P), fr = u > .5 || front(P, RS), r = Math.max(1, 3.6 - s.v * .6);
+  for (const s of STARS) { if (!inHemi(s)) continue; const P = P3(s.dec, s.ra - G, RS, u), q = pj(P), fr = u > .5 || front(P, RS), r = Math.max(1, 3.6 - s.v * .6);
     ctx.globalAlpha = fr ? 1 : .3; ctx.fillStyle = s === sel ? C.sel : C.sky; ctx.beginPath(); ctx.arc(q[0], q[1], s === sel ? 4.5 : r, 0, 7); ctx.fill();
     if (s.name && $("names").checked && (fr || s === sel)) { ctx.fillStyle = s === sel ? C.sel : "rgba(232,217,168,.8)"; ctx.font = "11px system-ui"; ctx.fillText(s.name, q[0] + 5, q[1] - 4); } }
   ctx.globalAlpha = 1;
@@ -188,7 +189,7 @@ function drawB() {
   if (s && A.alt > 0) { const p = [], q = []; for (let Z = 0; Z <= 360; Z += 2) { const e = hz2eq(A.alt, Z, st.obs.lat); p.push([e.dec, L - e.H]); }
     for (let h = 0; h <= 90; h += 1) { const e = hz2eq(h, A.az, st.obs.lat); q.push([e.dec, L - e.H]); } line2(p, C.sel, 1.6, [5, 4]); line2(q, C.sel, 1.6, [5, 4]); }
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  for (const t of STARS) { if (!t.name && t.v > 3) continue; const p = bxy(t.dec, t.ra); if (!p[2]) continue;
+  for (const t of STARS) { if ((!t.name && t.v > 3) || !inHemi(t)) continue; const p = bxy(t.dec, t.ra); if (!p[2]) continue;
     ctx.fillStyle = t === s ? C.sel : C.sky; ctx.beginPath(); ctx.arc(p[0], p[1], t === s ? 4.5 : Math.max(1, 3.4 - t.v * .6), 0, 7); ctx.fill();
     if (t.name) { ctx.fillStyle = t === s ? C.sel : "rgba(232,217,168,.75)"; ctx.font = "10.5px system-ui"; ctx.fillText(t.name, p[0] + 5, p[1] - 3); } }
   const pp = polPlace(), q = bxy(pp.dec, pp.ra); ctx.strokeStyle = C.pol; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 7); ctx.stroke();
@@ -341,6 +342,14 @@ $("u").oninput = e => { st.u = +e.target.value; st.uT = null; };
 $("flat").onclick = () => st.uT = 1; $("round").onclick = () => st.uT = 0;
 const ss = $("star"); Object.values(window.NAV).sort().forEach(n => { const o = document.createElement("option"); o.value = o.textContent = n; ss.appendChild(o); });
 ss.value = st.star; ss.onchange = e => st.star = e.target.value;
+// north / south star sets, stepped through in order of 360° − SHA (around the rim)
+const inHemi = t => { const h = $("hemi").value; return h === "all" || (h === "N" ? t.dec >= 0 : t.dec < 0); };
+const cycList = () => STARS.filter(t => t.name && inHemi(t)).sort((a, b) => a.ra - b.ra);
+function stepStar(k) { const L = cycList(); if (!L.length) return; let i = L.findIndex(t => t.name === st.star); i = i < 0 ? 0 : (i + k + L.length) % L.length;
+  st.star = L[i].name; ss.value = st.star; $("cycv").textContent = `${i + 1} of ${L.length}: ${st.star}, δ ${f1(L[i].dec)}°`; }
+$("prev").onclick = () => stepStar(-1); $("next").onclick = () => stepStar(1);
+$("hemi").onchange = () => { st.cycT = null; stepStar(0); if (!inHemi(BY[st.star])) stepStar(1); };
+$("cyc").onclick = e => { st.cyc = !st.cyc; e.target.classList.toggle("on", st.cyc); e.target.textContent = st.cyc ? "Stop cycling" : "Auto-cycle"; st.cycT = performance.now(); };
 const yr = $("yr"); yr.value = st.year; yr.oninput = e => st.year = +e.target.value;
 $("shift").onclick = e => { st.shift = !st.shift; e.target.classList.toggle("on", st.shift); e.target.textContent = st.shift ? "Put the zero meridian back at Greenwich" : "Move the zero meridian 33° east"; };
 { let p = null; v.addEventListener("pointerdown", e => { p = [e.clientX, e.clientY]; v.setPointerCapture(e.pointerId); });
@@ -359,12 +368,14 @@ b.addEventListener("click", e => { const r = b.getBoundingClientRect(), x = (e.c
   if (q.get("year")) { st.year = +q.get("year"); yr.value = st.year; }
   if (q.get("shift")) $("shift").onclick({target: $("shift")});
   if (q.get("play")) $("play").onclick({target: $("play")});
+  if (q.get("hemi")) { $("hemi").value = q.get("hemi"); }
   if (q.get("tmode")) $("tmode").value = q.get("tmode");
   if (q.get("scan")) $("scan").checked = true;
   if (q.get("tab")) showTab(q.get("tab")); }
 let last = performance.now(), lastText = -1e9;
 function frame(now) { const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (st.play) st.t += dt * st.rate * 1000;
+  if (st.cyc && now - st.cycT > 2500) { st.cycT = now; stepStar(1); }
   if (st.uT !== null) { st.u += Math.sign(st.uT - st.u) * Math.min(Math.abs(st.uT - st.u), dt / 4); $("u").value = st.u; if (st.u === st.uT) st.uT = null; }
   updateApparent(); drawV(); drawB();
   if (now - lastText > 250) { lastText = now; renderCalc(); renderShape(); renderPolaris(); $("yrv").textContent = st.year;
