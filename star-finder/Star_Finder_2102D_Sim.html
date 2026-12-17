@@ -268,6 +268,7 @@ function renderCalc() {
   const fE = -rs * Math.sin(h), fN = Nside ? ro - rs * Math.cos(h) : rs * Math.cos(h) - ro, dk = Math.hypot(fE, fN);
   const sg2 = x => { const r = Math.round(x * 10) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + f1(Math.abs(r)); }, n5 = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(5), km = x => (x < 0 ? "−" : "") + Math.round(Math.abs(x)).toLocaleString("en-US");
   const P = Nside ? "90° −" : "90° +";
+  const ringS = 2 * Math.PI * 6371 * Math.cos(d), ringF = 2 * Math.PI * 6371 * (Nside ? 90 - s.dec : 90 + s.dec) * DEG, ringSo = 2 * Math.PI * 6371 * Math.cos(p), ringFo = 2 * Math.PI * 6371 * (Nside ? 90 - phi : 90 + phi) * DEG;
   const gpLon = w180(-(G + sha)), zdNM = (90 - A.alt) * 60, gcNM = S.sphereAngle(phi, lam, s.dec, gpLon) * 60;
   const nm = x => x.toLocaleString("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1}), sgN = x => (x >= 0.05 ? "+" : x <= -0.05 ? "−" : "") + nm(Math.abs(x));
   $("calc").innerHTML = `${new Date(st.t).toISOString().slice(0, 19).replace("T", " ")} UTC · observer ${f2(phi)}°, ${f2(lam)}° · ${s.name}
@@ -290,6 +291,12 @@ north = ${Nside ? "r_obs − r_GP cos LHA" : "r_GP cos LHA − r_obs"}          
 d = √(east² + north²) = ${km(dk)} km   z = d ÷ 111.195 km = ${f2(dk / K)}°
 Hc = 90° − z    Zn = atan2(east, north)
 <span class="flt">Flat:</span>    <span class="hA">Hc = ${dm(FR.alt)}</span>  <span class="hA">zenith distance = ${f2(90 - FR.alt)}°</span>  <span class="hZ">Zn = ${f1(FR.az)}°</span>
+
+<b>Ring check: the mismatch is the 2πr difference</b>
+the star's ring (δ = ${f2(s.dec)}°) around:  <span class="tpl">sphere 2π × 6,371 × cos δ = ${km(ringS)} km</span>   <span class="flt">flat 2π × 6,371 × ${Nside ? "(90° − δ)" : "(90° + δ)"} rad = ${km(ringF)} km</span>
+ring ratio flat ÷ sphere = <span class="hZ">×${(ringF / ringS).toFixed(4)}</span>
+east parts above: flat ÷ (6,371 × sphere) = ${km(fE)} ÷ (6,371 × ${n5(sE)}) = <span class="hZ">×${Math.abs(sE) > 1e-6 ? (fE / (6371 * sE)).toFixed(4) : "n/a"}</span>  <span class="dim">(the same ratio)</span>
+your ring (φ = ${f2(phi)}°): ×${(ringFo / ringSo).toFixed(4)}   <span class="dim">the north parts mix the two rings, so the altitude and bearing errors follow both</span>
 
 <b>Distance to the star's GP</b> <span class="dim">(GP: latitude δ = ${f2(s.dec)}°, longitude −GHA★ = ${f2(gpLon)}°; GHA★ = GHA♈︎ + SHA = ${f2(w360(G + sha))}°)</span>
 cel nav:   d = (90° − Hc) × 60 = ${f2(90 - A.alt)}° × 60   = <span class="hA">${nm(zdNM)} NM</span>  (${km(zdNM * 1.852)} km)
@@ -389,15 +396,15 @@ function renderFlat() {
     const pts = []; for (let Z = 0; Z < 360; Z += 1) pts.push(hz2eq(60, Z, phi));
     const xy = pts.map(e => { const r = N ? 90 - e.dec : 90 + e.dec; return [r * Math.cos(e.H * DEG), r * Math.sin(e.H * DEG)]; });
     const al = Math.max(...xy.map(p => p[0])) - Math.min(...xy.map(p => p[0])), ac = Math.max(...xy.map(p => p[1])) - Math.min(...xy.map(p => p[1]));
-    rows.push(`<tr><td>${Math.abs(phi)}° ${N ? "N" : "S"}</td><td class="tpl">${f1(ks)}</td><td class="flt">${f1(kf)}</td><td class="flt">×${(kf / ks).toFixed(2)}</td><td class="tpl">${(ac / al).toFixed(3)}</td><td class="flt">1.000</td><td class="flt">${f1(mx)}°</td><td class="flt">${f1(sum / n)}°</td><td class="flt">${f1(mz)}°</td></tr>`); }
+    rows.push(`<tr><td>${Math.abs(phi)}° ${N ? "N" : "S"}</td><td class="tpl">${Math.round(ks * 360).toLocaleString("en-US")}</td><td class="flt">${Math.round(kf * 360).toLocaleString("en-US")}</td><td class="tpl">${f1(ks)}</td><td class="flt">${f1(kf)}</td><td class="flt">×${(kf / ks).toFixed(2)}</td><td class="tpl">${(ac / al).toFixed(3)}</td><td class="flt">1.000</td><td class="flt">${f1(mx)}°</td><td class="flt">${f1(sum / n)}°</td><td class="flt">${f1(mz)}°</td></tr>`); }
   $("tab-flat").innerHTML = `<div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>Sphere or flat ground: what the template needs</h2><ol class="steps">
 <li><b>Out from the pole, the base and a flat disc agree.</b> The base puts every 10° of declination the same step from the pole. A pole-centred flat disc of the ground puts every 10° of latitude the same step from the pole: 1,111.95 km.</li>
-<li><b>Around a ring, they do not agree.</b> One degree of longitude is 111.195 × cos φ km on a sphere and 111.195 × (90° − φ) × π/180 km on the disc. The table gives both and the ratio.</li>
+<li><b>Around a ring, they do not agree.</b> A ring of latitude is 2πR cos φ around on a sphere and 2πR (90° − φ) in radians on the disc. One degree of longitude is that ÷ 360: 111.195 × cos φ km against 111.195 × (90° − φ) × π/180 km. The table gives both and the ratio, which is the same for the whole ring and for each degree. The sim's reading panel shows the same ratio in each star's east part.</li>
 <li><b>The printed template carries the sphere's ratio.</b> Its curves are worked out on a sphere, so each altitude circle lands on the base wider across than along. Fig. 2210c shows the printed egg shapes. Column "sphere template".</li>
 <li><b>A flat ground at 1:1 gives a different template.</b> With 111.195 km per degree in every direction and zenith distance = ground distance ÷ 111.195 km, every altitude curve is a plain circle around the zenith (orange in the sim). Across ÷ along = 1.000.</li>
 <li><b>Read the same stars with both.</b> The sphere template gives the observed altitudes and azimuths, and the book's example. The flat template misses by the amounts in the last three columns. The device gives the observed sky only with the sphere's east-west scaling built into its curves.</li></ol>
-<table><tr><th rowspan="2">Latitude</th><th colspan="3">1° of longitude on the ground, km</th><th colspan="2">60° altitude circle on the base, across ÷ along</th><th colspan="3">Flat − sphere, stars above 10°, one full turn of the sky</th></tr>
-<tr><th class="tpl">sphere</th><th class="flt">flat disc</th><th class="flt">flat ÷ sphere</th><th class="tpl">sphere template (as printed)</th><th class="flt">flat template</th><th class="flt">largest altitude error</th><th class="flt">mean altitude error</th><th class="flt">largest azimuth error</th></tr>${rows.join("")}</table>
+<table><tr><th rowspan="2">Latitude</th><th colspan="2">Ring around at this latitude, km</th><th colspan="3">1° of longitude on the ground, km</th><th colspan="2">60° altitude circle on the base, across ÷ along</th><th colspan="3">Flat − sphere, stars above 10°, one full turn of the sky</th></tr>
+<tr><th class="tpl">sphere 2πR cos φ</th><th class="flt">flat 2πR (90° − |φ|)</th><th class="tpl">sphere</th><th class="flt">flat disc</th><th class="flt">flat ÷ sphere</th><th class="tpl">sphere template (as printed)</th><th class="flt">flat template</th><th class="flt">largest altitude error</th><th class="flt">mean altitude error</th><th class="flt">largest azimuth error</th></tr>${rows.join("")}</table>
 <div class="n">Stars: the 57 navigational stars and Polaris, at their places for ${new Date(st.t).toISOString().slice(0, 10)}, every 3.75° of LHA♈︎ (15 min). Flat ground: the pole-centred disc of the side used (north side for north latitudes, south side for south latitudes).</div></div></div>`;
 }
 const YT = (id, t, label) => { const [m, sec] = t.split(":").map(Number); return `<a href="https://www.youtube.com/watch?v=${id}&t=${m * 60 + sec}s" target="_blank" rel="noopener">${label || t}</a>`; };
