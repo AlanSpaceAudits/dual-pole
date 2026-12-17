@@ -109,8 +109,9 @@ function hz2eq(h, Z, phi) { const a = h * DEG, z = Z * DEG, p = phi * DEG;
   const H = Math.atan2(-Math.sin(z) * Math.cos(a), Math.cos(p) * Math.sin(a) - Math.sin(p) * Math.cos(a) * Math.cos(z)) / DEG; return {dec, H}; }
 // template as lists of [dec, H] polylines (H = hour angle, west +)
 function template(phi) { const L = [];
-  for (let h = 0; h <= 80; h += 10) { const p = []; for (let Z = 0; Z <= 360; Z += 2) { const e = hz2eq(h, Z, phi); p.push([e.dec, e.H]); } L.push({k: "alt", v: h, p}); }
-  for (let Z = 0; Z < 360; Z += 30) { const p = []; for (let h = 0; h <= 90; h += 2) { const e = hz2eq(h, Z, phi); p.push([e.dec, e.H]); } L.push({k: "az", v: Z, p}); }
+  // as printed: altitude curves every 5° from the horizon to 80°, azimuth curves every 5° (Bowditch, 1977, p. 630)
+  for (let h = 0; h <= 80; h += 5) { const p = []; for (let Z = 0; Z <= 360; Z += 2) { const e = hz2eq(h, Z, phi); p.push([e.dec, e.H]); } L.push({k: "alt", v: h, p}); }
+  for (let Z = 0; Z < 360; Z += 5) { const p = []; for (let h = 0; h <= 80; h += 2) { const e = hz2eq(h, Z, phi); p.push([e.dec, e.H]); } L.push({k: "az", v: Z, p}); }
   return L; }
 
 /* ---------------- 3D ---------------- */
@@ -150,7 +151,7 @@ function drawV() {
     for (const ring of window.LAND) line3(ring.map(([lo, la]) => [la, lo]), RE, C.land, 1, true);
     const o = pj(P3(phi, st.obs.lon, RE, u)); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(o[0], o[1], 4, 0, 7); ctx.fill(); }
   // template: hour angle t west of the observer's meridian sits over longitude λ − t
-  for (const c of TPL) line3(c.p.map(([d, t]) => [d, st.obs.lon - t]), RS, c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.2);
+  for (const c of TPL) { if (c.v % (c.k === "alt" ? 10 : 30)) continue; line3(c.p.map(([d, t]) => [d, st.obs.lon - t]), RS, c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.2); }
   const zen = pj(P3(phi, st.obs.lon, RS, u)); ctx.fillStyle = C.tplHi; ctx.beginPath(); ctx.arc(zen[0], zen[1], 4, 0, 7); ctx.fill();
   if ($("earth").checked) { const o = pj(P3(phi, st.obs.lon, RE, u)); ctx.strokeStyle = "rgba(124,192,255,.6)"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(zen[0], zen[1]); ctx.stroke(); ctx.setLineDash([]); }
   ctx.fillStyle = C.tplHi; ctx.font = "12px system-ui"; ctx.fillText("zenith", zen[0] + 6, zen[1] - 6);
@@ -162,7 +163,7 @@ function drawV() {
   ctx.globalAlpha = 1;
   const pp = polPlace(), q = pj(P3(pp.dec, pp.ra - G, RS, u)); ctx.strokeStyle = C.pol; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 7); ctx.stroke();
   ctx.fillStyle = C.pol; ctx.font = "11px system-ui"; ctx.fillText(`Polaris ${st.year}`, q[0] + 8, q[1] + 12);
-  $("vread").textContent = u < .01 ? "Sphere: sky shell over the globe. Blue: the observer's altitude circles every 10° and azimuth lines every 30°, fixed to the ground. The stars turn under them." :
+  $("vread").textContent = u < .01 ? "Sphere: sky shell over the globe. Blue: the observer's altitude circles every 10° and azimuth lines every 30°, fixed to the ground (the flat panel draws every 5°, as printed). The stars turn under them." :
     u > .99 ? `Flat: the sky is now the ${N ? "north" : "south"} star base and the globe is the polar map below it, both with equal spacing between latitude rings. The blue curves are the template.` : "Flattening: each point keeps its distance from the pole along its meridian.";
 }
 
@@ -186,7 +187,8 @@ function drawB() {
   for (let k = 30; k < LIM; k += 30) { const p = bxy(N ? 90 - k : k - 90, 90); ctx.fillStyle = "#8792a0"; ctx.fillText(`${N ? 90 - k : k - 90}°`, p[0] + 12, p[1]); }
   // template, turned to LHA♈︎
   const tm = $("tmode").value;
-  if (tm !== "flat") for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.1);
+  const TW = c => c.k === "alt" && c.v === 0 ? 2 : c.v % 10 ? .55 : 1.1;
+  if (tm !== "flat") for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, TW(c));
   if (tm !== "sphere") drawFlat2D(ctx, L);
 
   const z = bxy(st.obs.lat, L), a = L * DEG, ex = cx + R * Math.cos(a), ey = cx + (N ? -1 : 1) * R * Math.sin(a);
@@ -203,10 +205,16 @@ function drawB() {
   // bearing labels just above the horizon: N toward the pole, E, S out along the arrow, W
   const ZL = Z => ({0: "N", 90: "E", 180: "S", 270: "W"})[Z] || `${Z}°`;
   ctx.font = `bold ${12 / BZ.k}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.strokeStyle = "#070a10"; ctx.lineWidth = 3.5 / BZ.k; ctx.lineJoin = "round";
-  for (let Z = 0; Z < 360; Z += 30) {
+  ctx.font = `bold ${10.5 / BZ.k}px system-ui`;
+  for (let Z = 0; Z < 360; Z += 10) {
     if (tm !== "flat") { const e = hz2eq(4, Z, st.obs.lat), q = bxy(e.dec, L - e.H); if (q[2]) { ctx.fillStyle = C.tplHi; ctx.strokeText(ZL(Z), q[0], q[1]); ctx.fillText(ZL(Z), q[0], q[1]); } }
     if (tm !== "sphere") { const F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, X = F.Z[0] + 86 * (F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG)), Y = F.Z[1] + 86 * (F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG));
       ctx.fillStyle = C.pol; ctx.strokeText(ZL(Z), cx + sc * X, cx + (N ? -1 : 1) * sc * Y); ctx.fillText(ZL(Z), cx + sc * X, cx + (N ? -1 : 1) * sc * Y); } }
+  ctx.font = `${10 / BZ.k}px system-ui`;
+  for (let h = 10; h <= 80; h += 10) for (const Z of [0, 180]) {
+    if (tm !== "flat") { const e = hz2eq(h, Z, st.obs.lat), q = bxy(e.dec, L - e.H); if (q[2]) { ctx.fillStyle = C.tplHi; ctx.strokeText(h, q[0] + 9 / BZ.k, q[1]); ctx.fillText(h, q[0] + 9 / BZ.k, q[1]); } }
+    if (tm !== "sphere") { const F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, c = Math.cos(Z * DEG), X = F.Z[0] + (90 - h) * F.n[0] * c, Y = F.Z[1] + (90 - h) * F.n[1] * c;
+      ctx.fillStyle = C.pol; ctx.strokeText(h, cx + sc * X - 9 / BZ.k, cx + (N ? -1 : 1) * sc * Y); ctx.fillText(h, cx + sc * X - 9 / BZ.k, cx + (N ? -1 : 1) * sc * Y); } }
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   const pp = polPlace(), q = bxy(pp.dec, pp.ra); ctx.strokeStyle = C.pol; ctx.lineWidth = (2) / BZ.k; ctx.beginPath(); ctx.arc(q[0], q[1], 6 / BZ.k, 0, 7); ctx.stroke();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -226,10 +234,10 @@ function flatRead(dec, ra, phi, L, Nside = side() === "N") { const F = flatFrame
 function drawFlat2D(ctx, L) { const N = side() === "N", F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, cx = b.width / 2;
   const toC = ([X, Y]) => [cx + sc * X, cx + (N ? -1 : 1) * sc * Y];
   ctx.strokeStyle = C.pol; ctx.lineWidth = 1.1 / BZ.k;
-  for (let h = 0; h <= 80; h += 10) { ctx.lineWidth = (h ? 1.1 : 2) / BZ.k; ctx.beginPath(); for (let t = 0; t <= 360; t += 3) { const q = toC([F.Z[0] + (90 - h) * Math.cos(t * DEG), F.Z[1] + (90 - h) * Math.sin(t * DEG)]); t ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
+  for (let h = 0; h <= 80; h += 5) { ctx.lineWidth = (h ? h % 10 ? .55 : 1.1 : 2) / BZ.k; ctx.beginPath(); for (let t = 0; t <= 360; t += 3) { const q = toC([F.Z[0] + (90 - h) * Math.cos(t * DEG), F.Z[1] + (90 - h) * Math.sin(t * DEG)]); t ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
   ctx.lineWidth = 1.1 / BZ.k;
-  for (let Z = 0; Z < 360; Z += 30) { const d = [F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG), F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG)];
-    const a = toC(F.Z), q = toC([F.Z[0] + 90 * d[0], F.Z[1] + 90 * d[1]]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
+  for (let Z = 0; Z < 360; Z += 5) { ctx.lineWidth = (Z % 10 ? .55 : 1.1) / BZ.k; const d = [F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG), F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG)];
+    const a = toC([F.Z[0] + 10 * d[0], F.Z[1] + 10 * d[1]]), q = toC([F.Z[0] + 90 * d[0], F.Z[1] + 90 * d[1]]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
 /* ---------------- Bowditch (1977) scans, registered by the star dots ----------------
    Overlay pixel P = Ux*A[0] + Uy*A[1] + A[2]; U in degrees from the pole: south (Fig. 2210a) U = (-c sin RA, c cos RA),
    north (Fig. 2210b) U = (c cos RA, -c sin RA). Fitted to 29 and 25 star dots, rms 0.33 deg and 0.36 deg. */
