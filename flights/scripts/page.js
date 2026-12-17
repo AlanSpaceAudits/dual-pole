@@ -113,9 +113,18 @@ function midCheck(f) {
 // ground speeds airliners reach in these records: from the lowest per-flight cruise median to the 99th percentile of every cruise report (at or above 25,000 ft)
 const SR = (() => { const all = [], med = []; for (const f of FL) { if (f.gs_cruise_median_kmh) med.push(f.gs_cruise_median_kmh); for (const x of f.fixes) if (x[C.alt_baro_ft] >= 25000 && x[C.gs_kmh] != null) all.push(x[C.gs_kmh]); }
   all.sort((a, b) => a - b); return {lo: Math.min(...med), hi: all[Math.floor(0.99 * (all.length - 1))]}; })();
+// heard stretches: reports less than 10 min apart; times in minutes after the first fix
+function stretches(f) { const X = f.fixes, t = k => X[k][C.t_unix_s], out = []; let a = 0;
+  for (let k = 1; k <= X.length; k++) if (k === X.length || t(k) - t(k - 1) > 600) { const gaps = []; for (let j = a + 1; j < k; j++) gaps.push(t(j) - t(j - 1)); gaps.sort((p, q) => p - q);
+    out.push({a, b: k - 1, t0: (t(a) - t(0)) / 60, t1: (t(k - 1) - t(0)) / 60, n: k - a, med: gaps.length ? gaps[gaps.length >> 1] : null}); a = k; }
+  return out; }
+for (const f of FL) f._st = stretches(f);
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;
+function covBar(f, w, h) { const S = f._st, T = S.at(-1).t1 || 1;
+  return `<svg width="${w}" height="${h}" style="display:block"><rect width="${w}" height="${h}" fill="#1a2230"/>` + S.map(s => `<rect x="${(s.t0 / T * w).toFixed(1)}" width="${Math.max(1.5, (s.t1 - s.t0) / T * w).toFixed(1)}" height="${h}" fill="#4fd1ff"/>`).join("") + `</svg>`; }
 for (const f of FL) { const m = f._mid = midCheck(f), w = m.wps[0];
   f.dv_ge = w && w.gs != null ? m.vge - w.gs : null; f.dv_dp = w && w.gs != null ? m.vdp - w.gs : null;   // derived constant speed (takeoff to landing) minus the speed broadcast at the island mid point, km/h
-  f.areas = 2 + m.wps.length;   // departure coverage, each island stretch, arrival coverage
+  f.areas = 2 + m.wps.length; f.coverage = f.recorded_pct;   // departure coverage, each island stretch, arrival coverage
   f.mid_heard_min = w ? w.tm : null; f.mid_gs = w ? w.gs : null; f.mid_ge_dmin = w ? w.dge : null; f.mid_dp_dmin = w ? w.ddp : null;
   const dd = m.dirs.map(d => [angDiff(d.leave.own, d.leave.ge), angDiff(d.arrive.own, d.arrive.ge)]).flat(), ds = m.dirs.map(d => [angDiff(d.leave.own, d.leave.dp), angDiff(d.arrive.own, d.arrive.dp)]).flat();
   f.dir_ge_max = dd.length ? Math.max(...dd) : null; f.dir_dp_max = ds.length ? Math.max(...ds) : null; }
@@ -131,7 +140,7 @@ const COLS = [   // [key, short name, unit, align, map colour, tag: M measured, 
   ["globe_airports_km", "GE d", "km", "", "co", "D", "Distance between the airports on the globe (WGS84 geodesic)"], ["globe_airports_kmh", "GE v", "km/h", "", "co", "D", "Constant speed the globe distance needs over the airborne time"],
   ["sheet_airports_km", "DP d", "km", "", "sh", "D", "Distance between the airports on the presenter's dual-pole sheet (straight line)"], ["sheet_airports_kmh", "DP v", "km/h", "", "sh", "D", "Constant speed the sheet distance needs over the airborne time"],
   ["globe_time_at_cruise_h", "GE t", "h", "", "co", "P", "Hours the globe distance takes at the aircraft's own reported speed"], ["sheet_time_at_cruise_h", "DP t", "h", "", "sh", "P", "Hours the sheet distance takes at the aircraft's own reported speed"],
-  ["areas", "Areas", "heard", "", "me", "M", "Separate receiver areas that heard the flight: departure coverage, each island in mid-ocean heard between two blind stretches, arrival coverage"], ["mid_heard_min", "Mid t", "h", "", "me", "M", "Hours from takeoff to the island mid point: the middle of the stretch heard by island receivers in mid-ocean, with blind ocean on both sides. It equals the departure coverage, plus the ocean gap before the island, plus part of the island stretch, so it is longer than that gap."], ["mid_gs", "Mid v", "km/h", "", "me", "M", "Ground speed the aircraft broadcast while the island receivers heard it (median over the island stretch)"],
+  ["areas", "Areas", "heard", "", "me", "M", "Separate receiver areas that heard the flight: departure coverage, each island in mid-ocean heard between two blind stretches, arrival coverage"], ["coverage", "Coverage", "heard", "l", "me", "M", "When receivers heard the flight, takeoff to landing: blue, a stretch of reports less than 10 min apart; dark, no reports (open ocean). Sorts by the share of the flight that was heard. Hover a bar for each stretch."], ["mid_heard_min", "Mid t", "h", "", "me", "M", "Hours from takeoff to the island mid point: the middle of the stretch heard by island receivers in mid-ocean, with blind ocean on both sides. It equals the departure coverage, plus the ocean gap before the island, plus part of the island stretch, so it is longer than that gap."], ["mid_gs", "Mid v", "km/h", "", "me", "M", "Ground speed the aircraft broadcast while the island receivers heard it (median over the island stretch)"],
   ["mid_ge_dmin", "GE Δ", "min", "", "co", "P", "Mid-route check: one constant speed from the takeoff and landing times alone, along the reports on the globe, puts the aircraft at that point this many minutes from when it was heard there"],
   ["mid_dp_dmin", "DP Δ", "min", "", "sh", "P", "Mid-route check: the same on the presenter's sheet"],
   ["dv_ge", "GE Δv", "km/h", "", "co", "P", "Island mid point: the one constant speed takeoff and landing give on the globe (distance along the reports ÷ airborne time) minus the ground speed the aircraft broadcast while the island receivers heard it"],
@@ -156,6 +165,7 @@ const cell = (f, k) => {
   if (k === "mid_ge_dmin" || k === "mid_dp_dmin") return v == null ? "" : `<span class="${Math.abs(v) <= 30 ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
   if (k === "dv_ge" || k === "dv_dp") return v == null ? "" : `<span class="${Math.abs(v) <= 0.15 * (f.gs_cruise_median_kmh || 900) ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
   if (k === "dir_ge_max" || k === "dir_dp_max") return v == null ? "" : `<span class="${v <= 45 ? "okc" : "badc"}">${fmt(v, 0)}</span>`;
+  if (k === "coverage") return `<span title="${esc(f._st.map(s => `${hm(s.t0)} to ${hm(s.t1)} h: ${s.n} reports`).join("; "))}">${covBar(f, 110, 9)}</span>`;
   if (k === "areas") return v;
   if (typeof v === "number") return fmt(v, 1);
   return esc(v ?? "");
@@ -188,7 +198,7 @@ function selectFlight(id, push) {
   const mid = slerp([f.airport_origin.lat, f.airport_origin.lon], [f.airport_destination.lat, f.airport_destination.lon], 0.5); st.globe.lam0 = mid[1]; st.globe.phi0 = mid[0]; st.globe.pan = [0, 0]; st.globe.zoom = 1.0; st.sheet.zoom = 1; st.sheet.pan = [0, 0];
   const t0 = f.fixes[0][C.t_unix_s], t1 = f.fixes.at(-1)[C.t_unix_s];
   $("#scrub").min = t0; $("#scrub").max = t1; $("#scrub").step = 1;
-  buildRaw(f); buildSpeedSummary(f); buildMid(f);
+  buildRaw(f); buildSpeedSummary(f); buildCoverage(f); buildMid(f);
   $("#gcap").innerHTML = `<b>Globe (orthographic view)</b>: ${esc(f.callsign)} ${f.route}, ${f.date_utc}. Every fix at its broadcast latitude and longitude.`;
   $("#scap").innerHTML = `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet (the lines the sheet distance adds up); the equator is drawn on both sides of the tear.`;
   setT(t0); draw();
@@ -390,6 +400,16 @@ function buildSpeedSummary(f) {
   ${est("Takeoff", f.takeoff)}; ${est("landing", f.landing)}.${f.airport_reassigned ? ` Airport set by the nearest aerodrome to the low-altitude report: ${Object.entries(f.airport_reassigned).filter(([k]) => k !== "c3_flights_values").map(([k, r]) => `${k} ${esc(r.nearest)} (${esc(r.nearest_name)}, ${fmt(r.km_from_low_report, 1)} km), listed ${esc(r.listed)} (${fmt(r.listed_km_from_low_report)} km)`).join("; ")}.` : ""}<br>
   ${f.origin_last_ground_report ? gr("Last ground report (origin)", f.origin_last_ground_report, f.origin) : "Last ground report (origin): " + notRec(f, true)}; first airborne report ${hms(f.first_fix_utc)} UTC (${fmt(f.first_fix_km_from_origin)} km from ${f.origin}); last airborne report ${hms(f.last_fix_utc)} UTC (${fmt(f.last_fix_km_from_destination)} km from ${f.destination}); ${f.destination_first_ground_report ? gr("first ground report (destination)", f.destination_first_ground_report, f.destination) : "first ground report (destination): " + notRec(f, false)}.
   Equator crossing (computed): ${fmt(f.equator_crossing_lon, 2)}°, ${hms(f.equator_crossing_utc)} UTC, ${f.equator_crossing_in_gap ? `inside a gap of ${gapTxt(f.equator_crossing_step_s)} between two reports` : `between two reports ${fmt(f.equator_crossing_step_s, 0)} s apart`}.`; }
+function buildCoverage(f) {
+  const S = f._st, T = S.at(-1).t1 || 1, X = f.fixes, W = 1000, H = 16;
+  let svg = `<svg viewBox="0 0 ${W} 46" style="width:100%;display:block;margin:4px 0"><rect y="14" width="${W}" height="${H}" fill="#1a2230"/>`;
+  S.forEach((s, i) => { const x0 = s.t0 / T * W, x1 = Math.max(x0 + 2, s.t1 / T * W); svg += `<rect x="${x0.toFixed(1)}" y="14" width="${(x1 - x0).toFixed(1)}" height="${H}" fill="#4fd1ff"/>`;
+    svg += `<text x="${((x0 + x1) / 2).toFixed(1)}" y="10" fill="#9fdcff" font-size="11" text-anchor="middle">${s.n}</text>`;
+    if (i) { const g0 = S[i - 1].t1 / T * W, gm = (g0 + x0) / 2; if (x0 - g0 > 40) svg += `<text x="${gm.toFixed(1)}" y="42" fill="#8792a0" font-size="11" text-anchor="middle">no reports ${hm(s.t0 - S[i - 1].t1)} h</text>`; } });
+  svg += `<text x="0" y="42" fill="#8792a0" font-size="11">takeoff</text><text x="${W}" y="42" fill="#8792a0" font-size="11" text-anchor="end">landing ${hm(T)} h</text></svg>`;
+  const rows = S.map(s => `<tr><td class="l">${hm(s.t0)} to ${hm(s.t1)} h</td><td>${fmt(s.t1 - s.t0, 0)} min</td><td class="me">${s.n}</td><td>${s.med != null ? fmt(s.med, 0) + " s" : ""}</td><td>${fmt(X[s.a][C.km_from_origin], 0)} to ${fmt(X[s.b][C.km_from_origin], 0)} km</td></tr>`).join("");
+  $("#speedsum").insertAdjacentHTML("beforeend", `<div class="mid"><b>Coverage</b> <span class="na">(every airborne report from takeoff to landing; blue: reports less than 10 min apart, number of reports above; dark: no receiver in range)</span>${svg}
+  <table><tr><th class="l">Heard stretch (after takeoff)</th><th>length</th><th>reports [M]</th><th>median spacing</th><th>from origin</th></tr>${rows}</table></div>`); }
 function buildMid(f) {
   const m = f._mid, X = f.fixes, at = k => hms(new Date(X[k][C.t_unix_s] * 1000).toISOString()), where = k => `${fmt(X[k][C.lat_deg], 2)}°, ${fmt(X[k][C.lon_deg], 2)}°, ${(X[k][C.alt_baro_ft] ?? 0).toLocaleString("en-US")} ft`;
   const nm = k => k === 0 ? "first fix" : k === X.length - 1 ? "last fix" : `heard ${where(k)}`, sg = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 0), ok = (v, lim) => v <= lim ? "okc" : "badc";
