@@ -41,7 +41,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px}
 th,td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel2)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr.click{cursor:pointer}tr.click:hover{background:#1b2438}tr.sel{background:#2a2410}
+tr.click{cursor:pointer}tr.click:hover{background:#1b2438}tr.sel{background:#2a2410}#livero tr.sel{background:#4a3f12;outline:1px solid #ffc428}
 .tw{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px}
 pre.raw{background:#070a10;border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;max-height:260px;white-space:pre}
 pre.raw .hl{background:#3a2f06;color:#ffe08a}
@@ -531,6 +531,7 @@ function openLink(c) {
 }
 function pick(e) {
   const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = null, bd = 14;
+  if (window.SIM && SIM.tab && SIM.tab() === "live" && window.LIVE && LIVE.pick && LIVE.pick(x, y)) return;
   { let onSta = false; for (const s of visibleSta()) { const q = scr(s.lat, s.lon); if (q[2] && Math.hypot(q[0] - x, q[1] - y) < 7) { onSta = true; break; } }
     if (!onSta && !(window.SIM && SIM.tab && SIM.tab() === "laser" && SIM.pickLine && SIM.pickLine(x, y))) { const lk = linkAt(x, y); if (lk) { openLink(lk); return; } } }
   for (const s of visibleSta()) { const q = scr(s.lat, s.lon); if (!q[2]) continue; const d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = s; } }
@@ -887,7 +888,8 @@ function update() {
   for (const c of ["KIRI", "NAUR"]) { const e = LV.ep[c], so = LV.sol[c]; if (!e || !so) continue;
     for (const [sv, o] of Object.entries(e.sv)) { if (!o.P) continue; const s = satTx(sv, e.t, o.P); if (!s) continue;
       const range = o.P - so.cb + CM * s.dts; LV.lines.push({c, sv, o, e, s, range, el: elev(s.p, LV.ref[c]), shared: !!(LV.ep[c === "KIRI" ? "NAUR" : "KIRI"] || {sv: {}}).sv[sv]}); } }
-  const tol = c => Math.max(50, 5 * ((LV.sol[c] || {}).rms || 10)); LV.lines.forEach(l => l.tol = tol(l.c));
+  // measurement error, plus the air delay the range carries: about 2.4 m at the zenith, growing as 1 / sin(elevation) toward the horizon
+  const tol = c => Math.max(50, 5 * ((LV.sol[c] || {}).rms || 10)); LV.lines.forEach(l => l.tol = tol(l.c) + 2.4 / Math.sin(Math.max(l.el, 0.5) * Math.PI / 180));
   return true;
 }
 /* drawn distance on the map shown: globe = straight line between the computed satellite and the station position;
@@ -916,6 +918,7 @@ function draw() {
       pulse(ctx, A, B, col, (parseInt(l.sv.slice(1)) * .137 + (l.c === "NAUR" ? .5 : 0)) % 1);
       const m = [A[0] + (B[0] - A[0]) * (l.c === "KIRI" ? .3 : .38), A[1] + (B[1] - A[1]) * (l.c === "KIRI" ? .3 : .38)];
       ctx.font = "10px system-ui"; ctx.fillStyle = col; ctx.fillText(`${l.sv} ${S.fmt(l.o.P / 1000, 1)} km · ${S.fmt(l.o.P / CM * 1000, 3)} ms`, m[0] + 3, m[1] - 3);
+      if (LV.sel && LV.sel.c === l.c && LV.sel.sv === l.sv) { ctx.save(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.restore(); }
       LV.hits.push([l, A, B]); LV.drawn.push({c: l.c, sv: l.sv, drawn_km: dk, range_km: l.range / 1000, bad}); }
     for (const [sv, p] of Object.entries(P)) { const q = pt(p, proj); if (!q[2]) continue; const used = LV.lines.some(l => l.sv === sv);
       ctx.fillStyle = used ? "#ffffff" : "#7f93ad"; ctx.beginPath(); ctx.arc(q[0], q[1], used ? 4.5 : 3, 0, 7); ctx.fill(); ctx.font = used ? "bold 11px system-ui" : "10px system-ui"; ctx.fillText(sv, q[0] + 6, q[1] - 5); }
@@ -930,6 +933,10 @@ function draw() {
   for (const c of ["KIRI", "NAUR"]) { const q = pt(LV.ref[c], proj); if (!q[2]) continue; ctx.fillStyle = COL[c]; ctx.strokeStyle = "#000"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 7); ctx.fill(); ctx.stroke();
     ctx.font = "bold 14px system-ui"; ctx.fillStyle = "#ffffff"; ctx.fillText(c === "KIRI" ? "Tarawa (KIRI)" : "Nauru (NAUR)", q[0] + 9, q[1] + (c === "KIRI" ? -8 : 18)); }
 }
+function lineAt(x, y) { let best = null, bd = 7; for (const [l, A, B] of LV.hits) { const dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy; let t = L2 ? ((x - A[0]) * dx + (y - A[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
+    const d = Math.hypot(A[0] + t * dx - x, A[1] + t * dy - y); if (d < bd) { bd = d; best = l; } } return best; }
+function pick(x, y) { const l = lineAt(x, y); if (!l) return false; LV.sel = {c: l.c, sv: l.sv}; readout(); window.SIM.redraw();
+  const tr = document.querySelector(`#livero tr[data-c="${l.c}"][data-sv="${l.sv}"]`); if (tr) tr.scrollIntoView({behavior: "smooth", block: "nearest"}); return true; }
 function hover(x, y) { let best = null, bd = 7; for (const [l, A, B] of LV.hits) { const dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy; let t = L2 ? ((x - A[0]) * dx + (y - A[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
     const d = Math.hypot(A[0] + t * dx - x, A[1] + t * dy - y); if (d < bd) { bd = d; best = l; } }
   if (!best) return null; const S = window.SIM;
@@ -949,7 +956,7 @@ function readout() {
     const g = geod(so.X), d0 = norm(sub(so.X, LV.ref[c]));
     h += `<p>Solved now: ${fmt(g[0], 6)}°, ${fmt(g[1], 6)}°, h ${fmt(g[2], 1)} m (${so.n} satellites, rms ${fmt(so.rms, 1)} m); ${fmt(d0, 1)} m from the station's surveyed position. Receiver clock ${fmt(so.cb / CM * 1000, 6)} ms.</p>
     <div class="tw" style="max-height:260px"><table class="tbig"><tr><th>Sat</th><th class="n">pseudorange km</th><th class="n">light time ms</th><th class="n">Doppler Hz</th><th class="n">range, clocks removed km</th><th class="n">elev.</th></tr>` +
-      L.map(l => `<tr data-c="${c}" data-sv="${l.sv}"${l.shared ? ' style="color:#ffc428"' : ""}><td>${l.sv}</td><td class="n" data-pr="${l.o.P}">${fmt(l.o.P / 1000, 3)}</td><td class="n">${fmt(l.o.P / CM * 1000, 4)}</td><td class="n" data-d="${l.o.D}">${l.o.D != null ? fmt(l.o.D, 3) : ""}</td><td class="n">${fmt(l.range / 1000, 3)}</td><td class="n">${fmt(l.el, 1)}°</td></tr>`).join("") + `</table></div>`; }
+      L.map(l => `<tr data-c="${c}" data-sv="${l.sv}"${LV.sel && LV.sel.c === c && LV.sel.sv === l.sv ? ' class="sel"' : ""}${l.shared ? ' style="color:#ffc428"' : ""}><td>${l.sv}</td><td class="n" data-pr="${l.o.P}">${fmt(l.o.P / 1000, 3)}</td><td class="n">${fmt(l.o.P / CM * 1000, 4)}</td><td class="n" data-d="${l.o.D}">${l.o.D != null ? fmt(l.o.D, 3) : ""}</td><td class="n">${fmt(l.range / 1000, 3)}</td><td class="n">${fmt(l.el, 1)}°</td></tr>`).join("") + `</table></div>`; }
   const A = LV.sol.KIRI, B = LV.sol.NAUR;
   if (A && B) { const ch = norm(sub(A.X, B.X)) / 1000, ga = geod(A.X), gb = geod(B.X), el2 = vincenty(ga, gb) / 1000, chR = norm(sub(LV.ref.KIRI, LV.ref.NAUR)) / 1000, elR = vincenty(LV.geo.KIRI, LV.geo.NAUR) / 1000;
     LV.solved = {chord: ch, ellipsoid: el2};
@@ -960,8 +967,9 @@ function readout() {
       sh.map(([a, b]) => { const r1 = a.range / 1000, r2 = b.range / 1000, ok = r1 + r2 >= D && Math.abs(r1 - r2) <= D; return `<tr><td>${a.sv}</td><td class="n">${fmt(r1, 1)}</td><td class="n">${fmt(r2, 1)}</td><td class="n">${fmt(r1 + r2, 1)}</td><td class="n">${fmt(Math.abs(r1 - r2), 1)}</td><td class="${ok ? "ok" : "bad"}">${ok ? "yes" : "no"}</td></tr>`; }).join("") +
       `</table><p>All the ranges of this epoch together fix each station's position: they put Tarawa and Nauru <b>${fmt(ch, 1)} km</b> apart, not ${fmt(D, 0)} km.</p>`;
     const dr = LV.drawn || [], bad = dr.filter(x => x.bad).length;
-    h += `<p class="muted">On the map shown now, ${bad} of ${dr.length} drawn signal lines differ from the measured range by more than the measurement error (5 × the epoch's rms, at least 50 m); those are red. On a flat map each satellite sits at its computed sub-point, at its computed height above the sheet.</p>`; }
+    h += `<p class="muted">On the map shown now, ${bad} of ${dr.length} drawn signal lines differ from the measured range by more than the measurement error (5 × the epoch's rms, at least 50 m) plus the air delay along the path (about 2.4 m ÷ sin of the elevation: 2.4 m overhead, about 140 m at 1°); those are red. On a flat map each satellite sits at its computed sub-point, at its computed height above the sheet.</p>`; }
   el.innerHTML = h;
+  { const tr = LV.sel && el.querySelector(`tr[data-c="${LV.sel.c}"][data-sv="${LV.sel.sv}"]`), tw = tr && tr.closest(".tw"); if (tw) tw.scrollTop = tr.offsetTop - tw.clientHeight / 2; }
 }
 function panel(box) {
   const S = window.SIM;
@@ -984,7 +992,7 @@ async function load() {
 }
 LV.geo = {};
 let lastKey = "";
-window.LIVE = {LV, load, draw, hover, panel, readout, setDay, day: () => LV.day, epochOf, satTx, solve, readObs,
+window.LIVE = {LV, load, draw, hover, pick, panel, readout, setDay, day: () => LV.day, epochOf, satTx, solve, readObs,
   tick() { if (!LV.ready) return; const k = LV.day + "|" + LV.key; if (k !== lastKey) { lastKey = k; readout(); } }};
 const PUB = window.PUB || {};
 })();
@@ -1342,7 +1350,7 @@ function laserLinks(r, style, on) {
   for (const b of act.beacons) { const B = window.DORIS.beacons[b]; if (!B) continue; const g = S.gc(sat, [B.lat, B.lon], 24); segs.push(["doris", b, g]);
     S.path(g, Object.assign({}, style, {strokeStyle: on ? "#ffffff" : fit ? style.strokeStyle : "#38d6e0", lineWidth: on ? 2.6 : 1.8, globalAlpha: 1})); }
   S.laserNow.push(...segs.map(([k, c, g]) => ({kind: k, code: c, from: g[0], to: g[g.length - 1]})));
-  HITS.push([r, [].concat(...segs.map(x => x[2])).map(p => S.scr(p[0], p[1]))]);
+  HITS.push([r, [].concat(...segs.map(x => [null].concat(x[2]))).map(p => p && hitPt(p))]);
   return true;
 }
 S.laserActive = () => (MATCHED.windows || []).some(w => activeNow(w, S.time()));
@@ -1366,7 +1374,7 @@ S.drawLayers = function () {
       if (r.pts) drawFlownRow(r, style); else for (const g of rowPaths(r)) S.path(g, style, {tears: on, noTear: g.length === 2});
       S.ctx.globalAlpha = 1;
       const samp = r.pts ? r.pts.filter((_, k) => k % 3 === 0).map(q => [q[0], q[1]]) : [].concat(...rowPaths(r));
-      const scr = samp.map(q => S.scr(q[0], q[1])); HITS.push([r, scr]);
+      const scr = samp.map(q => S.scr(q[0], q[1])); HITS.push([r, samp.map(hitPt)]);
       if (on) for (const ln of (r.pts ? [[[r.pts[0][0], r.pts[0][1]], [r.pts[r.pts.length - 1][0], r.pts[r.pts.length - 1][1]]]] : r.lines)) for (const p of ln) { const q = S.scr(p[0], p[1]); if (q[2]) { S.ctx.fillStyle = "#fff"; S.ctx.beginPath(); S.ctx.arc(q[0], q[1], 4.5, 0, 7); S.ctx.fill(); } } }
     if (tab === "gpsdop") drawGps(gsr, rowsNow);
   }
@@ -1429,10 +1437,14 @@ function drawFlownRow(r, style) {
     seg.push([P[k][0], P[k][1]]); }
   flush();
 }
+// screen point that keeps its ground position, so the hit test can apply the drawing's own tear rule
+function hitPt(g) { const q = S.scr(g[0], g[1]); q.g = g; return q; }
+function isTear(a, b) { const c = S.ctx.canvas, tearPx = Math.max(c.clientWidth, c.clientHeight) * 0.12; if (Math.hypot(b[0] - a[0], b[1] - a[1]) <= tearPx) return false;
+  if (!a.g || !b.g) return true; const geo = Math.abs(b.g[0] - a.g[0]) + Math.min(Math.abs(b.g[1] - a.g[1]), 360 - Math.abs(b.g[1] - a.g[1])); return geo < 8; }
 function hitAt(x, y) {
   let best = null, bd = 8;
-  for (const [r, pts] of HITS) for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; if (!a[2] || !b[2]) continue;
-    const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; if (L2 > 4e5) continue; let t = L2 ? ((x - a[0]) * dx + (y - a[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
+  for (const [r, pts] of HITS) for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k]; if (!a || !b || !a[2] || !b[2] || isTear(a, b)) continue;
+    const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; let t = L2 ? ((x - a[0]) * dx + (y - a[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
     const d = Math.hypot(a[0] + t * dx - x, a[1] + t * dy - y); if (d < bd) { bd = d; best = r; } }
   return best;
 }
@@ -1669,7 +1681,7 @@ async function selftest() {
         if (ROWDS.has(t)) { check(S.drawnDatasets === 1 && tab === t, `${p}/${t}: not exclusive`);
           const rows = shown(t); if (rows.length) { S.L.fitcol = true; for (const rr of rows.slice(0, 25)) { const want = `rgb(${VC[vkey(rr, p)].join(",")})`; check(rowColour(rr) === want, `${p}/${t}: colour ${rr.id}`); }
             const r = rows[0]; selectRow(t, r.id, {pan: false, noplay: true}); S.drawNow(); check(SEL[t] === r.id && document.querySelector("#dstable tr.sel2"), `${p}/${t}: row select`);
-            const h = HITS.find(q => q[0].id === r.id); const pt = h && h[1].find((q, k) => q[2] && h[1][k + 1] && h[1][k + 1][2]);
+            const h = HITS.find(q => q[0].id === r.id); const pt = h && h[1].find((q, k) => q && q[2] && h[1][k + 1] && h[1][k + 1][2] && !isTear(q, h[1][k + 1]));
             if (pt) { const k = h[1].indexOf(pt), q = h[1][k + 1]; SEL[t] = null; S.pickLine((pt[0] + q[0]) / 2, (pt[1] + q[1]) / 2); check(SEL[t] != null, `${p}/${t}: line click`); }
             document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape"})); check(!SEL[t], `${p}/${t}: Escape`);
             const H = hid(t), before = H.size; document.querySelector('#dslist button[data-a="inv"]').click(); document.querySelector('#dslist button[data-a="all"]').click(); check(hid(t).size === 0, `${p}/${t}: all`);
