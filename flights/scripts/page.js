@@ -198,6 +198,9 @@ function renderList() {
 }
 /* ---------------- comparison model: DP sheet or AE flat disc ---------------- */
 const SHEETF = ["sheet_airports_km", "sheet_airports_kmh", "sheet_airports_xy_km", "sheet_time_at_cruise_h", "sheet_ratio", "sheet_along_fixes_km", "sheet_along_fixes_kmh"], SHEETC = ["sheet_x_km", "sheet_y_km", "step_sheet_km", "step_sheet_kmh"];
+// the South Pole edge of a land ring (lat -90, lon -180 to 180) is one point on the DP sheet and the whole rim on the AE disc: trace it in 2 degree steps
+const rimDense = r => { const o = []; for (let k = 0; k < r.length; k++) { const p = r[k], q = r[k + 1]; o.push(p);
+  if (q && p[0] <= -89.9 && q[0] <= -89.9) { const n = Math.ceil(Math.abs(q[1] - p[1]) / 2); for (let j = 1; j < n; j++) o.push([-90, p[1] + (q[1] - p[1]) * j / n]); } } return o; };
 function setModel(m) {
   st.model = m;
   for (const f of FL) {
@@ -211,7 +214,7 @@ function setModel(m) {
     else { Object.assign(f, f._dp.f); f.fixes.forEach((x, i) => SHEETC.forEach((k, j) => x[C[k]] = f._dp.c[i][j])); }
   }
   projSheet = m === "ae" ? aeKm : presKm; SHEET_EXT = m === "ae" ? Math.PI * 6371 * 1.03 : DP_EXT;
-  LAND_SHEET = LAND.map(r => r.map(p => projSheet(p[0], p[1]))); BORD_SHEET = BORD.map(r => r.map(p => projSheet(p[0], p[1])));
+  LAND_SHEET = (m === "ae" ? LAND.map(rimDense) : LAND).map(r => r.map(p => projSheet(p[0], p[1]))); BORD_SHEET = BORD.map(r => r.map(p => projSheet(p[0], p[1])));
   derive(); renderHead(); renderList(); $("#banner").innerHTML = bannerHTML(); $("#fminlab").textContent = ML() + " speed needed from"; $("#sleg").textContent = "fix-to-fix, " + ML();
   if (st.f) selectFlight(st.f.id, false); else draw();
 }
@@ -302,7 +305,7 @@ function fillRing(c, S, i, which, lw) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = 
   landScr[which].push({i, S, bb: [x0, y0, x1, y1]});
   if (x1 - x0 < 3 && y1 - y0 < 3) { c.fillStyle = COAST; c.beginPath(); c.arc((x0 + x1) / 2, (y0 + y1) / 2, 1.7, 0, 7); c.fill(); return; }
   c.fillStyle = LANDF; c.strokeStyle = COAST; c.lineWidth = lw; c.lineJoin = "round";
-  c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); c.stroke(); }
+  c.beginPath(); c.moveTo(S[0][0], S[0][1]); for (const q of S) c.lineTo(q[0], q[1]); c.closePath(); c.fill("evenodd"); c.stroke(); }   // evenodd: on the AE disc Antarctica is a ring between its coast and the rim
 function landAt(which, x, y) { let best = null, ba = 1e18;
   for (const L of landScr[which]) { const [x0, y0, x1, y1] = L.bb, small = x1 - x0 < 8 && y1 - y0 < 8;
     if (small) { const d = Math.hypot(x - (x0 + x1) / 2, y - (y0 + y1) / 2); if (d < 7 && d < ba) { best = L; ba = d; } continue; }
