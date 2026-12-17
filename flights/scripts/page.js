@@ -100,20 +100,21 @@ function midCheck(f) {
   const cruise = (a, b) => { const v = []; for (let k = a; k <= b; k++) if (X[k][C.alt_baro_ft] >= 25000 && X[k][C.gs_kmh] != null) v.push(X[k][C.gs_kmh]); v.sort((p, q) => p - q); return v.length ? v[v.length >> 1] : null; };
   const legs = []; for (let i = 1; i < W.length; i++) { const a = W[i - 1], b = W[i], h = (t(b) - t(a)) / 3600;
     legs.push({a, b, min: h * 60, ge: cg[b] - cg[a], dp: cs[b] - cs[a], gev: (cg[b] - cg[a]) / h, dpv: (cs[b] - cs[a]) / h, own: cruise(a, b)}); }
-  const wps = mids.map(k => { const tm = (t(k) - t(0)) / 60, ge = T * cg[k] / cg[n - 1], dp = T * cs[k] / cs[n - 1]; return {k, tm, ge, dp, dge: ge - tm, ddp: dp - tm}; });
+  const gsAt = k => { let a = k, b = k; while (a > 0 && t(a) - t(a - 1) <= 600) a--; while (b < n - 1 && t(b + 1) - t(b) <= 600) b++; const v = []; for (let j = a; j <= b; j++) if (X[j][C.gs_kmh] != null) v.push(X[j][C.gs_kmh]); v.sort((p, q) => p - q); return v.length ? v[v.length >> 1] : null; };
+  const wps = mids.map(k => { const tm = (t(k) - t(0)) / 60, ge = T * cg[k] / cg[n - 1], dp = T * cs[k] / cs[n - 1]; return {k, tm, ge, dp, dge: ge - tm, ddp: dp - tm, gs: gsAt(k)}; });   // gs: median broadcast ground speed over the island stretch
+  const vge = cg[n - 1] / (T / 60), vdp = cs[n - 1] / (T / 60);   // one constant speed from the first and last fix, along the reports
   const dirs = []; for (let k = 1; k < n; k++) if (t(k) - t(k - 1) >= 1800 && X[k - 1][C.track_deg] != null && X[k][C.track_deg] != null) { const a = pos(k - 1), b = pos(k);
     dirs.push({k, min: (t(k) - t(k - 1)) / 60, leave: {own: X[k - 1][C.track_deg], ge: gcBear(a, b), dp: sheetBear(a, b)}, arrive: {own: X[k][C.track_deg], ge: (gcBear(b, a) + 180) % 360, dp: (sheetBear(b, a) + 180) % 360}}); }
   // each ocean gap of 30 min or more: where receivers lost the aircraft and where they picked it up again
   const ups = []; for (let k = 1; k < n; k++) if (t(k) - t(k - 1) >= 1800) { const tm = (t(k) - t(0)) / 60, ge = T * cg[k] / cg[n - 1], dp = T * cs[k] / cs[n - 1];
     ups.push({lost: k - 1, up: k, min: (t(k) - t(k - 1)) / 60, tm, ge, dp, dge: ge - tm, ddp: dp - tm}); }
-  return {T, W, legs, wps, dirs, ups};
+  return {T, W, legs, wps, dirs, ups, vge, vdp};
 }
 // ground speeds airliners reach in these records: from the lowest per-flight cruise median to the 99th percentile of every cruise report (at or above 25,000 ft)
 const SR = (() => { const all = [], med = []; for (const f of FL) { if (f.gs_cruise_median_kmh) med.push(f.gs_cruise_median_kmh); for (const x of f.fixes) if (x[C.alt_baro_ft] >= 25000 && x[C.gs_kmh] != null) all.push(x[C.gs_kmh]); }
   all.sort((a, b) => a - b); return {lo: Math.min(...med), hi: all[Math.floor(0.99 * (all.length - 1))]}; })();
 for (const f of FL) { const m = f._mid = midCheck(f), w = m.wps[0];
-  { const pick = key => { let best = null; for (const L of m.legs) { if (!L.own) continue; const d = (L[key] - L.own) / L.own * 100; if (best == null || Math.abs(d) > Math.abs(best)) best = d; } return best; };
-    f.dv_ge = pick("gev"); f.dv_dp = pick("dpv"); }   // speed each map needs on a leg against the aircraft's own cruise on that leg, %, the leg with the largest difference
+  f.dv_ge = w && w.gs != null ? m.vge - w.gs : null; f.dv_dp = w && w.gs != null ? m.vdp - w.gs : null;   // derived constant speed (takeoff to landing) minus the speed broadcast at the island mid point, km/h
   f.areas = 2 + m.wps.length;   // departure coverage, each island stretch, arrival coverage
   f.mid_heard_min = w ? w.tm : null; f.mid_ge_dmin = w ? w.dge : null; f.mid_dp_dmin = w ? w.ddp : null;
   const dd = m.dirs.map(d => [angDiff(d.leave.own, d.leave.ge), angDiff(d.arrive.own, d.arrive.ge)]).flat(), ds = m.dirs.map(d => [angDiff(d.leave.own, d.leave.dp), angDiff(d.arrive.own, d.arrive.dp)]).flat();
@@ -133,8 +134,8 @@ const COLS = [   // [key, short name, unit, align, map colour, tag: M measured, 
   ["areas", "Areas", "heard", "", "me", "M", "Separate receiver areas that heard the flight: departure coverage, each island in mid-ocean heard between two blind stretches, arrival coverage"], ["mid_heard_min", "Mid", "min", "", "me", "M", "Mid-route check: minutes after takeoff at which island receivers in mid-ocean heard the aircraft (the middle of a heard stretch with blind ocean on both sides)"],
   ["mid_ge_dmin", "GE Δ", "min", "", "co", "P", "Mid-route check: one constant speed from the takeoff and landing times alone, along the reports on the globe, puts the aircraft at that point this many minutes from when it was heard there"],
   ["mid_dp_dmin", "DP Δ", "min", "", "sh", "P", "Mid-route check: the same on the presenter's sheet"],
-  ["dv_ge", "GE Δv", "%", "", "co", "P", "Speed the globe distance needs on each leg against the speed the aircraft itself reported on that leg (median at or above 25,000 ft), percent; the leg with the largest difference (one leg when no island receiver heard the flight)"],
-  ["dv_dp", "DP Δv", "%", "", "sh", "P", "The same on the presenter's sheet"],
+  ["dv_ge", "GE Δv", "km/h", "", "co", "P", "Island mid point: the one constant speed takeoff and landing give on the globe (distance along the reports ÷ airborne time) minus the ground speed the aircraft broadcast while the island receivers heard it"],
+  ["dv_dp", "DP Δv", "km/h", "", "sh", "P", "Island mid point: the same with the presenter's sheet distance"],
   ["dir_ge_max", "GE Az", "max°", "", "co", "P", "Largest difference between the aircraft's own broadcast track and the globe's direction (great circle) at the ends of its ocean gaps"],
   ["dir_dp_max", "DP Az", "max°", "", "sh", "P", "Largest difference between the aircraft's own broadcast track and the sheet's direction (straight line, from the sheet's north) at the ends of its ocean gaps"]];
 const TAGT = {M: "M: measured", D: "D: derived from coordinates on that map", P: "P: predicted on that map"};
@@ -152,7 +153,7 @@ const cell = (f, k) => {
   if (k === "equator_crossing_lon") return fmt(v, 2);
   if (k === "mid_heard_min") return v == null ? '<span class="na">none</span>' : fmt(v, 0);
   if (k === "mid_ge_dmin" || k === "mid_dp_dmin") return v == null ? "" : `<span class="${Math.abs(v) <= 30 ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
-  if (k === "dv_ge" || k === "dv_dp") return v == null ? "" : `<span class="${Math.abs(v) <= 15 ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
+  if (k === "dv_ge" || k === "dv_dp") return v == null ? "" : `<span class="${Math.abs(v) <= 0.15 * (f.gs_cruise_median_kmh || 900) ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
   if (k === "dir_ge_max" || k === "dir_dp_max") return v == null ? "" : `<span class="${v <= 45 ? "okc" : "badc"}">${fmt(v, 0)}</span>`;
   if (k === "areas") return v;
   if (typeof v === "number") return fmt(v, 1);
@@ -397,7 +398,8 @@ function buildMid(f) {
   if (!m.wps.length) { $("#speedsum").insertAdjacentHTML("beforeend", h + `<br><span class="na">No island receiver heard this flight mid-route: one leg, the table above is the check.</span>${pick}</div>`); return; }
   h += `<table><tr><th class="l">Leg</th><th>min</th><th>own v [M]</th><th class="co">GE km</th><th class="co">GE v</th><th class="sh">DP km</th><th class="sh">DP v</th></tr>` + m.legs.map(L => {
     const inR = v => v >= SR.lo && v <= SR.hi; return `<tr><td class="l">${nm(L.a)} → ${nm(L.b)}</td><td>${fmt(L.min, 0)}</td><td class="me">${L.own != null ? fmt(L.own, 0) : ""}</td><td class="co">${fmt(L.ge, 0)}</td><td class="${inR(L.gev) ? "okc" : "badc"}">${fmt(L.gev, 0)}</td><td class="sh">${fmt(L.dp, 0)}</td><td class="${inR(L.dpv) ? "okc" : "badc"}">${fmt(L.dpv, 0)}</td></tr>`; }).join("") + `</table>`;
-  h += `<table><tr><th class="l">Heard mid-route</th><th>at [M] min</th><th class="co">GE [P] min</th><th class="sh">DP [P] min</th></tr>` + m.wps.map(w => `<tr><td class="l">${at(w.k)} UTC, ${where(w.k)}</td><td class="me">${fmt(w.tm, 0)}</td><td>${fmt(w.ge, 0)} <span class="${ok(Math.abs(w.dge), 30)}">${sg(w.dge)}</span></td><td>${fmt(w.dp, 0)} <span class="${ok(Math.abs(w.ddp), 30)}">${sg(w.ddp)}</span></td></tr>`).join("") + `</table>`;
+  h += `<table><tr><th class="l">Heard by island receivers</th><th>at [M] min</th><th class="co">GE [P] min</th><th class="sh">DP [P] min</th><th>v there [M] km/h</th><th class="co">GE v [D] km/h</th><th class="sh">DP v [D] km/h</th></tr>` + m.wps.map(w => { const lim = 0.15 * (w.gs || 900);
+    return `<tr><td class="l">${at(w.k)} UTC, ${where(w.k)}</td><td class="me">${fmt(w.tm, 0)}</td><td>${fmt(w.ge, 0)} <span class="${ok(Math.abs(w.dge), 30)}">${sg(w.dge)}</span></td><td>${fmt(w.dp, 0)} <span class="${ok(Math.abs(w.ddp), 30)}">${sg(w.ddp)}</span></td><td class="me">${w.gs != null ? fmt(w.gs, 0) : ""}</td><td>${fmt(m.vge, 0)}${w.gs != null ? ` <span class="${ok(Math.abs(m.vge - w.gs), lim)}">${sg(m.vge - w.gs)}</span>` : ""}</td><td>${fmt(m.vdp, 0)}${w.gs != null ? ` <span class="${ok(Math.abs(m.vdp - w.gs), lim)}">${sg(m.vdp - w.gs)}</span>` : ""}</td></tr>`; }).join("") + `</table>`;
   h += pick;
   if (m.dirs.length) h += `<table><tr><th class="l">Ocean gap end</th><th>own track [M]</th><th class="co">GE [P]</th><th class="sh">DP [P]</th></tr>` + m.dirs.map(d => [["leaving", d.k - 1, d.leave], ["heard again", d.k, d.arrive]].map(([lab, k, v]) =>
     `<tr><td class="l">${lab} ${at(k)} UTC${lab === "leaving" ? `, gap ${fmt(d.min, 0)} min` : ""}</td><td class="me">${fmt(v.own, 1)}°</td><td>${fmt(v.ge, 1)}° <span class="${ok(angDiff(v.own, v.ge), 45)}">${fmt(angDiff(v.own, v.ge), 0)}° off</span></td><td>${fmt(v.dp, 1)}° <span class="${ok(angDiff(v.own, v.dp), 45)}">${fmt(angDiff(v.own, v.dp), 0)}° off</span></td></tr>`).join("")).join("") + `</table>`;
