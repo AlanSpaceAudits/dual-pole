@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Finder 2102-D: the Sky Sphere Flattened onto the Star Base, with the Latitude Template</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;background:#0d1117;color:#e6e6e6}
+header{padding:8px 14px;border-bottom:1px solid #263040}h1{font-size:18px;margin:0 0 3px}
+.n{color:#a9b4c0;font-size:13px;max-width:92em}
+.wrap{display:flex;flex-wrap:wrap;gap:10px;padding:10px 10px 0}
+.panel{background:#161d27;border:1px solid #263040;border-radius:6px;padding:8px;box-sizing:border-box}
+.panel h2{font-size:14px;margin:0 0 5px}
+canvas{display:block;border-radius:4px;touch-action:none}#v{cursor:grab}#b{cursor:pointer}
+button{background:#263548;color:#fff;border:1px solid #3d516a;border-radius:4px;padding:4px 9px;margin:2px;cursor:pointer;font-size:13px}
+button:hover{background:#34506c}button.on{background:#2f6f4f;border-color:#4fa37a}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+label{color:#c7d0da}input,select{background:#0f1520;color:#e6e6e6;border:1px solid #3d516a;border-radius:4px;padding:2px 4px;font-size:13px}
+input[type=number]{width:6.5em}
+table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #263040;padding:3px 7px;text-align:left}th{color:#a9b4c0;font-weight:600}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.5}
+.tpl{color:#5aa5f5}.sky{color:#e8d9a8}.pol{color:#f08a52}.ok{color:#2cc9a5}.dim{color:#8792a0}
+ol li{margin-bottom:4px}
+</style></head><body>
+<header><h1>Star Finder 2102-D: the sky sphere flattened onto the star base</h1>
+<div class="n">The 2102-D star finder is a flat star base with a clear template for each 10° of latitude. The star base is the celestial sphere drawn on a polar azimuthal equidistant projection: the pole at the centre, every 10° of declination the same distance apart. The template carries the observer's altitude circles and azimuth lines, worked out on the sphere and drawn on the same projection. Flatten the sphere below to see both come off the sphere. The ground sits still; the sky turns east to west.</div></header>
+
+<div class="wrap">
+<div class="panel" id="vp"><h2>3D: sky sphere, globe and template</h2><canvas id="v" width="900" height="600"></canvas>
+<div class="row"><label>Flatten <input type="range" id="u" min="0" max="1" step="0.001" value="0" style="width:16em"></label> <button id="flat">Flatten</button><button id="round">Back to the sphere</button>
+<label><input type="checkbox" id="names" checked> Star names</label> <label><input type="checkbox" id="earth" checked> Globe</label></div>
+<div class="n" id="vread"></div></div>
+<div class="panel" id="bp"><h2>The star base and the template <span class="dim" id="btitle"></span></h2><canvas id="b" width="600" height="600"></canvas>
+<div class="n">Seen from outside the sphere, above the pole, as in the 3D view. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. Click a star to read it.</div></div>
+</div>
+
+<div class="wrap"><div class="panel" style="flex:1">
+<div class="row"><b>Time (UTC)</b> <input type="datetime-local" id="time" step="1"> <button id="now">Now</button> <button id="play">Play</button>
+<label>Speed <select id="rate"><option value="60">1 min per second</option><option value="600" selected>10 min per second</option><option value="3600">1 h per second</option></select></label></div>
+<div class="row"><b>Observer</b> <label>Latitude <input type="number" id="olat" min="-89" max="89" step="0.1"></label> <label>Longitude (east +) <input type="number" id="olon" min="-180" max="180" step="0.1"></label>
+<button data-obs="35,-95">35° N, 95° W</button><button data-obs="51.48,0">Greenwich</button><button data-obs="0,30">Equator</button><button data-obs="-34,151">34° S, 151° E</button><button data-obs="-60,-60">60° S</button>
+<label style="margin-left:10px">Side <select id="side"><option value="auto">by latitude</option><option value="N">north</option><option value="S">south</option></select></label>
+<label>Star <select id="star"></select></label></div>
+</div></div>
+
+<div class="wrap">
+<div class="panel" style="flex:1 1 34em"><h2>Read one star: template against the formula</h2><div class="mono" id="calc"></div></div>
+<div class="panel" style="flex:1 1 30em"><h2>Why the template curves are not round</h2><div class="mono" id="shape"></div>
+<div class="n">On the sphere every altitude circle is a circle. The base keeps distances from the pole and stretches the rest, so the same circle lands on the base as an egg shape. The template shows the sphere's circle after the base's own flattening; that is the only way its readings can match the formula.</div></div>
+</div>
+
+<div class="wrap"><div class="panel" style="flex:1"><h2>Polaris and the 33° claim</h2>
+<div class="row"><label>Year <input type="range" id="yr" min="1900" max="2100" step="1" style="width:22em"></label> <b id="yrv"></b> <button id="shift">Move the zero meridian 33° east</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px"><div id="poltab"></div><div class="mono" id="polcalc" style="flex:1 1 30em"></div></div>
+<div class="n">The claim checked: a prime meridian moved 33° east in 1747, shown by Polaris sitting at 327° on Weems &amp; Plath star wheels, 33° from Aries. The rim of the 2102-D counts from ♈︎ in the sky (360° − SHA), not from any meridian on the ground (Bowditch, 1977, p. 630). Polaris's SHA changes with the year because the pole moves (precession); 327° is its value around 1980 only. Polaris is not plotted on the 2102-D base (Bowditch, 1977, p. 631); it is drawn here in orange for the year chosen.</div></div></div>
+
+<div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>How the device works and how this page computes it</h2><div class="n" style="max-width:none"><ol>
+<li><b>Star base.</b> Each star at declination δ and right ascension RA = 360° − SHA. North side: distance from the centre ∝ 90° − δ; south side: ∝ 90° + δ. Angle around the centre = RA. This is the polar azimuthal equidistant projection (Collins, 1942; Bowditch, 1977, p. 630). Star places: Hipparcos with proper motion, precession, nutation and aberration for the date (sky-ground core, checked against astropy to 0.23″).</li>
+<li><b>Template.</b> For latitude φ, the point at altitude h and azimuth Z has sin δ = sin φ sin h + cos φ cos h cos Z and hour angle t = atan2(−sin Z cos h, cos φ sin h − sin φ cos h cos Z). Its place on the base is declination δ and RA = LHA♈︎ − t. The template is the observer's altitude and azimuth grid put through the base's own projection. The device's printed templates are "calculated curves" (Collins, 1942), one for each 10° of latitude.</li>
+<li><b>Setting it.</b> LHA♈︎ = GHA♈︎ + longitude (east +). Turn the template so its meridian arrow points to LHA♈︎ on the rim (Bowditch, 1977, p. 630). GHA♈︎ here is the Greenwich apparent sidereal time in degrees.</li>
+<li><b>Reading it.</b> Each star sits on its altitude curve and azimuth line. Check: sin Hc = sin φ sin δ + cos φ cos δ cos LHA, with LHA = LHA♈︎ + SHA (Bowditch, 1977, art. 2109).</li>
+<li><b>Flattening in 3D.</b> Each point of the sky sphere moves from its place on the sphere to its place on the flat base, on a straight path, as the slider goes from 0 to 1. The globe below is flattened by the same rule: distance from the pole kept, so every 10° of latitude is the same 1,111.95 km apart. The template is drawn as seen from the centre; the observer's 6,371 km off the centre is too small against the stars to show.</li>
+<li><b>33° shift.</b> Longitudes count east from the zero meridian; GHA counts west from it. Moving the zero east by 33° takes 33° off every longitude and adds 33° to every GHA, so LHA♈︎ = GHA♈︎ + λ does not change. SHA, RA and declination count from ♈︎ and the pole and do not change either.</li>
+</ol>
+<b>References.</b> Rude, G. T. (1921). Star finder and identifier (U.S. Patent No. 1,401,446). · Collins, E. B. (1942). Star finder (U.S. Patent No. 2,304,797). · Bowditch, N. (1977). American Practical Navigator (Pub. No. 9). Defense Mapping Agency Hydrographic Center, pp. 629–631, art. 2109. · Meeus, J. (1998). Astronomical Algorithms (2nd ed.). Willmann-Bell. · ESA (1997). The Hipparcos Catalogue (SP-1200). · Coastlines: Natural Earth.</div></div></div>
+
+<div id="tip" style="display:none"></div>
+<script src="../sky-ground-scaling/js/sky_ground_core.js"></script>
+<script src="../sky-ground-scaling/data/sky.js"></script>
+<script src="../doris-sim/data/land.js"></script>
+<script>
+"use strict";
+const S = window.SGC, DEG = S.DEG, $ = id => document.getElementById(id);
+const C = {tpl: "#338ced", tplHi: "#7cc0ff", sky: "#e8d9a8", grid: "rgba(160,180,210,.22)", land: "#c9b98f", pol: "#e76624", sel: "#00a888"};
+const pad = n => String(n).padStart(2, "0"), f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
+const dm = d => { const s = d < 0 ? "−" : "", a = Math.abs(d), g = Math.floor(a), m = (a - g) * 60; return `${s}${g}° ${m.toFixed(1).padStart(4, "0")}′`; };
+const w360 = S.wrap360, w180 = S.wrap180;
+const st = {t: Date.now(), play: false, rate: 600, obs: {lat: 35, lon: -95}, side: "auto", u: 0, uT: null, star: "Capella", year: new Date().getUTCFullYear(), shift: false,
+  cam: {az: -50, el: 24, dist: 4.4}};
+
+/* ---------------- stars ---------------- */
+const NAVHIP = new Set(Object.keys(window.NAV).map(Number));
+const STARS = window.STARS.filter(r => NAVHIP.has(r[0]) || r[5] <= 4.0).map(r => ({raw: r, hip: r[0], v: r[5], name: window.NAV[r[0]] || null, ra: 0, dec: 0}));
+const POL = STARS.find(s => s.hip === 11767), BY = {}; STARS.forEach(s => s.name && (BY[s.name] = s));
+let appDay = null;
+function updateApparent() { const d = Math.floor(st.t / 864e5); if (d === appDay) return; appDay = d;
+  for (const s of STARS) [s.ra, s.dec] = S.apparent(s.raw, (d + .5) * 864e5); }
+const side = () => st.side === "auto" ? (st.obs.lat >= 0 ? "N" : "S") : st.side;
+const gha = () => S.gast(st.t), lha = () => w360(gha() + st.obs.lon);
+
+/* ---------------- sphere maths ---------------- */
+function altaz(dec, H, phi) { const d = dec * DEG, h = H * DEG, p = phi * DEG;
+  const alt = Math.asin(Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(h)) / DEG;
+  const az = w360(Math.atan2(-Math.cos(d) * Math.sin(h), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.cos(h) * Math.sin(p)) / DEG); return {alt, az}; }
+function hz2eq(h, Z, phi) { const a = h * DEG, z = Z * DEG, p = phi * DEG;
+  const dec = Math.asin(Math.sin(p) * Math.sin(a) + Math.cos(p) * Math.cos(a) * Math.cos(z)) / DEG;
+  const H = Math.atan2(-Math.sin(z) * Math.cos(a), Math.cos(p) * Math.sin(a) - Math.sin(p) * Math.cos(a) * Math.cos(z)) / DEG; return {dec, H}; }
+// template as lists of [dec, H] polylines (H = hour angle, west +)
+function template(phi) { const L = [];
+  for (let h = 0; h <= 80; h += 10) { const p = []; for (let Z = 0; Z <= 360; Z += 2) { const e = hz2eq(h, Z, phi); p.push([e.dec, e.H]); } L.push({k: "alt", v: h, p}); }
+  for (let Z = 0; Z < 360; Z += 30) { const p = []; for (let h = 0; h <= 90; h += 2) { const e = hz2eq(h, Z, phi); p.push([e.dec, e.H]); } L.push({k: "az", v: Z, p}); }
+  return L; }
+
+/* ---------------- 3D ---------------- */
+const RS = 1, RE = 0.28, ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+// point at latitude/declination b, east longitude l (ground-fixed), on a shell of radius R, morphed to the flat base
+function P3(b, l, R, u) { const cb = Math.cos(b * DEG), x = [R * cb * Math.cos(l * DEG), R * cb * Math.sin(l * DEG), R * Math.sin(b * DEG)];
+  if (u <= 0) return x; const N = side() === "N", c = (N ? 90 - b : 90 + b) * DEG, y = [R * c * Math.cos(l * DEG), R * c * Math.sin(l * DEG), N ? R : -R];
+  return x.map((v, i) => v + (y[i] - v) * u); }
+const v = $("v"), vx = v.getContext("2d");
+let CAM = null;
+function camSet() { const c = st.cam, u = ease(st.u), N = side() === "N";
+  const el = c.el + (N ? 88 - c.el : -88 - c.el) * u, dist = c.dist + (7.6 - c.dist) * u, a = c.az * DEG, e = el * DEG;
+  const pos = [dist * Math.cos(e) * Math.cos(a), dist * Math.cos(e) * Math.sin(a), dist * Math.sin(e)], tgt = [0, 0, (N ? 1 : -1) * 0.5 * u];
+  let f = tgt.map((t, i) => t - pos[i]); const n = Math.hypot(...f); f = f.map(x => x / n);
+  let r = [f[1], -f[0], 0]; const rn = Math.hypot(...r) || 1; r = r.map(x => x / rn); const s = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  CAM = {pos, f, r, s, F: v.height * 1.25}; }
+function pj(P) { const d = P.map((x, i) => x - CAM.pos[i]), z = d[0] * CAM.f[0] + d[1] * CAM.f[1] + d[2] * CAM.f[2];
+  return [v.width / 2 + CAM.F * (d[0] * CAM.r[0] + d[1] * CAM.r[1] + d[2] * CAM.r[2]) / z, v.height / 2 - CAM.F * (d[0] * CAM.s[0] + d[1] * CAM.s[1] + d[2] * CAM.s[2]) / z, z]; }
+const front = (P, R) => P[0] * CAM.pos[0] + P[1] * CAM.pos[1] + P[2] * CAM.pos[2] > R * R * 0.999;
+// draw a polyline of [b, l] on shell R; back side dimmed (sky) or hidden (globe)
+function line3(pts, R, col, w, hide, dash) { const u = ease(st.u), ctx = vx; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []);
+  let run = null, vis = null;
+  const flush = () => { if (run && run.length > 1 && vis !== "off") { ctx.globalAlpha = vis === "back" ? .3 : 1; ctx.beginPath(); run.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); } };
+  for (const [b, l] of pts) { const P = P3(b, l, R, u), q = pj(P), fv = u > .5 || front(P, R) ? "on" : hide ? "off" : "back";
+    if (fv !== vis) { const last = run && run[run.length - 1]; flush(); run = last ? [last] : []; vis = fv; } run.push(q); }
+  flush(); ctx.globalAlpha = 1; ctx.setLineDash([]); }
+function drawV() {
+  camSet(); const ctx = vx, W = v.width, H = v.height, u = ease(st.u), G = gha(), phi = st.obs.lat, N = side() === "N";
+  ctx.fillStyle = "#070a10"; ctx.fillRect(0, 0, W, H);
+  // sky grid (ground-fixed frame: a sky point at RA sits over east longitude RA − GHA♈︎)
+  for (let d = -80; d <= 80; d += 10) { const p = []; for (let r = 0; r <= 360; r += 3) p.push([d, r - G]); line3(p, RS, d === 0 ? "rgba(232,217,168,.55)" : C.grid, d === 0 ? 1.4 : 1); }
+  for (let r = 0; r < 360; r += 30) { const p = []; for (let d = -88; d <= 88; d += 3) p.push([d, r - G]); line3(p, RS, r === 0 ? "rgba(232,217,168,.6)" : C.grid, 1); }
+  // globe
+  if ($("earth").checked) {
+    for (let la = -60; la <= 60; la += 30) { const p = []; for (let lo = -180; lo <= 180; lo += 4) p.push([la, lo]); line3(p, RE, "rgba(160,180,210,.25)", 1, true); }
+    for (let lo = -180; lo < 180; lo += 30) { const p = []; for (let la = -88; la <= 88; la += 4) p.push([la, lo]); line3(p, RE, "rgba(160,180,210,.25)", 1, true); }
+    for (const ring of window.LAND) line3(ring.map(([lo, la]) => [la, lo]), RE, C.land, 1, true);
+    const o = pj(P3(phi, st.obs.lon, RE, u)); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(o[0], o[1], 4, 0, 7); ctx.fill(); }
+  // template: hour angle t west of the observer's meridian sits over longitude λ − t
+  for (const c of TPL) line3(c.p.map(([d, t]) => [d, st.obs.lon - t]), RS, c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.2);
+  const zen = pj(P3(phi, st.obs.lon, RS, u)); ctx.fillStyle = C.tplHi; ctx.beginPath(); ctx.arc(zen[0], zen[1], 4, 0, 7); ctx.fill();
+  if ($("earth").checked) { const o = pj(P3(phi, st.obs.lon, RE, u)); ctx.strokeStyle = "rgba(124,192,255,.6)"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(zen[0], zen[1]); ctx.stroke(); ctx.setLineDash([]); }
+  ctx.fillStyle = C.tplHi; ctx.font = "12px system-ui"; ctx.fillText("zenith", zen[0] + 6, zen[1] - 6);
+  // stars
+  const sel = BY[st.star];
+  for (const s of STARS) { const P = P3(s.dec, s.ra - G, RS, u), q = pj(P), fr = u > .5 || front(P, RS), r = Math.max(1, 3.6 - s.v * .6);
+    ctx.globalAlpha = fr ? 1 : .3; ctx.fillStyle = s === sel ? C.sel : C.sky; ctx.beginPath(); ctx.arc(q[0], q[1], s === sel ? 4.5 : r, 0, 7); ctx.fill();
+    if (s.name && $("names").checked && (fr || s === sel)) { ctx.fillStyle = s === sel ? C.sel : "rgba(232,217,168,.8)"; ctx.font = "11px system-ui"; ctx.fillText(s.name, q[0] + 5, q[1] - 4); } }
+  ctx.globalAlpha = 1;
+  const pp = polPlace(), q = pj(P3(pp.dec, pp.ra - G, RS, u)); ctx.strokeStyle = C.pol; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 7); ctx.stroke();
+  ctx.fillStyle = C.pol; ctx.font = "11px system-ui"; ctx.fillText(`Polaris ${st.year}`, q[0] + 8, q[1] + 12);
+  $("vread").textContent = u < .01 ? "Sphere: sky shell over the globe. Blue: the observer's altitude circles every 10° and azimuth lines every 30°, fixed to the ground. The stars turn under them." :
+    u > .99 ? `Flat: the sky is now the ${N ? "north" : "south"} star base and the globe is the polar map below it, both with equal spacing between latitude rings. The blue curves are the template.` : "Flattening: each point keeps its distance from the pole along its meridian.";
+}
+
+/* ---------------- 2D star base ---------------- */
+const b = $("b"), bx = b.getContext("2d"), LIM = 120;   // base runs 120 deg from the pole (to dec -30 / +30)
+function bxy(dec, ra) { const N = side() === "N", r = (N ? 90 - dec : 90 + dec) / LIM * (b.width / 2 - 34), a = ra * DEG;
+  return [b.width / 2 + r * Math.cos(a), b.height / 2 + (N ? -1 : 1) * r * Math.sin(a), (N ? 90 - dec : 90 + dec) <= LIM]; }
+function line2(pts, col, w, dash) { const ctx = bx; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); let on = false;
+  for (const [d, ra] of pts) { const p = bxy(d, ra); if (!p[2]) { on = false; continue; } on ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); on = true; } ctx.stroke(); ctx.setLineDash([]); }
+function drawB() {
+  const ctx = bx, W = b.width, N = side() === "N", L = lha(), cx = W / 2, R = W / 2 - 34;
+  ctx.fillStyle = "#070a10"; ctx.fillRect(0, 0, W, b.height);
+  ctx.fillStyle = "#0e141e"; ctx.beginPath(); ctx.arc(cx, cx, R, 0, 7); ctx.fill();
+  for (let k = 10; k <= LIM; k += 10) { const p = []; for (let r = 0; r <= 360; r += 2) p.push([N ? 90 - k : k - 90, r]); line2(p, k === 90 ? "rgba(232,217,168,.5)" : C.grid, k === 90 ? 1.3 : 1); }
+  for (let r = 0; r < 360; r += 30) line2([[N ? 90 : -90, r], [N ? -30 : 30, r]], C.grid, 1);
+  ctx.font = "11px system-ui"; ctx.fillStyle = "#a9b4c0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (let r = 0; r < 360; r += 10) { const a = r * DEG, x = cx + (R + 14) * Math.cos(a), y = cx + (N ? -1 : 1) * (R + 14) * Math.sin(a); ctx.fillText(r === 0 ? "♈︎︎ 0" : r, x, y); }
+  for (let k = 10; k <= LIM; k += 20) { const p = bxy(N ? 90 - k : k - 90, 90); ctx.fillStyle = "#8792a0"; ctx.fillText(`${N ? 90 - k : k - 90}°`, p[0] + 12, p[1]); }
+  // template, turned to LHA♈︎
+  for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.1);
+  const z = bxy(st.obs.lat, L), a = L * DEG, ex = cx + R * Math.cos(a), ey = cx + (N ? -1 : 1) * R * Math.sin(a);
+  ctx.strokeStyle = C.tplHi; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cx); ctx.lineTo(ex, ey); ctx.stroke();
+  ctx.fillStyle = C.tplHi; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(z[0], z[1], 4, 0, 7); ctx.fill();
+  // selected star's own altitude curve and azimuth line
+  const s = BY[st.star], A = s && altaz(s.dec, w360(L - s.ra), st.obs.lat);
+  if (s && A.alt > 0) { const p = [], q = []; for (let Z = 0; Z <= 360; Z += 2) { const e = hz2eq(A.alt, Z, st.obs.lat); p.push([e.dec, L - e.H]); }
+    for (let h = 0; h <= 90; h += 1) { const e = hz2eq(h, A.az, st.obs.lat); q.push([e.dec, L - e.H]); } line2(p, C.sel, 1.6, [5, 4]); line2(q, C.sel, 1.6, [5, 4]); }
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  for (const t of STARS) { if (!t.name && t.v > 3) continue; const p = bxy(t.dec, t.ra); if (!p[2]) continue;
+    ctx.fillStyle = t === s ? C.sel : C.sky; ctx.beginPath(); ctx.arc(p[0], p[1], t === s ? 4.5 : Math.max(1, 3.4 - t.v * .6), 0, 7); ctx.fill();
+    if (t.name) { ctx.fillStyle = t === s ? C.sel : "rgba(232,217,168,.75)"; ctx.font = "10.5px system-ui"; ctx.fillText(t.name, p[0] + 5, p[1] - 3); } }
+  const pp = polPlace(), q = bxy(pp.dec, pp.ra); ctx.strokeStyle = C.pol; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 7); ctx.stroke();
+  $("btitle").textContent = `· ${N ? "north" : "south"} side · template for ${f1(st.obs.lat)}° · LHA♈︎ ${f2(L)}°`;
+}
+
+/* ---------------- panels ---------------- */
+function polPlace(y = st.year) { const [ra, dec] = S.apparent(POL.raw, Date.UTC(y, 0, 1)); return {ra, dec}; }
+function renderCalc() {
+  const s = BY[st.star], G = gha(), lam = st.obs.lon, L = lha(), sha = w360(360 - s.ra), t = w360(L + sha), A = altaz(s.dec, t, st.obs.lat), phi = st.obs.lat;
+  $("calc").innerHTML = `${new Date(st.t).toISOString().slice(0, 19).replace("T", " ")} UTC · observer ${f2(phi)}°, ${f2(lam)}° · ${s.name}
+GHA♈︎ = ${f2(G)}°   LHA♈︎ = GHA♈︎ + λ = ${f2(G)}° ${lam < 0 ? "−" : "+"} ${f2(Math.abs(lam))}° = <b>${f2(L)}°</b>  <span class="dim">(set the template's arrow here)</span>
+SHA = ${dm(sha)}   δ = ${dm(s.dec)}   rim value 360° − SHA = ${f2(w360(360 - sha))}°
+LHA = LHA♈︎ + SHA = ${f2(t)}°
+sin Hc = sin φ sin δ + cos φ cos δ cos LHA
+       = ${(Math.sin(phi * DEG) * Math.sin(s.dec * DEG)).toFixed(5)} + ${(Math.cos(phi * DEG) * Math.cos(s.dec * DEG) * Math.cos(t * DEG)).toFixed(5)} = ${Math.sin(A.alt * DEG).toFixed(5)}
+<span class="ok">Hc = ${dm(A.alt)}   Zn = ${f1(A.az)}°</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
+<span class="tpl">On the base the star sits on the green dashed ${f1(A.alt)}° altitude curve and the ${f1(A.az)}° azimuth line of the template: the template is this formula, drawn.</span>`;
+}
+function renderShape() {
+  const phi = st.obs.lat, h = 60, pts = []; for (let Z = 0; Z < 360; Z += 1) { const e = hz2eq(h, Z, phi); pts.push(e); }
+  const N = phi >= 0 ? 1 : -1, sideOK = side() === (phi >= 0 ? "N" : "S");
+  // on the base: radial (along the meridian) and across, in degrees of the base's own scale
+  const xy = pts.map(e => { const r = N > 0 ? 90 - e.dec : 90 + e.dec; return [r * Math.cos(e.H * DEG), r * Math.sin(e.H * DEG)]; });
+  const xs = xy.map(p => p[0]), ys = xy.map(p => p[1]), along = Math.max(...xs) - Math.min(...xs), across = Math.max(...ys) - Math.min(...ys);
+  $("shape").innerHTML = `The 60° altitude circle at ${f1(phi)}° latitude:
+on the sphere: radius 30° in every direction, 60° across both ways
+<span class="tpl">on the ${phi >= 0 ? "north" : "south"} base: ${f1(along)}° along the meridian, ${f1(across)}° across (base degrees from the pole)
+across ÷ along = ${(across / along).toFixed(3)}</span>${sideOK ? "" : "\n(the base side chosen is the other one; numbers are for the matching side)"}`;
+}
+function renderPolaris() {
+  const rows = [1962, 1977, 1980, 2000, st.year].map(y => { const p = polPlace(y), sha = w360(360 - p.ra); return `<tr${y === st.year ? ' style="background:#1d2633"' : ""}><td>${y}</td><td>${dm(sha)}</td><td>${f2(p.ra)}°</td><td>${f2(p.dec)}°</td></tr>`; });
+  $("poltab").innerHTML = `<table><tr><th>1 January</th><th>Polaris SHA</th><th>Rim value (360° − SHA)</th><th>δ</th></tr>${rows.join("")}</table><div class="n">Almanac: 1977, 327° 26′; 2026, 313° 17.9′. Computed here for 2026: ${dm(w360(360 - polPlace(2026).ra))}.</div>`;
+  const p = polPlace(), co = 90 - p.dec, phi = st.obs.lat, G = gha(), lam = st.obs.lon, sh = st.shift ? 33 : 0;
+  $("polcalc").innerHTML = `Polaris, ${st.year}: rim value ${f2(p.ra)}°, ${f2(co)}° from the pole
+Rim value 33° (SHA 327°): only around 1980. It moves ${(Math.abs(w360(360 - polPlace(1980).ra) - w360(360 - polPlace(2026).ra)) / 46).toFixed(2)}° a year.
+A rim change of 33° moves Polaris ${(2 * co * Math.sin(16.5 * DEG)).toFixed(2)}° on the base: it sits ${f2(co)}° from the centre.
+<span class="pol">Zero meridian ${st.shift ? "moved 33° east" : "at Greenwich"}:</span>
+  longitude λ = ${f2(lam - sh)}°   GHA♈︎ = ${f2(w360(G + sh))}°
+  LHA♈︎ = GHA♈︎ + λ = <b>${f2(w360(G + sh + lam - sh))}°</b>  <span class="dim">(the same either way)</span>
+  SHA, RA and δ of every star: unchanged (counted from ♈︎ and the pole)
+<span class="ok">The template, the star base and every reading are the same with the zero moved.</span>
+Polaris's altitude at ${f1(phi)}°: between ${f2(phi - co)}° and ${f2(phi + co)}° through the day, whatever its rim value.`;
+}
+
+/* ---------------- layout, controls, loop ---------------- */
+let TPL = template(st.obs.lat);
+function resize() { const W = Math.max(900, document.documentElement.clientWidth - 40), h = Math.max(500, Math.min(window.innerHeight - 170, W * .46));
+  b.width = b.height = Math.round(Math.min(h, W * .42)); v.width = W - b.width - 46; v.height = b.height; $("vp").style.width = v.width + 18 + "px"; $("bp").style.width = b.width + 18 + "px"; }
+resize(); window.addEventListener("resize", resize);
+function setObs(lat, lon) { st.obs.lat = Math.max(-89, Math.min(89, +lat)); st.obs.lon = w180(+lon); $("olat").value = f2(st.obs.lat); $("olon").value = f2(st.obs.lon); TPL = template(st.obs.lat); }
+$("olat").onchange = e => setObs(e.target.value, st.obs.lon); $("olon").onchange = e => setObs(st.obs.lat, e.target.value);
+document.querySelectorAll("[data-obs]").forEach(x => x.onclick = () => setObs(...x.dataset.obs.split(",")));
+$("side").onchange = e => st.side = e.target.value;
+$("now").onclick = () => st.t = Date.now(); $("play").onclick = e => { st.play = !st.play; e.target.textContent = st.play ? "Pause" : "Play"; };
+$("rate").onchange = e => st.rate = +e.target.value;
+$("time").onchange = e => { const x = Date.parse(e.target.value + "Z"); if (!isNaN(x)) st.t = x; };
+$("u").oninput = e => { st.u = +e.target.value; st.uT = null; };
+$("flat").onclick = () => st.uT = 1; $("round").onclick = () => st.uT = 0;
+const ss = $("star"); Object.values(window.NAV).sort().forEach(n => { const o = document.createElement("option"); o.value = o.textContent = n; ss.appendChild(o); });
+ss.value = st.star; ss.onchange = e => st.star = e.target.value;
+const yr = $("yr"); yr.value = st.year; yr.oninput = e => st.year = +e.target.value;
+$("shift").onclick = e => { st.shift = !st.shift; e.target.classList.toggle("on", st.shift); e.target.textContent = st.shift ? "Put the zero meridian back at Greenwich" : "Move the zero meridian 33° east"; };
+{ let p = null; v.addEventListener("pointerdown", e => { p = [e.clientX, e.clientY]; v.setPointerCapture(e.pointerId); });
+  v.addEventListener("pointermove", e => { if (!p) return; st.cam.az -= (e.clientX - p[0]) * .35; st.cam.el = Math.max(-85, Math.min(85, st.cam.el + (e.clientY - p[1]) * .35)); p = [e.clientX, e.clientY]; });
+  v.addEventListener("pointerup", () => p = null);
+  v.addEventListener("wheel", e => { e.preventDefault(); st.cam.dist = Math.max(1.6, Math.min(14, st.cam.dist * (e.deltaY > 0 ? 1.08 : 1 / 1.08))); }, {passive: false}); }
+b.addEventListener("click", e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) * b.width / r.width, y = (e.clientY - r.top) * b.height / r.height; let best = null, bd = 14;
+  for (const s of STARS) { if (!s.name) continue; const p = bxy(s.dec, s.ra), d = Math.hypot(p[0] - x, p[1] - y); if (p[2] && d < bd) { bd = d; best = s; } }
+  if (best) { st.star = best.name; ss.value = best.name; } });
+{ const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get("t")) { const x = Date.parse(q.get("t")); if (!isNaN(x)) st.t = x; }
+  setObs(q.get("lat") ?? st.obs.lat, q.get("lon") ?? st.obs.lon);
+  if (q.get("star") && BY[q.get("star")]) { st.star = q.get("star"); ss.value = st.star; }
+  if (q.get("u")) { st.u = +q.get("u"); $("u").value = st.u; }
+  if (q.get("side")) { st.side = q.get("side"); $("side").value = st.side; }
+  if (q.get("year")) { st.year = +q.get("year"); yr.value = st.year; }
+  if (q.get("shift")) $("shift").onclick({target: $("shift")});
+  if (q.get("play")) $("play").onclick({target: $("play")}); }
+let last = performance.now(), lastText = -1e9;
+function frame(now) { const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (st.play) st.t += dt * st.rate * 1000;
+  if (st.uT !== null) { st.u += Math.sign(st.uT - st.u) * Math.min(Math.abs(st.uT - st.u), dt / 4); $("u").value = st.u; if (st.u === st.uT) st.uT = null; }
+  updateApparent(); drawV(); drawB();
+  if (now - lastText > 250) { lastText = now; renderCalc(); renderShape(); renderPolaris(); $("yrv").textContent = st.year;
+    if (document.activeElement !== $("time")) $("time").value = new Date(st.t).toISOString().slice(0, 19); }
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+</script></body></html>
