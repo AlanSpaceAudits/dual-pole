@@ -58,7 +58,19 @@ a{color:#7cc0ff}
 </div></div>
 
 <div class="wrap">
-<div class="panel" style="flex:1 1 34em"><h2>Read one star: template against the formula</h2><div class="mono" id="calc"></div></div>
+<div class="panel" style="flex:1 1 34em"><h2>Read one star: template against the formula</h2>
+<details open style="margin-bottom:6px"><summary class="dim" style="cursor:pointer">Symbols</summary><div class="mono dim" style="font-size:12px">φ        observer's latitude (north +)            λ     observer's longitude (east +)
+δ        star's declination (north +)             SHA   sidereal hour angle: west from ♈︎ along the sky
+GHA♈︎    Greenwich hour angle of ♈︎ (the almanac)   LHA♈︎  local hour angle of ♈︎ = GHA♈︎ + λ
+LHA      the star's local hour angle = LHA♈︎ + SHA   GHA★  = GHA♈︎ + SHA; the GP's longitude is −GHA★
+Hc       computed altitude above the horizon      Zn    azimuth: bearing from north, clockwise
+z        zenith distance = 90° − Hc               GP    ground point: the place with the star overhead
+R        6,371 km, the sphere's radius            111.195 km = R × 1° in radians = 1° of a great circle
+r_obs    observer's distance from the disc's pole on the flat ground (km)
+r_GP     the GP's distance from the disc's pole on the flat ground (km)
+east, north   the east and north parts of the direction (sphere, radius 1) or of the line (flat disc, km) from you to the star or its GP
+rad      radians: degrees × π / 180               NM    nautical mile = 1′ of a great circle = 1.852 km</div></details>
+<div class="mono" id="calc"></div></div>
 <div class="panel" style="flex:1 1 30em"><h2>Why the template curves are not round</h2><div class="mono" id="shape"></div>
 <div class="n">On the sphere every altitude circle is a circle. The base keeps distances from the pole and stretches the rest, so the same circle lands on the base as an egg shape. The template shows the sphere's circle after the base's own flattening; that is the only way its readings can match the formula.</div></div>
 </div>
