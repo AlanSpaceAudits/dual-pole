@@ -151,7 +151,7 @@ const TAGT = {M: "M: measured", D: "D: derived from coordinates on that map", P:
 const cell = (f, k) => {
   const v = f[k];
   if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : (n => `<span class="na" title="${n}" style="cursor:help;border-bottom:1px dotted">${n === "not in archive" ? "not in archive" : "not recorded"} ⓘ</span>`)(notRec(f, k === "origin_last_ground_report"));
-  if (k === "takeoff" || k === "landing") return v.kind === "report" ? hms(v.utc) : v.kind === "estimated" ? `${hms(v.utc)} <span class="est">estimated</span>` : `<span class="na">not estimated</span>`;
+  if (k === "takeoff" || k === "landing") return v.kind === "report" ? hms(v.utc) : v.kind === "estimated" ? `${hms(v.utc)} <span class="est" style="cursor:help" title="${esc(`Estimated: the ${k === "takeoff" ? "first report is mid-climb" : "last report is mid-descent"} (${(v.report_alt_ft ?? 0).toLocaleString("en-US")} ft at ${hms(v.report_utc)} UTC). The ${k} time is worked back at the aircraft's median ${v.vert_rate_median_fpm > 0 ? "climb" : "descent"} rate, ${fmt(Math.abs(v.vert_rate_median_fpm), 0)} ft/min, to the field elevation, ${fmt(v.field_elevation_ft, 0)} ft.`)}">e</span>` : `<span class="na">not estimated</span>`;
   if (k === "first_fix_utc") return `${hms(v)} <span class="km">${fmt(f.first_fix_km_from_origin)} km</span>`;
   if (k === "last_fix_utc") return `${hms(v)} <span class="km">${fmt(f.last_fix_km_from_destination)} km</span>`;
   if (k === "longest_gap_min") return v ? gapTxt(v * 60) : "none";
