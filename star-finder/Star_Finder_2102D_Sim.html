@@ -294,8 +294,8 @@ Hc = 90° − z    Zn = atan2(east, north)
 
 <b>Ring check: the mismatch is the 2πr difference</b>
 the star's ring (δ = ${f2(s.dec)}°) around:  <span class="tpl">sphere 2π × 6,371 × cos δ = ${km(ringS)} km</span>   <span class="flt">flat 2π × 6,371 × ${Nside ? "(90° − δ)" : "(90° + δ)"} rad = ${km(ringF)} km</span>
-ring ratio flat ÷ sphere = <span class="hZ">×${(ringF / ringS).toFixed(4)}</span>
-east parts above: flat ÷ (6,371 × sphere) = ${km(fE)} ÷ (6,371 × ${n5(sE)}) = <span class="hZ">×${Math.abs(sE) > 1e-6 ? (fE / (6371 * sE)).toFixed(4) : "n/a"}</span>  <span class="dim">(the same ratio)</span>
+ring ratio ${Nside ? "(90° − δ)" : "(90° + δ)"} rad ÷ cos δ = <span class="hZ">×${(ringF / ringS).toFixed(4)}</span>
+east parts above: (−r_GP sin LHA) ÷ (R × −cos δ sin LHA) = ${km(fE)} ÷ (6,371 × ${n5(sE)}) = <span class="hZ">×${Math.abs(sE) > 1e-6 ? (fE / (6371 * sE)).toFixed(4) : "n/a"}</span>  <span class="dim">(the same ratio)</span>
 your ring (φ = ${f2(phi)}°): ×${(ringFo / ringSo).toFixed(4)}   <span class="dim">the north parts mix the two rings, so the altitude and bearing errors follow both</span>
 
 <b>Distance to the star's GP</b> <span class="dim">(GP: latitude δ = ${f2(s.dec)}°, longitude −GHA★ = ${f2(gpLon)}°; GHA★ = GHA♈︎ + SHA = ${f2(w360(G + sha))}°)</span>
