@@ -20,6 +20,7 @@ th,td{border-bottom:1px solid #263040;padding:3px 7px;text-align:left}th{color:#
 .tpl{color:#5aa5f5}.sky{color:#e8d9a8}.pol{color:#f08a52}.ok{color:#2cc9a5}.dim{color:#8792a0}
 ol li{margin-bottom:4px}
 a{color:#7cc0ff}
+.hA,.hZ{font-weight:700;border-radius:3px;padding:0 4px}.hA{background:#3a3215;color:#ffd34d}.hZ{background:#0f3a33;color:#2cc9a5}
 .tabs{padding:8px 10px 0}.tabs button{font-size:14px;padding:6px 14px}
 .flt{color:#f08a52}.fig{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.fig figure{margin:0;flex:1 1 300px;max-width:560px}.fig img{width:100%;background:#fff;border-radius:4px}.fig figcaption{font-size:12px;color:#a9b4c0}
 .steps li{margin-bottom:8px}.fig img{cursor:zoom-in}
@@ -259,7 +260,7 @@ function renderCalc() {
   const sE = -Math.cos(d) * Math.sin(h), sN = Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.cos(h) * Math.sin(p);    // sphere: east and north parts
   const ro = (Nside ? 90 - phi : 90 + phi) * K, rs = (Nside ? 90 - s.dec : 90 + s.dec) * K;                        // flat: radius from the disc's pole, km
   const fE = -rs * Math.sin(h), fN = Nside ? ro - rs * Math.cos(h) : rs * Math.cos(h) - ro, dk = Math.hypot(fE, fN);
-  const sg2 = x => (x >= 0 ? "+" : "−") + f1(Math.abs(x)), n5 = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(5), km = x => (x < 0 ? "−" : "") + Math.round(Math.abs(x)).toLocaleString("en-US");
+  const sg2 = x => { const r = Math.round(x * 10) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + f1(Math.abs(r)); }, n5 = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(5), km = x => (x < 0 ? "−" : "") + Math.round(Math.abs(x)).toLocaleString("en-US");
   const P = Nside ? "90° −" : "90° +";
   $("calc").innerHTML = `${new Date(st.t).toISOString().slice(0, 19).replace("T", " ")} UTC · observer ${f2(phi)}°, ${f2(lam)}° · ${s.name}
 GHA♈︎ = ${f2(G)}°   LHA♈︎ = GHA♈︎ + λ = ${f2(G)}° ${lam < 0 ? "−" : "+"} ${f2(Math.abs(lam))}° = <b>${f2(L)}°</b>  <span class="dim">(set the template's arrow here)</span>
@@ -272,7 +273,7 @@ sin Hc = sin φ sin δ + cos φ cos δ cos LHA
 east  = −cos δ sin LHA                       = ${n5(sE)}
 north = sin δ cos φ − cos δ cos LHA sin φ    = ${n5(sN)}
 Zn = atan2(east, north)
-<span class="tpl">Hc = ${dm(A.alt)}   zenith distance = 90° − Hc = ${f2(90 - A.alt)}°   Zn = ${f1(A.az)}° (bearing from north, clockwise)</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
+<span class="tpl">Sphere:</span>  <span class="hA">Hc = ${dm(A.alt)}</span>  <span class="hA">zenith distance = ${f2(90 - A.alt)}°</span>  <span class="hZ">Zn = ${f1(A.az)}°</span> <span class="dim">(bearing from north, clockwise)</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
 
 <span class="flt"><b>Flat ground at 1:1</b> (111.195 km per degree, no cos φ)</span>
 r_obs = (${P} φ) × 111.195 km = ${km(ro)} km   r_GP = (${P} δ) × 111.195 km = ${km(rs)} km
@@ -280,9 +281,9 @@ east  = −r_GP sin LHA                        = ${km(fE)} km
 north = ${Nside ? "r_obs − r_GP cos LHA" : "r_GP cos LHA − r_obs"}                 = ${km(fN)} km
 d = √(east² + north²) = ${km(dk)} km   z = d ÷ 111.195 km = ${f2(dk / K)}°
 Hc = 90° − z    Zn = atan2(east, north)
-<span class="flt">Hc = ${dm(FR.alt)}   zenith distance = ${f2(90 - FR.alt)}°   Zn = ${f1(FR.az)}°</span>
+<span class="flt">Flat:</span>    <span class="hA">Hc = ${dm(FR.alt)}</span>  <span class="hA">zenith distance = ${f2(90 - FR.alt)}°</span>  <span class="hZ">Zn = ${f1(FR.az)}°</span>
 
-<span class="flt">Flat − sphere: ${sg2(FR.alt - A.alt)}° in altitude, ${sg2(w180(FR.az - A.az))}° in azimuth</span>
+<span class="flt">Flat − sphere:</span> <span class="hA">${sg2(FR.alt - A.alt)}° in altitude</span>  <span class="hZ">${sg2(w180(FR.az - A.az))}° in azimuth</span>
 <span class="dim">On the sphere the east and north parts carry the cos and sin factors of φ and δ. On the flat disc they are plain lengths, with no cos φ. That changes both Hc and Zn.</span>`;
 }
 function renderShape() {
