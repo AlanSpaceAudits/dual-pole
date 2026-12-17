@@ -21,7 +21,9 @@ th,td{border-bottom:1px solid #263040;padding:3px 7px;text-align:left}th{color:#
 ol li{margin-bottom:4px}
 .tabs{padding:8px 10px 0}.tabs button{font-size:14px;padding:6px 14px}
 .flt{color:#f08a52}.fig{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.fig figure{margin:0;flex:1 1 300px;max-width:560px}.fig img{width:100%;background:#fff;border-radius:4px}.fig figcaption{font-size:12px;color:#a9b4c0}
-.steps li{margin-bottom:8px}blockquote{margin:4px 0 4px 0;padding:4px 10px;border-left:3px solid #3d516a;color:#c7d0da;font-size:13px}
+.steps li{margin-bottom:8px}.fig img{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:#05080c;z-index:20;display:none;overflow:hidden;cursor:grab}#lb img{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;user-select:none;-webkit-user-drag:none}
+#lbbar{position:fixed;top:10px;right:14px;z-index:21;display:none}#lbcap{position:fixed;left:14px;bottom:10px;z-index:21;display:none;color:#c7d0da;font-size:13px;background:rgba(5,8,12,.8);padding:4px 8px;border-radius:4px}blockquote{margin:4px 0 4px 0;padding:4px 10px;border-left:3px solid #3d516a;color:#c7d0da;font-size:13px}
 </style></head><body>
 <header><h1>Star Finder 2102-D: the sky sphere flattened onto the star base</h1>
 <div class="n">The 2102-D star finder is a flat star base with a clear template for each 10° of latitude. The star base is the celestial sphere drawn on a polar azimuthal equidistant projection: the pole at the centre, every 10° of declination the same distance apart. The template carries the observer's altitude circles and azimuth lines, worked out on the sphere and drawn on the same projection. Flatten the sphere below to see both come off the sphere. The ground sits still; the sky turns east to west.</div></header>
@@ -72,6 +74,7 @@ ol li{margin-bottom:4px}
 <div id="tab-how" style="display:none"></div>
 <div id="tab-flat" style="display:none"></div>
 <div id="tip" style="display:none"></div>
+<div id="lb"><img id="lbimg" alt=""></div><div id="lbbar"><button id="lbin">+</button><button id="lbout">−</button><button id="lbfit">Fit</button><button id="lbx">✕ Close</button></div><div id="lbcap"></div>
 <script src="../sky-ground-scaling/js/sky_ground_core.js"></script>
 <script src="../sky-ground-scaling/data/sky.js"></script>
 <script src="../doris-sim/data/land.js"></script>
@@ -275,7 +278,7 @@ function renderHow() {
     return `<tr><td>${n}</td><td>${h}°</td><td>${String(z).padStart(3, "0")}°</td><td class="tpl">${f1(A.alt)}°</td><td class="tpl">${f1(A.az)}°</td><td class="flt">${f1(F.alt)}°</td><td class="flt">${f1(F.az)}°</td><td class="flt">${sg(F.alt - A.alt)}°</td><td class="flt">${sg(w180(F.az - A.az))}°</td></tr>`; }).join("");
   const Q = (q, pg) => `<blockquote>"${q}" (Bowditch, 1977, p. ${pg})</blockquote>`;
   $("tab-how").innerHTML = `<div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>How to use the No. 2102-D star finder</h2>
-<div class="n" style="max-width:70em">From the instructions in the <i>American Practical Navigator</i> (Bowditch, 1977, pp. 629–633), a U.S. government publication.</div>
+<div class="n" style="max-width:70em">Click any page image to open it; scroll to zoom, drag to move, Esc to close. From the instructions in the <i>American Practical Navigator</i> (Bowditch, 1977, pp. 629–633), a U.S. government publication.</div>
 <h2 style="margin-top:10px">The parts</h2><ul class="steps">
 <li><b>Star base.</b> A white disc with a peg at the centre. One side has the north celestial pole at the centre, the other side the south celestial pole. Both sides show every star of the almanac, out to the opposite pole at the rim.${Q("On one side the north celestial pole is shown at the center, and on the opposite side the south celestial pole is at the center. All of the stars listed on the daily pages of the Nautical Almanac are shown on a polar azimuthal equidistant projection (art. 320) extending to the opposite pole.", 630)}${Q("The rim of each side is graduated to half a degree of LHA♈︎ (or 360°−SHA).", 630)}</li>
 <li><b>Templates.</b> Clear discs, one for each 10° of latitude, plus a red one for plotting the Sun, Moon and planets.${Q("There is one template for each 10° of latitude, labeled 5°, 15°, 25°, etc., plus a tenth (printed in red) showing meridian angle and declination.", 630)}${Q("Each latitude template has a family of altitude curves at 5° intervals from the horizon […] to 80°. A second family of curves, also at 5° intervals, indicates azimuth. The north-south azimuth line is the celestial meridian.", 630)}</li></ul>
@@ -325,6 +328,22 @@ function renderFlat() {
 function showTab(k) { updateApparent(); for (const t of ["sim", "how", "flat"]) $("tab-" + t).style.display = t === k ? "" : "none"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.tab === k));
   if (k === "how") renderHow(); if (k === "flat") { flatDay = null; renderFlat(); } }
 document.querySelectorAll(".tab").forEach(x => x.onclick = () => showTab(x.dataset.tab));
+
+/* ---------------- image viewer: click to open, wheel to zoom at the cursor, drag to pan ---------------- */
+const LB = {k: 1, x: 0, y: 0, drag: null}, lb = $("lb"), lbi = $("lbimg");
+const lbSet = () => lbi.style.transform = `translate(${LB.x}px,${LB.y}px) scale(${LB.k})`;
+function lbFit() { const W = innerWidth, H = innerHeight, w = lbi.naturalWidth, h = lbi.naturalHeight; LB.k = Math.min(W / w, H / h) * .95; LB.x = (W - w * LB.k) / 2; LB.y = (H - h * LB.k) / 2; lbSet(); }
+function lbZoom(f, cx = innerWidth / 2, cy = innerHeight / 2) { const k = Math.max(.05, Math.min(12, LB.k * f)); LB.x = cx - (cx - LB.x) * k / LB.k; LB.y = cy - (cy - LB.y) * k / LB.k; LB.k = k; lbSet(); }
+function lbOpen(src, cap) { lbi.onload = lbFit; lbi.src = src; lb.style.display = $("lbbar").style.display = "block"; $("lbcap").textContent = cap || ""; $("lbcap").style.display = cap ? "block" : "none"; if (lbi.complete && lbi.naturalWidth) lbFit(); }
+function lbClose() { lb.style.display = $("lbbar").style.display = $("lbcap").style.display = "none"; }
+document.addEventListener("click", e => { const im = e.target.closest(".fig img"); if (im) lbOpen(im.src, im.closest("figure")?.querySelector("figcaption")?.textContent); });
+lb.addEventListener("wheel", e => { e.preventDefault(); lbZoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, {passive: false});
+lb.addEventListener("pointerdown", e => { LB.drag = [e.clientX, e.clientY, 0]; lb.setPointerCapture(e.pointerId); lb.style.cursor = "grabbing"; });
+lb.addEventListener("pointermove", e => { if (!LB.drag) return; LB.x += e.clientX - LB.drag[0]; LB.y += e.clientY - LB.drag[1]; LB.drag[2] += Math.abs(e.clientX - LB.drag[0]) + Math.abs(e.clientY - LB.drag[1]); LB.drag[0] = e.clientX; LB.drag[1] = e.clientY; lbSet(); });
+lb.addEventListener("pointerup", () => { LB.drag = null; lb.style.cursor = "grab"; });
+lb.addEventListener("dblclick", e => lbZoom(2, e.clientX, e.clientY));
+$("lbin").onclick = () => lbZoom(1.4); $("lbout").onclick = () => lbZoom(1 / 1.4); $("lbfit").onclick = lbFit; $("lbx").onclick = lbClose;
+addEventListener("keydown", e => { if (lb.style.display !== "block") return; if (e.key === "Escape") lbClose(); if (e.key === "+" || e.key === "=") lbZoom(1.4); if (e.key === "-") lbZoom(1 / 1.4); });
 
 /* ---------------- layout, controls, loop ---------------- */
 let TPL = template(st.obs.lat);
