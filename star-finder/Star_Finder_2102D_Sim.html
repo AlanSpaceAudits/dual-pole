@@ -234,16 +234,35 @@ function drawScan(ctx, N, cx, R) { const sc = SCAN[N ? "N" : "S"]; if (!sc.img.c
 function polPlace(y = st.year) { const [ra, dec] = S.apparent(POL.raw, Date.UTC(y, 0, 1)); return {ra, dec}; }
 function renderCalc() {
   const s = BY[st.star], G = gha(), lam = st.obs.lon, L = lha(), sha = w360(360 - s.ra), t = w360(L + sha), A = altaz(s.dec, t, st.obs.lat), phi = st.obs.lat, FR = flatRead(s.dec, s.ra, phi, L);
+  const p = phi * DEG, d = s.dec * DEG, h = t * DEG, K = 111.195, Nside = side() === "N";
+  const sE = -Math.cos(d) * Math.sin(h), sN = Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.cos(h) * Math.sin(p);    // sphere: east and north parts
+  const ro = (Nside ? 90 - phi : 90 + phi) * K, rs = (Nside ? 90 - s.dec : 90 + s.dec) * K;                        // flat: radius from the disc's pole, km
+  const fE = -rs * Math.sin(h), fN = Nside ? ro - rs * Math.cos(h) : rs * Math.cos(h) - ro, dk = Math.hypot(fE, fN);
+  const sg2 = x => (x >= 0 ? "+" : "−") + f1(Math.abs(x)), n5 = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(5), km = x => (x < 0 ? "−" : "") + Math.round(Math.abs(x)).toLocaleString("en-US");
+  const P = Nside ? "90° −" : "90° +";
   $("calc").innerHTML = `${new Date(st.t).toISOString().slice(0, 19).replace("T", " ")} UTC · observer ${f2(phi)}°, ${f2(lam)}° · ${s.name}
 GHA♈︎ = ${f2(G)}°   LHA♈︎ = GHA♈︎ + λ = ${f2(G)}° ${lam < 0 ? "−" : "+"} ${f2(Math.abs(lam))}° = <b>${f2(L)}°</b>  <span class="dim">(set the template's arrow here)</span>
 SHA = ${dm(sha)}   δ = ${dm(s.dec)}   rim value 360° − SHA = ${f2(w360(360 - sha))}°
 LHA = LHA♈︎ + SHA = ${f2(t)}°
+
+<span class="tpl"><b>Sphere</b> (the printed template)</span>
 sin Hc = sin φ sin δ + cos φ cos δ cos LHA
-       = ${(Math.sin(phi * DEG) * Math.sin(s.dec * DEG)).toFixed(5)} + ${(Math.cos(phi * DEG) * Math.cos(s.dec * DEG) * Math.cos(t * DEG)).toFixed(5)} = ${Math.sin(A.alt * DEG).toFixed(5)}
-<span class="ok">Hc = ${dm(A.alt)}   Zn = ${f1(A.az)}°</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
-<span class="tpl">On the base the star sits on the green dashed ${f1(A.alt)}° altitude curve and the ${f1(A.az)}° azimuth line of the template: the template is this formula, drawn.</span>
-<span class="flt">Flat ground at 1:1: zenith distance = disc distance ÷ 111.195 km → Hc = ${dm(FR.alt)}   Zn = ${f1(FR.az)}°
-difference from the sphere: ${(FR.alt - A.alt >= 0 ? "+" : "−") + f1(Math.abs(FR.alt - A.alt))}° in altitude, ${(w180(FR.az - A.az) >= 0 ? "+" : "−") + f1(Math.abs(w180(FR.az - A.az)))}° in azimuth</span>`;
+       = ${n5(Math.sin(p) * Math.sin(d))} + ${n5(Math.cos(p) * Math.cos(d) * Math.cos(h))} = ${n5(Math.sin(A.alt * DEG))}
+east  = −cos δ sin LHA                       = ${n5(sE)}
+north = sin δ cos φ − cos δ cos LHA sin φ    = ${n5(sN)}
+Zn = atan2(east, north)
+<span class="tpl">Hc = ${dm(A.alt)}   Zn = ${f1(A.az)}°</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
+
+<span class="flt"><b>Flat ground at 1:1</b> (111.195 km per degree, no cos φ)</span>
+r_obs = (${P} φ) × 111.195 km = ${km(ro)} km   r_GP = (${P} δ) × 111.195 km = ${km(rs)} km
+east  = −r_GP sin LHA                        = ${km(fE)} km
+north = ${Nside ? "r_obs − r_GP cos LHA" : "r_GP cos LHA − r_obs"}                 = ${km(fN)} km
+d = √(east² + north²) = ${km(dk)} km   z = d ÷ 111.195 km = ${f2(dk / K)}°
+Hc = 90° − z    Zn = atan2(east, north)
+<span class="flt">Hc = ${dm(FR.alt)}   Zn = ${f1(FR.az)}°</span>
+
+<span class="flt">Flat − sphere: ${sg2(FR.alt - A.alt)}° in altitude, ${sg2(w180(FR.az - A.az))}° in azimuth</span>
+<span class="dim">On the sphere the east and north parts carry the cos and sin factors of φ and δ. On the flat disc they are plain lengths, with no cos φ. That changes both Hc and Zn.</span>`;
 }
 function renderShape() {
   const phi = st.obs.lat, h = 60, pts = []; for (let Z = 0; Z < 360; Z += 1) { const e = hz2eq(h, Z, phi); pts.push(e); }
