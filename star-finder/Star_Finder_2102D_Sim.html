@@ -342,6 +342,24 @@ function renderHow() {
 <tr><th>h</th><th>Zn</th><th class="tpl">h</th><th class="tpl">Zn</th><th class="flt">h</th><th class="flt">Zn</th><th class="flt">h</th><th class="flt">Zn</th></tr>${tr}</table>
 <div class="row"><button id="loadBook">Load this example into the sim</button></div>
 <div class="n">The sphere values match the book to within 1°, the reading step of the device. The flat-ground values miss by several degrees.</div></div></div>
+<h2 style="margin-top:12px">What it is for, and where the fix comes from</h2>
+<div class="n" style="max-width:72em">The star finder needs a position to start from: the dead-reckoning (DR) position, worked out from the last fix and the course, speed and time since. The book's example starts from "the GMT 2324 DR position of a ship" (Bowditch, 1977, p. 632). It does not find the position. It has two uses:</div>
+${Q("Customarily, No. 2102-D is used in either of two ways: 1. To make an advance list of celestial bodies available for observation at a given time. 2. To identify an unknown celestial body which has been observed.", 632)}
+<div class="n" style="max-width:72em">A DR position a few degrees out still names the right stars: the templates come every 10° of latitude and are read by eye. The fix comes after, from the sextant sights:</div>
+<ol class="steps">
+<li><b>Measure</b> the star's altitude with the sextant and correct it: the observed altitude, Ho.</li>
+<li><b>Compute</b> the altitude and azimuth the star should have at an assumed position (AP) near the DR: Hc and Zn, from sin Hc = sin φ sin δ + cos φ cos δ cos LHA (Bowditch, 1977, art. 2109).${Q("The difference between this computed altitude (Hc) and Ho is the altitude intercept (a), sometimes called altitude difference.", 444)}</li>
+<li><b>Plot</b> the intercept along the azimuth from the AP, toward the star if Ho is the greater, away if Hc is. The line at right angles there is the line of position.${Q("From the AP the azimuth line is measured toward or away from the GP as appropriate, and the altitude intercept is measured along this line. At the point thus located, a line is drawn perpendicular to the azimuth line.", 444)}${Q("The altitude intercept, the numerical difference between Hc and Ho, is customarily expressed in nautical miles (minutes of arc)", 445)}${Q("For most navigational purposes the nautical mile is considered the length of 1 minute of latitude, or of any great circle of the earth, regardless of location.", 60)}</li>
+<li><b>Cross</b> two or three lines of position from different stars: where they meet is the fix.</li></ol>
+<div class="n" style="max-width:72em">Both stages work on the sphere: Hc and Zn come from the spherical formula, and 1′ of altitude difference is laid off as 1 nautical mile, 1′ of a great circle.</div>
+<h2 style="margin-top:12px">Where the template curves come from</h2>
+<div class="n" style="max-width:72em">No source found prints the formula used to draw the 2102-D templates. What the sources do give:</div>
+<ul class="steps">
+<li>The patent calls the template lines "calculated curves" (Collins, 1942, p. 1).</li>
+<li>A 1958 star identifier of the same type, with a polar equidistant star base, states: "Computation is carried out by means of formulas of spherical trigonometry, and projections of the local spheres are thus readily plotted point by point, using vertical and altitude circles." (Couillault, 1958)</li>
+<li>The readings the book takes off the printed 35° N template (p. 633) match the spherical formula to within 1° for all seven stars; a template for a flat ground at 1:1 misses them by 2.6° to 13.3° in altitude and 11° to 25° in azimuth (table above).</li>
+<li>Fig. 2210c shows the printed altitude curves as egg shapes whose centres move toward the pole as they grow: the shape the spherical formula gives on this base. A flat ground at 1:1 gives circles with one centre.</li></ul>
+<div class="n" style="max-width:72em">The sim's templates are drawn from the formula point by point. References: Collins, E. B. (1942). Star finder (U.S. Patent No. 2,304,797). · Couillault, P. (1958). Star identifier. <i>International Hydrographic Review</i>, 35(2). · Bowditch, N. (1977). <i>American Practical Navigator</i> (Pub. No. 9), Vol. I. Defense Mapping Agency Hydrographic Center.</div>
 </div></div>`;
   $("loadBook").onclick = () => { st.t = BOOK.t; st.play = false; $("play").textContent = "Play"; setObs(BOOK.lat, BOOK.lon); st.side = "N"; $("side").value = "N"; st.star = "Vega"; ss.value = "Vega"; $("tmode").value = "both"; showTab("sim"); };
 }
