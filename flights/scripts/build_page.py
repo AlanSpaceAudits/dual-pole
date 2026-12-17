@@ -370,7 +370,7 @@ page = f"""<!DOCTYPE html>
 <main style="min-height:0;overflow:hidden">
 <div class="view" id="v-flights">
  <div id="listwrap"><div id="filters"><label for="froute">Route</label><select id="froute"></select><label for="fdate">Date</label><select id="fdate"></select>
-  <label for="fmin">DP speed needed from</label><input id="fmin" type="number" step="100"><label for="fmax">to</label><input id="fmax" type="number" step="100"><span class="u">km/h</span>
+  <label for="fmodel" title="The flat map the flights are compared with: DP, the presenter's dual-pole sheet; AE, the one-pole flat disc with 111.195 km per degree north-south and each ring 2πR(90° − φ) around">Compare with</label><select id="fmodel"><option value="dp">DP: presenter's sheet</option><option value="ae">AE: flat disc</option></select><label for="fmin" id="fminlab">DP speed needed from</label><input id="fmin" type="number" step="100"><label for="fmax">to</label><input id="fmax" type="number" step="100"><span class="u">km/h</span>
   <label for="ftext">Callsign, hex</label><input id="ftext" type="text"><label for="fareas" title="Separate receiver areas that heard the flight: the departure coverage, each island in mid-ocean heard between two blind stretches, and the arrival coverage">Heard by</label><select id="fareas"><option value="0">any</option><option value="3">3 or more areas (an island in the middle)</option><option value="4">4 or more areas</option></select><label><input id="fnamed" type="checkbox"> review table only</label><span id="count"></span></div>
   <div id="tablewrap"><table id="ftab"><thead id="fhead"></thead><tbody id="fbody"></tbody></table></div></div>
  <div class="hgrip" id="g-list" title="Drag to resize"></div>
@@ -385,7 +385,7 @@ page = f"""<!DOCTYPE html>
    <span class="sw" style="background:#ff5050"></span>equator<span class="sw" style="background:rgba(255,170,40,.6);height:7px"></span>claim's zone (equator 90° E to 90° W through 180°, the area the presenter's claim covers)<span class="sw d" style="color:#ffd84a"></span>180° line
    <span class="sw land"></span>land (hover: name)<span class="sw bord"></span>borders. Drag: pan; wheel: zoom.</div></div>
   <div class="vgrip" id="g-2" title="Drag to resize"></div>
-  <div id="side"><div id="speedbox"><div id="speedhead"><b>Speed</b><span><span class="sw" style="background:#4fd1ff"></span>broadcast GS (measured)<span class="sw" style="background:#ff3fb4"></span>fix-to-fix, GE<span class="sw" style="background:#39ff14"></span>fix-to-fix, DP</span><label><input type="checkbox" id="logtog" checked> log scale</label></div>
+  <div id="side"><div id="speedbox"><div id="speedhead"><b>Speed</b><span><span class="sw" style="background:#4fd1ff"></span>broadcast GS (measured)<span class="sw" style="background:#ff3fb4"></span>fix-to-fix, GE<span class="sw" style="background:#39ff14"></span><span id="sleg">fix-to-fix, DP</span></span><label><input type="checkbox" id="logtog" checked> log scale</label></div>
    <canvas id="speedcv"></canvas><div id="speedsum"></div></div>
    <div class="hgrip" id="g-side" title="Drag to resize"></div>
    <div id="rawbox"><div id="rawhead"></div><div id="rawwrap"><table id="rawtab"></table></div></div></div>

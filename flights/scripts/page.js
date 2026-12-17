@@ -47,12 +47,16 @@ function presKm(lat, lon) {
   const c = (1 - fj) * Y[i0][j0] + fj * Y[i0][j0 + 1], d = (1 - fj) * Y[i0 + 1][j0] + fj * Y[i0 + 1][j0 + 1];
   return [(1 - fi) * a + fi * b, (1 - fi) * c + fi * d];
 }
-const SHEET_EXT = (() => { let m = 0; for (const A of [PG.x, PG.y]) for (const r of A) for (const v of r) m = Math.max(m, Math.abs(v)); return m * 1.03; })();
-const LAND_SHEET = LAND.map(r => r.map(p => presKm(p[0], p[1]))), BORD_SHEET = BORD.map(r => r.map(p => presKm(p[0], p[1])));
+// the comparison map: the presenter's sheet (DP) or the one-pole flat disc (AE: 111.195 km per degree north-south, each ring 2πR(90° − φ) around)
+function aeKm(lat, lon) { const c = 6371 * (90 - lat) * Math.PI / 180, l = lon * Math.PI / 180; return [c * Math.sin(l), -c * Math.cos(l)]; }
+let projSheet = presKm;
+let SHEET_EXT = (() => { let m = 0; for (const A of [PG.x, PG.y]) for (const r of A) for (const v of r) m = Math.max(m, Math.abs(v)); return m * 1.03; })();
+let LAND_SHEET = LAND.map(r => r.map(p => presKm(p[0], p[1]))), BORD_SHEET = BORD.map(r => r.map(p => presKm(p[0], p[1])));
+const DP_EXT = SHEET_EXT, ML = () => st.model === "ae" ? "AE" : "DP", MN = () => st.model === "ae" ? "the AE flat disc" : "the presenter's sheet";
 
 /* ---------------- state ---------------- */
 const st = {f: null, t: 0, play: false, rate: 600, last: 0, log: true,
-  globe: {lam0: -170, phi0: 0, zoom: 1.6, pan: [0, 0]}, sheet: {zoom: 1, pan: [0, 0]}, sort: {k: "date_utc", d: 1}};
+  model: "dp", globe: {lam0: -170, phi0: 0, zoom: 1.6, pan: [0, 0]}, sheet: {zoom: 1, pan: [0, 0]}, sort: {k: "date_utc", d: 1}};
 
 /* ---------------- tabs and hash ---------------- */
 const TABS = [["flights", "Flights"], ["routes", "Routes"], ["claim", "Claim 3 and outcome"], ["how", "How this was computed"], ["sources", "Data sources"]];
@@ -78,14 +82,15 @@ window.addEventListener("hashchange", applyHash);
 
 /* ---------------- banner ---------------- */
 const q0 = META.quotes[1];
-$("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</q> (<a href="${q0.url}" target="_blank" rel="noopener">${q0.label}</a>)</span>
-  <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a><span style="margin-left:18px"><span class="me">[M] measured</span> · [D] derived from coordinates · [P] predicted · <span class="co">GE: the globe (WGS84)</span> · <span class="sh">DP: the presenter's dual-pole sheet</span> · <span class="na">hover a column header for its definition</span></span>`;
+const bannerHTML = () => `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</q> (<a href="${q0.url}" target="_blank" rel="noopener">${q0.label}</a>)</span>
+  <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a><span style="margin-left:18px"><span class="me">[M] measured</span> · [D] derived from coordinates · [P] predicted · <span class="co">GE: the globe (WGS84)</span> · <span class="sh">${st.model === "ae" ? "AE: the one-pole flat disc (111.195 km per degree north-south, rings 2πR(90° − φ) around)" : "DP: the presenter's dual-pole sheet"}</span> · <span class="na">hover a column header for its definition</span></span>`;
+$("#banner").innerHTML = bannerHTML();
 
 /* ---------------- mid-route check: legs between heard stretches, one-speed arrival times, broadcast track against each map ---------------- */
 function gcBear(a, b) { const f1 = a[0] * DEG, f2 = b[0] * DEG, dl = (b[1] - a[1]) * DEG;
   return (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / DEG + 360) % 360; }
 function sheetBear(a, b) {   // straight line on the sheet from a toward b, clockwise from the sheet's north at a (the direction of increasing latitude there)
-  const A = presKm(a[0], a[1]), N = presKm(a[0] + 0.05, a[1]), E = presKm(a[0], a[1] + 0.05), B = presKm(b[0], b[1]);
+  const A = projSheet(a[0], a[1]), N = projSheet(a[0] + 0.05, a[1]), E = projSheet(a[0], a[1] + 0.05), B = projSheet(b[0], b[1]);
   const n = [N[0] - A[0], N[1] - A[1]], e = [E[0] - A[0], E[1] - A[1]], d = [B[0] - A[0], B[1] - A[1]], cr = (u, v) => u[0] * v[1] - u[1] * v[0];
   const g = Math.atan2(Math.abs(cr(n, d)), n[0] * d[0] + n[1] * d[1]) / DEG; return Math.sign(cr(n, d)) === Math.sign(cr(n, e)) ? g : 360 - g; }
 const angDiff = (u, v) => Math.abs(((u - v + 540) % 360) - 180);
@@ -122,12 +127,13 @@ for (const f of FL) f._st = stretches(f);
 const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;
 function covBar(f, w, h) { const S = f._st, T = S.at(-1).t1 || 1;
   return `<svg width="${w}" height="${h}" style="display:block"><rect width="${w}" height="${h}" fill="#1a2230"/>` + S.map(s => `<rect x="${(s.t0 / T * w).toFixed(1)}" width="${Math.max(1.5, (s.t1 - s.t0) / T * w).toFixed(1)}" height="${h}" fill="#4fd1ff"/>`).join("") + `</svg>`; }
-for (const f of FL) { const m = f._mid = midCheck(f), w = m.wps[0];
+function derive() { for (const f of FL) { const m = f._mid = midCheck(f), w = m.wps[0];
   f.dv_ge = w && w.gs != null ? m.vge - w.gs : null; f.dv_dp = w && w.gs != null ? m.vdp - w.gs : null;   // derived constant speed (takeoff to landing) minus the speed broadcast at the island mid point, km/h
   f.areas = 2 + m.wps.length; f.coverage = f.recorded_pct;   // departure coverage, each island stretch, arrival coverage
   f.mid_heard_min = w ? w.tm : null; f.mid_gs = w ? w.gs : null; f.mid_ge_dmin = w ? w.dge : null; f.mid_dp_dmin = w ? w.ddp : null;
   const dd = m.dirs.map(d => [angDiff(d.leave.own, d.leave.ge), angDiff(d.arrive.own, d.arrive.ge)]).flat(), ds = m.dirs.map(d => [angDiff(d.leave.own, d.leave.dp), angDiff(d.arrive.own, d.arrive.dp)]).flat();
-  f.dir_ge_max = dd.length ? Math.max(...dd) : null; f.dir_dp_max = ds.length ? Math.max(...ds) : null; }
+  f.dir_ge_max = dd.length ? Math.max(...dd) : null; f.dir_dp_max = ds.length ? Math.max(...ds) : null; } }
+derive();
 
 /* ---------------- flight list ---------------- */
 const KEY = new Set(["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"]);
@@ -173,7 +179,9 @@ const cell = (f, k) => {
 const routes = [...new Set(FL.map(f => f.route))].sort(), days = [...new Set(FL.map(f => f.date_utc))].sort();
 $("#froute").innerHTML = `<option value="">all (${routes.length})</option>` + routes.map(r => `<option>${r}</option>`).join("");
 $("#fdate").innerHTML = `<option value="">all</option>` + days.map(r => `<option>${r}</option>`).join("");
-$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd, tg, tip]) => `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(tip + (tg ? " [" + TAGT[tg] + "]" : "") + (fdef(k) ? "\n\n" + fdef(k) : ""))}">${n}${tg ? `<span class="kind ${kd}">${tg}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
+function renderHead() { $("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd, tg, tip]) => { n = n.replace(/^DP/, ML()); tip = tip.replace(/the presenter's (dual-pole )?sheet/g, MN());
+  return `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(tip + (tg ? " [" + TAGT[tg] + "]" : "") + (fdef(k) && st.model !== "ae" ? "\n\n" + fdef(k) : ""))}">${n}${tg ? `<span class="kind ${kd}">${tg}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`; }).join("") + "</tr>"; }
+renderHead();
 $("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); };
 for (const id of ["#froute", "#fdate", "#fmin", "#fmax", "#ftext", "#fareas"]) $(id).oninput = renderList;
 $("#fnamed").onchange = renderList;
@@ -188,6 +196,26 @@ function renderList() {
   $("#fbody").innerHTML = xs.map(f => `<tr class="click${st.f && st.f.id === f.id ? " sel" : ""}" id="row-${f.id}" data-id="${f.id}">` + COLS.map(([k, , , l, kd]) => `<td class="${l} ${kd}${KEY.has(k) ? " key" : ""}">${cell(f, k)}</td>`).join("") + "</tr>").join("");
   $("#count").textContent = `${xs.length} of ${FL.length} flights shown`;
 }
+/* ---------------- comparison model: DP sheet or AE flat disc ---------------- */
+const SHEETF = ["sheet_airports_km", "sheet_airports_kmh", "sheet_airports_xy_km", "sheet_time_at_cruise_h", "sheet_ratio", "sheet_along_fixes_km", "sheet_along_fixes_kmh"], SHEETC = ["sheet_x_km", "sheet_y_km", "step_sheet_km", "step_sheet_kmh"];
+function setModel(m) {
+  st.model = m;
+  for (const f of FL) {
+    if (!f._dp) f._dp = {f: Object.fromEntries(SHEETF.map(k => [k, f[k]])), c: f.fixes.map(x => SHEETC.map(k => x[C[k]]))};
+    if (m === "ae") { if (!f._ae) { const X = f.fixes, c = [], h = f.airborne_min / 60; let along = 0, prev = null;
+        for (const x of X) { const q = aeKm(x[C.lat_deg], x[C.lon_deg]), st_ = prev ? Math.hypot(q[0] - prev[0], q[1] - prev[1]) : null, dt = x[C.step_dt_s];
+          if (st_ != null) along += st_; c.push([q[0], q[1], st_, st_ != null && dt > 0 ? st_ / (dt / 3600) : null]); prev = q; }
+        const A = aeKm(f.airport_origin.lat, f.airport_origin.lon), B = aeKm(f.airport_destination.lat, f.airport_destination.lon), d = Math.hypot(A[0] - B[0], A[1] - B[1]), v = f.gs_cruise_median_kmh;
+        f._ae = {f: {sheet_airports_km: d, sheet_airports_kmh: d / h, sheet_airports_xy_km: [A, B], sheet_time_at_cruise_h: v ? d / v : null, sheet_ratio: v ? d / (v * h) : null, sheet_along_fixes_km: along, sheet_along_fixes_kmh: along / h}, c}; }
+      Object.assign(f, f._ae.f); f.fixes.forEach((x, i) => SHEETC.forEach((k, j) => x[C[k]] = f._ae.c[i][j])); }
+    else { Object.assign(f, f._dp.f); f.fixes.forEach((x, i) => SHEETC.forEach((k, j) => x[C[k]] = f._dp.c[i][j])); }
+  }
+  projSheet = m === "ae" ? aeKm : presKm; SHEET_EXT = m === "ae" ? Math.PI * 6371 * 1.03 : DP_EXT;
+  LAND_SHEET = LAND.map(r => r.map(p => projSheet(p[0], p[1]))); BORD_SHEET = BORD.map(r => r.map(p => projSheet(p[0], p[1])));
+  derive(); renderHead(); renderList(); $("#banner").innerHTML = bannerHTML(); $("#fminlab").textContent = ML() + " speed needed from"; $("#sleg").textContent = "fix-to-fix, " + ML();
+  if (st.f) selectFlight(st.f.id, false); else draw();
+}
+$("#fmodel").onchange = e => setModel(e.target.value);
 $("#fbody").onclick = e => { const tr = e.target.closest("tr"); if (tr) selectFlight(tr.dataset.id, true); };
 
 /* ---------------- flight selection ---------------- */
@@ -199,8 +227,9 @@ function selectFlight(id, push) {
   const t0 = f.fixes[0][C.t_unix_s], t1 = f.fixes.at(-1)[C.t_unix_s];
   $("#scrub").min = t0; $("#scrub").max = t1; $("#scrub").step = 1;
   buildRaw(f); buildSpeedSummary(f); buildCoverage(f); buildMid(f);
+  if (st.model === "ae") { const el = $("#speedsum"); el.innerHTML = el.innerHTML.replace(/\bDP\b/g, "AE").replace(/the presenter's (dual-pole )?sheet/g, "the AE flat disc"); }
   $("#gcap").innerHTML = `<b>Globe (orthographic view)</b>: ${esc(f.callsign)} ${f.route}, ${f.date_utc}. Every fix at its broadcast latitude and longitude.`;
-  $("#scap").innerHTML = `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet (the lines the sheet distance adds up); the equator is drawn on both sides of the tear.`;
+  $("#scap").innerHTML = st.model === "ae" ? `<b>AE flat disc</b>: the same fixes on the one-pole flat disc (111.195 km per degree north-south, each ring 2πR(90° − φ) around). Lines between fixes are straight on the disc (the lines the disc distance adds up).` : `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet (the lines the sheet distance adds up); the equator is drawn on both sides of the tear.`;
   setT(t0); draw();
 }
 function idxAt(f, t) { let lo = 0, hi = f.fixes.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (f.fixes[m][C.t_unix_s] <= t) lo = m; else hi = m - 1; } return lo; }
@@ -297,9 +326,9 @@ function drawLabels(c, scr, which) {
   c.textBaseline = "alphabetic"; }
 function drawSheetBase() {
   const z = SZ.sheet, v = st.sheet, key = [v.zoom, v.pan, z.w, z.h, st.f && st.f.id].join();
-  const lc = landCv.sheet; if (landCache.sheet === key) return lc; landCache.sheet = key;
+  const lc = landCv.sheet; if (landCache.sheet === key + st.model) return lc; landCache.sheet = key + st.model;
   lc.width = z.w * z.dpr; lc.height = z.h * z.dpr; const c = lc.getContext("2d"); c.setTransform(z.dpr, 0, 0, z.dpr, 0, 0);
-  const sp = (la, lo) => { const q = presKm(la, lo); return sScr(q[0], q[1]); }, tear = Math.max(z.w, z.h) * 0.08;
+  const sp = (la, lo) => { const q = projSheet(la, lo); return sScr(q[0], q[1]); }, tear = Math.max(z.w, z.h) * 0.08;
   for (let la = -75; la <= 75; la += 15) { if (!la) continue; const p = []; for (let lo = -180; lo <= 180; lo += 2) p.push([la, lo]); line(c, p, sp, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}, tear); }
   for (let lo = -165; lo < 180; lo += 15) { const p = []; for (let la = -89; la <= 89; la += 1) p.push([la, lo]); line(c, p, sp, {strokeStyle: "rgba(90,120,160,.25)", lineWidth: 1}, tear); }
   const lw = landLW(v.zoom); landScr.sheet = [];
@@ -512,7 +541,7 @@ $("#dljson").onclick = () => { const a = document.createElement("a"); a.href = U
 /* ---------------- self test ---------------- */
 function selftest() { const out = [];
   const f = FBYID[META.worked.flight], p = f.fixes[META.worked.fix];
-  const xy = presKm(p[C.lat_deg], p[C.lon_deg]); out.push(`proj check ${Math.abs(xy[0] - p[C.sheet_x_km]) < 0.2 && Math.abs(xy[1] - p[C.sheet_y_km]) < 0.2 ? "ok" : "FAIL"}`);
+  const xy = projSheet(p[C.lat_deg], p[C.lon_deg]); out.push(`proj check ${Math.abs(xy[0] - p[C.sheet_x_km]) < 0.2 && Math.abs(xy[1] - p[C.sheet_y_km]) < 0.2 ? "ok" : "FAIL"}`);
   out.push(`flights ${FL.length}, fixes ${FL.reduce((s, f) => s + f.fixes.length, 0)}, crossing 180: ${FL.filter(f => f.crosses_180).length}`);
   $("#selftest").textContent = "Self-test: " + out.join("; "); document.body.dataset.selftest = out.join("; "); }
 
