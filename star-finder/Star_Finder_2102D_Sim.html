@@ -37,7 +37,7 @@ a{color:#7cc0ff}
 <div class="n">Drag to turn the view; Ctrl + mouse wheel to zoom.</div><div class="n" id="vread"></div></div>
 <div class="panel" id="bp"><h2>The star base and the template <span class="dim" id="btitle"></span></h2><canvas id="b" width="600" height="600"></canvas>
 <div class="row"><label>Stars <select id="hemi"><option value="all">all</option><option value="N">north (δ above 0°)</option><option value="S">south (δ below 0°)</option></select></label> <button id="prev">◀ Previous</button><button id="next">Next ▶</button><button id="cyc">Auto-cycle</button> <span class="dim" id="cycv"></span></div>
-<div class="row"><label>Template <select id="tmode"><option value="sphere">sphere (as printed)</option><option value="flat">flat ground, 1:1</option><option value="both">both</option></select></label> <label><input type="checkbox" id="scan"> 1977 scan under the base</label></div>
+<div class="row"><label>Template <select id="tmode"><option value="sphere">sphere (as printed)</option><option value="flat">flat ground, 1:1</option><option value="both">both</option></select></label> <label>Grid <select id="grid"><option value="5">as printed: every 5°</option><option value="light">light: 10° altitude, 30° azimuth</option></select></label> <label><input type="checkbox" id="scan"> 1977 scan under the base</label></div>
 <div class="n">Ctrl + mouse wheel zooms the base at the cursor; drag to move it, double-click to reset. Seen from outside the sphere, above the pole, as in the 3D view. Each side shows the whole sky, out to the opposite pole at the rim. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. On the template, N points from the zenith cross toward the pole and S out along the arrow; bearings are read from the curves. <span class="tpl">Blue: the template worked out on a sphere.</span> <span class="flt">Orange: a template for a flat ground at 1:1 (111.195 km per degree in every direction).</span> Click a star to read it.</div></div>
 </div>
 
@@ -168,6 +168,7 @@ function drawV() {
 }
 
 /* ---------------- 2D star base ---------------- */
+const dense = () => $("grid").value === "5", gA = () => dense() ? 5 : 10, gZ = () => dense() ? 5 : 30, gL = () => dense() ? 10 : 30;
 const BZ = {k: 1, x: 0, y: 0, drag: null, moved: 0};
 const b = $("b"), bx = b.getContext("2d"), LIM = 180;   // each side runs to the opposite pole (Bowditch, 1977, p. 630)
 function bxy(dec, ra) { const N = side() === "N", r = (N ? 90 - dec : 90 + dec) / LIM * (b.width / 2 - 34), a = ra * DEG;
@@ -188,7 +189,7 @@ function drawB() {
   // template, turned to LHA♈︎
   const tm = $("tmode").value;
   const TW = c => c.k === "alt" && c.v === 0 ? 2 : c.v % 10 ? .55 : 1.1;
-  if (tm !== "flat") for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, TW(c));
+  if (tm !== "flat") for (const c of TPL) if (!(c.v % (c.k === "alt" ? gA() : gZ()))) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, TW(c));
   if (tm !== "sphere") drawFlat2D(ctx, L);
 
   const z = bxy(st.obs.lat, L), a = L * DEG, ex = cx + R * Math.cos(a), ey = cx + (N ? -1 : 1) * R * Math.sin(a);
@@ -206,12 +207,12 @@ function drawB() {
   const ZL = Z => ({0: "N", 90: "E", 180: "S", 270: "W"})[Z] || `${Z}°`;
   ctx.font = `bold ${12 / BZ.k}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.strokeStyle = "#070a10"; ctx.lineWidth = 3.5 / BZ.k; ctx.lineJoin = "round";
   ctx.font = `bold ${10.5 / BZ.k}px system-ui`;
-  for (let Z = 0; Z < 360; Z += 10) {
+  for (let Z = 0; Z < 360; Z += gL()) {
     if (tm !== "flat") { const e = hz2eq(4, Z, st.obs.lat), q = bxy(e.dec, L - e.H); if (q[2]) { ctx.fillStyle = C.tplHi; ctx.strokeText(ZL(Z), q[0], q[1]); ctx.fillText(ZL(Z), q[0], q[1]); } }
     if (tm !== "sphere") { const F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, X = F.Z[0] + 86 * (F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG)), Y = F.Z[1] + 86 * (F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG));
       ctx.fillStyle = C.pol; ctx.strokeText(ZL(Z), cx + sc * X, cx + (N ? -1 : 1) * sc * Y); ctx.fillText(ZL(Z), cx + sc * X, cx + (N ? -1 : 1) * sc * Y); } }
   ctx.font = `${10 / BZ.k}px system-ui`;
-  for (let h = 10; h <= 80; h += 10) for (const Z of [0, 180]) {
+  if (dense()) for (let h = 10; h <= 80; h += 10) for (const Z of [0, 180]) {
     if (tm !== "flat") { const e = hz2eq(h, Z, st.obs.lat), q = bxy(e.dec, L - e.H); if (q[2]) { ctx.fillStyle = C.tplHi; ctx.strokeText(h, q[0] + 9 / BZ.k, q[1]); ctx.fillText(h, q[0] + 9 / BZ.k, q[1]); } }
     if (tm !== "sphere") { const F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, c = Math.cos(Z * DEG), X = F.Z[0] + (90 - h) * F.n[0] * c, Y = F.Z[1] + (90 - h) * F.n[1] * c;
       ctx.fillStyle = C.pol; ctx.strokeText(h, cx + sc * X - 9 / BZ.k, cx + (N ? -1 : 1) * sc * Y); ctx.fillText(h, cx + sc * X - 9 / BZ.k, cx + (N ? -1 : 1) * sc * Y); } }
@@ -234,9 +235,9 @@ function flatRead(dec, ra, phi, L, Nside = side() === "N") { const F = flatFrame
 function drawFlat2D(ctx, L) { const N = side() === "N", F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, cx = b.width / 2;
   const toC = ([X, Y]) => [cx + sc * X, cx + (N ? -1 : 1) * sc * Y];
   ctx.strokeStyle = C.pol; ctx.lineWidth = 1.1 / BZ.k;
-  for (let h = 0; h <= 80; h += 5) { ctx.lineWidth = (h ? h % 10 ? .55 : 1.1 : 2) / BZ.k; ctx.beginPath(); for (let t = 0; t <= 360; t += 3) { const q = toC([F.Z[0] + (90 - h) * Math.cos(t * DEG), F.Z[1] + (90 - h) * Math.sin(t * DEG)]); t ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
+  for (let h = 0; h <= 80; h += gA()) { ctx.lineWidth = (h ? h % 10 ? .55 : 1.1 : 2) / BZ.k; ctx.beginPath(); for (let t = 0; t <= 360; t += 3) { const q = toC([F.Z[0] + (90 - h) * Math.cos(t * DEG), F.Z[1] + (90 - h) * Math.sin(t * DEG)]); t ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
   ctx.lineWidth = 1.1 / BZ.k;
-  for (let Z = 0; Z < 360; Z += 5) { ctx.lineWidth = (Z % 10 ? .55 : 1.1) / BZ.k; const d = [F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG), F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG)];
+  for (let Z = 0; Z < 360; Z += gZ()) { ctx.lineWidth = (Z % 10 ? .55 : 1.1) / BZ.k; const d = [F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG), F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG)];
     const a = toC([F.Z[0] + 10 * d[0], F.Z[1] + 10 * d[1]]), q = toC([F.Z[0] + 90 * d[0], F.Z[1] + 90 * d[1]]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
 /* ---------------- Bowditch (1977) scans, registered by the star dots ----------------
    Overlay pixel P = Ux*A[0] + Uy*A[1] + A[2]; U in degrees from the pole: south (Fig. 2210a) U = (-c sin RA, c cos RA),
@@ -472,6 +473,7 @@ b.addEventListener("dblclick", () => { BZ.k = 1; BZ.x = BZ.y = 0; });
   if (q.get("shift")) $("shift").onclick({target: $("shift")});
   if (q.get("play")) $("play").onclick({target: $("play")});
   if (q.get("hemi")) { $("hemi").value = q.get("hemi"); }
+  if (q.get("grid")) $("grid").value = q.get("grid");
   if (q.get("tmode")) $("tmode").value = q.get("tmode");
   if (q.get("scan")) $("scan").checked = true;
   if (q.get("tab")) showTab(q.get("tab")); }
