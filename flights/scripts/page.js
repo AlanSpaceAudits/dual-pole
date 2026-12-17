@@ -93,8 +93,10 @@ function midCheck(f) {
   const X = f.fixes, n = X.length, t = k => X[k][C.t_unix_s], pos = k => [X[k][C.lat_deg], X[k][C.lon_deg]];
   const cg = [0], cs = [0]; for (let k = 1; k < n; k++) { cg.push(cg[k - 1] + (X[k][C.step_globe_km] || 0)); cs.push(cs[k - 1] + (X[k][C.step_sheet_km] || 0)); }
   const cl = []; let cur = [0]; for (let k = 1; k < n; k++) { if (t(k) - t(k - 1) > 600) { cl.push(cur); cur = [k]; } else cur.push(k); } cl.push(cur);
-  let mids = cl.slice(1, -1).filter(c => c.length >= 3).map(c => c[c.length >> 1]);
-  if (!mids.length) { let g = 0; for (let k = 1; k < n; k++) if (t(k) - t(k - 1) > (g ? t(g) - t(g - 1) : 3600)) g = k; if (g && g < n - 1) mids = [g]; }
+  // a waypoint is mid-route only when it lies 1,500 km or more from both airports, beyond departure and arrival coverage
+  const away = k => X[k][C.km_from_origin] >= 1500 && X[k][C.km_from_destination] >= 1500;
+  let mids = cl.slice(1, -1).filter(c => c.length >= 3).map(c => c[c.length >> 1]).filter(away);
+  if (!mids.length) { let g = 0; for (let k = 1; k < n; k++) if (t(k) - t(k - 1) > (g ? t(g) - t(g - 1) : 3600)) g = k; if (g && g < n - 1 && away(g)) mids = [g]; }
   const T = (t(n - 1) - t(0)) / 60, W = [0].concat(mids, [n - 1]);
   const cruise = (a, b) => { const v = []; for (let k = a; k <= b; k++) if (X[k][C.alt_baro_ft] >= 25000 && X[k][C.gs_kmh] != null) v.push(X[k][C.gs_kmh]); v.sort((p, q) => p - q); return v.length ? v[v.length >> 1] : null; };
   const legs = []; for (let i = 1; i < W.length; i++) { const a = W[i - 1], b = W[i], h = (t(b) - t(a)) / 3600;
@@ -381,7 +383,7 @@ function buildMid(f) {
   const m = f._mid, X = f.fixes, at = k => hms(new Date(X[k][C.t_unix_s] * 1000).toISOString()), where = k => `${fmt(X[k][C.lat_deg], 2)}°, ${fmt(X[k][C.lon_deg], 2)}°, ${(X[k][C.alt_baro_ft] ?? 0).toLocaleString("en-US")} ft`;
   const nm = k => k === 0 ? "first fix" : k === X.length - 1 ? "last fix" : `heard ${where(k)}`, sg = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 0), ok = (v, lim) => v <= lim ? "okc" : "badc";
   let h = `<div class="mid"><b>Mid-route check</b> <span class="na">(D = v × t on each leg; one constant speed from the first and last fix alone)</span>`;
-  if (!m.wps.length) { $("#speedsum").insertAdjacentHTML("beforeend", h + `<br><span class="na">No receiver heard this flight between its departure and arrival coverage: one leg.</span></div>`); return; }
+  if (!m.wps.length) { $("#speedsum").insertAdjacentHTML("beforeend", h + `<br><span class="na">No receiver heard this flight mid-route (1,500 km or more from both airports): one leg, the table above is the check.</span></div>`); return; }
   h += `<table><tr><th class="l">Leg</th><th>min</th><th>own v [M]</th><th class="co">GE km</th><th class="co">GE v</th><th class="sh">DP km</th><th class="sh">DP v</th></tr>` + m.legs.map(L => {
     const inR = v => v >= SR.lo && v <= SR.hi; return `<tr><td class="l">${nm(L.a)} → ${nm(L.b)}</td><td>${fmt(L.min, 0)}</td><td class="me">${L.own != null ? fmt(L.own, 0) : ""}</td><td class="co">${fmt(L.ge, 0)}</td><td class="${inR(L.gev) ? "okc" : "badc"}">${fmt(L.gev, 0)}</td><td class="sh">${fmt(L.dp, 0)}</td><td class="${inR(L.dpv) ? "okc" : "badc"}">${fmt(L.dpv, 0)}</td></tr>`; }).join("") + `</table>`;
   h += `<table><tr><th class="l">Heard mid-route</th><th>at [M] min</th><th class="co">GE [P] min</th><th class="sh">DP [P] min</th></tr>` + m.wps.map(w => `<tr><td class="l">${at(w.k)} UTC, ${where(w.k)}</td><td class="me">${fmt(w.tm, 0)}</td><td>${fmt(w.ge, 0)} <span class="${ok(Math.abs(w.dge), 30)}">${sg(w.dge)}</span></td><td>${fmt(w.dp, 0)} <span class="${ok(Math.abs(w.ddp), 30)}">${sg(w.ddp)}</span></td></tr>`).join("") + `</table>`;
