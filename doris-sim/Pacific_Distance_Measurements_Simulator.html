@@ -1061,7 +1061,10 @@ const MAPS = [["disc", "Flat disc"], ["dualpole", "Dual-pole AE"], ["presenter",
 function flownLegs(x) {
   const P = x.pts, cl = []; let cur = [0];
   for (let k = 1; k < P.length; k++) { if (P[k][3] - P[k - 1][3] > 600) { cl.push(cur); cur = [k]; } else cur.push(k); } cl.push(cur);
-  const mids = cl.slice(1, -1).filter(c => c.length >= 3).map(c => c[c.length >> 1]); if (!mids.length) return null;
+  let mids = cl.slice(1, -1).filter(c => c.length >= 3).map(c => c[c.length >> 1]);
+  if (!mids.length) { let g = 0; for (let k = 1; k < P.length; k++) if (P[k][3] - P[k - 1][3] > (g ? P[g][3] - P[g - 1][3] : 3600)) g = k;   // no mid-route stretch: the first report after the longest ocean gap (1 h or more)
+    if (g && g < P.length - 1) mids = [g]; }
+  if (!mids.length) return null;
   const W = [0].concat(mids, [P.length - 1]);
   const len = (p, a, b) => { let d = 0; for (let k = a + 1; k <= b; k++) { const u = [P[k - 1][0], P[k - 1][1]], v = [P[k][0], P[k][1]]; d += p === "globe" ? gcKm(u, v) : mapKm(p, u, v); } return d; };
   return {W, len};
@@ -1070,8 +1073,8 @@ function legCheck(x) {
   const L = flownLegs(x), r = x.r; if (!L) return `<h3>Leg check</h3><p class="muted">No receiver heard this flight between its departure and arrival coverage, so it is one leg: the table above is the check.</p>`;
   const P = x.pts, W = L.W, v = r.broadcast_gs_cruise_median_kmh, lo = SR.min_flight_median_kmh, hi = SR.p99_kmh, maps = [["globe", "Globe"]].concat(MAPS);
   const t0 = Date.parse(r.first_report_utc), at = k => new Date(t0 + P[k][3] * 1000).toISOString().slice(11, 16) + " UTC";
-  const name = k => k === 0 ? "take-off" : k === P.length - 1 ? "landing" : `heard at ${fmt(P[k][0], 2)}°, ${fmt(P[k][1], 2)}°, ${P[k][2].toLocaleString("en-US")} ft`;
-  let h = `<h3>Leg check: D = v × t on each leg</h3><p class="muted">The flight is cut where receivers heard it mid-route. Each leg has its own measured time; each map gives its own distance along the reports (straight on that map across a gap; great circle on the globe). Speed needed = distance ÷ time. ✓ when it lies in the ground speeds airliners reach in these records (${fmt(lo, 0)} to ${fmt(hi, 0)} km/h). The aircraft's own cruise median: <b>${fmt(v, 0)} km/h</b>.</p>
+  const name = k => k === 0 ? "take-off" : k === P.length - 1 ? "landing" : `${P[k][3] - P[k - 1][3] > 600 ? "heard again" : "heard"} at ${fmt(P[k][0], 2)}°, ${fmt(P[k][1], 2)}°, ${P[k][2].toLocaleString("en-US")} ft`;
+  let h = `<h3>Leg check: D = v × t on each leg</h3><p class="muted">The flight is cut where receivers heard it mid-route; with no mid-route stretch, where receivers hear it again after the longest ocean gap. Each leg has its own measured time; each map gives its own distance along the reports (straight on that map across a gap; great circle on the globe). Speed needed = distance ÷ time. ✓ when it lies in the ground speeds airliners reach in these records (${fmt(lo, 0)} to ${fmt(hi, 0)} km/h). The aircraft's own cruise median: <b>${fmt(v, 0)} km/h</b>.</p>
   <div class="tw"><table><tr><th>Leg</th><th class="n">time</th>${maps.map(([p, n]) => `<th class="n c-${p}">${n}</th>`).join("")}</tr>`;
   const D = maps.map(() => []);
   for (let k = 1; k < W.length; k++) { const a = W[k - 1], b = W[k], mins = (P[b][3] - P[a][3]) / 60;
