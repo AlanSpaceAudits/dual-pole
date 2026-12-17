@@ -126,8 +126,8 @@ const COLS = [   // [key, short name, unit, align, map colour, tag: M measured, 
   ["mid_heard_min", "Mid", "min", "", "me", "M", "Mid-route check: minutes after takeoff at which receivers heard the aircraft mid-route (the middle of a heard stretch), or heard it again after the longest ocean gap"],
   ["mid_ge_dmin", "GE Δ", "min", "", "co", "P", "Mid-route check: one constant speed from the takeoff and landing times alone, along the reports on the globe, puts the aircraft at that point this many minutes from when it was heard there"],
   ["mid_dp_dmin", "DP Δ", "min", "", "sh", "P", "Mid-route check: the same on the presenter's sheet"],
-  ["dir_ge_max", "GE ∠", "max°", "", "co", "P", "Largest difference between the aircraft's own broadcast track and the globe's direction (great circle) at the ends of its ocean gaps"],
-  ["dir_dp_max", "DP ∠", "max°", "", "sh", "P", "Largest difference between the aircraft's own broadcast track and the sheet's direction (straight line, from the sheet's north) at the ends of its ocean gaps"]];
+  ["dir_ge_max", "GE Az", "max°", "", "co", "P", "Largest difference between the aircraft's own broadcast track and the globe's direction (great circle) at the ends of its ocean gaps"],
+  ["dir_dp_max", "DP Az", "max°", "", "sh", "P", "Largest difference between the aircraft's own broadcast track and the sheet's direction (straight line, from the sheet's north) at the ends of its ocean gaps"]];
 const TAGT = {M: "M: measured", D: "D: derived from coordinates on that map", P: "P: predicted on that map"};
 const cell = (f, k) => {
   const v = f[k];
