@@ -34,11 +34,11 @@ a{color:#7cc0ff}
 <div class="panel" id="vp"><h2>3D: sky sphere, globe and template</h2><canvas id="v" width="900" height="600"></canvas>
 <div class="row"><label>Flatten <input type="range" id="u" min="0" max="1" step="0.001" value="0" style="width:16em"></label> <button id="flat">Flatten</button><button id="round">Back to the sphere</button>
 <label><input type="checkbox" id="names" checked> Star names</label> <label><input type="checkbox" id="earth" checked> Globe</label></div>
-<div class="n" id="vread"></div></div>
+<div class="n">Drag to turn the view; Ctrl + mouse wheel to zoom.</div><div class="n" id="vread"></div></div>
 <div class="panel" id="bp"><h2>The star base and the template <span class="dim" id="btitle"></span></h2><canvas id="b" width="600" height="600"></canvas>
 <div class="row"><label>Stars <select id="hemi"><option value="all">all</option><option value="N">north (δ above 0°)</option><option value="S">south (δ below 0°)</option></select></label> <button id="prev">◀ Previous</button><button id="next">Next ▶</button><button id="cyc">Auto-cycle</button> <span class="dim" id="cycv"></span></div>
 <div class="row"><label>Template <select id="tmode"><option value="sphere">sphere (as printed)</option><option value="flat">flat ground, 1:1</option><option value="both">both</option></select></label> <label><input type="checkbox" id="scan"> 1977 scan under the base</label></div>
-<div class="n">Seen from outside the sphere, above the pole, as in the 3D view. Each side shows the whole sky, out to the opposite pole at the rim. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. <span class="tpl">Blue: the template worked out on a sphere.</span> <span class="flt">Orange: a template for a flat ground at 1:1 (111.195 km per degree in every direction).</span> Click a star to read it.</div></div>
+<div class="n">Ctrl + mouse wheel zooms the base at the cursor; drag to move it, double-click to reset. Seen from outside the sphere, above the pole, as in the 3D view. Each side shows the whole sky, out to the opposite pole at the rim. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. <span class="tpl">Blue: the template worked out on a sphere.</span> <span class="flt">Orange: a template for a flat ground at 1:1 (111.195 km per degree in every direction).</span> Click a star to read it.</div></div>
 </div>
 
 <div class="wrap"><div class="panel" style="flex:1">
@@ -167,19 +167,21 @@ function drawV() {
 }
 
 /* ---------------- 2D star base ---------------- */
+const BZ = {k: 1, x: 0, y: 0, drag: null, moved: 0};
 const b = $("b"), bx = b.getContext("2d"), LIM = 180;   // each side runs to the opposite pole (Bowditch, 1977, p. 630)
 function bxy(dec, ra) { const N = side() === "N", r = (N ? 90 - dec : 90 + dec) / LIM * (b.width / 2 - 34), a = ra * DEG;
   return [b.width / 2 + r * Math.cos(a), b.height / 2 + (N ? -1 : 1) * r * Math.sin(a), (N ? 90 - dec : 90 + dec) <= LIM]; }
-function line2(pts, col, w, dash) { const ctx = bx; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); let on = false;
+function line2(pts, col, w, dash) { const ctx = bx; ctx.strokeStyle = col; ctx.lineWidth = (w) / BZ.k; ctx.setLineDash(dash || []); ctx.beginPath(); let on = false;
   for (const [d, ra] of pts) { const p = bxy(d, ra); if (!p[2]) { on = false; continue; } on ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); on = true; } ctx.stroke(); ctx.setLineDash([]); }
 function drawB() {
   const ctx = bx, W = b.width, N = side() === "N", L = lha(), cx = W / 2, R = W / 2 - 34;
-  ctx.fillStyle = "#070a10"; ctx.fillRect(0, 0, W, b.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#070a10"; ctx.fillRect(0, 0, W, b.height);
+  ctx.setTransform(BZ.k, 0, 0, BZ.k, BZ.x, BZ.y);
   ctx.fillStyle = "#0e141e"; ctx.beginPath(); ctx.arc(cx, cx, R, 0, 7); ctx.fill();
   if ($("scan").checked) drawScan(ctx, N, cx, R);
   for (let k = 10; k <= LIM; k += 10) { const p = []; for (let r = 0; r <= 360; r += 2) p.push([N ? 90 - k : k - 90, r]); line2(p, k === 90 ? "rgba(232,217,168,.5)" : C.grid, k === 90 ? 1.3 : 1); }
   for (let r = 0; r < 360; r += 30) line2([[N ? 90 : -90, r], [N ? -89.9 : 89.9, r]], C.grid, 1);
-  ctx.font = "11px system-ui"; ctx.fillStyle = "#a9b4c0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `${11 / BZ.k}px system-ui`; ctx.fillStyle = "#a9b4c0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (let r = 0; r < 360; r += 10) { const a = r * DEG, x = cx + (R + 14) * Math.cos(a), y = cx + (N ? -1 : 1) * (R + 14) * Math.sin(a); ctx.fillText(r === 0 ? "♈︎︎ 0" : r, x, y); }
   for (let k = 30; k < LIM; k += 30) { const p = bxy(N ? 90 - k : k - 90, 90); ctx.fillStyle = "#8792a0"; ctx.fillText(`${N ? 90 - k : k - 90}°`, p[0] + 12, p[1]); }
   // template, turned to LHA♈︎
@@ -187,18 +189,19 @@ function drawB() {
   if (tm !== "flat") for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.1);
   if (tm !== "sphere") drawFlat2D(ctx, L);
   const z = bxy(st.obs.lat, L), a = L * DEG, ex = cx + R * Math.cos(a), ey = cx + (N ? -1 : 1) * R * Math.sin(a);
-  ctx.strokeStyle = C.tplHi; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cx); ctx.lineTo(ex, ey); ctx.stroke();
-  ctx.fillStyle = C.tplHi; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(z[0], z[1], 4, 0, 7); ctx.fill();
+  ctx.strokeStyle = C.tplHi; ctx.lineWidth = (2) / BZ.k; ctx.beginPath(); ctx.moveTo(cx, cx); ctx.lineTo(ex, ey); ctx.stroke();
+  ctx.fillStyle = C.tplHi; ctx.beginPath(); ctx.arc(ex, ey, 5 / BZ.k, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(z[0], z[1], 4 / BZ.k, 0, 7); ctx.fill();
   // selected star's own altitude curve and azimuth line
   const s = BY[st.star], A = s && altaz(s.dec, w360(L - s.ra), st.obs.lat);
   if (s && A.alt > 0) { const p = [], q = []; for (let Z = 0; Z <= 360; Z += 2) { const e = hz2eq(A.alt, Z, st.obs.lat); p.push([e.dec, L - e.H]); }
     for (let h = 0; h <= 90; h += 1) { const e = hz2eq(h, A.az, st.obs.lat); q.push([e.dec, L - e.H]); } line2(p, C.sel, 1.6, [5, 4]); line2(q, C.sel, 1.6, [5, 4]); }
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   for (const t of STARS) { if ((!t.name && t.v > 3) || !inHemi(t)) continue; const p = bxy(t.dec, t.ra); if (!p[2]) continue;
-    ctx.fillStyle = t === s ? C.sel : C.sky; ctx.beginPath(); ctx.arc(p[0], p[1], t === s ? 4.5 : Math.max(1, 3.4 - t.v * .6), 0, 7); ctx.fill();
-    if (t.name) { ctx.fillStyle = t === s ? C.sel : "rgba(232,217,168,.75)"; ctx.font = "10.5px system-ui"; ctx.fillText(t.name, p[0] + 5, p[1] - 3); } }
-  const pp = polPlace(), q = bxy(pp.dec, pp.ra); ctx.strokeStyle = C.pol; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, 7); ctx.stroke();
-  $("btitle").textContent = `· ${N ? "north" : "south"} side · template for ${f1(st.obs.lat)}° · LHA♈︎ ${f2(L)}°`;
+    ctx.fillStyle = t === s ? C.sel : C.sky; ctx.beginPath(); ctx.arc(p[0], p[1], (t === s ? 4.5 : Math.max(1, 3.4 - t.v * .6)) / BZ.k, 0, 7); ctx.fill();
+    if (t.name) { ctx.fillStyle = t === s ? C.sel : "rgba(232,217,168,.75)"; ctx.font = `${10.5 / BZ.k}px system-ui`; ctx.fillText(t.name, p[0] + 5 / BZ.k, p[1] - 3 / BZ.k); } }
+  const pp = polPlace(), q = bxy(pp.dec, pp.ra); ctx.strokeStyle = C.pol; ctx.lineWidth = (2) / BZ.k; ctx.beginPath(); ctx.arc(q[0], q[1], 6 / BZ.k, 0, 7); ctx.stroke();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  $("btitle").textContent = `${BZ.k > 1.01 ? `· zoom ×${BZ.k.toFixed(1)} (double-click to reset) ` : ""}· ${N ? "north" : "south"} side · template for ${f1(st.obs.lat)}° · LHA♈︎ ${f2(L)}°`;
 }
 
 /* ---------------- panels ---------------- */
@@ -213,9 +216,9 @@ function flatRead(dec, ra, phi, L, Nside = side() === "N") { const F = flatFrame
   return {alt: 90 - Math.hypot(v[0], v[1]), az: w360(Math.atan2(v[0] * F.e[0] + v[1] * F.e[1], v[0] * F.n[0] + v[1] * F.n[1]) / DEG)}; }
 function drawFlat2D(ctx, L) { const N = side() === "N", F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, cx = b.width / 2;
   const toC = ([X, Y]) => [cx + sc * X, cx + (N ? -1 : 1) * sc * Y];
-  ctx.strokeStyle = C.pol; ctx.lineWidth = 1.1;
-  for (let h = 0; h <= 80; h += 10) { ctx.lineWidth = h ? 1.1 : 2; ctx.beginPath(); for (let t = 0; t <= 360; t += 3) { const q = toC([F.Z[0] + (90 - h) * Math.cos(t * DEG), F.Z[1] + (90 - h) * Math.sin(t * DEG)]); t ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
-  ctx.lineWidth = 1.1;
+  ctx.strokeStyle = C.pol; ctx.lineWidth = 1.1 / BZ.k;
+  for (let h = 0; h <= 80; h += 10) { ctx.lineWidth = (h ? 1.1 : 2) / BZ.k; ctx.beginPath(); for (let t = 0; t <= 360; t += 3) { const q = toC([F.Z[0] + (90 - h) * Math.cos(t * DEG), F.Z[1] + (90 - h) * Math.sin(t * DEG)]); t ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
+  ctx.lineWidth = 1.1 / BZ.k;
   for (let Z = 0; Z < 360; Z += 30) { const d = [F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG), F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG)];
     const a = toC(F.Z), q = toC([F.Z[0] + 90 * d[0], F.Z[1] + 90 * d[1]]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
 /* ---------------- Bowditch (1977) scans, registered by the star dots ----------------
@@ -229,7 +232,7 @@ function drawScan(ctx, N, cx, R) { const sc = SCAN[N ? "N" : "S"]; if (!sc.img.c
   const mi = [[m[1][1] / det, -m[0][1] / det], [-m[1][0] / det, m[0][0] / det]], s = R / LIM, Q = N ? [[1, 0], [0, 1]] : [[0, 1], [-1, 0]];
   const T = [[s * (Q[0][0] * mi[0][0] + Q[0][1] * mi[1][0]), s * (Q[0][0] * mi[0][1] + Q[0][1] * mi[1][1])], [s * (Q[1][0] * mi[0][0] + Q[1][1] * mi[1][0]), s * (Q[1][0] * mi[0][1] + Q[1][1] * mi[1][1])]];
   const t = A[2], e = cx - (T[0][0] * t[0] + T[0][1] * t[1]), f = cx - (T[1][0] * t[0] + T[1][1] * t[1]);
-  ctx.save(); ctx.globalAlpha = .85; ctx.setTransform(T[0][0], T[1][0], T[0][1], T[1][1], e, f); ctx.drawImage(sc.img, 0, 0); ctx.restore(); }
+  ctx.save(); ctx.globalAlpha = .85; ctx.transform(T[0][0], T[1][0], T[0][1], T[1][1], e, f); ctx.drawImage(sc.img, 0, 0); ctx.restore(); }
 
 function polPlace(y = st.year) { const [ra, dec] = S.apparent(POL.raw, Date.UTC(y, 0, 1)); return {ra, dec}; }
 function renderCalc() {
@@ -430,10 +433,18 @@ $("shift").onclick = e => { st.shift = !st.shift; e.target.classList.toggle("on"
 { let p = null; v.addEventListener("pointerdown", e => { p = [e.clientX, e.clientY]; v.setPointerCapture(e.pointerId); });
   v.addEventListener("pointermove", e => { if (!p) return; st.cam.az -= (e.clientX - p[0]) * .35; st.cam.el = Math.max(-85, Math.min(85, st.cam.el + (e.clientY - p[1]) * .35)); p = [e.clientX, e.clientY]; });
   v.addEventListener("pointerup", () => p = null);
-  v.addEventListener("wheel", e => { e.preventDefault(); st.cam.dist = Math.max(1.6, Math.min(14, st.cam.dist * (e.deltaY > 0 ? 1.08 : 1 / 1.08))); }, {passive: false}); }
-b.addEventListener("click", e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) * b.width / r.width, y = (e.clientY - r.top) * b.height / r.height; let best = null, bd = 14;
-  for (const s of STARS) { if (!s.name) continue; const p = bxy(s.dec, s.ra), d = Math.hypot(p[0] - x, p[1] - y); if (p[2] && d < bd) { bd = d; best = s; } }
+  v.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); st.cam.dist = Math.max(1.6, Math.min(14, st.cam.dist * (e.deltaY > 0 ? 1.08 : 1 / 1.08))); }, {passive: false}); }
+const bPt = e => { const r = b.getBoundingClientRect(); return [(e.clientX - r.left) * b.width / r.width, (e.clientY - r.top) * b.height / r.height]; };
+b.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); const [x, y] = bPt(e), k = Math.max(1, Math.min(12, BZ.k * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+  BZ.x = x - (x - BZ.x) * k / BZ.k; BZ.y = y - (y - BZ.y) * k / BZ.k; BZ.k = k; if (k === 1) BZ.x = BZ.y = 0; }, {passive: false});
+b.addEventListener("pointerdown", e => { BZ.drag = bPt(e); BZ.moved = 0; b.setPointerCapture(e.pointerId); });
+b.addEventListener("pointermove", e => { if (!BZ.drag) return; const q = bPt(e); BZ.moved += Math.abs(q[0] - BZ.drag[0]) + Math.abs(q[1] - BZ.drag[1]);
+  if (BZ.k > 1) { BZ.x += q[0] - BZ.drag[0]; BZ.y += q[1] - BZ.drag[1]; } BZ.drag = q; });
+b.addEventListener("pointerup", e => { const was = BZ.drag; BZ.drag = null; if (!was || BZ.moved > 4) return;
+  const [px, py] = bPt(e), x = (px - BZ.x) / BZ.k, y = (py - BZ.y) / BZ.k; let best = null, bd = 14 / BZ.k;
+  for (const s of STARS) { if (!s.name || !inHemi(s)) continue; const p = bxy(s.dec, s.ra), d = Math.hypot(p[0] - x, p[1] - y); if (p[2] && d < bd) { bd = d; best = s; } }
   if (best) { st.star = best.name; ss.value = best.name; } });
+b.addEventListener("dblclick", () => { BZ.k = 1; BZ.x = BZ.y = 0; });
 { const q = new URLSearchParams(location.hash.slice(1));
   if (q.get("t")) { const x = Date.parse(q.get("t")); if (!isNaN(x)) st.t = x; }
   setObs(q.get("lat") ?? st.obs.lat, q.get("lon") ?? st.obs.lon);
