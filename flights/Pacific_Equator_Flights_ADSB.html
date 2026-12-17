@@ -31,7 +31,7 @@ a{color:#7cc0ff}
 #count{color:#8d99ab;margin-left:auto}
 #tablewrap{overflow:auto;min-height:0;flex:1}
 table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-th,td{padding:3px 7px;border-bottom:1px solid #1f2838;border-right:1px solid #1a2230;text-align:right;white-space:nowrap}
+th,td{padding:3px 5px;border-bottom:1px solid #1f2838;border-right:1px solid #1a2230;text-align:right;white-space:nowrap}
 th{color:#9aa6b8;font-weight:500;background:#121925;position:sticky;top:0;z-index:2;vertical-align:bottom}
 th .u{display:block;color:#6f7c90;font-size:11.5px}
 th.sort{cursor:pointer}th.sort:hover{color:#fff}
@@ -62,7 +62,7 @@ tr.sel td{background:#22324d}
 #speedbox{position:relative;min-height:0;display:flex;flex-direction:column;padding:6px 8px;overflow:auto}
 #speedhead{font-size:13px;color:#c6cfdd;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #speedcv{flex:1 0 110px;min-height:110px;width:100%;display:block;background:#0b0e14;border-radius:6px;margin-top:4px}
-#speedsum{font-size:12.5px;color:#aeb9c9;margin-top:4px}
+#speedsum{font-size:12.5px;color:#aeb9c9;margin-top:4px;flex:0 0 auto}
 #rawbox{display:flex;flex-direction:column;min-height:0;padding:6px 8px}
 #rawhead{font-size:12.5px;color:#aeb9c9;margin-bottom:4px}
 #rawhead b{color:#dfe6f0}
@@ -104,6 +104,12 @@ td .est,#speedsum .est{color:#ffd27a;font-size:11.5px;border:1px solid #8f6a2f;b
 .sw.ac,.sw.acg{width:11px;height:11px;border-radius:50%;background:#ffc428;border:2px solid #000}
 .sw.acg{background:rgba(5,7,11,.55);border-color:#b8bec8}
 
+
+.kind{font-size:10px;padding:0 3px;margin-left:2px;vertical-align:1px}
+.okc{color:#39d98a}.badc{color:#ff5c5c}
+.mid{margin-top:8px;padding-top:6px;border-top:1px dotted #2a3446}
+.mid table{margin:5px 0;font-size:12px;border-collapse:collapse;width:100%}
+.mid th,.mid td{position:static;padding:2px 5px;white-space:normal}
 </style></head>
 <body><div id="app">
 <header id="top"><h1>Pacific equator flights: ADS-B, 29 Nov to 2 Dec 2026</h1><nav id="tabs"></nav></header>
@@ -332,18 +338,56 @@ window.addEventListener("hashchange", applyHash);
 /* ---------------- banner ---------------- */
 const q0 = META.quotes[1];
 $("#banner").innerHTML = `<span>Claim 3 (follow-up review): <q>${esc(q0.text)}</q> (<a href="${q0.url}" target="_blank" rel="noopener">${q0.label}</a>)</span>
-  <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a><span style="margin-left:18px"><span class="me">measured</span> · <span class="co">GE: computed on the globe (WGS84)</span> · <span class="sh">DP: computed on the presenter's dual-pole sheet</span></span>`;
+  <span class="badge">${esc(META.outcome.badge)}</span><a href="#tab-claim">H₁, H₀ and conditions</a><span style="margin-left:18px"><span class="me">[M] measured</span> · [D] derived from coordinates · [P] predicted · <span class="co">GE: the globe (WGS84)</span> · <span class="sh">DP: the presenter's dual-pole sheet</span> · <span class="na">hover a column header for its definition</span></span>`;
+
+/* ---------------- mid-route check: legs between heard stretches, one-speed arrival times, broadcast track against each map ---------------- */
+function gcBear(a, b) { const f1 = a[0] * DEG, f2 = b[0] * DEG, dl = (b[1] - a[1]) * DEG;
+  return (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / DEG + 360) % 360; }
+function sheetBear(a, b) {   // straight line on the sheet from a toward b, clockwise from the sheet's north at a (the direction of increasing latitude there)
+  const A = presKm(a[0], a[1]), N = presKm(a[0] + 0.05, a[1]), E = presKm(a[0], a[1] + 0.05), B = presKm(b[0], b[1]);
+  const n = [N[0] - A[0], N[1] - A[1]], e = [E[0] - A[0], E[1] - A[1]], d = [B[0] - A[0], B[1] - A[1]], cr = (u, v) => u[0] * v[1] - u[1] * v[0];
+  const g = Math.atan2(Math.abs(cr(n, d)), n[0] * d[0] + n[1] * d[1]) / DEG; return Math.sign(cr(n, d)) === Math.sign(cr(n, e)) ? g : 360 - g; }
+const angDiff = (u, v) => Math.abs(((u - v + 540) % 360) - 180);
+function midCheck(f) {
+  const X = f.fixes, n = X.length, t = k => X[k][C.t_unix_s], pos = k => [X[k][C.lat_deg], X[k][C.lon_deg]];
+  const cg = [0], cs = [0]; for (let k = 1; k < n; k++) { cg.push(cg[k - 1] + (X[k][C.step_globe_km] || 0)); cs.push(cs[k - 1] + (X[k][C.step_sheet_km] || 0)); }
+  const cl = []; let cur = [0]; for (let k = 1; k < n; k++) { if (t(k) - t(k - 1) > 600) { cl.push(cur); cur = [k]; } else cur.push(k); } cl.push(cur);
+  let mids = cl.slice(1, -1).filter(c => c.length >= 3).map(c => c[c.length >> 1]);
+  if (!mids.length) { let g = 0; for (let k = 1; k < n; k++) if (t(k) - t(k - 1) > (g ? t(g) - t(g - 1) : 3600)) g = k; if (g && g < n - 1) mids = [g]; }
+  const T = (t(n - 1) - t(0)) / 60, W = [0].concat(mids, [n - 1]);
+  const cruise = (a, b) => { const v = []; for (let k = a; k <= b; k++) if (X[k][C.alt_baro_ft] >= 25000 && X[k][C.gs_kmh] != null) v.push(X[k][C.gs_kmh]); v.sort((p, q) => p - q); return v.length ? v[v.length >> 1] : null; };
+  const legs = []; for (let i = 1; i < W.length; i++) { const a = W[i - 1], b = W[i], h = (t(b) - t(a)) / 3600;
+    legs.push({a, b, min: h * 60, ge: cg[b] - cg[a], dp: cs[b] - cs[a], gev: (cg[b] - cg[a]) / h, dpv: (cs[b] - cs[a]) / h, own: cruise(a, b)}); }
+  const wps = mids.map(k => { const tm = (t(k) - t(0)) / 60, ge = T * cg[k] / cg[n - 1], dp = T * cs[k] / cs[n - 1]; return {k, tm, ge, dp, dge: ge - tm, ddp: dp - tm}; });
+  const dirs = []; for (let k = 1; k < n; k++) if (t(k) - t(k - 1) >= 1800 && X[k - 1][C.track_deg] != null && X[k][C.track_deg] != null) { const a = pos(k - 1), b = pos(k);
+    dirs.push({k, min: (t(k) - t(k - 1)) / 60, leave: {own: X[k - 1][C.track_deg], ge: gcBear(a, b), dp: sheetBear(a, b)}, arrive: {own: X[k][C.track_deg], ge: (gcBear(b, a) + 180) % 360, dp: (sheetBear(b, a) + 180) % 360}}); }
+  return {T, W, legs, wps, dirs};
+}
+// ground speeds airliners reach in these records: from the lowest per-flight cruise median to the 99th percentile of every cruise report (at or above 25,000 ft)
+const SR = (() => { const all = [], med = []; for (const f of FL) { if (f.gs_cruise_median_kmh) med.push(f.gs_cruise_median_kmh); for (const x of f.fixes) if (x[C.alt_baro_ft] >= 25000 && x[C.gs_kmh] != null) all.push(x[C.gs_kmh]); }
+  all.sort((a, b) => a - b); return {lo: Math.min(...med), hi: all[Math.floor(0.99 * (all.length - 1))]}; })();
+for (const f of FL) { const m = f._mid = midCheck(f), w = m.wps[0];
+  f.mid_heard_min = w ? w.tm : null; f.mid_ge_dmin = w ? w.dge : null; f.mid_dp_dmin = w ? w.ddp : null;
+  const dd = m.dirs.map(d => [angDiff(d.leave.own, d.leave.ge), angDiff(d.arrive.own, d.arrive.ge)]).flat(), ds = m.dirs.map(d => [angDiff(d.leave.own, d.leave.dp), angDiff(d.arrive.own, d.arrive.dp)]).flat();
+  f.dir_ge_max = dd.length ? Math.max(...dd) : null; f.dir_dp_max = ds.length ? Math.max(...ds) : null; }
 
 /* ---------------- flight list ---------------- */
 const KEY = new Set(["airborne_min", "gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "globe_ratio", "sheet_ratio", "globe_time_at_cruise_h", "sheet_time_at_cruise_h"]);
-const COLS = [
-  ["callsign", "Callsign", "", "l", "me"], ["aircraft_type", "Type", "", "l", ""], ["route", "Route", "", "l", ""], ["date_utc", "Date", "UTC", "l", ""],
-  ["takeoff", "Takeoff", "UTC", "", ""], ["landing", "Landing", "UTC", "", ""], ["airborne_min", "Airborne", "h", "", "me"],
-  ["longest_gap_min", "Longest gap", "no reports", "", "me"], ["equator_crossing_lon", "Equator lon", "deg", "", "co"],
-  ["gs_cruise_median_kmh", "Speed the aircraft reported", "cruise, km/h", "", "me"],
-  ["globe_airports_km", "GE dist.", "km", "", "co"], ["globe_airports_kmh", "GE speed needed", "km/h", "", "co"],
-  ["sheet_airports_km", "DP dist.", "km", "", "sh"], ["sheet_airports_kmh", "DP speed needed", "km/h", "", "sh"],
-  ["globe_time_at_cruise_h", "GE time at reported speed", "h", "", "co"], ["sheet_time_at_cruise_h", "DP time at reported speed", "h", "", "sh"]];
+const COLS = [   // [key, short name, unit, align, map colour, tag: M measured, D derived from coordinates, P predicted, hover text]
+  ["callsign", "Callsign", "", "l", "me", "M", "Callsign the aircraft broadcast"], ["aircraft_type", "Type", "", "l", "", "", "Aircraft type (ICAO code)"], ["route", "Route", "", "l", "", "", "Origin and destination airports"], ["date_utc", "Date", "UTC", "l", "", "", "Date of the flight, UTC"],
+  ["takeoff", "Takeoff", "UTC", "", "", "", "Takeoff time: the first airborne report, or estimated from the climb when the archive starts mid-climb"], ["landing", "Landing", "UTC", "", "", "", "Landing time: the last airborne report, or estimated from the descent"],
+  ["airborne_min", "Airborne", "h", "", "me", "M", "Airborne time, first to last airborne report, hours"],
+  ["longest_gap_min", "Gap", "max", "", "me", "M", "Longest stretch with no report (over open ocean, no receiver in range)"],
+  ["gs_cruise_median_kmh", "Own v", "km/h", "", "me", "M", "Speed the aircraft reported: median of its broadcast ground speeds at or above 25,000 ft"],
+  ["globe_airports_km", "GE d", "km", "", "co", "D", "Distance between the airports on the globe (WGS84 geodesic)"], ["globe_airports_kmh", "GE v", "km/h", "", "co", "D", "Constant speed the globe distance needs over the airborne time"],
+  ["sheet_airports_km", "DP d", "km", "", "sh", "D", "Distance between the airports on the presenter's dual-pole sheet (straight line)"], ["sheet_airports_kmh", "DP v", "km/h", "", "sh", "D", "Constant speed the sheet distance needs over the airborne time"],
+  ["globe_time_at_cruise_h", "GE t", "h", "", "co", "P", "Hours the globe distance takes at the aircraft's own reported speed"], ["sheet_time_at_cruise_h", "DP t", "h", "", "sh", "P", "Hours the sheet distance takes at the aircraft's own reported speed"],
+  ["mid_heard_min", "Mid", "min", "", "me", "M", "Mid-route check: minutes after takeoff at which receivers heard the aircraft mid-route (the middle of a heard stretch), or heard it again after the longest ocean gap"],
+  ["mid_ge_dmin", "GE Δ", "min", "", "co", "P", "Mid-route check: one constant speed from the takeoff and landing times alone, along the reports on the globe, puts the aircraft at that point this many minutes from when it was heard there"],
+  ["mid_dp_dmin", "DP Δ", "min", "", "sh", "P", "Mid-route check: the same on the presenter's sheet"],
+  ["dir_ge_max", "GE ∠", "max°", "", "co", "P", "Largest difference between the aircraft's own broadcast track and the globe's direction (great circle) at the ends of its ocean gaps"],
+  ["dir_dp_max", "DP ∠", "max°", "", "sh", "P", "Largest difference between the aircraft's own broadcast track and the sheet's direction (straight line, from the sheet's north) at the ends of its ocean gaps"]];
+const TAGT = {M: "M: measured", D: "D: derived from coordinates on that map", P: "P: predicted on that map"};
 const cell = (f, k) => {
   const v = f[k];
   if (k === "origin_last_ground_report" || k === "destination_first_ground_report") return v ? `${hms(v.utc)} <span class="km">${fmt(v.km_from_airport)} km</span>` : (n => `<span class="na" title="${n}" style="cursor:help;border-bottom:1px dotted">${n === "not in archive" ? "not in archive" : "not recorded"} ⓘ</span>`)(notRec(f, k === "origin_last_ground_report"));
@@ -356,13 +400,16 @@ const cell = (f, k) => {
   if (k === "airborne_min") return fmt(v / 60, 2);
   if (k === "globe_time_at_cruise_h" || k === "sheet_time_at_cruise_h") return fmt(v, 2);
   if (k === "equator_crossing_lon") return fmt(v, 2);
+  if (k === "mid_heard_min") return v == null ? '<span class="na">none</span>' : fmt(v, 0);
+  if (k === "mid_ge_dmin" || k === "mid_dp_dmin") return v == null ? "" : `<span class="${Math.abs(v) <= 30 ? "okc" : "badc"}">${v >= 0 ? "+" : "−"}${fmt(Math.abs(v), 0)}</span>`;
+  if (k === "dir_ge_max" || k === "dir_dp_max") return v == null ? "" : `<span class="${v <= 45 ? "okc" : "badc"}">${fmt(v, 0)}</span>`;
   if (typeof v === "number") return fmt(v, 1);
   return esc(v ?? "");
 };
 const routes = [...new Set(FL.map(f => f.route))].sort(), days = [...new Set(FL.map(f => f.date_utc))].sort();
 $("#froute").innerHTML = `<option value="">all (${routes.length})</option>` + routes.map(r => `<option>${r}</option>`).join("");
 $("#fdate").innerHTML = `<option value="">all</option>` + days.map(r => `<option>${r}</option>`).join("");
-$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd]) => `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(fdef(k))}">${n}${kd ? `<span class="kind ${kd}">${kd === "me" ? "measured" : kd === "co" ? "GE" : "DP"}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
+$("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd, tg, tip]) => `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(tip + (tg ? " [" + TAGT[tg] + "]" : "") + (fdef(k) ? "\n\n" + fdef(k) : ""))}">${n}${tg ? `<span class="kind ${kd}">${tg}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`).join("") + "</tr>";
 $("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); };
 for (const id of ["#froute", "#fdate", "#fmin", "#fmax", "#ftext"]) $(id).oninput = renderList;
 $("#fnamed").onchange = renderList;
@@ -387,7 +434,7 @@ function selectFlight(id, push) {
   const mid = slerp([f.airport_origin.lat, f.airport_origin.lon], [f.airport_destination.lat, f.airport_destination.lon], 0.5); st.globe.lam0 = mid[1]; st.globe.phi0 = mid[0]; st.globe.pan = [0, 0]; st.globe.zoom = 1.0; st.sheet.zoom = 1; st.sheet.pan = [0, 0];
   const t0 = f.fixes[0][C.t_unix_s], t1 = f.fixes.at(-1)[C.t_unix_s];
   $("#scrub").min = t0; $("#scrub").max = t1; $("#scrub").step = 1;
-  buildRaw(f); buildSpeedSummary(f);
+  buildRaw(f); buildSpeedSummary(f); buildMid(f);
   $("#gcap").innerHTML = `<b>Globe (orthographic view)</b>: ${esc(f.callsign)} ${f.route}, ${f.date_utc}. Every fix at its broadcast latitude and longitude.`;
   $("#scap").innerHTML = `<b>Presenter's sheet</b>: the same fixes placed by proj(lat, lon). Lines between fixes are straight on the sheet (the lines the sheet distance adds up); the equator is drawn on both sides of the tear.`;
   setT(t0); draw();
@@ -589,6 +636,19 @@ function buildSpeedSummary(f) {
   ${est("Takeoff", f.takeoff)}; ${est("landing", f.landing)}.${f.airport_reassigned ? ` Airport set by the nearest aerodrome to the low-altitude report: ${Object.entries(f.airport_reassigned).filter(([k]) => k !== "c3_flights_values").map(([k, r]) => `${k} ${esc(r.nearest)} (${esc(r.nearest_name)}, ${fmt(r.km_from_low_report, 1)} km), listed ${esc(r.listed)} (${fmt(r.listed_km_from_low_report)} km)`).join("; ")}.` : ""}<br>
   ${f.origin_last_ground_report ? gr("Last ground report (origin)", f.origin_last_ground_report, f.origin) : "Last ground report (origin): " + notRec(f, true)}; first airborne report ${hms(f.first_fix_utc)} UTC (${fmt(f.first_fix_km_from_origin)} km from ${f.origin}); last airborne report ${hms(f.last_fix_utc)} UTC (${fmt(f.last_fix_km_from_destination)} km from ${f.destination}); ${f.destination_first_ground_report ? gr("first ground report (destination)", f.destination_first_ground_report, f.destination) : "first ground report (destination): " + notRec(f, false)}.
   Equator crossing (computed): ${fmt(f.equator_crossing_lon, 2)}°, ${hms(f.equator_crossing_utc)} UTC, ${f.equator_crossing_in_gap ? `inside a gap of ${gapTxt(f.equator_crossing_step_s)} between two reports` : `between two reports ${fmt(f.equator_crossing_step_s, 0)} s apart`}.`; }
+function buildMid(f) {
+  const m = f._mid, X = f.fixes, at = k => hms(new Date(X[k][C.t_unix_s] * 1000).toISOString()), where = k => `${fmt(X[k][C.lat_deg], 2)}°, ${fmt(X[k][C.lon_deg], 2)}°, ${(X[k][C.alt_baro_ft] ?? 0).toLocaleString("en-US")} ft`;
+  const nm = k => k === 0 ? "first fix" : k === X.length - 1 ? "last fix" : `heard ${where(k)}`, sg = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 0), ok = (v, lim) => v <= lim ? "okc" : "badc";
+  let h = `<div class="mid"><b>Mid-route check</b> <span class="na">(D = v × t on each leg; one constant speed from the first and last fix alone)</span>`;
+  if (!m.wps.length) { $("#speedsum").insertAdjacentHTML("beforeend", h + `<br><span class="na">No receiver heard this flight between its departure and arrival coverage: one leg.</span></div>`); return; }
+  h += `<table><tr><th class="l">Leg</th><th>min</th><th>own v [M]</th><th class="co">GE km</th><th class="co">GE v</th><th class="sh">DP km</th><th class="sh">DP v</th></tr>` + m.legs.map(L => {
+    const inR = v => v >= SR.lo && v <= SR.hi; return `<tr><td class="l">${nm(L.a)} → ${nm(L.b)}</td><td>${fmt(L.min, 0)}</td><td class="me">${L.own != null ? fmt(L.own, 0) : ""}</td><td class="co">${fmt(L.ge, 0)}</td><td class="${inR(L.gev) ? "okc" : "badc"}">${fmt(L.gev, 0)}</td><td class="sh">${fmt(L.dp, 0)}</td><td class="${inR(L.dpv) ? "okc" : "badc"}">${fmt(L.dpv, 0)}</td></tr>`; }).join("") + `</table>`;
+  h += `<table><tr><th class="l">Heard mid-route</th><th>at [M] min</th><th class="co">GE [P] min</th><th class="sh">DP [P] min</th></tr>` + m.wps.map(w => `<tr><td class="l">${at(w.k)} UTC, ${where(w.k)}</td><td class="me">${fmt(w.tm, 0)}</td><td>${fmt(w.ge, 0)} <span class="${ok(Math.abs(w.dge), 30)}">${sg(w.dge)}</span></td><td>${fmt(w.dp, 0)} <span class="${ok(Math.abs(w.ddp), 30)}">${sg(w.ddp)}</span></td></tr>`).join("") + `</table>`;
+  if (m.dirs.length) h += `<table><tr><th class="l">Ocean gap end</th><th>own track [M]</th><th class="co">GE [P]</th><th class="sh">DP [P]</th></tr>` + m.dirs.map(d => [["leaving", d.k - 1, d.leave], ["heard again", d.k, d.arrive]].map(([lab, k, v]) =>
+    `<tr><td class="l">${lab} ${at(k)} UTC${lab === "leaving" ? `, gap ${fmt(d.min, 0)} min` : ""}</td><td class="me">${fmt(v.own, 1)}°</td><td>${fmt(v.ge, 1)}° <span class="${ok(angDiff(v.own, v.ge), 45)}">${fmt(angDiff(v.own, v.ge), 0)}° off</span></td><td>${fmt(v.dp, 1)}° <span class="${ok(angDiff(v.own, v.dp), 45)}">${fmt(angDiff(v.own, v.dp), 0)}° off</span></td></tr>`).join("")).join("") + `</table>`;
+  h += `<span class="na">Leg speeds green within the ground speeds airliners reach in these records (${fmt(SR.lo, 0)} to ${fmt(SR.hi, 0)} km/h); arrival times green within 30 min (winds aloft change ground speed by about ±10%); directions green within 45° (flights follow published tracks and winds, not an exact great circle). The track is the aircraft's own broadcast direction over the ground, degrees true.</span></div>`;
+  $("#speedsum").insertAdjacentHTML("beforeend", h);
+}
 /* missing ground report: "not in archive", or, when the end airborne report is above 1,000 ft, the takeoff (landing) was not recorded */
 function notRec(f, o) { const e = o ? f.takeoff : f.landing; if (e.kind === "report") return "not in archive";
   const t = sod(e.report_utc) % 86400, edge = o ? t < 60 : t > 86340;

@@ -29,7 +29,7 @@ a{color:#7cc0ff}
 #count{color:#8d99ab;margin-left:auto}
 #tablewrap{overflow:auto;min-height:0;flex:1}
 table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-th,td{padding:3px 7px;border-bottom:1px solid #1f2838;border-right:1px solid #1a2230;text-align:right;white-space:nowrap}
+th,td{padding:3px 5px;border-bottom:1px solid #1f2838;border-right:1px solid #1a2230;text-align:right;white-space:nowrap}
 th{color:#9aa6b8;font-weight:500;background:#121925;position:sticky;top:0;z-index:2;vertical-align:bottom}
 th .u{display:block;color:#6f7c90;font-size:11.5px}
 th.sort{cursor:pointer}th.sort:hover{color:#fff}
@@ -60,7 +60,7 @@ tr.sel td{background:#22324d}
 #speedbox{position:relative;min-height:0;display:flex;flex-direction:column;padding:6px 8px;overflow:auto}
 #speedhead{font-size:13px;color:#c6cfdd;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #speedcv{flex:1 0 110px;min-height:110px;width:100%;display:block;background:#0b0e14;border-radius:6px;margin-top:4px}
-#speedsum{font-size:12.5px;color:#aeb9c9;margin-top:4px}
+#speedsum{font-size:12.5px;color:#aeb9c9;margin-top:4px;flex:0 0 auto}
 #rawbox{display:flex;flex-direction:column;min-height:0;padding:6px 8px}
 #rawhead{font-size:12.5px;color:#aeb9c9;margin-bottom:4px}
 #rawhead b{color:#dfe6f0}
@@ -102,3 +102,9 @@ td .est,#speedsum .est{color:#ffd27a;font-size:11.5px;border:1px solid #8f6a2f;b
 .sw.ac,.sw.acg{width:11px;height:11px;border-radius:50%;background:#ffc428;border:2px solid #000}
 .sw.acg{background:rgba(5,7,11,.55);border-color:#b8bec8}
 
+
+.kind{font-size:10px;padding:0 3px;margin-left:2px;vertical-align:1px}
+.okc{color:#39d98a}.badc{color:#ff5c5c}
+.mid{margin-top:8px;padding-top:6px;border-top:1px dotted #2a3446}
+.mid table{margin:5px 0;font-size:12px;border-collapse:collapse;width:100%}
+.mid th,.mid td{position:static;padding:2px 5px;white-space:normal}
