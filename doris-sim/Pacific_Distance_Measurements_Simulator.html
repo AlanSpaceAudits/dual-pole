@@ -918,7 +918,7 @@ function draw() {
       pulse(ctx, A, B, col, (parseInt(l.sv.slice(1)) * .137 + (l.c === "NAUR" ? .5 : 0)) % 1);
       const m = [A[0] + (B[0] - A[0]) * (l.c === "KIRI" ? .3 : .38), A[1] + (B[1] - A[1]) * (l.c === "KIRI" ? .3 : .38)];
       ctx.font = "10px system-ui"; ctx.fillStyle = col; ctx.fillText(`${l.sv} ${S.fmt(l.o.P / 1000, 1)} km · ${S.fmt(l.o.P / CM * 1000, 3)} ms`, m[0] + 3, m[1] - 3);
-      if (LV.sel && LV.sel.c === l.c && LV.sel.sv === l.sv) { ctx.save(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.restore(); }
+      if ((LV.sel && LV.sel.sv === l.sv && (LV.sel.both || LV.sel.c === l.c))) { ctx.save(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.restore(); }
       LV.hits.push([l, A, B]); LV.drawn.push({c: l.c, sv: l.sv, drawn_km: dk, range_km: l.range / 1000, bad}); }
     for (const [sv, p] of Object.entries(P)) { const q = pt(p, proj); if (!q[2]) continue; const used = LV.lines.some(l => l.sv === sv);
       ctx.fillStyle = used ? "#ffffff" : "#7f93ad"; ctx.beginPath(); ctx.arc(q[0], q[1], used ? 4.5 : 3, 0, 7); ctx.fill(); ctx.font = used ? "bold 11px system-ui" : "10px system-ui"; ctx.fillText(sv, q[0] + 6, q[1] - 5); }
@@ -935,8 +935,8 @@ function draw() {
 }
 function lineAt(x, y) { let best = null, bd = 7; for (const [l, A, B] of LV.hits) { const dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy; let t = L2 ? ((x - A[0]) * dx + (y - A[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
     const d = Math.hypot(A[0] + t * dx - x, A[1] + t * dy - y); if (d < bd) { bd = d; best = l; } } return best; }
-function pick(x, y) { const l = lineAt(x, y); if (!l) return false; LV.sel = {c: l.c, sv: l.sv}; readout(); window.SIM.redraw();
-  const tr = document.querySelector(`#livero tr[data-c="${l.c}"][data-sv="${l.sv}"]`); if (tr) tr.scrollIntoView({behavior: "smooth", block: "nearest"}); return true; }
+function pick(x, y) { const l = lineAt(x, y); if (!l) return false; LV.sel = {c: l.c, sv: l.sv, both: !!l.shared}; readout(); window.SIM.redraw();
+  const tr = document.querySelector(l.shared ? "#livepair" : `#livero tr[data-c="${l.c}"][data-sv="${l.sv}"]`); if (tr) tr.scrollIntoView({behavior: "smooth", block: "nearest"}); return true; }
 function hover(x, y) { let best = null, bd = 7; for (const [l, A, B] of LV.hits) { const dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy; let t = L2 ? ((x - A[0]) * dx + (y - A[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
     const d = Math.hypot(A[0] + t * dx - x, A[1] + t * dy - y); if (d < bd) { bd = d; best = l; } }
   if (!best) return null; const S = window.SIM;
@@ -956,18 +956,26 @@ function readout() {
     const g = geod(so.X), d0 = norm(sub(so.X, LV.ref[c]));
     h += `<p>Solved now: ${fmt(g[0], 6)}°, ${fmt(g[1], 6)}°, h ${fmt(g[2], 1)} m (${so.n} satellites, rms ${fmt(so.rms, 1)} m); ${fmt(d0, 1)} m from the station's surveyed position. Receiver clock ${fmt(so.cb / CM * 1000, 6)} ms.</p>
     <div class="tw" style="max-height:260px"><table class="tbig"><tr><th>Sat</th><th class="n">pseudorange km</th><th class="n">light time ms</th><th class="n">Doppler Hz</th><th class="n">range, clocks removed km</th><th class="n">elev.</th></tr>` +
-      L.map(l => `<tr data-c="${c}" data-sv="${l.sv}"${LV.sel && LV.sel.c === c && LV.sel.sv === l.sv ? ' class="sel"' : ""}${l.shared ? ' style="color:#ffc428"' : ""}><td>${l.sv}</td><td class="n" data-pr="${l.o.P}">${fmt(l.o.P / 1000, 3)}</td><td class="n">${fmt(l.o.P / CM * 1000, 4)}</td><td class="n" data-d="${l.o.D}">${l.o.D != null ? fmt(l.o.D, 3) : ""}</td><td class="n">${fmt(l.range / 1000, 3)}</td><td class="n">${fmt(l.el, 1)}°</td></tr>`).join("") + `</table></div>`; }
+      L.map(l => `<tr data-c="${c}" data-sv="${l.sv}"${LV.sel && LV.sel.sv === l.sv && (LV.sel.both || LV.sel.c === c) ? ' class="sel"' : ""}${l.shared ? ' style="color:#ffc428"' : ""}><td>${l.sv}</td><td class="n" data-pr="${l.o.P}">${fmt(l.o.P / 1000, 3)}</td><td class="n">${fmt(l.o.P / CM * 1000, 4)}</td><td class="n" data-d="${l.o.D}">${l.o.D != null ? fmt(l.o.D, 3) : ""}</td><td class="n">${fmt(l.range / 1000, 3)}</td><td class="n">${fmt(l.el, 1)}°</td></tr>`).join("") + `</table></div>`; }
   const A = LV.sol.KIRI, B = LV.sol.NAUR;
   if (A && B) { const ch = norm(sub(A.X, B.X)) / 1000, ga = geod(A.X), gb = geod(B.X), el2 = vincenty(ga, gb) / 1000, chR = norm(sub(LV.ref.KIRI, LV.ref.NAUR)) / 1000, elR = vincenty(LV.geo.KIRI, LV.geo.NAUR) / 1000;
     LV.solved = {chord: ch, ellipsoid: el2};
     const D = LV.presKm, sh = LV.lines.filter(l => l.c === "KIRI" && l.shared).map(l => [l, LV.lines.find(m => m.c === "NAUR" && m.sv === l.sv)]);
     h += `<h3>Tarawa to Nauru from this epoch</h3><p>Chord <b>${fmt(ch, 3)} km</b> · on the ellipsoid <b>${fmt(el2, 3)} km</b> (surveyed positions: ${fmt(chR, 3)} km chord, ${fmt(elR, 3)} km on the ellipsoid).</p>
-    <h3>The same moment on the presenter's map</h3><p>On the presenter's sheet the two stations are <b>${fmt(D, 0)} km</b> apart. One satellite at ranges r1 from Tarawa and r2 from Nauru allows a station distance from |r1 − r2| to r1 + r2.</p>
+    <h3>The same moment on the presenter's map</h3><p>On the presenter's sheet the two stations are <b>${fmt(D, 0)} km</b> apart. One satellite at ranges r1 from Tarawa and r2 from Nauru allows a station distance from |r1 − r2| to r1 + r2. Yellow lines on the map are these satellites, heard by both stations at the same epoch: click one to compare its two measurements.</p>
     <table class="tbig"><tr><th>Sat</th><th class="n">r1 km</th><th class="n">r2 km</th><th class="n">r1 + r2</th><th class="n">|r1 − r2|</th><th>${fmt(D, 0)} km allowed?</th></tr>` +
-      sh.map(([a, b]) => { const r1 = a.range / 1000, r2 = b.range / 1000, ok = r1 + r2 >= D && Math.abs(r1 - r2) <= D; return `<tr><td>${a.sv}</td><td class="n">${fmt(r1, 1)}</td><td class="n">${fmt(r2, 1)}</td><td class="n">${fmt(r1 + r2, 1)}</td><td class="n">${fmt(Math.abs(r1 - r2), 1)}</td><td class="${ok ? "ok" : "bad"}">${ok ? "yes" : "no"}</td></tr>`; }).join("") +
+      sh.map(([a, b]) => { const r1 = a.range / 1000, r2 = b.range / 1000, ok = r1 + r2 >= D && Math.abs(r1 - r2) <= D; return `<tr data-pair="${a.sv}"${LV.sel && LV.sel.both && LV.sel.sv === a.sv ? ' class="sel"' : ""}><td>${a.sv}</td><td class="n">${fmt(r1, 1)}</td><td class="n">${fmt(r2, 1)}</td><td class="n">${fmt(r1 + r2, 1)}</td><td class="n">${fmt(Math.abs(r1 - r2), 1)}</td><td class="${ok ? "ok" : "bad"}">${ok ? "yes" : "no"}</td></tr>`; }).join("") +
       `</table><p>All the ranges of this epoch together fix each station's position: they put Tarawa and Nauru <b>${fmt(ch, 1)} km</b> apart, not ${fmt(D, 0)} km.</p>`;
     const dr = LV.drawn || [], bad = dr.filter(x => x.bad).length;
     h += `<p class="muted">On the map shown now, ${bad} of ${dr.length} drawn signal lines differ from the measured range by more than the measurement error (5 × the epoch's rms, at least 50 m) plus the air delay along the path (about 2.4 m ÷ sin of the elevation: 2.4 m overhead, about 140 m at 1°); those are red. On a flat map each satellite sits at its computed sub-point, at its computed height above the sheet.</p>`; }
+  if (LV.sel && LV.sel.both && LV.day === "gps") { const a = LV.lines.find(l => l.c === "KIRI" && l.sv === LV.sel.sv), b = LV.lines.find(l => l.c === "NAUR" && l.sv === LV.sel.sv);
+    if (a && b) { const r1 = a.range / 1000, r2 = b.range / 1000, D = LV.presKm, G = LV.solved ? LV.solved.ellipsoid : null, okG = G != null && Math.abs(r1 - r2) <= G && G <= r1 + r2, okD = Math.abs(r1 - r2) <= D && D <= r1 + r2;
+      const row = (n, l, c) => `<tr><td style="color:${c}">${n}</td><td class="n">${fmt(l.o.P / 1000, 3)}</td><td class="n">${fmt(l.o.P / CM * 1000, 4)}</td><td class="n">${l.o.D != null ? fmt(l.o.D, 1) : ""}</td><td class="n">${fmt(l.range / 1000, 3)}</td><td class="n">${fmt(l.el, 1)}°</td></tr>`;
+      h = `<div id="livepair" class="warnbox" style="margin:8px 0;border-color:#ffc428"><h3 style="margin-top:0">${LV.sel.sv}: one signal epoch, two islands</h3>
+      <p class="muted">Both receivers logged ${LV.sel.sv} at the same GPS time. Each measures its own travel time; the difference is how much farther the satellite is from one island than from the other at that instant.</p>
+      <table class="tbig"><tr><th>Station</th><th class="n">pseudorange km</th><th class="n">light time ms</th><th class="n">Doppler Hz</th><th class="n">range, clocks removed km</th><th class="n">elev.</th></tr>${row("Tarawa (KIRI)", a, COL.KIRI)}${row("Nauru (NAUR)", b, COL.NAUR)}</table>
+      <p>Difference |r1 − r2| = <b>${fmt(Math.abs(r1 - r2), 1)} km</b> (${fmt(Math.abs(a.range - b.range) / CM * 1000, 3)} ms of light time); sum r1 + r2 = <b>${fmt(r1 + r2, 1)} km</b>. One satellite at these two ranges allows the islands to be from ${fmt(Math.abs(r1 - r2), 1)} km to ${fmt(r1 + r2, 1)} km apart.</p>
+      <p>${G != null ? `Globe, from this epoch's ranges: <b>${fmt(G, 1)} km</b> <span class="${okG ? "ok" : "bad"}">${okG ? "inside ✓" : "outside ×"}</span>. ` : ""}Presenter's sheet: <b>${fmt(D, 0)} km</b> <span class="${okD ? "ok" : "bad"}">${okD ? "inside ✓" : "outside ×"}</span>.</p><p class="muted">One satellite only bounds the distance between the islands. All the ranges of the epoch together fix both stations' positions${G != null ? `: ${fmt(G, 1)} km apart on the ellipsoid` : ""} (below).</p></div>` + h; } }
   el.innerHTML = h;
   { const tr = LV.sel && el.querySelector(`tr[data-c="${LV.sel.c}"][data-sv="${LV.sel.sv}"]`), tw = tr && tr.closest(".tw"); if (tw) tw.scrollTop = tr.offsetTop - tw.clientHeight / 2; }
 }
