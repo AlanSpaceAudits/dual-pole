@@ -19,17 +19,22 @@ th,td{border-bottom:1px solid #263040;padding:3px 7px;text-align:left}th{color:#
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.5}
 .tpl{color:#5aa5f5}.sky{color:#e8d9a8}.pol{color:#f08a52}.ok{color:#2cc9a5}.dim{color:#8792a0}
 ol li{margin-bottom:4px}
+.tabs{padding:8px 10px 0}.tabs button{font-size:14px;padding:6px 14px}
+.flt{color:#f08a52}.fig{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.fig figure{margin:0;flex:1 1 300px;max-width:560px}.fig img{width:100%;background:#fff;border-radius:4px}.fig figcaption{font-size:12px;color:#a9b4c0}
+.steps li{margin-bottom:8px}blockquote{margin:4px 0 4px 0;padding:4px 10px;border-left:3px solid #3d516a;color:#c7d0da;font-size:13px}
 </style></head><body>
 <header><h1>Star Finder 2102-D: the sky sphere flattened onto the star base</h1>
 <div class="n">The 2102-D star finder is a flat star base with a clear template for each 10° of latitude. The star base is the celestial sphere drawn on a polar azimuthal equidistant projection: the pole at the centre, every 10° of declination the same distance apart. The template carries the observer's altitude circles and azimuth lines, worked out on the sphere and drawn on the same projection. Flatten the sphere below to see both come off the sphere. The ground sits still; the sky turns east to west.</div></header>
-
+<div class="tabs"><button class="tab on" data-tab="sim">Sim</button><button class="tab" data-tab="how">How to use (Bowditch, 1977)</button><button class="tab" data-tab="flat">Sphere or flat ground</button></div>
+<div id="tab-sim">
 <div class="wrap">
 <div class="panel" id="vp"><h2>3D: sky sphere, globe and template</h2><canvas id="v" width="900" height="600"></canvas>
 <div class="row"><label>Flatten <input type="range" id="u" min="0" max="1" step="0.001" value="0" style="width:16em"></label> <button id="flat">Flatten</button><button id="round">Back to the sphere</button>
 <label><input type="checkbox" id="names" checked> Star names</label> <label><input type="checkbox" id="earth" checked> Globe</label></div>
 <div class="n" id="vread"></div></div>
 <div class="panel" id="bp"><h2>The star base and the template <span class="dim" id="btitle"></span></h2><canvas id="b" width="600" height="600"></canvas>
-<div class="n">Seen from outside the sphere, above the pole, as in the 3D view. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. Click a star to read it.</div></div>
+<div class="row"><label>Template <select id="tmode"><option value="sphere">sphere (as printed)</option><option value="flat">flat ground, 1:1</option><option value="both">both</option></select></label> <label><input type="checkbox" id="scan"> 1977 scan under the base</label></div>
+<div class="n">Seen from outside the sphere, above the pole, as in the 3D view. Each side shows the whole sky, out to the opposite pole at the rim. Rim: 360° − SHA, with ♈︎ at 0. The template's meridian arrow sits at LHA♈︎. <span class="tpl">Blue: the template worked out on a sphere.</span> <span class="flt">Orange: a template for a flat ground at 1:1 (111.195 km per degree in every direction).</span> Click a star to read it.</div></div>
 </div>
 
 <div class="wrap"><div class="panel" style="flex:1">
@@ -53,7 +58,7 @@ ol li{margin-bottom:4px}
 <div class="n">The claim checked: a prime meridian moved 33° east in 1747, shown by Polaris sitting at 327° on Weems &amp; Plath star wheels, 33° from Aries. The rim of the 2102-D counts from ♈︎ in the sky (360° − SHA), not from any meridian on the ground (Bowditch, 1977, p. 630). Polaris's SHA changes with the year because the pole moves (precession); 327° is its value around 1980 only. Polaris is not plotted on the 2102-D base (Bowditch, 1977, p. 631); it is drawn here in orange for the year chosen.</div></div></div>
 
 <div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>How the device works and how this page computes it</h2><div class="n" style="max-width:none"><ol>
-<li><b>Star base.</b> Each star at declination δ and right ascension RA = 360° − SHA. North side: distance from the centre ∝ 90° − δ; south side: ∝ 90° + δ. Angle around the centre = RA. This is the polar azimuthal equidistant projection (Collins, 1942; Bowditch, 1977, p. 630). Star places: Hipparcos with proper motion, precession, nutation and aberration for the date (sky-ground core, checked against astropy to 0.23″).</li>
+<li><b>Star base.</b> Each star at declination δ and right ascension RA = 360° − SHA. North side: distance from the centre ∝ 90° − δ; south side: ∝ 90° + δ. Each side runs to the opposite pole at the rim (Bowditch, 1977, p. 630). Angle around the centre = RA. This is the polar azimuthal equidistant projection (Collins, 1942; Bowditch, 1977, p. 630). Star places: Hipparcos with proper motion, precession, nutation and aberration for the date (sky-ground core, checked against astropy to 0.23″).</li>
 <li><b>Template.</b> For latitude φ, the point at altitude h and azimuth Z has sin δ = sin φ sin h + cos φ cos h cos Z and hour angle t = atan2(−sin Z cos h, cos φ sin h − sin φ cos h cos Z). Its place on the base is declination δ and RA = LHA♈︎ − t. The template is the observer's altitude and azimuth grid put through the base's own projection. The device's printed templates are "calculated curves" (Collins, 1942), one for each 10° of latitude.</li>
 <li><b>Setting it.</b> LHA♈︎ = GHA♈︎ + longitude (east +). Turn the template so its meridian arrow points to LHA♈︎ on the rim (Bowditch, 1977, p. 630). GHA♈︎ here is the Greenwich apparent sidereal time in degrees.</li>
 <li><b>Reading it.</b> Each star sits on its altitude curve and azimuth line. Check: sin Hc = sin φ sin δ + cos φ cos δ cos LHA, with LHA = LHA♈︎ + SHA (Bowditch, 1977, art. 2109).</li>
@@ -62,6 +67,9 @@ ol li{margin-bottom:4px}
 </ol>
 <b>References.</b> Rude, G. T. (1921). Star finder and identifier (U.S. Patent No. 1,401,446). · Collins, E. B. (1942). Star finder (U.S. Patent No. 2,304,797). · Bowditch, N. (1977). American Practical Navigator (Pub. No. 9). Defense Mapping Agency Hydrographic Center, pp. 629–631, art. 2109. · Meeus, J. (1998). Astronomical Algorithms (2nd ed.). Willmann-Bell. · ESA (1997). The Hipparcos Catalogue (SP-1200). · Coastlines: Natural Earth.</div></div></div>
 
+</div>
+<div id="tab-how" style="display:none"></div>
+<div id="tab-flat" style="display:none"></div>
 <div id="tip" style="display:none"></div>
 <script src="../sky-ground-scaling/js/sky_ground_core.js"></script>
 <script src="../sky-ground-scaling/data/sky.js"></script>
@@ -153,7 +161,7 @@ function drawV() {
 }
 
 /* ---------------- 2D star base ---------------- */
-const b = $("b"), bx = b.getContext("2d"), LIM = 120;   // base runs 120 deg from the pole (to dec -30 / +30)
+const b = $("b"), bx = b.getContext("2d"), LIM = 180;   // each side runs to the opposite pole (Bowditch, 1977, p. 630)
 function bxy(dec, ra) { const N = side() === "N", r = (N ? 90 - dec : 90 + dec) / LIM * (b.width / 2 - 34), a = ra * DEG;
   return [b.width / 2 + r * Math.cos(a), b.height / 2 + (N ? -1 : 1) * r * Math.sin(a), (N ? 90 - dec : 90 + dec) <= LIM]; }
 function line2(pts, col, w, dash) { const ctx = bx; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); let on = false;
@@ -162,13 +170,16 @@ function drawB() {
   const ctx = bx, W = b.width, N = side() === "N", L = lha(), cx = W / 2, R = W / 2 - 34;
   ctx.fillStyle = "#070a10"; ctx.fillRect(0, 0, W, b.height);
   ctx.fillStyle = "#0e141e"; ctx.beginPath(); ctx.arc(cx, cx, R, 0, 7); ctx.fill();
+  if ($("scan").checked) drawScan(ctx, N, cx, R);
   for (let k = 10; k <= LIM; k += 10) { const p = []; for (let r = 0; r <= 360; r += 2) p.push([N ? 90 - k : k - 90, r]); line2(p, k === 90 ? "rgba(232,217,168,.5)" : C.grid, k === 90 ? 1.3 : 1); }
-  for (let r = 0; r < 360; r += 30) line2([[N ? 90 : -90, r], [N ? -30 : 30, r]], C.grid, 1);
+  for (let r = 0; r < 360; r += 30) line2([[N ? 90 : -90, r], [N ? -89.9 : 89.9, r]], C.grid, 1);
   ctx.font = "11px system-ui"; ctx.fillStyle = "#a9b4c0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (let r = 0; r < 360; r += 10) { const a = r * DEG, x = cx + (R + 14) * Math.cos(a), y = cx + (N ? -1 : 1) * (R + 14) * Math.sin(a); ctx.fillText(r === 0 ? "♈︎︎ 0" : r, x, y); }
-  for (let k = 10; k <= LIM; k += 20) { const p = bxy(N ? 90 - k : k - 90, 90); ctx.fillStyle = "#8792a0"; ctx.fillText(`${N ? 90 - k : k - 90}°`, p[0] + 12, p[1]); }
+  for (let k = 30; k < LIM; k += 30) { const p = bxy(N ? 90 - k : k - 90, 90); ctx.fillStyle = "#8792a0"; ctx.fillText(`${N ? 90 - k : k - 90}°`, p[0] + 12, p[1]); }
   // template, turned to LHA♈︎
-  for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.1);
+  const tm = $("tmode").value;
+  if (tm !== "flat") for (const c of TPL) line2(c.p.map(([d, t]) => [d, L - t]), c.k === "alt" && c.v === 0 ? C.tplHi : C.tpl, c.k === "alt" && c.v === 0 ? 2 : 1.1);
+  if (tm !== "sphere") drawFlat2D(ctx, L);
   const z = bxy(st.obs.lat, L), a = L * DEG, ex = cx + R * Math.cos(a), ey = cx + (N ? -1 : 1) * R * Math.sin(a);
   ctx.strokeStyle = C.tplHi; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cx); ctx.lineTo(ex, ey); ctx.stroke();
   ctx.fillStyle = C.tplHi; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(z[0], z[1], 4, 0, 7); ctx.fill();
@@ -185,9 +196,38 @@ function drawB() {
 }
 
 /* ---------------- panels ---------------- */
+/* ---------------- flat ground at 1:1 ----------------
+   The base is the sky on the polar equidistant layout; a star's ground point sits at the same place on a
+   pole-centred disc with 111.195 km per degree. A flat ground read with the same dome rule
+   (zenith distance = ground distance / 111.195 km, azimuth = bearing on the disc) gives the flat template. */
+function bm(dec, ra, Nside = side() === "N") { const c = Nside ? 90 - dec : 90 + dec; return [c * Math.cos(ra * DEG), c * Math.sin(ra * DEG)]; }
+function flatFrame(phi, L, Nside) { const Z = bm(phi, L, Nside), u = [Math.cos(L * DEG), Math.sin(L * DEG)];   // north: toward the centre on the north side, outward on the south side
+  return {Z, n: Nside ? [-u[0], -u[1]] : u, e: [-u[1], u[0]]}; }
+function flatRead(dec, ra, phi, L, Nside = side() === "N") { const F = flatFrame(phi, L, Nside), p = bm(dec, ra, Nside), v = [p[0] - F.Z[0], p[1] - F.Z[1]];
+  return {alt: 90 - Math.hypot(v[0], v[1]), az: w360(Math.atan2(v[0] * F.e[0] + v[1] * F.e[1], v[0] * F.n[0] + v[1] * F.n[1]) / DEG)}; }
+function drawFlat2D(ctx, L) { const N = side() === "N", F = flatFrame(st.obs.lat, L, N), sc = (b.width / 2 - 34) / LIM, cx = b.width / 2;
+  const toC = ([X, Y]) => [cx + sc * X, cx + (N ? -1 : 1) * sc * Y];
+  ctx.strokeStyle = C.pol; ctx.lineWidth = 1.1;
+  for (let h = 0; h <= 80; h += 10) { ctx.lineWidth = h ? 1.1 : 2; ctx.beginPath(); for (let t = 0; t <= 360; t += 3) { const q = toC([F.Z[0] + (90 - h) * Math.cos(t * DEG), F.Z[1] + (90 - h) * Math.sin(t * DEG)]); t ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke(); }
+  ctx.lineWidth = 1.1;
+  for (let Z = 0; Z < 360; Z += 30) { const d = [F.n[0] * Math.cos(Z * DEG) + F.e[0] * Math.sin(Z * DEG), F.n[1] * Math.cos(Z * DEG) + F.e[1] * Math.sin(Z * DEG)];
+    const a = toC(F.Z), q = toC([F.Z[0] + 90 * d[0], F.Z[1] + 90 * d[1]]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }
+/* ---------------- Bowditch (1977) scans, registered by the star dots ----------------
+   Overlay pixel P = Ux*A[0] + Uy*A[1] + A[2]; U in degrees from the pole: south (Fig. 2210a) U = (-c sin RA, c cos RA),
+   north (Fig. 2210b) U = (c cos RA, -c sin RA). Fitted to 29 and 25 star dots, rms 0.33 deg and 0.36 deg. */
+const SCAN = {N: {src: "img/bowditch1977_fig2210b_overlay.png", A: [[2.9976, 0.85543], [-0.82771, 3.08766], [666.18242, 735.44695]]},
+  S: {src: "img/bowditch1977_fig2210a_overlay.png", A: [[3.16487, -0.0116], [0.05199, 3.19616], [681.10451, 727.97735]]}};
+for (const k in SCAN) { SCAN[k].img = new Image(); SCAN[k].img.src = SCAN[k].src; }
+function drawScan(ctx, N, cx, R) { const sc = SCAN[N ? "N" : "S"]; if (!sc.img.complete || !sc.img.naturalWidth) return;
+  const A = sc.A, m = [[A[0][0], A[1][0]], [A[0][1], A[1][1]]], det = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+  const mi = [[m[1][1] / det, -m[0][1] / det], [-m[1][0] / det, m[0][0] / det]], s = R / LIM, Q = N ? [[1, 0], [0, 1]] : [[0, 1], [-1, 0]];
+  const T = [[s * (Q[0][0] * mi[0][0] + Q[0][1] * mi[1][0]), s * (Q[0][0] * mi[0][1] + Q[0][1] * mi[1][1])], [s * (Q[1][0] * mi[0][0] + Q[1][1] * mi[1][0]), s * (Q[1][0] * mi[0][1] + Q[1][1] * mi[1][1])]];
+  const t = A[2], e = cx - (T[0][0] * t[0] + T[0][1] * t[1]), f = cx - (T[1][0] * t[0] + T[1][1] * t[1]);
+  ctx.save(); ctx.globalAlpha = .85; ctx.setTransform(T[0][0], T[1][0], T[0][1], T[1][1], e, f); ctx.drawImage(sc.img, 0, 0); ctx.restore(); }
+
 function polPlace(y = st.year) { const [ra, dec] = S.apparent(POL.raw, Date.UTC(y, 0, 1)); return {ra, dec}; }
 function renderCalc() {
-  const s = BY[st.star], G = gha(), lam = st.obs.lon, L = lha(), sha = w360(360 - s.ra), t = w360(L + sha), A = altaz(s.dec, t, st.obs.lat), phi = st.obs.lat;
+  const s = BY[st.star], G = gha(), lam = st.obs.lon, L = lha(), sha = w360(360 - s.ra), t = w360(L + sha), A = altaz(s.dec, t, st.obs.lat), phi = st.obs.lat, FR = flatRead(s.dec, s.ra, phi, L);
   $("calc").innerHTML = `${new Date(st.t).toISOString().slice(0, 19).replace("T", " ")} UTC · observer ${f2(phi)}°, ${f2(lam)}° · ${s.name}
 GHA♈︎ = ${f2(G)}°   LHA♈︎ = GHA♈︎ + λ = ${f2(G)}° ${lam < 0 ? "−" : "+"} ${f2(Math.abs(lam))}° = <b>${f2(L)}°</b>  <span class="dim">(set the template's arrow here)</span>
 SHA = ${dm(sha)}   δ = ${dm(s.dec)}   rim value 360° − SHA = ${f2(w360(360 - sha))}°
@@ -195,7 +235,9 @@ LHA = LHA♈︎ + SHA = ${f2(t)}°
 sin Hc = sin φ sin δ + cos φ cos δ cos LHA
        = ${(Math.sin(phi * DEG) * Math.sin(s.dec * DEG)).toFixed(5)} + ${(Math.cos(phi * DEG) * Math.cos(s.dec * DEG) * Math.cos(t * DEG)).toFixed(5)} = ${Math.sin(A.alt * DEG).toFixed(5)}
 <span class="ok">Hc = ${dm(A.alt)}   Zn = ${f1(A.az)}°</span>${A.alt < 0 ? "  (below the horizon: not on the template)" : ""}
-<span class="tpl">On the base the star sits on the green dashed ${f1(A.alt)}° altitude curve and the ${f1(A.az)}° azimuth line of the template: the template is this formula, drawn.</span>`;
+<span class="tpl">On the base the star sits on the green dashed ${f1(A.alt)}° altitude curve and the ${f1(A.az)}° azimuth line of the template: the template is this formula, drawn.</span>
+<span class="flt">Flat ground at 1:1: zenith distance = disc distance ÷ 111.195 km → Hc = ${dm(FR.alt)}   Zn = ${f1(FR.az)}°
+difference from the sphere: ${(FR.alt - A.alt >= 0 ? "+" : "−") + f1(Math.abs(FR.alt - A.alt))}° in altitude, ${(w180(FR.az - A.az) >= 0 ? "+" : "−") + f1(Math.abs(w180(FR.az - A.az)))}° in azimuth</span>`;
 }
 function renderShape() {
   const phi = st.obs.lat, h = 60, pts = []; for (let Z = 0; Z < 360; Z += 1) { const e = hz2eq(h, Z, phi); pts.push(e); }
@@ -222,6 +264,66 @@ A rim change of 33° moves Polaris ${(2 * co * Math.sin(16.5 * DEG)).toFixed(2)}
 <span class="ok">The template, the star base and every reading are the same with the zero moved.</span>
 Polaris's altitude at ${f1(phi)}°: between ${f2(phi - co)}° and ${f2(phi + co)}° through the day, whatever its rim value.`;
 }
+
+/* ---------------- tabs: how to use, sphere or flat ---------------- */
+const BOOK = {t: Date.UTC(1975, 5, 1, 23, 24), lat: 34 + 12.5 / 60, lon: -(57 + 40 / 60), lha: 183 + 9.2 / 60,
+  rows: [["Vega", 17, 54], ["Arcturus", 59, 111], ["Spica", 42, 157], ["Regulus", 53, 240], ["Procyon", 20, 262], ["Pollux", 33, 284], ["Capella", 15, 316]]};
+const sg = x => (x >= 0 ? "+" : "−") + f1(Math.abs(x));
+function renderHow() {
+  const tr = BOOK.rows.map(([n, h, z]) => { const [ra, dec] = S.apparent(BY[n].raw, BOOK.t), A = altaz(dec, w360(BOOK.lha - ra), BOOK.lat), F = flatRead(dec, ra, BOOK.lat, BOOK.lha, true);
+    return `<tr><td>${n}</td><td>${h}°</td><td>${String(z).padStart(3, "0")}°</td><td class="tpl">${f1(A.alt)}°</td><td class="tpl">${f1(A.az)}°</td><td class="flt">${f1(F.alt)}°</td><td class="flt">${f1(F.az)}°</td><td class="flt">${sg(F.alt - A.alt)}°</td><td class="flt">${sg(w180(F.az - A.az))}°</td></tr>`; }).join("");
+  const Q = (q, pg) => `<blockquote>"${q}" (Bowditch, 1977, p. ${pg})</blockquote>`;
+  $("tab-how").innerHTML = `<div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>How to use the No. 2102-D star finder</h2>
+<div class="n" style="max-width:70em">From the instructions in the <i>American Practical Navigator</i> (Bowditch, 1977, pp. 629–633), a U.S. government publication.</div>
+<h2 style="margin-top:10px">The parts</h2><ul class="steps">
+<li><b>Star base.</b> A white disc with a peg at the centre. One side has the north celestial pole at the centre, the other side the south celestial pole. Both sides show every star of the almanac, out to the opposite pole at the rim.${Q("On one side the north celestial pole is shown at the center, and on the opposite side the south celestial pole is at the center. All of the stars listed on the daily pages of the Nautical Almanac are shown on a polar azimuthal equidistant projection (art. 320) extending to the opposite pole.", 630)}${Q("The rim of each side is graduated to half a degree of LHA♈︎ (or 360°−SHA).", 630)}</li>
+<li><b>Templates.</b> Clear discs, one for each 10° of latitude, plus a red one for plotting the Sun, Moon and planets.${Q("There is one template for each 10° of latitude, labeled 5°, 15°, 25°, etc., plus a tenth (printed in red) showing meridian angle and declination.", 630)}${Q("Each latitude template has a family of altitude curves at 5° intervals from the horizon […] to 80°. A second family of curves, also at 5° intervals, indicates azimuth. The north-south azimuth line is the celestial meridian.", 630)}</li></ul>
+<h2>The steps</h2><ol class="steps">
+<li><b>Find GHA♈︎</b> in the almanac for the time (GMT).${Q("enter the almanac with GMT, and determine GHA♈︎ at this time.", 630)}</li>
+<li><b>Work out LHA♈︎ = GHA♈︎ + longitude</b> (take off west longitude, add east longitude).${Q("Apply the longitude to GHA♈︎, subtracting if west or adding if east, to determine LHA♈︎.", 630)}</li>
+<li><b>Pick the template</b> for the latitude nearest yours, and use the side of the base for your hemisphere. Put the template's centre hole on the peg.${Q("Select the template for the latitude nearest that of the observer, and center it over the star base, being careful that the correct sides (north or south to agree with the latitude) of both template and star base are used.", "630–631")}</li>
+<li><b>Turn the template</b> until its meridian arrow points at LHA♈︎ on the rim. The small cross is now your zenith.${Q("Rotate the template relative to the star base until the arrow on the celestial meridian (the north-south azimuth line) is over LHA♈︎ on the star base graduations. The small cross at the origin of both families of curves now represents the zenith of the observer.", 631)}</li>
+<li><b>Read every star at once.</b> The altitude curve a star sits on is its altitude; the azimuth curve is its azimuth.${Q("The approximate altitude and azimuth of the celestial bodies above the horizon can be read directly from the star finder, using eye interpolation.", 631)}</li>
+<li><b>To name an unknown star,</b> go the other way: find the point with the measured altitude and azimuth on the template, and read the star under it (Bowditch, 1977, p. 633, example 2).</li></ol>
+<div class="fig"><figure><img src="img/bowditch1977_fig2210a_south_base.jpg" alt="Figure 2210a, south side of the star base"><figcaption>Fig. 2210a: the south pole side of the star base (Bowditch, 1977, p. 629).</figcaption></figure>
+<figure><img src="img/bowditch1977_fig2210b_north_base.jpg" alt="Figure 2210b, north side with the red plotting template"><figcaption>Fig. 2210b: the north side, with the red template used to plot a body (p. 631).</figcaption></figure>
+<figure><img src="img/bowditch1977_fig2210c_template.jpg" alt="Figure 2210c, the 35 degree north template set over the base"><figcaption>Fig. 2210c: the 35° N template set over the base for the example below (p. 632). The altitude curves are egg shapes, not circles.</figcaption></figure></div>
+<h2>The book's worked example</h2>
+<div class="n" style="max-width:70em">1 June 1975, GMT 23:24, ship at 34° 12.5′ N, 57° 40.0′ W. GHA♈︎ 240° 49.2′, LHA♈︎ 183° 09.2′. The 35° N template is set to 183.2° and the stars are read by eye (Bowditch, 1977, pp. 632–633). This page computes the same stars with the book's LHA♈︎ and 1975 star places, once on a sphere and once on a flat ground at 1:1. GHA♈︎ computed here for that minute: ${dm(S.gast(BOOK.t))} (book 240° 49.2′).</div>
+<div class="fig"><figure style="max-width:620px"><img src="img/bowditch1977_p633_example.jpg" alt="Page 633, the example readings"><figcaption>Bowditch (1977), p. 633: LHA♈︎ and the readings.</figcaption></figure>
+<div><table><tr><th rowspan="2">Star</th><th colspan="2">Book (template, by eye)</th><th colspan="2" class="tpl">Sphere</th><th colspan="2" class="flt">Flat ground, 1:1</th><th colspan="2" class="flt">Flat − sphere</th></tr>
+<tr><th>h</th><th>Zn</th><th class="tpl">h</th><th class="tpl">Zn</th><th class="flt">h</th><th class="flt">Zn</th><th class="flt">h</th><th class="flt">Zn</th></tr>${tr}</table>
+<div class="row"><button id="loadBook">Load this example into the sim</button></div>
+<div class="n">The sphere values match the book to within 1°, the reading step of the device. The flat-ground values miss by several degrees.</div></div></div>
+</div></div>`;
+  $("loadBook").onclick = () => { st.t = BOOK.t; st.play = false; $("play").textContent = "Play"; setObs(BOOK.lat, BOOK.lon); st.side = "N"; $("side").value = "N"; st.star = "Vega"; ss.value = "Vega"; $("tmode").value = "both"; showTab("sim"); };
+}
+let flatDay = null;
+function renderFlat() {
+  const d = Math.floor(st.t / 864e5); if (d === flatDay) return; flatDay = d;
+  const navs = STARS.filter(s => s.name), rows = [];
+  for (const phi of [85, 75, 65, 55, 45, 35, 25, 15, 5, -5, -15, -25, -35, -45, -55, -65, -75, -85]) {
+    const N = phi >= 0, ks = 111.195 * Math.cos(phi * DEG), kf = 6371 * (90 - Math.abs(phi)) * DEG * DEG;   // km per degree of longitude: sphere, flat disc
+    let mx = 0, sum = 0, n = 0, mz = 0;
+    for (let L = 0; L < 360; L += 3.75) for (const s of navs) { const A = altaz(s.dec, w360(L - s.ra), phi); if (A.alt < 10) continue;
+      const F = flatRead(s.dec, s.ra, phi, L, N), dh = Math.abs(F.alt - A.alt); mx = Math.max(mx, dh); sum += dh; n++; mz = Math.max(mz, Math.abs(w180(F.az - A.az))); }
+    const pts = []; for (let Z = 0; Z < 360; Z += 1) pts.push(hz2eq(60, Z, phi));
+    const xy = pts.map(e => { const r = N ? 90 - e.dec : 90 + e.dec; return [r * Math.cos(e.H * DEG), r * Math.sin(e.H * DEG)]; });
+    const al = Math.max(...xy.map(p => p[0])) - Math.min(...xy.map(p => p[0])), ac = Math.max(...xy.map(p => p[1])) - Math.min(...xy.map(p => p[1]));
+    rows.push(`<tr><td>${Math.abs(phi)}° ${N ? "N" : "S"}</td><td class="tpl">${f1(ks)}</td><td class="flt">${f1(kf)}</td><td class="flt">×${(kf / ks).toFixed(2)}</td><td class="tpl">${(ac / al).toFixed(3)}</td><td class="flt">1.000</td><td class="flt">${f1(mx)}°</td><td class="flt">${f1(sum / n)}°</td><td class="flt">${f1(mz)}°</td></tr>`); }
+  $("tab-flat").innerHTML = `<div class="wrap" style="padding-bottom:10px"><div class="panel" style="flex:1"><h2>Sphere or flat ground: what the template needs</h2><ol class="steps">
+<li><b>Out from the pole, the base and a flat disc agree.</b> The base puts every 10° of declination the same step from the pole. A pole-centred flat disc of the ground puts every 10° of latitude the same step from the pole: 1,111.95 km.</li>
+<li><b>Around a ring, they do not agree.</b> One degree of longitude is 111.195 × cos φ km on a sphere and 111.195 × (90° − φ) × π/180 km on the disc. The table gives both and the ratio.</li>
+<li><b>The printed template carries the sphere's ratio.</b> Its curves are worked out on a sphere, so each altitude circle lands on the base wider across than along. Fig. 2210c shows the printed egg shapes. Column "sphere template".</li>
+<li><b>A flat ground at 1:1 gives a different template.</b> With 111.195 km per degree in every direction and zenith distance = ground distance ÷ 111.195 km, every altitude curve is a plain circle around the zenith (orange in the sim). Across ÷ along = 1.000.</li>
+<li><b>Read the same stars with both.</b> The sphere template gives the observed altitudes and azimuths, and the book's example. The flat template misses by the amounts in the last three columns. The device gives the observed sky only with the sphere's east-west scaling built into its curves.</li></ol>
+<table><tr><th rowspan="2">Latitude</th><th colspan="3">1° of longitude on the ground, km</th><th colspan="2">60° altitude circle on the base, across ÷ along</th><th colspan="3">Flat − sphere, stars above 10°, one full turn of the sky</th></tr>
+<tr><th class="tpl">sphere</th><th class="flt">flat disc</th><th class="flt">flat ÷ sphere</th><th class="tpl">sphere template (as printed)</th><th class="flt">flat template</th><th class="flt">largest altitude error</th><th class="flt">mean altitude error</th><th class="flt">largest azimuth error</th></tr>${rows.join("")}</table>
+<div class="n">Stars: the 57 navigational stars and Polaris, at their places for ${new Date(st.t).toISOString().slice(0, 10)}, every 3.75° of LHA♈︎ (15 min). Flat ground: the pole-centred disc of the side used (north side for north latitudes, south side for south latitudes).</div></div></div>`;
+}
+function showTab(k) { updateApparent(); for (const t of ["sim", "how", "flat"]) $("tab-" + t).style.display = t === k ? "" : "none"; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.tab === k));
+  if (k === "how") renderHow(); if (k === "flat") { flatDay = null; renderFlat(); } }
+document.querySelectorAll(".tab").forEach(x => x.onclick = () => showTab(x.dataset.tab));
 
 /* ---------------- layout, controls, loop ---------------- */
 let TPL = template(st.obs.lat);
@@ -256,7 +358,10 @@ b.addEventListener("click", e => { const r = b.getBoundingClientRect(), x = (e.c
   if (q.get("side")) { st.side = q.get("side"); $("side").value = st.side; }
   if (q.get("year")) { st.year = +q.get("year"); yr.value = st.year; }
   if (q.get("shift")) $("shift").onclick({target: $("shift")});
-  if (q.get("play")) $("play").onclick({target: $("play")}); }
+  if (q.get("play")) $("play").onclick({target: $("play")});
+  if (q.get("tmode")) $("tmode").value = q.get("tmode");
+  if (q.get("scan")) $("scan").checked = true;
+  if (q.get("tab")) showTab(q.get("tab")); }
 let last = performance.now(), lastText = -1e9;
 function frame(now) { const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (st.play) st.t += dt * st.rate * 1000;
