@@ -221,19 +221,20 @@ function setModel(m) {
   if (st.f) selectFlight(st.f.id, false); else draw();
 }
 $("#fmodel").onchange = e => setModel(e.target.value);
-/* column links: what each derived or predicted column is computed from */
-const INPUTS = {globe_airports_kmh: ["globe_airports_km", "airborne_min"], sheet_airports_kmh: ["sheet_airports_km", "airborne_min"],
-  globe_time_at_cruise_h: ["globe_airports_km", "gs_cruise_median_kmh"], sheet_time_at_cruise_h: ["sheet_airports_km", "gs_cruise_median_kmh"],
-  dt_ge: ["globe_time_at_cruise_h", "airborne_min"], dt_dp: ["sheet_time_at_cruise_h", "airborne_min"],
-  mid_heard_min: ["areas", "coverage"], mid_gs: ["areas", "coverage"],
-  mid_ge_dmin: ["mid_heard_min", "globe_airports_km", "airborne_min"], mid_dp_dmin: ["mid_heard_min", "sheet_airports_km", "airborne_min"],
-  dv_ge: ["mid_gs", "globe_airports_km", "airborne_min"], dv_dp: ["mid_gs", "sheet_airports_km", "airborne_min"]};
+// columns that measure or predict the same quantity: clicking one lights the rest
+const COLGROUPS = [["gs_cruise_median_kmh", "globe_airports_kmh", "sheet_airports_kmh", "mid_gs", "dv_ge", "dv_dp"],   // speed, km/h
+  ["airborne_min", "globe_time_at_cruise_h", "sheet_time_at_cruise_h", "dt_ge", "dt_dp"],   // air time, h
+  ["mid_heard_min", "mid_ge_dmin", "mid_dp_dmin"],   // island mid-point time
+  ["globe_airports_km", "sheet_airports_km"],   // distance, km
+  ["dir_ge_max", "dir_dp_max"],   // direction
+  ["areas", "coverage", "longest_gap_min"]];   // coverage
 function highlightCols(k) {
   const el = $("#colhl") || document.head.appendChild(Object.assign(document.createElement("style"), {id: "colhl"}));
   st.hl = k; if (!k) { el.textContent = ""; return; }
-  const ins = INPUTS[k] || [], outs = Object.keys(INPUTS).filter(o => INPUTS[o].includes(k)), idx = c => COLS.findIndex(x => x[0] === c) + 1;
-  const sel = (cs, css) => cs.length ? cs.map(c => `#fhead th:nth-child(${idx(c)}), #fbody td:nth-child(${idx(c)})`).join(", ") + `{${css}}` : "";
-  el.textContent = sel(ins, "background: rgba(79,209,255,.16) !important") + sel(outs, "background: rgba(255,176,40,.16) !important") + sel([k], "background: rgba(255,255,255,.14) !important; outline: 1px solid rgba(255,255,255,.35)");
+  const rel = new Set(COLGROUPS.filter(g => g.includes(k)).flat()); rel.delete(k);
+  const idx = c => COLS.findIndex(x => x[0] === c) + 1, tag = c => (COLS.find(x => x[0] === c) || [])[5], R = [...rel];
+  const sel = (cs, rgba) => cs.length ? cs.map(c => `#fhead th:nth-child(${idx(c)}), #fbody td:nth-child(${idx(c)})`).join(", ") + `{box-shadow: inset 0 0 0 999px ${rgba}}` : "";   // inset tint keeps the sticky header opaque
+  el.textContent = sel(R.filter(c => tag(c) === "M"), "rgba(79,209,255,.14)") + sel(R.filter(c => tag(c) !== "M"), "rgba(255,176,40,.16)") + sel([k], "rgba(255,255,255,.13)");
 }
 $("#fbody").onclick = e => { const tr = e.target.closest("tr"), td = e.target.closest("td"); if (td) { const k = COLS[td.cellIndex][0]; highlightCols(st.hl === k ? null : k); } if (tr) selectFlight(tr.dataset.id, true); };
 
