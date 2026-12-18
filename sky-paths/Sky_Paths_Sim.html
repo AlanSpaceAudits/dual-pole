@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Paths: the Celestial Equator, the Sun's Daily Paths and Star Separations at Any Latitude</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;background:#0d1117;color:#e6e6e6}
+header{padding:8px 14px;border-bottom:1px solid #263040}h1{font-size:18px;margin:0 0 4px}
+nav button{font-size:13px}
+.n{color:#a9b4c0;font-size:13px;max-width:80em}
+.wrap{display:flex;flex-wrap:wrap;gap:10px;padding:10px}
+.panel{background:#161d27;border:1px solid #263040;border-radius:6px;padding:8px}
+.panel h2{font-size:14px;margin:0 0 5px}
+canvas{display:block;border-radius:4px;background:#0b0f15}
+button{background:#263548;color:#fff;border:1px solid #3d516a;border-radius:4px;padding:4px 9px;margin:2px;cursor:pointer;font-size:13px}
+button:hover{background:#34506c}button.on{background:#2f6f4f;border-color:#4fa37a}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 10px}
+label{color:#c7d0da}input[type=range]{vertical-align:middle;width:220px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{border-bottom:1px solid #263040;padding:3px 8px;text-align:right}th{color:#a9b4c0;font-weight:600}td.l,th.l{text-align:left}
+.q{border-left:3px solid #4b5563;padding:4px 10px;margin:6px 10px;max-width:80em}.q i{color:#e6e6e6}.q .s{color:#a9b4c0;font-size:12.5px}
+a{color:#7fb6ff}.view{display:none}.view.on{display:block}
+.k{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
+.hl{color:#ffd166}
+</style></head><body>
+<header><h1>Sky paths: the celestial equator, the Sun's daily paths and star separations</h1>
+<div class="n">One sky sphere over a spherical Earth, turning east to west about the celestial poles once every 23 h 56 min. Altitude and azimuth from the almanac formula (Meeus, 1998, eq. 13.5, 13.6); the Sun from Meeus (1998, ch. 25); stars from the Hipparcos catalogue (ESA, 1997) brought to the date. Each tab takes one claim from the video <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, <a href="https://vimeo.com/399727902">vimeo.com/399727902</a>); the timestamps open the video at the quote.</div>
+<nav id="tabs" style="margin-top:6px"><button data-t="ce">1. The celestial equator</button><button data-t="sun">2. The Sun's daily paths</button><button data-t="pair">3. Star separations</button></nav>
+</header>
+
+<!-- ============ 1. celestial equator ============ -->
+<div class="view" id="v-ce">
+<div class="q"><i>"if the motion of the stars is caused by earth's rotation the celestial equator should in fact follow each observer from latitude to latitude as any observation of it must be 90 degrees perpendicular to earth's axis of rotation which causes people at different latitudes to observe different celestial equators."</i><div class="s">Video, <a href="https://vimeo.com/399727902#t=4m44s">4:44 to 5:08</a>; also <a href="https://vimeo.com/399727902#t=4m15s">4:15</a> ("this model explains exactly why we have a celestial equator and why the celestial equator remains fixed at one location regardless of where it is observed on earth") and <a href="https://vimeo.com/399727902#t=6m8s">6:08</a>.</div></div>
+<div class="row"><label>Observer latitude <input type="range" id="ceLat" min="-89" max="89" step="1"> <b id="ceLatV"></b></label>
+<span>Presets:</span><button data-cl="50">50° N (A-1)</button><button data-cl="-35">35° S (A-2)</button><button data-cl="0">0°</button><button data-cl="23.4">23.4° N</button><button data-cl="66.6">66.6° N</button></div>
+<div class="wrap">
+<div class="panel"><h2>Section through the Earth and the sky (not to scale)</h2><canvas id="ceSec" width="560" height="460"></canvas>
+<div class="n" style="max-width:560px">The plane of the equator through the Earth's centre (dashed) and the plane through the observer parallel to it (solid) point at the same circle of stars. The stars are so far away that the two planes meet the sky in one circle: the Earth's radius, 6,371 km, is 1.6 × 10⁻⁷ of the distance to the nearest star (Proxima Centauri, 4.0 × 10¹³ km), an angle of 0.03″. Every observer sees that one circle, tilted by their own latitude.</div></div>
+<div class="panel"><h2>Looking east (camera view: great circles are straight lines)</h2><canvas id="ceEast" width="560" height="460"></canvas>
+<div class="n" style="max-width:560px">The celestial equator rises exactly at the east point and meets the horizon at 90° − |latitude|, leaning south in the northern hemisphere and north in the southern hemisphere. Its highest point, on the meridian, stands at 90° − |latitude|.</div></div>
+<div class="panel"><h2>The celestial equator at each latitude</h2><div id="ceTab"></div></div>
+</div></div>
+
+<!-- ============ 2. sun paths ============ -->
+<div class="view" id="v-sun">
+<div class="q"><i>"In fact, spherical trigonometry demands these paths be straight and parallel and heliocentrism absolutely insists upon this as well."</i><div class="s">Video, <a href="https://vimeo.com/399727902#t=7m30s">7:30</a>; the charts follow at <a href="https://vimeo.com/399727902#t=7m58s">7:58</a> (20° N), <a href="https://vimeo.com/399727902#t=8m20s">8:20</a> (17° N), <a href="https://vimeo.com/399727902#t=9m1s">9:01</a> (8° N), <a href="https://vimeo.com/399727902#t=9m42s">9:42</a> (2° N), <a href="https://vimeo.com/399727902#t=10m0s">10:00</a> (0°) and <a href="https://vimeo.com/399727902#t=10m27s">10:27</a> (Jakarta, 6° S).</div></div>
+<div class="q"><i>"Remember during the June solstice the sun is supposed to be directly 90 degrees overhead moving straight across. Yet even at 17 degrees north latitude [...] the orange colored line up top showing the sun's path right over the Tropic of Cancer is clearly not straight."</i><div class="s">Video, <a href="https://vimeo.com/399727902#t=8m11s">8:11 to 8:36</a>.</div></div>
+<div class="row"><label>Observer latitude <input type="range" id="sunLat" min="-80" max="80" step="0.1"> <b id="sunLatV"></b></label>
+<span>Charts in the video:</span><button data-sl="27">27° N</button><button data-sl="20">20° N</button><button data-sl="17">17° N</button><button data-sl="8">8° N</button><button data-sl="2">2° N</button><button data-sl="0">0°</button><button data-sl="-6.2">Jakarta 6.2° S</button><button data-sl="23.44">Tropic of Cancer</button></div>
+<div class="row"><span class="k" style="background:#ffd166"></span>June solstice (δ = +ε)<span class="k" style="background:#7fdc8a"></span>equinox (δ = 0)<span class="k" style="background:#ff6b6b"></span>December solstice (δ = −ε)<span class="n" style="margin-left:12px">ε = obliquity of the ecliptic, <b id="epsV"></b>. Dots every hour of local apparent time; dashed: below the horizon.</span></div>
+<div class="wrap">
+<div class="panel"><h2>Side view: looking along the east–west line</h2><canvas id="sunSide" width="420" height="420"></canvas>
+<div class="n" style="max-width:420px">Seen edge-on, the three daily paths are straight, parallel and 23.44° apart: this is the textbook drawing. Each is a circle of the sky sphere at a fixed declination.</div></div>
+<div class="panel"><h2>Sun path chart, polar (altitude rings, like the 8° N and 0° charts)</h2><canvas id="sunPolar" width="420" height="420"></canvas>
+<div class="n" style="max-width:420px">The same three circles drawn on a flat chart of the sky: zenith at the centre, horizon at the rim, 10° altitude rings.</div></div>
+<div class="panel"><h2>Sun path chart, stereographic (like the Jakarta chart)</h2><canvas id="sunStereo" width="420" height="420"></canvas>
+<div class="n" style="max-width:420px">Stereographic projection: circles on the sky stay circles on the chart, and a circle through the zenith becomes a straight line.</div></div>
+<div class="panel"><h2>The three paths at this latitude</h2><div id="sunTab"></div></div>
+</div></div>
+
+<!-- ============ 3. star separations ============ -->
+<div class="view" id="v-pair">
+<div class="q"><i>"Stars like A and B rising up from the east are propelled further and further apart as they head westward causing real stars within the night sky to slowly stretch and expand away from one another. This separation of stars as we observe them is simply not possible upon a rapidly spinning ball"</i><div class="s">Video, <a href="https://vimeo.com/399727902#t=5m48s">5:48 to 6:08</a>.</div></div>
+<div class="row"><label>Pair <select id="pair"></select></label><label>Latitude <input type="range" id="pLat" min="-80" max="80" step="1"> <b id="pLatV"></b></label><label>Date (UTC) <input type="date" id="pDate"></label></div>
+<div class="row"><span class="k" style="background:#7fdc8a"></span>angle between the two stars on the sky<span class="k" style="background:#7fb6ff"></span>the same with refraction (Bennett, 1982)<span class="k" style="background:#ff6b6b"></span>separation as drawn on a 360° panorama (degrees of azimuth across, altitude up)</div>
+<div class="wrap">
+<div class="panel"><h2>Separation of the pair while both are above the horizon</h2><canvas id="pPlot" width="620" height="400"></canvas></div>
+<div class="panel"><h2>The pair on a 360° panorama (azimuth across, altitude up), every hour</h2><canvas id="pPano" width="620" height="400"></canvas>
+<div class="n" style="max-width:620px">A panorama stretches the sky sideways by 1 / cos(altitude): one degree of azimuth at altitude h spans cos h degrees of sky. The same two stars look farther apart where the panorama stretches them.</div></div>
+<div class="panel"><h2>Values</h2><div id="pTab"></div></div>
+</div></div>
+
+<div class="n" style="padding:4px 14px 14px" id="selftest"></div>
+<script src="../sky-ground-scaling/js/sky_ground_core.js"></script>
+<script src="../sky-ground-scaling/data/sky.js"></script>
+<script>
+"use strict";
+const S = window.SGC, D = Math.PI / 180, $ = id => document.getElementById(id), f = (v, n = 1) => v.toLocaleString("en-US", {minimumFractionDigits: n, maximumFractionDigits: n});
+const latTxt = v => `${f(Math.abs(v), Math.abs(v) % 1 ? 1 : 0)}° ${v > 0 ? "N" : v < 0 ? "S" : ""}`.trim();
+const st = {tab: "ce", ceLat: 50, sunLat: 17, pair: "Betelgeuse–Rigel", pLat: 40, pDate: "2026-12-17"};
+const EPS = (() => { const T = (Date.UTC(2026, 0, 1) / 864e5 + 2440587.5 - 2451545) / 36525; return 23 + 26 / 60 + (21.448 - 46.815 * T) / 3600; })();   // mean obliquity (Meeus, 1998, eq. 22.2)
+
+/* altitude, azimuth (from north through east) of declination dec at hour angle H, latitude p (degrees) */
+function altaz(dec, H, p) { const d = dec * D, h = H * D, q = p * D;
+  const alt = Math.asin(Math.sin(q) * Math.sin(d) + Math.cos(q) * Math.cos(d) * Math.cos(h)) / D;
+  const az = (Math.atan2(-Math.cos(d) * Math.sin(h), Math.sin(d) * Math.cos(q) - Math.cos(d) * Math.cos(h) * Math.sin(q)) / D + 360) % 360; return {alt, az}; }
+const enu = (alt, az) => [Math.cos(alt * D) * Math.sin(az * D), Math.cos(alt * D) * Math.cos(az * D), Math.sin(alt * D)];
+const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) / D;
+function ctx(id) { const c = $(id), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height); return [x, c.width, c.height]; }
+function txt(x, s, X, Y, col = "#c7d0da", al = "left", fs = 12) { x.fillStyle = col; x.font = `${fs}px system-ui`; x.textAlign = al; x.fillText(s, X, Y); }
+
+/* ---------------- 1. celestial equator ---------------- */
+function drawCE() {
+  const p = st.ceLat; $("ceLatV").textContent = latTxt(p);
+  { const [x, W, H] = ctx("ceSec"), cx = 225, cy = 230, R = 70, SK = 200, XE = W - 12;
+    x.strokeStyle = "#2b3a4f"; x.setLineDash([2, 4]); x.beginPath(); x.arc(cx, cy, SK, 0, 7); x.stroke(); x.setLineDash([]);
+    txt(x, "sky (stars: directions only, distance not to scale)", cx, cy - SK - 8, "#8792a0", "center");
+    x.fillStyle = "#1f4f7a"; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); x.strokeStyle = "#7fb6ff"; x.stroke();
+    x.strokeStyle = "#c7d0da"; x.beginPath(); x.moveTo(cx, cy - SK); x.lineTo(cx, cy + SK); x.stroke(); txt(x, "celestial pole", cx + 6, cy - SK + 14); txt(x, "axis", cx + 6, cy - R - 8, "#8792a0");
+    x.strokeStyle = "#7fdc8a"; x.setLineDash([6, 4]); x.beginPath(); x.moveTo(cx - SK, cy); x.lineTo(XE, cy); x.stroke(); x.setLineDash([]);
+    txt(x, "equator plane (through the centre)", cx + R + 8, cy + 16, "#7fdc8a");
+    const ox = cx + R * Math.cos(p * D), oy = cy - R * Math.sin(p * D);
+    x.strokeStyle = "#7fdc8a"; x.lineWidth = 2; x.beginPath(); x.moveTo(ox, oy); x.lineTo(XE, oy); x.stroke(); x.lineWidth = 1;
+    txt(x, "parallel plane through the observer", ox + 60, oy - 6, "#7fdc8a");
+    const tx = Math.sin(p * D), ty = Math.cos(p * D); x.strokeStyle = "#e8c070"; x.beginPath(); x.moveTo(ox - 120 * tx, oy - 120 * ty); x.lineTo(ox + 120 * tx, oy + 120 * ty); x.stroke();
+    txt(x, "observer's horizon", ox + 110 * tx + 4, oy + 110 * ty + 12, "#e8c070");
+    x.fillStyle = "#ffd166"; x.beginPath(); x.arc(ox, oy, 4, 0, 7); x.fill(); txt(x, `observer, ${latTxt(p)}`, ox - 8, oy + (p >= 0 ? -8 : 16), "#ffd166", "right");
+    const a0 = Math.atan2(ty, tx), a1 = 0, rr = 34; x.strokeStyle = "#ffd166"; x.beginPath(); p >= 0 ? x.arc(ox, oy, rr, a1, a0) : x.arc(ox, oy, rr, a0 - Math.PI, a1, false); x.stroke();
+    txt(x, `${f(90 - Math.abs(p), 0)}°`, ox + rr + 4, oy + (p >= 0 ? 18 : -8), "#ffd166");
+    x.fillStyle = "#7fdc8a"; for (const yy of [cy, oy]) { x.beginPath(); x.moveTo(XE, yy); x.lineTo(XE - 10, yy - 5); x.lineTo(XE - 10, yy + 5); x.fill(); }
+    txt(x, "one star: both lines point at it", XE, Math.min(cy, oy) - 22, "#7fdc8a", "right"); }
+  { const [x, W, H] = ctx("ceEast"), a0 = 25, fF = 300, cx = W / 2, cy = H * 0.78;
+    const fw = [Math.cos(a0 * D), 0, Math.sin(a0 * D)], rt = [0, -1, 0], up = [-Math.sin(a0 * D), 0, Math.cos(a0 * D)];
+    const pr = v => { const z = v[0] * fw[0] + v[1] * fw[1] + v[2] * fw[2]; if (z < 0.05) return null; return [cx + fF * (v[0] * rt[0] + v[1] * rt[1] + v[2] * rt[2]) / z, cy - fF * (v[0] * up[0] + v[1] * up[1] + v[2] * up[2]) / z - fF * Math.tan(a0 * D)]; };
+    const poly = (pts, col, w = 1.5, dash = []) => { x.strokeStyle = col; x.lineWidth = w; x.setLineDash(dash); x.beginPath(); let pen = false; for (const v of pts) { const q = pr(v); if (!q) { pen = false; continue; } pen ? x.lineTo(...q) : x.moveTo(...q); pen = true; } x.stroke(); x.setLineDash([]); x.lineWidth = 1; };
+    for (let h = 10; h <= 70; h += 10) poly(Array.from({length: 181}, (_, i) => enu(h, i)), "rgba(120,140,170,.25)");
+    for (let az = 0; az <= 180; az += 15) poly(Array.from({length: 91}, (_, i) => enu(i, az)), "rgba(120,140,170,.25)");
+    x.fillStyle = "#11202e"; x.beginPath(); const hz = pr(enu(0, 90)); x.fillRect(0, hz[1], W, H - hz[1]);
+    poly(Array.from({length: 181}, (_, i) => enu(0, i)), "#e8c070", 2);
+    for (const [az, n] of [[45, "NE"], [90, "E"], [135, "SE"]]) { const q = pr(enu(0, az)); if (q) txt(x, n, q[0], q[1] + 16, "#e8c070", "center", 13); }
+    for (let h = 10; h <= 50; h += 10) { const q = pr(enu(h, 90)); if (q) txt(x, `${h}°`, q[0] + 4, q[1] - 2, "#5f6b7a"); }
+    poly(Array.from({length: 121}, (_, i) => { const A = altaz(0, -90 + i * 1.5 - 30, p); return enu(A.alt, A.az); }), "#7fdc8a", 2.5);
+    const e = pr(enu(0, 90)), q2 = pr((() => { const A = altaz(0, -80, p); return enu(A.alt, A.az); })());
+    if (e && q2) { const th = Math.atan2(-(q2[1] - e[1]), q2[0] - e[0]); x.strokeStyle = "#ffd166"; x.beginPath(); p >= 0 ? x.arc(e[0], e[1], 46, -th, 0) : x.arc(e[0], e[1], 46, Math.PI, -th); x.stroke();
+      txt(x, `${f(90 - Math.abs(p), 0)}°`, e[0] + (p >= 0 ? 50 : -50), e[1] - 8, "#ffd166", p >= 0 ? "left" : "right", 14); }
+    txt(x, `celestial equator, ${latTxt(p)}`, 10, 18, "#7fdc8a", "left", 13); txt(x, "horizon", 10, hz[1] - 6, "#e8c070"); }
+  const uniq = [...new Set([50, -35, 0, 23.4, 66.6, p])].sort((a, b) => b - a);
+  $("ceTab").innerHTML = `<table><tr><th class="l">Latitude</th><th>Highest point (meridian)</th><th>Angle with the horizon at rising</th><th>Rises at</th><th>Sets at</th></tr>${uniq.map(l => `<tr${l === p ? ' class="hl"' : ""}><td class="l">${latTxt(l)}${l === 50 ? " (A-1)" : l === -35 ? " (A-2)" : ""}</td><td>${f(90 - Math.abs(l), 1)}°, ${l > 0 ? "south" : l < 0 ? "north" : "zenith"}</td><td>${f(90 - Math.abs(l), 1)}°</td><td>90° (east)</td><td>270° (west)</td></tr>`).join("")}</table>
+  <div class="n" style="max-width:520px;margin-top:6px">One circle in the sky, seen from every latitude at a tilt equal to the observer's co-latitude: the video's A-1 (50° N) and A-2 (35° S) pictures show it leaning south at 40° and north at 55°.</div>`;
+}
+
+/* ---------------- 2. sun paths ---------------- */
+const PATHS = [[EPS, "#ffd166", "June solstice"], [0, "#7fdc8a", "equinox"], [-EPS, "#ff6b6b", "December solstice"]];
+function pathPts(dec, p) { const o = []; for (let H = -180; H <= 180; H += 1) o.push({H, ...altaz(dec, H, p)}); return o; }
+function chart(id, rf) {
+  const [x, W, H] = ctx(id), cx = W / 2, cy = H / 2, R = W * 0.44, p = st.sunLat;
+  const xy = (alt, az) => { const r = R * rf(90 - alt); return [cx + r * Math.sin(az * D), cy - r * Math.cos(az * D)]; };
+  x.strokeStyle = "rgba(120,140,170,.3)"; for (let a = 0; a < 90; a += 10) { x.beginPath(); x.arc(cx, cy, R * rf(90 - a), 0, 7); x.stroke(); }
+  for (let az = 0; az < 360; az += 30) { x.beginPath(); x.moveTo(cx, cy); x.lineTo(...xy(0, az)); x.stroke(); }
+  x.strokeStyle = "#e8c070"; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke(); x.lineWidth = 1;
+  for (const [az, n] of [[0, "N"], [90, "E"], [180, "S"], [270, "W"]]) { const q = xy(-7, az); txt(x, n, q[0], q[1] + 4, "#e8c070", "center", 13); }
+  for (const [dec, col] of PATHS) { const P = pathPts(dec, p); x.strokeStyle = col; x.lineWidth = 2.2; x.beginPath(); let pen = false;
+    for (const q of P) { if (q.alt < 0) { pen = false; continue; } const s = xy(q.alt, q.az); pen ? x.lineTo(...s) : x.moveTo(...s); pen = true; } x.stroke(); x.lineWidth = 1;
+    x.fillStyle = col; for (const q of P) if (q.H % 15 === 0 && q.alt >= 0) { const s = xy(q.alt, q.az); x.beginPath(); x.arc(s[0], s[1], 2.6, 0, 7); x.fill(); } }
+  txt(x, latTxt(p), 8, 16, "#c7d0da", "left", 13);
+}
+function drawSun() {
+  const p = st.sunLat; $("sunLatV").textContent = latTxt(p); $("epsV").textContent = f(EPS, 2) + "°";
+  { const [x, W, H] = ctx("sunSide"), cx = W / 2, cy = H / 2, R = W * 0.42;
+    const pr = (alt, az) => { const v = enu(alt, az); return [cx - R * v[1], cy - R * v[2]]; };   // looking from the west: north left, south right
+    x.strokeStyle = "rgba(120,140,170,.35)"; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+    x.strokeStyle = "#e8c070"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - R, cy); x.lineTo(cx + R, cy); x.stroke(); x.lineWidth = 1;
+    txt(x, "N", cx - R - 12, cy + 4, "#e8c070", "center", 13); txt(x, "S", cx + R + 12, cy + 4, "#e8c070", "center", 13); txt(x, "zenith", cx, cy - R - 6, "#8792a0", "center");
+    const pole = pr(Math.abs(p), p >= 0 ? 0 : 180), pole2 = pr(-Math.abs(p), p >= 0 ? 180 : 0); x.strokeStyle = "#c7d0da"; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(...pole2); x.lineTo(...pole); x.stroke(); x.setLineDash([]);
+    txt(x, "celestial pole", pole[0] + (p >= 0 ? -4 : 4), pole[1] - 6, "#c7d0da", p >= 0 ? "right" : "left");
+    for (const [dec, col, n] of PATHS) { const P = pathPts(dec, p); for (const below of [true, false]) { x.strokeStyle = col; x.lineWidth = below ? 1 : 2.4; x.setLineDash(below ? [4, 4] : []); x.beginPath(); let pen = false;
+        for (const q of P) { if ((q.alt < 0) !== below) { pen = false; continue; } const s = pr(q.alt, q.az); pen ? x.lineTo(...s) : x.moveTo(...s); pen = true; } x.stroke(); } x.setLineDash([]); x.lineWidth = 1;
+      const top = pr(altaz(dec, 0, p).alt, altaz(dec, 0, p).az); x.fillStyle = col; x.beginPath(); x.arc(top[0], top[1], 3.5, 0, 7); x.fill(); }
+    txt(x, `${latTxt(p)}: paths 23.44° apart, tilted ${f(90 - Math.abs(p), 1)}° from the horizon`, 8, H - 8, "#c7d0da"); }
+  chart("sunPolar", z => z / 90); chart("sunStereo", z => Math.tan(z * D / 2));
+  const rise = dec => { const c = -Math.tan(p * D) * Math.tan(dec * D); if (c <= -1) return {H0: 180, az: null}; if (c >= 1) return {H0: 0, az: null}; const H0 = Math.acos(c) / D; return {H0, az: altaz(dec, -H0, p).az}; };
+  $("sunTab").innerHTML = `<table><tr><th class="l">Path</th><th>δ</th><th>Noon altitude</th><th>Noon direction</th><th>Rises at (az)</th><th>Day length</th></tr>${PATHS.map(([dec, col, n]) => { const nA = 90 - Math.abs(p - dec), r = rise(dec);
+    return `<tr><td class="l"><span class="k" style="background:${col};margin-left:0"></span>${n}</td><td>${dec >= 0 ? "+" : "−"}${f(Math.abs(dec), 2)}°</td><td>${f(nA, 1)}°</td><td>${Math.abs(p - dec) < 0.05 ? "zenith" : p > dec ? "south" : "north"}</td><td>${r.az == null ? (r.H0 ? "never sets" : "never rises") : f(r.az, 1) + "°"}</td><td>${f(2 * r.H0 / 15, 2)} h</td></tr>`; }).join("")}</table>
+  <div class="n" style="max-width:520px;margin-top:6px">Angle between the June and equinox paths, and between the equinox and December paths, measured along any hour circle: <b>${f(EPS, 2)}°</b> at every hour and every latitude (computed: ${f(sep(EPS, 0, p, 0), 2)}° at noon, ${f(sep(EPS, 0, p, 45), 2)}° at 3 h from noon). The Sun stands in the zenith only at noon, and only where latitude = δ: at ${latTxt(p)} on 21 June it reaches ${f(90 - Math.abs(p - EPS), 1)}°.</div>`;
+}
+const sep = (d1, d2, p, H) => { const a = altaz(d1, H, p), b = altaz(d2, H, p); return ang(enu(a.alt, a.az), enu(b.alt, b.az)); };
+
+/* ---------------- 3. star separations ---------------- */
+const BYHIP = {}; for (const r of window.STARS) BYHIP[r[0]] = r;
+const PAIRS = {"Dubhe–Merak": [54061, 53910], "Betelgeuse–Rigel": [27989, 24436], "Sirius–Procyon": [32349, 37279], "Alnitak–Mintaka": [26727, 25930], "Acrux–Gacrux": [60718, 61084], "Castor–Pollux": [36850, 37826]};
+const bennett = h => h < -1 ? 0 : 1 / Math.tan((h + 7.31 / (h + 4.4)) * D) / 60;   // refraction, degrees (Bennett, 1982), standard air
+function pairSeries() {
+  const [h1, h2] = PAIRS[st.pair], t0 = Date.parse(st.pDate + "T00:00:00Z"), p = st.pLat, out = [];
+  const A = S.apparent(BYHIP[h1], t0), B = S.apparent(BYHIP[h2], t0), cat = ang(...[A, B].map(([ra, de]) => [Math.cos(de * D) * Math.cos(ra * D), Math.cos(de * D) * Math.sin(ra * D), Math.sin(de * D)]));
+  for (let m = 0; m <= 1440; m += 5) { const ms = t0 + m * 6e4, g = S.gast(ms), a = S.observed(p, 0, A[0], A[1], g), b = S.observed(p, 0, B[0], B[1], g);
+    if (a.alt <= 0 || b.alt <= 0) { out.push({m, up: false, a, b}); continue; }
+    const tru = ang(enu(a.alt, a.az), enu(b.alt, b.az)), ref = ang(enu(a.alt + bennett(a.alt), a.az), enu(b.alt + bennett(b.alt), b.az));
+    let daz = Math.abs(a.az - b.az); if (daz > 180) daz = 360 - daz;
+    out.push({m, up: true, a, b, tru, ref, pano: Math.hypot(daz, a.alt - b.alt)}); }
+  return {out, cat};
+}
+function drawPair() {
+  $("pLatV").textContent = latTxt(st.pLat); const {out, cat} = pairSeries(), U = out.filter(o => o.up);
+  { const [x, W, H] = ctx("pPlot"), L = 50, Rr = 16, T = 14, B = 34;
+    if (!U.length) { txt(x, "The two stars are not above the horizon together on this date at this latitude.", 20, 40); }
+    else { const ymax = Math.max(...U.map(o => Math.max(o.pano, o.ref))) * 1.1, ymin = 0, X = m => L + (W - L - Rr) * m / 1440, Y = v => H - B - (H - B - T) * (v - ymin) / (ymax - ymin);
+      x.strokeStyle = "rgba(120,140,170,.25)"; for (let h = 0; h <= 24; h += 3) { x.beginPath(); x.moveTo(X(h * 60), T); x.lineTo(X(h * 60), H - B); x.stroke(); txt(x, `${h}h`, X(h * 60), H - B + 14, "#8792a0", "center"); }
+      const step = ymax > 60 ? 20 : ymax > 30 ? 10 : 5; for (let v = 0; v <= ymax; v += step) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - Rr, Y(v)); x.stroke(); txt(x, `${v}°`, L - 6, Y(v) + 4, "#8792a0", "right"); }
+      txt(x, `UTC at longitude 0°, ${st.pDate}`, W - Rr, H - 4, "#8792a0", "right");
+      for (const [k, col, w] of [["pano", "#ff6b6b", 2], ["ref", "#7fb6ff", 2], ["tru", "#7fdc8a", 2.5]]) { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); let pen = false; for (const o of out) { if (!o.up) { pen = false; continue; } pen ? x.lineTo(X(o.m), Y(o[k])) : x.moveTo(X(o.m), Y(o[k])); pen = true; } x.stroke(); } x.lineWidth = 1; } }
+  { const [x, W, H] = ctx("pPano"), L = 34, B = 26, X = az => L + (W - L - 10) * az / 360, Y = h => H - B - (H - B - 10) * h / 90;
+    x.strokeStyle = "rgba(120,140,170,.25)"; for (let az = 0; az <= 360; az += 45) { x.beginPath(); x.moveTo(X(az), 10); x.lineTo(X(az), H - B); x.stroke(); txt(x, ["N", "NE", "E", "SE", "S", "SW", "W", "NW", "N"][az / 45], X(az), H - B + 14, "#8792a0", "center"); }
+    for (let h = 0; h <= 90; h += 15) { x.beginPath(); x.moveTo(L, Y(h)); x.lineTo(W - 10, Y(h)); x.stroke(); txt(x, `${h}°`, L - 4, Y(h) + 4, "#8792a0", "right"); }
+    for (const [k, col] of [["a", "#ffd166"], ["b", "#c79bff"]]) { x.fillStyle = col; for (const o of out) if (o[k].alt > 0) { x.beginPath(); x.arc(X(o[k].az), Y(o[k].alt), 1.2, 0, 7); x.fill(); } }
+    x.strokeStyle = "#ff6b6b"; for (const o of U) if (o.m % 60 === 0 && Math.abs(o.a.az - o.b.az) < 180) { x.beginPath(); x.moveTo(X(o.a.az), Y(o.a.alt)); x.lineTo(X(o.b.az), Y(o.b.alt)); x.stroke(); }
+    const [n1, n2] = st.pair.split("–"); txt(x, n1, 40, 22, "#ffd166"); txt(x, n2, 40 + 8 * n1.length + 14, 22, "#c79bff"); }
+  const r = a => U.length ? `${f(Math.min(...U.map(o => o[a])), 2)}° to ${f(Math.max(...U.map(o => o[a])), 2)}°` : "";
+  $("pTab").innerHTML = `<table><tr><th class="l">Quantity</th><th>Range while both are up</th></tr>
+  <tr><td class="l">Angle from the catalogue places (date)</td><td>${f(cat, 2)}°</td></tr>
+  <tr><td class="l">Angle on the sky, from altitude and azimuth</td><td>${r("tru")}</td></tr>
+  <tr><td class="l">The same with refraction</td><td>${r("ref")}</td></tr>
+  <tr><td class="l">Separation drawn on a 360° panorama</td><td>${r("pano")}</td></tr></table>
+  <div class="n" style="max-width:520px;margin-top:6px">The angle between the stars does not change while they cross the sky. Refraction lifts each star by at most about 0.6° at the horizon and narrows the pair slightly when it is low. The panorama, which draws azimuth degrees at full width at every altitude, changes the drawn separation by up to ${U.length ? f(Math.max(...U.map(o => o.pano)) - Math.min(...U.map(o => o.pano)), 1) : "0"}°.</div>`;
+}
+
+/* ---------------- tabs, controls, hash ---------------- */
+function showTab(t) { st.tab = t; for (const b of $$("#tabs button")) b.classList.toggle("on", b.dataset.t === t); for (const v of $$(".view")) v.classList.toggle("on", v.id === "v-" + t); draw(); }
+function $$(s) { return [...document.querySelectorAll(s)]; }
+function draw() { if (st.tab === "ce") drawCE(); else if (st.tab === "sun") drawSun(); else drawPair(); history.replaceState(null, "", `#tab=${st.tab}&lat=${st.tab === "ce" ? st.ceLat : st.tab === "sun" ? st.sunLat : st.pLat}${st.tab === "pair" ? `&pair=${encodeURIComponent(st.pair)}&date=${st.pDate}` : ""}`); }
+$("tabs").onclick = e => { if (e.target.dataset.t) showTab(e.target.dataset.t); };
+$("ceLat").oninput = e => { st.ceLat = +e.target.value; draw(); }; $("sunLat").oninput = e => { st.sunLat = +e.target.value; draw(); }; $("pLat").oninput = e => { st.pLat = +e.target.value; draw(); };
+for (const b of $$("[data-cl]")) b.onclick = () => { st.ceLat = +b.dataset.cl; $("ceLat").value = st.ceLat; draw(); };
+for (const b of $$("[data-sl]")) b.onclick = () => { st.sunLat = +b.dataset.sl; $("sunLat").value = st.sunLat; draw(); };
+$("pair").innerHTML = Object.keys(PAIRS).map(k => `<option>${k}</option>`).join(""); $("pair").onchange = e => { st.pair = e.target.value; draw(); };
+$("pDate").onchange = e => { if (e.target.value) { st.pDate = e.target.value; draw(); } };
+{ const q = new URLSearchParams(location.hash.slice(1)); const t = q.get("tab") || "ce", l = q.get("lat");
+  if (l != null) { if (t === "ce") st.ceLat = +l; else if (t === "sun") st.sunLat = +l; else st.pLat = +l; }
+  if (q.get("pair") && PAIRS[q.get("pair")]) st.pair = q.get("pair"); if (q.get("date")) st.pDate = q.get("date");
+  $("ceLat").value = st.ceLat; $("sunLat").value = st.sunLat; $("pLat").value = st.pLat; $("pair").value = st.pair; $("pDate").value = st.pDate; showTab(t);
+  if (q.get("selftest")) selftest(); }
+
+function selftest() { const out = [];
+  let worst = 0; for (let l = -80; l <= 80; l += 10) worst = Math.max(worst, Math.abs(altaz(0, 0, l).alt - (90 - Math.abs(l))), Math.abs(altaz(0, -90, l).az - 90)); out.push(`celestial equator meridian altitude and rising azimuth ${worst < 1e-9 ? "ok" : "FAIL " + worst}`);
+  let ws = 0; for (let l = -80; l <= 80; l += 10) for (let H = -180; H <= 180; H += 15) ws = Math.max(ws, Math.abs(sep(EPS, 0, l, H) - EPS)); out.push(`path separation ${ws < 1e-9 ? "ok" : "FAIL " + ws}`);
+  const keep = [st.pair, st.pLat]; let wp = 0; for (const k of Object.keys(PAIRS)) { st.pair = k; for (const l of [-40, 0, 40]) { st.pLat = l; const {out: o, cat} = pairSeries(); for (const x of o) if (x.up) wp = Math.max(wp, Math.abs(x.tru - cat)); } } [st.pair, st.pLat] = keep;
+  out.push(`pair angle constant ${wp < 1e-6 ? "ok" : "FAIL " + wp}`);
+  $("selftest").textContent = "Self-test: " + out.join("; "); document.body.dataset.selftest = out.join("; "); }
+</script></body></html>
