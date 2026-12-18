@@ -184,7 +184,7 @@ $("#fdate").innerHTML = `<option value="">all</option>` + days.map(r => `<option
 function renderHead() { $("#fhead").innerHTML = "<tr>" + COLS.map(([k, n, u, l, kd, tg, tip]) => { n = n.replace(/^DP/, ML()); tip = tip.replace(/the presenter's (dual-pole )?sheet/g, MN());
   return `<th class="sort ${l}${KEY.has(k) ? " key" : ""}" data-k="${k}" title="${esc(tip + (tg ? " [" + TAGT[tg] + "]" : "") + (fdef(k) && st.model !== "ae" ? "\n\n" + fdef(k) : ""))}">${n}${tg ? `<span class="kind ${kd}">${tg}</span>` : ""}<span class="u">${u || "&nbsp;"}</span></th>`; }).join("") + "</tr>"; }
 renderHead();
-$("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); };
+$("#fhead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = {k, d: st.sort.k === k ? -st.sort.d : 1}; renderList(); highlightCols(k); };
 for (const id of ["#froute", "#fdate", "#fmin", "#fmax", "#ftext", "#fareas"]) $(id).oninput = renderList;
 $("#fnamed").onchange = renderList;
 function filtered() {
@@ -221,7 +221,21 @@ function setModel(m) {
   if (st.f) selectFlight(st.f.id, false); else draw();
 }
 $("#fmodel").onchange = e => setModel(e.target.value);
-$("#fbody").onclick = e => { const tr = e.target.closest("tr"); if (tr) selectFlight(tr.dataset.id, true); };
+/* column links: what each derived or predicted column is computed from */
+const INPUTS = {globe_airports_kmh: ["globe_airports_km", "airborne_min"], sheet_airports_kmh: ["sheet_airports_km", "airborne_min"],
+  globe_time_at_cruise_h: ["globe_airports_km", "gs_cruise_median_kmh"], sheet_time_at_cruise_h: ["sheet_airports_km", "gs_cruise_median_kmh"],
+  dt_ge: ["globe_time_at_cruise_h", "airborne_min"], dt_dp: ["sheet_time_at_cruise_h", "airborne_min"],
+  mid_heard_min: ["areas", "coverage"], mid_gs: ["areas", "coverage"],
+  mid_ge_dmin: ["mid_heard_min", "globe_airports_km", "airborne_min"], mid_dp_dmin: ["mid_heard_min", "sheet_airports_km", "airborne_min"],
+  dv_ge: ["mid_gs", "globe_airports_km", "airborne_min"], dv_dp: ["mid_gs", "sheet_airports_km", "airborne_min"]};
+function highlightCols(k) {
+  const el = $("#colhl") || document.head.appendChild(Object.assign(document.createElement("style"), {id: "colhl"}));
+  st.hl = k; if (!k) { el.textContent = ""; return; }
+  const ins = INPUTS[k] || [], outs = Object.keys(INPUTS).filter(o => INPUTS[o].includes(k)), idx = c => COLS.findIndex(x => x[0] === c) + 1;
+  const sel = (cs, css) => cs.length ? cs.map(c => `#fhead th:nth-child(${idx(c)}), #fbody td:nth-child(${idx(c)})`).join(", ") + `{${css}}` : "";
+  el.textContent = sel(ins, "background: rgba(79,209,255,.16) !important") + sel(outs, "background: rgba(255,176,40,.16) !important") + sel([k], "background: rgba(255,255,255,.14) !important; outline: 1px solid rgba(255,255,255,.35)");
+}
+$("#fbody").onclick = e => { const tr = e.target.closest("tr"), td = e.target.closest("td"); if (td) { const k = COLS[td.cellIndex][0]; highlightCols(st.hl === k ? null : k); } if (tr) selectFlight(tr.dataset.id, true); };
 
 /* ---------------- flight selection ---------------- */
 function selectFlight(id, push) {
