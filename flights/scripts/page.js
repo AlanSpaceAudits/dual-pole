@@ -59,9 +59,10 @@ const st = {f: null, t: 0, play: false, rate: 600, last: 0, log: true,
   model: "dp", globe: {lam0: -170, phi0: 0, zoom: 1.6, pan: [0, 0]}, sheet: {zoom: 1, pan: [0, 0]}, sort: {k: "date_utc", d: 1}};
 
 /* ---------------- tabs and hash ---------------- */
-const TABS = [["flights", "Flights"], ["routes", "Routes"], ["claim", "Claim 3 and outcome"], ["how", "How this was computed"], ["sources", "Data sources"]];
+const TABS = [["flights", "Flights"], ["routes", "Routes"], ["summary", "Summary of checks"], ["claim", "Claim 3 and outcome"], ["how", "How this was computed"], ["sources", "Data sources"]];
 function showTab(k) { for (const [id] of TABS) { $(`#v-${id}`).classList.toggle("on", id === k); $(`#tab-${id}`).classList.toggle("on", id === k); }
-  if (k === "flights") { resizeAll(); draw(); } }
+  if (k === "flights") { resizeAll(); draw(); }
+  if (k === "summary") buildSummary(); }
 $("#tabs").innerHTML = TABS.map(([k, n]) => `<button id="tab-${k}" data-k="${k}">${n}</button>`).join("");
 $("#tabs").onclick = e => { const k = e.target.dataset.k; if (!k) return; history.replaceState(null, "", "#tab-" + k); showTab(k); };
 function hashParams() { const h = decodeURIComponent(location.hash.slice(1)); const [main, ...rest] = h.split("&");
@@ -198,6 +199,43 @@ function renderList() {
   $("#fbody").innerHTML = xs.map(f => `<tr class="click${st.f && st.f.id === f.id ? " sel" : ""}" id="row-${f.id}" data-id="${f.id}">` + COLS.map(([k, , , l, kd]) => `<td class="${l} ${kd}${KEY.has(k) ? " key" : ""}">${cell(f, k)}</td>`).join("") + "</tr>").join("");
   $("#count").textContent = `${xs.length} of ${FL.length} flights shown`;
 }
+/* ---------------- summary of checks: every flight, the globe and both flat maps ---------------- */
+function tally() {   // checks on the current model's sheet_* fields; globe fields alongside
+  const inR = v => v >= SR.lo && v <= SR.hi, isl = FL.filter(f => f._mid.wps.length), dirs = FL.filter(f => f.dir_ge_max != null);
+  const rng = a => { a = a.filter(v => v != null); return [Math.min(...a), Math.max(...a)]; };
+  const one = (v, legv, dt, dm, dv, dir, d) => ({d: rng(FL.map(d)), v: rng(FL.map(v)), vIn: FL.filter(f => inR(v(f))).length, legIn: FL.filter(f => f._mid.legs.every(L => inR(L[legv]))).length,
+    at: rng(FL.map(dt)), atIn: FL.filter(f => Math.abs(dt(f)) <= 0.15 * f.airborne_min / 60).length, mid: rng(isl.map(dm)), midIn: isl.filter(f => Math.abs(dm(f)) <= 30).length,
+    dv: rng(isl.map(dv)), dir: rng(dirs.map(dir)), dirIn: dirs.filter(f => dir(f) <= 45).length});
+  return {ge: one(f => f.globe_airports_kmh, "gev", f => f.dt_ge, f => f.mid_ge_dmin, f => f.dv_ge, f => f.dir_ge_max, f => f.globe_airports_km),
+    fl: one(f => f.sheet_airports_kmh, "dpv", f => f.dt_dp, f => f.mid_dp_dmin, f => f.dv_dp, f => f.dir_dp_max, f => f.sheet_airports_km), nIsl: isl.length, nDir: dirs.length}; }
+let SUMMARY = null;
+function buildSummary() {
+  if (!SUMMARY) { const cur = st.model; setModel("dp"); const dp = tally(); setModel("ae"); const ae = tally(); setModel(cur); SUMMARY = {ge: dp.ge, dp: dp.fl, ae: ae.fl, nIsl: dp.nIsl, nDir: dp.nDir}; }
+  const S = SUMMARY, N = FL.length, r0 = (a, s = "") => `${fmt(a[0], 0)} to ${fmt(a[1], 0)}${s}`, r2 = a => `${sg2(a[0])} to ${sg2(a[1])}`, sg2 = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 2), sgi = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 0);
+  const ri = a => `${sgi(a[0])} to ${sgi(a[1])}`, c = (n, of) => `<span class="${n === of ? "okc" : n === 0 ? "badc" : ""}">${n} of ${of}</span>`;
+  const row = (name, f) => `<tr><td class="l">${name}</td>${["ge", "ae", "dp"].map(m => `<td>${f(S[m])}</td>`).join("")}</tr>`;
+  $("#v-summary").innerHTML = `<section><h2>Summary of checks</h2>
+<p>${N} flights across the Pacific, ${FL.map(f => f.date_utc).sort()[0]} to ${FL.map(f => f.date_utc).sort().at(-1)}. Every input is measured: the aircraft's own broadcast GPS position, time, ground speed and track, recorded by receivers on land. The same reports are placed on three maps: the globe (GE), the one-pole flat disc (AE: 111.195 km per degree north-south, each ring 2πR(90° − φ) around) and the presenter's dual-pole sheet (DP). Each check asks whether the distance a map gives fits the measured time and the speed the aircraft itself reported.</p>
+<table class="mid"><tr><th class="l">Check</th><th class="co">Globe (GE)</th><th class="sh">AE flat disc</th><th class="sh">DP sheet</th></tr>
+${row("Distance between the airports, km", s => r0(s.d))}
+${row("Speed needed over the whole flight (distance ÷ Air Time), km/h", s => r0(s.v))}
+${row(`Speed needed within the airliner range (${fmt(SR.lo, 0)} to ${fmt(SR.hi, 0)} km/h)`, s => c(s.vIn, N))}
+${row("Every leg within the airliner range", s => c(s.legIn, N))}
+${row("Predicted Air Time (distance ÷ Own v) minus measured Air Time, h", s => r2(s.at))}
+${row("Predicted Air Time within ±15 % of the measured Air Time", s => c(s.atIn, N))}
+${row(`Island mid point: predicted arrival minus measured arrival, min (${S.nIsl} flights, first island stretch)`, s => ri(s.mid))}
+${row("Island mid point: arrival within ±30 min", s => c(s.midIn, S.nIsl))}
+${row("Island mid point: speed needed minus speed broadcast there, km/h", s => ri(s.dv))}
+${row(`Direction within 45° of the broadcast track (${S.nDir} flights)`, s => c(s.dirIn, S.nDir))}
+${row("Largest direction difference on a flight, °", s => r0(s.dir))}
+</table>
+<h3>The checks</h3>
+<p><b>Speed needed.</b> The map's distance between the airports divided by the measured Air Time (takeoff to landing). The airliner range runs from the lowest Own v of any flight (${fmt(SR.lo, 0)} km/h) to the 99th percentile of every ground speed broadcast at or above 25,000 ft (${fmt(SR.hi, 0)} km/h). <b>Every leg</b> applies the same test to each part of the flight between departure, island and arrival coverage.</p>
+<p><b>Predicted Air Time.</b> The map's distance divided by Own v, the median ground speed the aircraft broadcast at or above 25,000 ft. Ground speed already contains the wind. The ±15 % band covers the change in ground speed that winds at cruise height give.</p>
+<p><b>Island mid point.</b> ${S.nIsl} flights are heard by island receivers in mid-ocean (Hawaii, New Caledonia, Lord Howe Island), with blind ocean on both sides: these receivers cannot hear the departure or the arrival. One constant speed from takeoff and landing alone predicts when the aircraft reaches the island stretch on each map; the island receivers time-stamp when it was there. The speed check compares the constant speed each map needs with the ground speed the aircraft broadcast over the island.</p>
+<p><b>Direction.</b> The track the aircraft broadcast against the bearing of its path on each map: the great-circle bearing on the globe, and the bearing measured from the map's local north on the flat maps. The largest difference along each flight is kept. ${S.nDir} flights have enough reports for the check.</p>
+<h3>Result</h3>
+<p>The globe passes every speed, Air Time and island check on all ${N} flights; its largest direction difference is ${fmt(S.ge.dir[1], 0)}°. The AE disc passes the speed check on ${S.ae.vIn} of ${N} flights, the Air Time check on ${S.ae.atIn} and the island arrival check on ${S.ae.midIn} of ${S.nIsl}. The DP sheet passes none of the speed, Air Time or island checks: it needs ${r0(S.dp.v, " km/h")} and puts the island arrival ${ri(S.dp.mid)} min off the measured time.</p></section>`; }
 /* ---------------- comparison model: DP sheet or AE flat disc ---------------- */
 const SHEETF = ["sheet_airports_km", "sheet_airports_kmh", "sheet_airports_xy_km", "sheet_time_at_cruise_h", "sheet_ratio", "sheet_along_fixes_km", "sheet_along_fixes_kmh"], SHEETC = ["sheet_x_km", "sheet_y_km", "step_sheet_km", "step_sheet_kmh"];
 // the South Pole edge of a land ring (lat -90, lon -180 to 180) is one point on the DP sheet and the whole rim on the AE disc: trace it in 2 degree steps

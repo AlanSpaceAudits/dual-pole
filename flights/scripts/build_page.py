@@ -394,6 +394,7 @@ page = f"""<!DOCTYPE html>
 </div>
 <div class="view doc" id="v-routes"><section><h2>Route summary</h2><p>One row per route and direction (origin to destination). Click a row to list its flights. Ranges are over the flights of the route. Each row has the anchor #route-ORIG-DEST.</p>
  <div class="tblwrap" style="max-height:none"><table id="routetab"></table></div></section></div>
+<div class="view doc" id="v-summary"></div>
 <div class="view doc" id="v-claim">{claim_html}</div>
 <div class="view doc" id="v-how">{how_html}</div>
 <div class="view doc" id="v-sources">{src_html}</div>
