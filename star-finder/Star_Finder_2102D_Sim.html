@@ -438,7 +438,10 @@ function render33() {
   const V1 = "CejUuLaoXmQ", V2 = "OiFwuwn59oU", V3 = "PCEfWukrbNo";
   const T1 = "Rough straight cut screen record condensed edit of Nov 17th, part 4: E One model explanation session (18 December 2025)", T2 = "E One short prezie screen recorded straight cuts, part 1 (25 October 2025)";
   const yrs = [[1747, ""], [1884, ""], [1962, "330° 35′"], [1977, "327° 26′"], [1980, ""], [2000, ""], [2026, "313° 17.9′"]];
-  const prow = yrs.map(([y, al]) => { const pp = polPlace(y), sha = w360(360 - pp.ra); return `<tr${Math.abs(sha - 327) < 0.6 ? ' style="background:#1d2633"' : ""}><td>${y}</td><td>${dm(sha)}</td><td>${f2(pp.ra)}°</td><td>${al}</td></tr>`; }).join("");
+  const sha0 = w360(360 - polPlace(1747).ra), dSha = y => sha0 - w360(360 - polPlace(y).ra);
+  const prow = yrs.map(([y, al]) => { const pp = polPlace(y), sha = w360(360 - pp.ra); return `<tr${Math.abs(sha - 327) < 0.6 ? ' style="background:#1d2633"' : ""}><td>${y}</td><td>${dm(sha)}</td><td>${f2(pp.ra)}°</td><td>${y === 1747 ? "0" : f2(dSha(y)) + "°"}</td><td>${al}</td></tr>`; }).join("");
+  let y33 = 1747; while (dSha(y33 + 1) < 33) y33++; y33++;   // first year Polaris's SHA is 33° or more below its 1747 value
+  const eqMove = 5029.0966 / 100 * (2026 - 1747) / 3600;   // general precession in longitude, arcsec per century (Capitaine et al., 2003; IAU 2006)
   const G = gha(), lam = st.obs.lon, L0 = w360(G + lam), L1 = w360((G + 33) + (lam - 33));
   const al = BY["Alnilam"], orow = [1747, 1884, 2000, 2026].map(y => { const ms = Date.UTC(y, 2, 21, 12), sn = S.sun(ms), [ra, de] = S.apparent(al.raw, ms);
     return `<tr><td>21 March ${y}, 12:00 UT</td><td>${f2(sn.ra)}°</td><td>${f2(sn.dec)}°</td><td>${f1(sep(sn.ra, sn.dec, ra, de))}°</td></tr>`; }).join("");
@@ -452,7 +455,8 @@ function render33() {
 <blockquote>"I can use their their their grid map exactly like it is latitude and longitude off by 33 degrees. Everything works fine in the stars. Everything works fine in the sun." (${YT(V1, "14:02")}, ${T1})</blockquote>
 <h2 style="margin-top:10px">1. 327° is an SHA, counted from ♈︎ in the sky</h2>
 <div class="n" style="max-width:72em">Sidereal hour angle (SHA) is counted west from the vernal equinox (♈︎) along the sky. Greenwich does not enter it; the almanac joins the two through GHA★ = GHA♈︎ + SHA★. The 2102-D rim counts the same thing, 360° − SHA, with ♈︎ at 0 (Bowditch, 1977, p. 630). Polaris's SHA changes every year as the pole moves (precession). Computed here for 1 January of each year (apparent place):</div>
-<table><tr><th>Year</th><th>Polaris SHA</th><th>Rim value (360° − SHA)</th><th>Nautical Almanac</th></tr>${prow}</table>
+<table><tr><th>Year</th><th>Polaris SHA</th><th>Rim value (360° − SHA)</th><th>Change since 1747</th><th>Nautical Almanac</th></tr>${prow}</table>
+<div class="n" style="max-width:72em">Polaris's SHA has moved ${f2(dSha(2026))}° since 1747 and passed 33° in ${y33}. It moves fast because Polaris is less than 1° from the pole, where a small change in the star's place sweeps a large angle of SHA. The point ♈︎ that every SHA is counted from has moved ${f2(eqMove)}° in the same 279 years (general precession, 5,029.1″ per century; Capitaine et al., 2003).</div>
 <div class="n" style="max-width:72em">Almanac values: 1962 and 1977, the mean value used for the Polaris tables (Nautical Almanac, p. 256); 2026, the daily page for 1 January. 327° is the value of about 1977 to 1981. A single move of a meridian at one date would give one fixed number for every year. Greenwich was adopted as the world's zero meridian by the International Meridian Conference of 1884; no source on the history of the prime meridian records a 33° move in 1747. Polaris is not printed on the 2102-D (Bowditch, 1977, p. 631).</div>
 <h2 style="margin-top:10px">2. Moving the zero meridian changes nothing on the star finder</h2>
 <div class="mono">Now (sim): GHA♈︎ = ${f2(G)}°, longitude λ = ${f2(lam)}°
