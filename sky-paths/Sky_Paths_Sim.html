@@ -59,7 +59,7 @@ a{color:#7fb6ff}.view{display:none}.view.on{display:block}
 <!-- ============ 3. star separations ============ -->
 <div class="view" id="v-pair">
 <div class="q"><i>"Stars like A and B rising up from the east are propelled further and further apart as they head westward causing real stars within the night sky to slowly stretch and expand away from one another. This separation of stars as we observe them is simply not possible upon a rapidly spinning ball"</i><div class="s">Video, <a href="https://vimeo.com/399727902#t=5m48s">5:48 to 6:08</a>.</div></div>
-<div class="row"><label>Pair <select id="pair"></select></label><label>Latitude <input type="range" id="pLat" min="-80" max="80" step="1"> <b id="pLatV"></b></label><label>Date (UTC) <input type="date" id="pDate"></label></div>
+<div class="row"><label>Pair <select id="pair"></select></label><label>Latitude <input type="range" id="pLat" min="-80" max="80" step="1"> <b id="pLatV"></b></label><label>Night starting (UTC date, noon to noon) <input type="date" id="pDate"></label></div>
 <div class="row"><span class="k" style="background:#7fdc8a"></span>angle between the two stars on the sky<span class="k" style="background:#7fb6ff"></span>the same with refraction (Bennett, 1982)<span class="k" style="background:#ff6b6b"></span>separation as drawn on a 360° panorama (degrees of azimuth across, altitude up)</div>
 <div class="wrap">
 <div class="panel"><h2>Separation of the pair while both are above the horizon</h2><canvas id="pPlot" width="620" height="400"></canvas></div>
@@ -168,7 +168,7 @@ const BYHIP = {}; for (const r of window.STARS) BYHIP[r[0]] = r;
 const PAIRS = {"Dubhe–Merak": [54061, 53910], "Betelgeuse–Rigel": [27989, 24436], "Sirius–Procyon": [32349, 37279], "Alnitak–Mintaka": [26727, 25930], "Acrux–Gacrux": [60718, 61084], "Castor–Pollux": [36850, 37826]};
 const bennett = h => h < -1 ? 0 : 1 / Math.tan((h + 7.31 / (h + 4.4)) * D) / 60;   // refraction, degrees (Bennett, 1982), standard air
 function pairSeries() {
-  const [h1, h2] = PAIRS[st.pair], t0 = Date.parse(st.pDate + "T00:00:00Z"), p = st.pLat, out = [];
+  const [h1, h2] = PAIRS[st.pair], t0 = Date.parse(st.pDate + "T12:00:00Z"), p = st.pLat, out = [];
   const A = S.apparent(BYHIP[h1], t0), B = S.apparent(BYHIP[h2], t0), cat = ang(...[A, B].map(([ra, de]) => [Math.cos(de * D) * Math.cos(ra * D), Math.cos(de * D) * Math.sin(ra * D), Math.sin(de * D)]));
   for (let m = 0; m <= 1440; m += 5) { const ms = t0 + m * 6e4, g = S.gast(ms), a = S.observed(p, 0, A[0], A[1], g), b = S.observed(p, 0, B[0], B[1], g);
     if (a.alt <= 0 || b.alt <= 0) { out.push({m, up: false, a, b}); continue; }
@@ -182,9 +182,9 @@ function drawPair() {
   { const [x, W, H] = ctx("pPlot"), L = 50, Rr = 16, T = 14, B = 34;
     if (!U.length) { txt(x, "The two stars are not above the horizon together on this date at this latitude.", 20, 40); }
     else { const ymax = Math.max(...U.map(o => Math.max(o.pano, o.ref))) * 1.1, ymin = 0, X = m => L + (W - L - Rr) * m / 1440, Y = v => H - B - (H - B - T) * (v - ymin) / (ymax - ymin);
-      x.strokeStyle = "rgba(120,140,170,.25)"; for (let h = 0; h <= 24; h += 3) { x.beginPath(); x.moveTo(X(h * 60), T); x.lineTo(X(h * 60), H - B); x.stroke(); txt(x, `${h}h`, X(h * 60), H - B + 14, "#8792a0", "center"); }
+      x.strokeStyle = "rgba(120,140,170,.25)"; for (let h = 0; h <= 24; h += 3) { x.beginPath(); x.moveTo(X(h * 60), T); x.lineTo(X(h * 60), H - B); x.stroke(); txt(x, `${(12 + h) % 24}h`, X(h * 60), H - B + 14, "#8792a0", "center"); }
       const step = ymax > 60 ? 20 : ymax > 30 ? 10 : 5; for (let v = 0; v <= ymax; v += step) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(W - Rr, Y(v)); x.stroke(); txt(x, `${v}°`, L - 6, Y(v) + 4, "#8792a0", "right"); }
-      txt(x, `UTC at longitude 0°, ${st.pDate}`, W - Rr, H - 4, "#8792a0", "right");
+      txt(x, `UTC at longitude 0°, noon ${st.pDate} to noon the next day`, W - Rr, H - 4, "#8792a0", "right");
       for (const [k, col, w] of [["pano", "#ff6b6b", 2], ["ref", "#7fb6ff", 2], ["tru", "#7fdc8a", 2.5]]) { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); let pen = false; for (const o of out) { if (!o.up) { pen = false; continue; } pen ? x.lineTo(X(o.m), Y(o[k])) : x.moveTo(X(o.m), Y(o[k])); pen = true; } x.stroke(); } x.lineWidth = 1; } }
   { const [x, W, H] = ctx("pPano"), L = 34, B = 26, X = az => L + (W - L - 10) * az / 360, Y = h => H - B - (H - B - 10) * h / 90;
     x.strokeStyle = "rgba(120,140,170,.25)"; for (let az = 0; az <= 360; az += 45) { x.beginPath(); x.moveTo(X(az), 10); x.lineTo(X(az), H - B); x.stroke(); txt(x, ["N", "NE", "E", "SE", "S", "SW", "W", "NW", "N"][az / 45], X(az), H - B + 14, "#8792a0", "center"); }
