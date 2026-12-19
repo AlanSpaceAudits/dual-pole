@@ -26,7 +26,7 @@ def slug(b):
 
 def camera_full(js):
     s = js["scale"]; so = js["sol"]
-    return dict(az=so["az"], alt=so["alt"], roll=so["roll"], lst=so["lst"], f=so["f"] / s, cx=so["cx"] / s, cy=so["cy"] / s,
+    return dict(az=so["az"] % 360, alt=so["alt"], roll=so["roll"], lst=so["lst"] % 360, f=so["f"] / s, cx=so["cx"] / s, cy=so["cy"] / s,
                 k1=so["k1"])
 
 
@@ -113,18 +113,32 @@ def targeted_end(gray, pred, direction, win=60, k=5.0):
     return [float(xs[sel].mean()), float(ys[sel].mean())]
 
 
+def load_display(cfg):
+    """The frame as shown in the figures: the source image, times a linear display gain where the card sets one."""
+    im = Image.open(cfg["path"]).convert("RGB")
+    g = cfg.get("display_gain")
+    if cfg.get("display_clean"):  # frame minus its local background (15 px median) and minus the fixed-pattern map
+        from scipy import ndimage as ndi
+        a = np.asarray(im, float)
+        a = a - ndi.median_filter(a, size=(15, 15, 1)) - np.clip(np.load(cfg["display_clean"]), 0, None)
+        im = Image.fromarray(np.clip(a * (g or 1), 0, 255).astype("uint8"))
+    elif g:
+        im = Image.fromarray(np.clip(np.asarray(im, float) * g, 0, 255).astype("uint8"))
+    return im
+
+
 def run(card):
     cfg = CARDS[card]
     js = json.load(open(os.path.join(WORK, f"{card}_solution.json")))
     s = js["scale"]; lens = js["lens"]; lat = cfg["lat"]
     cat = C.load_bsc(); ve = C.apparent_radec(cat, js["jd_cat"])
     cam = camera_full(js)
-    im = Image.open(cfg["path"]).convert("RGB"); W, H = im.size
+    im = load_display(cfg); W, H = im.size
     det = np.array(js["det"]); det_px = det[:, :2] / s
     pairs = js["pairs"]
     q, ok, h = proj(cam, lens, lat, ve)
     rec = dict(card=card, source_image=os.path.basename(cfg["path"]), image_size=[W, H], lens_rule=lens,
-               site=dict(lat_deg=lat, lon_deg=cfg["lon"]), camera=dict(
+               site=dict(lat_deg=lat, lon_deg=cfg["lon"], **({"elev_m": cfg["elev"]} if cfg.get("elev") else {})), camera=dict(
                    axis_azimuth_deg=cam["az"], axis_altitude_deg=cam["alt"], roll_deg=cam["roll"], focal_px=cam["f"],
                    centre_px=[cam["cx"], cam["cy"]], k1=cam["k1"]), lst_deg=cam["lst"], lst_hours=cam["lst"] / 15,
                time_known=js["time_known"], measured_feature={"points": "star image centre", "trails": "streak mid point",
@@ -148,7 +162,7 @@ def run(card):
     rp = np.array([r["residual_px"] for r in stars]); rd = np.array([r["residual_deg"] for r in stars])
     rec["fit"] = dict(matched=len(stars), rms_px=float(np.sqrt((rp ** 2).mean())), median_px=float(np.median(rp)),
                       rms_deg=float(np.sqrt((rd ** 2).mean())), max_px=float(rp.max()), vmag_limit_matched=5.5,
-                      final_gate_px=3.5 / s, catalogue_stars_in_frame=None)
+                      final_gate_px=(cfg.get("gates") or (3.5,))[-1] / s, catalogue_stars_in_frame=None)
     ins = ok & (h[:, 2] > 0) & (q[:, 0] >= 0) & (q[:, 0] < W) & (q[:, 1] >= 0) & (q[:, 1] < H)
     rec["fit"]["catalogue_stars_in_frame_v_le_4"] = int((ins & (cat["v"] <= 4.0)).sum())
     rec["fit"]["matched_v_le_4"] = int(sum(1 for r in stars if r["vmag"] <= 4.0))
@@ -196,11 +210,11 @@ def run(card):
                                          alt_measured_deg=float(alt_m), az_measured_deg=float(az_m))
     rec["table7"] = t7
     # ------------------------------------------------------------ drawing
-    sc = 1.0
-    imo = im.copy()
-    kk = max(1.0, W / 2400)
+    sc = cfg.get("annotate_scale", 1.0)  # small frames are drawn enlarged
+    imo = im.copy() if sc == 1.0 else im.resize((round(W * sc), round(H * sc)), Image.LANCZOS)
+    kk = max(1.0, W * sc / 2400)
     dr = ImageDraw.Draw(imo, "RGBA")
-    fs = max(14, int(W / 110))
+    fs = max(14, int(W * sc / 110))
     font = ImageFont.truetype(FONT, fs); fontb = ImageFont.truetype(FONTB, fs + 2)
     Wo, Ho = imo.size
 
@@ -295,8 +309,8 @@ def run(card):
     if other:
         leg.append(((255, 120, 40), "computed path of the star between the two trail ends"))
     lh = fs + 8
-    bx0, by0 = 14, Ho - 14 - lh * len(leg) - 10
-    dr.rectangle((bx0, by0, bx0 + fs * 33, Ho - 14), fill=(0, 0, 0, 170))
+    bx0, by0 = 14, (Ho - 14 - lh * len(leg) - 10) if cfg.get("legend", "bottom") == "bottom" else 14
+    dr.rectangle((bx0, by0, bx0 + fs * 33, by0 + lh * len(leg) + 10), fill=(0, 0, 0, 170))
     for k, (col, txt) in enumerate(leg):
         yy = by0 + 8 + k * lh
         dr.rectangle((bx0 + 8, yy + 3, bx0 + 8 + fs, yy + 3 + fs - 4), outline=col, width=2)
@@ -312,6 +326,9 @@ def run(card):
                              az_measured_deg=t["targeted"]["az_measured_deg"], targeted=True) for t in labelled_t7]
     rec["annotated_image"] = os.path.relpath(out, OUT)
     rec["annotated_scale"] = sc
+    if cfg.get("display_gain") or sc != 1.0:
+        rec["display_note"] = ", ".join(x for x in (f"brightness times {cfg['display_gain']:g} (linear display gain)" if cfg.get("display_gain") else "",
+                                                     f"drawn {sc:g} times enlarged" if sc != 1.0 else "") if x)
     json.dump(rec, open(os.path.join(WORK, f"{card}_record.json"), "w"), indent=1)
     print(card, "matched", len(stars), "rms px", round(rec["fit"]["rms_px"], 2), "southern", sum(r["southern"] for r in stars),
           "other end", other)

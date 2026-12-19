@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sid_core as C, sid_fit as F
 from sid_cards import CARDS, WORK
-from sid_annotate import pix_to_hor, OUT, IMG, FONT, FONTB, proj as model_proj
+from sid_annotate import pix_to_hor, OUT, IMG, FONT, FONTB, proj as model_proj, load_display
 import sid_stellarium as S
 
 Image.MAX_IMAGE_PIXELS = None
@@ -36,6 +36,10 @@ CAMERAS = {
                                                source="lens focal length: file metadata; camera body and sensor size not recorded"),
     "MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome": dict(body=None, lens="8.0 mm (file metadata)", focal_mm=8.0,
                                                        source="lens focal length: file metadata; camera body and sensor size not recorded"),
+    "MaunaLoa_Hawaii_N19.5_ATLAS_2026_blind14": dict(
+        body=None, lens="10.0 mm f/4 on a Canon EOS 5D Mark III (file metadata)", focal_mm=10.0,
+        source="camera, lens and focal length: file metadata of the frame; the published frame is resampled to 768 x 931 px, so the "
+               "sensor scale of the frame is not known"),
 }
 
 
@@ -64,6 +68,10 @@ class View:
     def fov(self):
         return S.fov_for(self.lens, self.fs, self.h / 2)
 
+    def zoom_fov(self):
+        """Stellarium's field of view spans the smaller side of the window (the height for a landscape frame)."""
+        return S.fov_for(self.lens, self.fs, min(self.w, self.h) / 2)
+
 
 def altaz_vec(alt, az):
     a, z = np.radians(alt), np.radians(az)
@@ -72,7 +80,7 @@ def altaz_vec(alt, az):
 
 def stel_script(rec, iso, view, labels=(), milkyway=True, planets=False, shots=(), extra=(), names=(), lines=False):
     lat, lon = rec["site"]["lat_deg"], rec["site"]["lon_deg"]
-    L = ['core.setGuiVisible(false);', f'core.setObserverLocation({lon}, {lat}, {S.ELEV}, 0, "site", "Earth");',
+    L = ['core.setGuiVisible(false);', f'core.setObserverLocation({lon}, {lat}, {rec["site"].get("elev_m", S.ELEV)}, 0, "site", "Earth");',
          f'core.setDate("{iso}", "utc");', 'core.setTimeRate(0);',
          'LandscapeMgr.setFlagLandscape(false);', 'LandscapeMgr.setFlagAtmosphere(false);', 'LandscapeMgr.setFlagFog(false);',
          'LandscapeMgr.setFlagCardinalPoints(false);', f'GridLinesMgr.setFlagEquatorLine({str(lines).lower()});',
@@ -81,7 +89,7 @@ def stel_script(rec, iso, view, labels=(), milkyway=True, planets=False, shots=(
          f'MilkyWay.setFlagShow({str(milkyway).lower()});', 'ConstellationMgr.setFlagLines(false);', 'ConstellationMgr.setFlagLabels(false);',
          'NebulaMgr.setFlagHints(false);', 'StelSkyDrawer.setFlagTwinkle(false);',
          f'core.setProjectionMode("{S.PROJ[view.lens]}");', 'StelMovementMgr.setFlagEnableMouseNavigation(false);',
-         f'core.moveToAltAzi({view.alt}, {view.az}, 0);', f'StelMovementMgr.zoomTo({view.fov()}, 0);']
+         f'core.moveToAltAzi({view.alt}, {view.az}, 0);', f'StelMovementMgr.zoomTo({view.zoom_fov()}, 0);']
     L += list(extra)
     for (text, obj, ra, dec, col, fsz) in labels:
         if obj:
@@ -124,6 +132,8 @@ def centroid(img, x, y, r=8):
     a = img.astype(float)
     H, W = a.shape
     x0, x1, y0, y1 = max(int(x) - r, 0), min(int(x) + r + 1, W), max(int(y) - r, 0), min(int(y) + r + 1, H)
+    if x1 <= x0 or y1 <= y0:
+        return None
     sub = a[y0:y1, x0:x1]
     if sub.size == 0 or sub.max() < 40:
         return None
@@ -137,9 +147,9 @@ def font(sz, bold=True):
     return ImageFont.truetype(FONTB if bold else FONT, sz)
 
 
-def warp_photo(card, cam, lens, view, W, H):
+def warp_photo(card, cam, lens, view, W, H, cfg=None):
     """The photo resampled onto Stellarium's view: each render pixel's direction through the fitted camera."""
-    im = np.asarray(Image.open(CARDS[card]["path"]).convert("RGB"), float)
+    im = np.asarray(load_display(cfg or CARDS[card]), float)
     yy, xx = np.mgrid[0:view.h, 0:view.w]
     hv = view.px_to_hor(np.stack([xx + 0.5, yy + 0.5], -1).reshape(-1, 2).astype(float))
     Rc = C.cam_from_azaltroll(cam["az"], cam["alt"], cam["roll"])
@@ -236,13 +246,16 @@ def run(card):
             free.discard(j)
         groups.append(g)
     gt = []
-    ph = Image.open(CARDS[card]["path"]).convert("RGB"); dph = ImageDraw.Draw(ph)
+    ph = load_display(CARDS[card]); psc = CARDS[card].get("annotate_scale", 1.0)  # small frames are drawn enlarged
+    if psc != 1.0:
+        ph = ph.resize((round(W * psc), round(H * psc)), Image.LANCZOS)
+    dph = ImageDraw.Draw(ph)
     sim = labim.copy(); dsi = ImageDraw.Draw(sim)
-    kk = max(1.0, W / 2400); ks = 1.0
+    kk = max(1.0, W * psc / 2400); ks = 1.0
     for gi, g in enumerate(groups):
         col = GROUP_COL[gi % len(GROUP_COL)]
-        for dr, key, k, fnt in ((dph, "measured_px", kk, font(int(W / 70))), (dsi, "stellarium_px", ks, font(30))):
-            pts = [tuple(lab[i][key]) for i in g]
+        for dr, key, k, fnt, m in ((dph, "measured_px", kk, font(int(W * psc / 70)), psc), (dsi, "stellarium_px", ks, font(30), 1.0)):
+            pts = [(lab[i][key][0] * m, lab[i][key][1] * m) for i in g]
             for a in range(len(pts)):
                 for b in range(a + 1, len(pts)):
                     dr.line((pts[a], pts[b]), fill=col, width=round(3 * k))
@@ -265,13 +278,13 @@ def run(card):
                                stellarium_deg=d_st, catalogue_deg=d_ct, photo_minus_catalogue_deg=d_ph - d_ct,
                                stellarium_minus_catalogue_deg=(d_st - d_ct) if d_st is not None else None))
     # draw the photo labels again on the linked photo (same text)
-    fnt = font(int(W / 110))
+    fnt = font(int(W * psc / 110))
     for L in lab:
-        p = L["measured_px"]
+        p = (L["measured_px"][0] * psc, L["measured_px"][1] * psc)
         tx = p[0] + 14 * kk
-        if tx + dph.textlength(L["text"], font=fnt) > W - 4:
+        if tx + dph.textlength(L["text"], font=fnt) > W * psc - 4:
             tx = p[0] - 14 * kk - dph.textlength(L["text"], font=fnt)
-        dph.text((tx, p[1] - W / 110 - 2), L["text"], font=fnt, fill=(255, 170, 80) if L["southern"] else (140, 215, 255))
+        dph.text((tx, p[1] - W * psc / 110 - 2), L["text"], font=fnt, fill=(255, 170, 80) if L["southern"] else (140, 215, 255))
     ph.save(os.path.join(IMG, f"{card}_linked_photo.webp"), quality=80, method=4)
     sim.save(os.path.join(IMG, f"{card}_linked_stellarium.webp"), quality=85)
     out["groups"] = [[lab[i]["name"] for i in g] for g in groups]
@@ -279,7 +292,10 @@ def run(card):
     out["group_rule"] = (f"labelled stars taken from the brightest; each joined to its one or two nearest unjoined labelled "
                          f"neighbours within {lim:.1f} degrees (measured directions)")
     # ---------------------------------------------------------------- 3. trails
-    if rec.get("other_end"):
+    tf = CARDS[card].get("trail_frames")
+    if tf:
+        trails_from_frames(card, rec, cam, lens, view, W, H, planets, tf, out, rh)
+    elif rec.get("other_end"):
         l0, l1 = rec["other_end"]["lst_deg"], rec["lst_deg"]
         d = (l1 - l0 + 180) % 360 - 180
         span_deg = abs(d); lst_a = l0 if d > 0 else l1
@@ -290,14 +306,21 @@ def run(card):
         span_deg = sp[0]; lst_a = rec["lst_deg"] - span_deg / 2
         span_src = (f"median hour-angle length of the {sp[1]} matched streaks, both ends through the fitted camera: "
                     f"{span_deg:.3f} deg ({span_deg / 15 * 60 * 0.99727:.1f} min); the streak mid point is the fitted LST")
-    if card == "MaunaKea_Hawaii_N19.8_Dunens_2013":
-        span_src += "; file metadata exposure 177.5 s"
-    span_min = span_deg / 15 * 60 * 0.99727
-    step = 10.0 if span_min > 5 else 5.0
-    nfr = int(math.floor(span_min * 60 / step)) + 1
-    jd_mid = jd_from_iso(iso) + ((((lst_a + span_deg / 2) - rec["lst_deg"] + 180) % 360 - 180) / 360.9856)
-    jd0 = jd_mid - span_min / 2 / 1440
-    shots = [(S.jd_to_iso(jd0 + k * step / 86400), f"{card}_tr_{k:04d}") for k in range(nfr)]
+    if not tf:
+        trails_from_span(card, rec, cam, lens, view, W, H, iso, planets, span_deg, lst_a, span_src, out, rh)
+    # ---------------------------------------------------------------- 4. field
+    out["field"] = field_view(card, rec, cam, lens, view, W, H, iso, planets)
+    json.dump(out, open(os.path.join(WORK, f"{card}_views.json"), "w"), indent=1)
+    print(card, "groups", len(groups), "trail frames", out["trails"]["frames"], "span min", round(out["trails"]["span_minutes"], 2),
+          "field", out["field"].get("summary"))
+
+
+def trails_from_frames(card, rec, cam, lens, view, W, H, planets, tf, out, rh):
+    """Video frames: the photo frames stacked (per-pixel maximum, each resampled into the view) next to Stellarium
+    frames at the same UTC times."""
+    files = sorted(os.listdir(tf["dir"]))[tf["first"]:tf["last"] + 1]
+    times = json.load(open(tf["times"]))[tf["first"]:tf["last"] + 1]
+    shots = [(t, f"{card}_tr_{k:04d}") for k, t in enumerate(times)]
     for f in os.listdir(SHOTS):
         if f.startswith(f"{card}_tr_"):
             os.remove(os.path.join(SHOTS, f))
@@ -307,14 +330,53 @@ def run(card):
         a = np.asarray(Image.open(f"{SHOTS}/{sh}.png").convert("RGB"))
         stack = a if stack is None else np.maximum(stack, a)
     Image.fromarray(stack).save(os.path.join(IMG, f"{card}_stellarium_trails.webp"), quality=85)
+    ph = None
+    cfg = dict(CARDS[card])
+    if tf.get("clean"):
+        cfg["display_clean"] = tf["clean"]
+    if tf.get("gain"):
+        cfg["display_gain"] = tf["gain"]
+    for f in files:
+        cfg["path"] = os.path.join(tf["dir"], f)
+        a = np.asarray(warp_photo(card, cam, lens, view, W, H, cfg=cfg))
+        ph = a if ph is None else np.maximum(ph, a)
+    Image.fromarray(ph).save(os.path.join(IMG, f"{card}_photo_in_view.webp"), quality=85)
+    j0, j1 = jd_from_iso(times[0]), jd_from_iso(times[-1])
+    span_min = (j1 - j0) * 1440
+    out["trails"] = dict(span_deg=span_min / 60 * 15 / 0.99727, span_minutes=span_min, photo_frames=len(files),
+                         span_source=(f"{len(files)} frames of the night, {files[0]} to {files[-1]}, at their UTC times; "
+                                      f"the photo side is the same {len(files)} frames, each resampled into the view through "
+                                      f"the fitted camera, stacked as the per-pixel maximum"
+                                      + ("; each frame minus its local background (15 px median) and the fixed pattern of the "
+                                         "camera (per-pixel median of 77 frames of the night), times the display gain" if tf.get("clean") else "")),
+                         step_s=span_min * 60 / max(len(files) - 1, 1), frames=len(files), utc_first=times[0], utc_last=times[-1],
+                         stack="per-pixel maximum of the frames")
+
+
+def trails_from_span(card, rec, cam, lens, view, W, H, iso, planets, span_deg, lst_a, span_src, out, rh):
+    if card == "MaunaKea_Hawaii_N19.8_Dunens_2013":
+        span_src += "; file metadata exposure 177.5 s"
+    span_min = span_deg / 15 * 60 * 0.99727
+    step = 10.0 if span_min > 5 else 5.0
+    if span_min > 200:  # trails of several hours: at most 1200 frames
+        step = span_min * 60 / 1200
+    nfr = int(math.floor(span_min * 60 / step)) + 1
+    jd_mid = jd_from_iso(iso) + ((((lst_a + span_deg / 2) - rec["lst_deg"] + 180) % 360 - 180) / 360.9856)
+    jd0 = jd_mid - span_min / 2 / 1440
+    shots = [(S.jd_to_iso(jd0 + k * step / 86400), f"{card}_tr_{k:04d}") for k in range(nfr)]
+    for f in os.listdir(SHOTS):
+        if f.startswith(f"{card}_tr_"):
+            os.remove(os.path.join(SHOTS, f))
+    stel(stel_script(rec, shots[0][0], view, milkyway=False, planets=planets, shots=shots), RW, rh, timeout=3600)
+    stack = None
+    for _, sh in shots:
+        a = np.asarray(Image.open(f"{SHOTS}/{sh}.png").convert("RGB"))
+        stack = a if stack is None else np.maximum(stack, a)
+    Image.fromarray(stack).save(os.path.join(IMG, f"{card}_stellarium_trails.webp"), quality=85)
     wp = warp_photo(card, cam, lens, view, W, H)
     wp.save(os.path.join(IMG, f"{card}_photo_in_view.webp"), quality=85)
     out["trails"] = dict(span_deg=span_deg, span_minutes=span_min, span_source=span_src, step_s=step, frames=nfr,
                          utc_first=shots[0][0], utc_last=shots[-1][0], stack="per-pixel maximum of the frames")
-    # ---------------------------------------------------------------- 4. field
-    out["field"] = field_view(card, rec, cam, lens, view, W, H, iso, planets)
-    json.dump(out, open(os.path.join(WORK, f"{card}_views.json"), "w"), indent=1)
-    print(card, "groups", len(groups), "trail frames", nfr, "span min", round(span_min, 2), "field", out["field"].get("summary"))
 
 
 def L_key(L):

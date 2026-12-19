@@ -93,6 +93,12 @@ def hawaii(t):
     t = t[:j] + gem + t[j:]
     rest = sidpair("noir", "NOIRLab_2024", "The Path to Observation, Maunakea summit, 2024", "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0)", "41 stars matched, 34 southern, down to Zeta Lupi ($-52.10°$).") + \
            sidpair("dun", "Dunens_2013", "Star Trails (Subaru and Keck), Maunakea summit, 2013", "Ed Dunens, Flickr (CC BY 2.0)", "")
+    for fig, k, anc, title, credit, extra in (
+        ("c2_MaunaKea_Hawaii_N19p8_Gemini_2004_Leonid_segments.png", "leo", "Gemini_2004_Leonid", "Leonid star trails, Maunakea", "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0)", "68 trail ends matched (RMS 3.04 px); the frame faces north, so its stars are all north of the celestial equator; the southern trails are the segments counted above."),
+        ("c2_blind14_segments.png", "atlas", "N19p5_ATLAS_2026_blind14", "ATLAS all-sky frame, Mauna Loa Observatory, 27 November 2026 (UTC)", "ATLAS project, University of Hawaii (used for non-commercial scientific review)", "245 of 250 star images matched (RMS 0.33 px) with the frame's own clock time; 61 of them south of the celestial equator, among them Achernar and Fomalhaut, down to Alpha Tucanae ($-60.26°$).")):
+        i = t.index("\\fig{" + fig); j = t.index("\n", i) + 1
+        t = t[:j] + sidpair(k, anc, title, credit, extra).replace("MaunaKea_Hawaii_N19p8_N19p5", "MaunaLoa_Hawaii_N19p5") + t[j:]
+    rest += sidpair("fish", "Gemini_2010_fisheye", "Laser and star trails, fisheye, Maunakea", "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0)", "14 trail ends and 60 whole trails matched (RMS 2.10 px); the frame faces north.")
     i = t.index("\\ahead{\\thesection.4 The southern stars identified one by one}"); j = t.index("\\end{anabox}", i)
     return t[:j] + rest + t[j:]
 

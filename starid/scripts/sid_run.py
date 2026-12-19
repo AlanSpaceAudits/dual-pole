@@ -21,6 +21,12 @@ def sky_mask(shape, cfg, scale):
     if "circle" in cfg:
         cx, cy, r = [v * scale for v in cfg["circle"]]
         m &= (xx - cx) ** 2 + (yy - cy) ** 2 < r ** 2
+    if cfg.get("excl_polys"):  # polygons in full-resolution pixels: not sky
+        from PIL import Image, ImageDraw
+        im = Image.new("L", (W, H), 0)
+        for pg in cfg["excl_polys"]:
+            ImageDraw.Draw(im).polygon([(x * scale, y * scale) for x, y in pg], fill=1)
+        m &= ~np.asarray(im, bool)
     for x0, y0, x1, y1 in cfg.get("masks", []):
         m[int(y0 * scale):int(y1 * scale), int(x0 * scale):int(x1 * scale)] = False
     e = cfg.get("edge", 6)
@@ -29,7 +35,7 @@ def sky_mask(shape, cfg, scale):
 
 
 def detections(cfg):
-    g, rgb, s = S.load_gray(cfg["path"], maxside=cfg.get("maxside"))
+    g, rgb, s = S.load_gray(cfg.get("det_path", cfg["path"]), maxside=cfg.get("maxside"))
     H, W = g.shape
     m = sky_mask(g.shape, cfg, s)
     if cfg["kind"] == "points":
@@ -112,7 +118,8 @@ def run(card):
     best = None
     for lens, f0 in cfg["lens_f"]:
         f0s = f0 * s
-        un = lambda px, sc, lens=lens, f0s=f0s: C.unproject(px, lens, f0s * sc, (W - 1) / 2, (H - 1) / 2)
+        cx0, cy0 = (cfg["center"][0] * s, cfg["center"][1] * s) if cfg.get("center") else ((W - 1) / 2, (H - 1) / 2)
+        un = lambda px, sc, lens=lens, f0s=f0s, cx0=cx0, cy0=cy0: C.unproject(px, lens, f0s * sc, cx0, cy0)
         if cfg.get("solver") == "pole":
             fs = np.exp(np.linspace(math.log(cfg.get("scale_range", (0.6, 1.7))[0]), math.log(cfg.get("scale_range", (0.6, 1.7))[1]), 80))
             n, R, sc = C.solve_pole(det[:cfg.get("nver", 60), :2], un, np.array(cfg["pole_px"]) * s, ve[sel], cat["v"][sel], fs,

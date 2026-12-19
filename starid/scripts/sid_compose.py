@@ -10,16 +10,25 @@ from sid_cards import CARDS, WORK
 from sid_annotate import OUT, IMG, FONT, FONTB
 
 CATALOG = "/home/alan/Videos/time_laps/equator/hq/catalog.csv"
-SOLVED = ["MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome", "MaunaKea_Hawaii_N19.8_NOIRLab_2024", "MaunaKea_Hawaii_N19.8_Dunens_2013"]
+SOLVED = ["MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome", "MaunaKea_Hawaii_N19.8_NOIRLab_2024", "MaunaKea_Hawaii_N19.8_Dunens_2013",
+          "MaunaKea_Hawaii_N19.8_Gemini_2004_Leonid", "MaunaKea_Hawaii_N19.8_Gemini_2010_fisheye", "MaunaLoa_Hawaii_N19.5_ATLAS_2026_blind14"]
+# footage that is not in the equator catalogue (catalog.csv): source fields as in the blind-test manifest and the follow-up review
+EXTRA_SOURCES = {
+    "MaunaLoa_Hawaii_N19.5_ATLAS_2026_blind14": dict(
+        title="ATLAS MLO all-sky colour frames, night 61371 (frame 01k61371o0168w)", author="ATLAS project, University of Hawaii",
+        license="not stated (public weather pages); used for non-commercial scientific review",
+        source_url="https://fallingstar.com/weather/mlo/nn.html?nn=61371",
+        place="Mauna Loa Observatory, Hawaii (ATLAS unit MLO, MPC T08)", lat="19.5362", lon="-155.5763",
+        exposure="frame time 2026-11-27 05:36:44 UTC; exposure 32 s, f/4, ISO 500", camera="Canon EOS 5D Mark III", lens="10.0 mm",
+        site_source="blind-test answer key (ATLAS weather pages, https://fallingstar.com/weather/)"),
+}
 NOT_SOLVED = {
-    "MaunaKea_Hawaii_N19.8_Gemini_2004_Leonid": "long trails around the north celestial pole; the trail ends and trail mid points gave no catalogue match above the chance level (best 11 stars within 0.5 degrees, no solution with a level horizon)",
     "MaunaKea_Hawaii_N19.8_NOIRLab_2016_Subaru": "long straight trails in a moonlit sky; the trail ends gave no catalogue match above the chance level (best 11 stars within 0.5 degrees, no solution with a level horizon)",
-    "MaunaKea_Hawaii_N19.8_Gemini_2010_fisheye": "trails of several hours that cross and overlap over most of the frame; no separate star images or trail ends could be found",
     "MaunaKea_Hawaii_N19.8_Gemini_2016_PV": "dense, overlapping trails around the north celestial pole; no separate star images or trail ends could be found",
     "MaunaKea_Hawaii_N19.8_NOIRLab_2025": "dense, overlapping trails around the north celestial pole; no separate star images or trail ends could be found",
-    "MaunaKea_Hawaii_N19.8_NOIRLab_2025_swirl": "dense, overlapping trails around the north celestial pole; no separate star images or trail ends could be found",
+    "MaunaKea_Hawaii_N19.8_NOIRLab_2025_swirl": "short trails (about 4 to 6 degrees of the turn) of thousands of stars of nearly equal brightness in the frame; no search gave a catalogue match above the chance level: the start search near the pole scored 0.275 against 0.327 (mean) and 0.465 (largest) for 30 catalogues with shuffled right ascensions, and the trail mid points with the pole held gave 4 matches, against up to 4 with the sky turned by a wrong LST",
     "KaenaPoint_Oahu_Hawaii_N21.6_Nishioka_2012": "dense, overlapping trails over the whole sky region; no separate star images or trail ends could be found",
-    "Mokuleia_Oahu_Hawaii_N21.6_Nishioka_2013": "dense, overlapping trails around the north celestial pole; no separate star images or trail ends could be found",
+    "Mokuleia_Oahu_Hawaii_N21.6_Nishioka_2013": "dense trails of nearly equal, saturated brightness, each broken into short pieces; no search gave a catalogue match above the chance level: the start search near the pole scored 0.430 against up to 0.485 for 30 catalogues with shuffled right ascensions, and the trail ends with the pole held gave 36 matches, against 21.6 (mean) and 38 (largest) with the sky turned by a wrong LST",
 }
 
 
@@ -57,6 +66,7 @@ def compare_fig(card, rec):
 
 def main():
     cat = {r["file"].rsplit(".", 1)[0]: r for r in csv.DictReader(open(CATALOG))}
+    cat.update(EXTRA_SOURCES)
     frames = []
     for card in SOLVED:
         rec = json.load(open(os.path.join(WORK, f"{card}_record.json")))
@@ -65,6 +75,8 @@ def main():
         rec["source"] = dict(title=c["title"], author_credit=c["author"], licence=c["license"], url=c["source_url"],
                              place=c["place"], gallery_site_lat=float(c["lat"]), gallery_site_lon=float(c["lon"]),
                              file_metadata=c["exposure"] or None, camera=c["camera"] or None, lens=c["lens"] or None)
+        if c.get("site_source"):
+            rec["source"]["site_source"] = c["site_source"]
         st = rec["stellarium"]
         def same(o, s):  # the object Stellarium returned for "HR n" is the catalogue star (J2000 place within 0.1 deg)
             return o and sep(o["dec_j2000"], o["ra_j2000"], s["dec_j2000_deg"], s["ra_j2000_deg"]) < 0.1
@@ -96,6 +108,14 @@ def main():
         v["images"] = {k: f"img/{card}_{k}.webp" for k in ("stellarium_labelled", "linked_photo", "linked_stellarium",
                                                           "photo_in_view", "stellarium_trails", "field")}
         rec["views"] = v
+        cp = os.path.join(WORK, f"{card}_chance.json")
+        if os.path.exists(cp):
+            rec["chance_check"] = json.load(open(cp))
+        dp = os.path.join(WORK, f"{card}_dense.json")
+        if os.path.exists(dp):
+            dj = json.load(open(dp))
+            rec["dense_solution"] = {k: dj[k] for k in ("pole_px", "trails", "start_score", "start_k_px_per_deg", "span_deg",
+                                                          "shuffled_max", "shuffled_mean", "shuffles") if k in dj}
         frames.append(rec)
     out = dict(
         title="Hawaii star-trail footage: catalogue identification of the stars, checked against Stellarium",

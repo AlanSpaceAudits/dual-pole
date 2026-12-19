@@ -13,6 +13,7 @@ SHORT = {"MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome": "Maunakea, Gemini North f
          "MaunaKea_Hawaii_N19.8_NOIRLab_2024": "Maunakea summit, NOIRLab \"The Path to Observation\", 2024",
          "MaunaKea_Hawaii_N19.8_Dunens_2013": "Maunakea summit, Dunens, 2013",
          "MaunaKea_Hawaii_N19.8_Gemini_2004_Leonid": "Maunakea, Gemini Leonid star trails",
+         "MaunaLoa_Hawaii_N19.5_ATLAS_2026_blind14": "Mauna Loa Observatory, ATLAS all-sky camera, 27 November 2026",
          "MaunaKea_Hawaii_N19.8_NOIRLab_2016_Subaru": "Maunakea, NOIRLab Subaru observing run",
          "MaunaKea_Hawaii_N19.8_Gemini_2010_fisheye": "Gemini North fisheye, 2010",
          "MaunaKea_Hawaii_N19.8_Gemini_2016_PV": "Gemini North photovoltaic panels, 2016",
@@ -84,9 +85,10 @@ def views_html(fr):
     st = fr["stellarium"]; v = fr["views"]; im = v["images"]; card = fr["card"]
     o = []
     o.append("<h3>The frame and Stellarium, with the same stars labelled</h3>")
+    dn = f" Display: {E(fr['display_note'])}." if fr.get("display_note") else ""
     o.append(f'<div class=g2><figure>{zimg(fr["annotated_image"], "Annotated frame")}<figcaption>The original frame at full resolution with the matched '
              f'catalogue stars (circle: computed place; cross: measured place; orange: Dec &lt; 0, blue: Dec ≥ 0), the computed celestial equator (amber) '
-             f'and horizon (green, dashed).</figcaption></figure>'
+             f'and horizon (green, dashed).{dn}</figcaption></figure>'
              f'<figure>{zimg(im["stellarium_labelled"], "Stellarium render with the same labels")}<figcaption>Stellarium 26.2, {E(v["utc"])} UTC '
              f'({E(st["date_note"])}); view altitude {f2(v["view_alt_deg"], 2)}°, azimuth {f2(v["view_az_deg"], 2)}°, vertical field '
              f'{f2(v["fov_vertical_deg"], 1)}°, {E(st["projection"])}; atmosphere, landscape and Stellarium\'s own labels off. The labels are drawn by '
@@ -108,12 +110,19 @@ def views_html(fr):
              + "".join(rows) + "</table></div>")
     # trails
     t = v["trails"]
-    o.append(f"<h3>Star trails: the photo and Stellarium over the same span</h3><p>Stellarium frames every {t['step_s']:.0f} s over "
-             f"{f2(t['span_minutes'], 1)} minutes ({t['frames']} frames, {E(t['utc_first'])} to {E(t['utc_last'])} UTC), same site, view, field and "
-             f"projection, atmosphere and landscape off, stacked as the per-pixel maximum. Span: {E(t['span_source'])}. The photo is shown resampled "
-             f"into the same view (each render pixel's direction through the fitted camera).</p>")
+    if t.get("photo_frames"):
+        o.append(f"<h3>Star trails: the photo and Stellarium over the same span</h3><p>Stellarium frames at the UTC times of {t['frames']} frames of "
+                 f"the video, {E(t['utc_first'])} to {E(t['utc_last'])} UTC ({f2(t['span_minutes'], 1)} minutes), same site, view, field and "
+                 f"projection, atmosphere and landscape off, stacked as the per-pixel maximum. Frames: {E(t['span_source'])}.</p>")
+    else:
+        o.append(f"<h3>Star trails: the photo and Stellarium over the same span</h3><p>Stellarium frames every {t['step_s']:.0f} s over "
+                 f"{f2(t['span_minutes'], 1)} minutes ({t['frames']} frames, {E(t['utc_first'])} to {E(t['utc_last'])} UTC), same site, view, field and "
+                 f"projection, atmosphere and landscape off, stacked as the per-pixel maximum. Span: {E(t['span_source'])}. The photo is shown resampled "
+                 f"into the same view (each render pixel's direction through the fitted camera).</p>")
     a, b = zimg(im["photo_in_view"], "Photo in the Stellarium view"), zimg(im["stellarium_trails"], "Stellarium trails")
-    o.append(f'<div class=g2><figure>{a}<figcaption>Photo, resampled into the Stellarium view.</figcaption></figure><figure>{b}'
+    pcap = (f"The {t['frames']} photo frames, each resampled into the Stellarium view, stacked." if t.get("photo_frames")
+            else "Photo, resampled into the Stellarium view.")
+    o.append(f'<div class=g2><figure>{a}<figcaption>{pcap}</figcaption></figure><figure>{b}'
              f'<figcaption>Stellarium frames stacked.</figcaption></figure></div>')
     ida, idb = IMGS[im["photo_in_view"]], IMGS[im["stellarium_trails"]]
     o.append(f'<div class=cmp data-a="{ida}" data-b="{idb}"><div class=cmpbox><img class=ca alt="photo"><img class=cb alt="Stellarium trails"></div>'
@@ -141,6 +150,12 @@ def views_html(fr):
     return "\n".join(o)
 
 
+def compass(az):
+    n = ["north", "north-northeast", "northeast", "east-northeast", "east", "east-southeast", "southeast", "south-southeast", "south",
+         "south-southwest", "southwest", "west-southwest", "west", "west-northwest", "northwest", "north-northwest"]
+    return n[int(((az % 360) + 11.25) // 22.5) % 16]
+
+
 def ts(sec, label):
     return f'<a href="{VID}&amp;t={sec}s">{label}</a>'
 
@@ -151,6 +166,9 @@ def f2(x, n=2):
 
 def time_block(fr):
     """Compares the file clock time (read as HST, UTC-10) with the solved LST."""
+    if fr.get("time_known"):  # frame time in UTC: the LST is fixed from it
+        fr["time"] = dict(file_clock=None, lst_solved_deg=fr["lst_deg"], frame_time_utc=fr["stellarium"]["utc"])
+        return fr["time"]
     meta = fr["source"]["file_metadata"] or ""
     m = re.search(r"date (\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)", meta)
     lon = fr["site"]["lon_deg"]
@@ -243,6 +261,9 @@ def main():
 <li><b>Solution.</b> Triangles of the brightest measured places are matched to catalogue triangles with the same side ratios; each match gives a camera rotation, which is scored by the count of measured places within 0.25° to 0.5° of a catalogue star. The best rotation is refined by least squares in the horizon frame of the site: lens axis azimuth and altitude, local sidereal time (LST), focal length, lens centre and one radial term, with the matches redone at gates of 30, 15, 8, 5 and 3.5 px (on the frame at half size for the larger frames). Lens rules: rectilinear r = f tan θ, equisolid r = 2f sin(θ/2).</li>
 <li><b>Time.</b> A frame without a reliable clock time fixes the sky only up to a turn about the vertical; the camera roll is held at 0 (image horizon level) and the LST is fitted. Where the file holds a clock time, the LST of that time (read as Hawaii Standard Time, UTC-10) is shown next to the fitted LST.</li>
 <li><b>Stars outside the automatic set.</b> A Table 7 star whose computed place lies in the frame but whose streak was not in the automatic set (its end at the edge of the sky region used for detection) is measured next to its computed place: the brightest streak within 60 px; shown separately and not used in the fit.</li>
+<li><b>Frames with a clock time.</b> The ATLAS all-sky frame (Mauna Loa) has its UTC time burned into the frame and in the file metadata: the LST is fixed from that time and the camera roll is fitted. The frame minus the per-pixel median of 77 frames of the same night (fixed hot pixels) is used for the detection only; the figures show the frame itself with a linear display gain.</li>
+<li><b>Dense concentric trails</b> (Gemini North fisheye, 2010). The trail centre (celestial pole pixel) is the point nearest to the normal lines of the trail pixels near it. Trails are followed one by one from the brightest. A start solution near the pole (polar distance and position angle about the pole pixel) pairs bright trails with catalogue stars of the same polar distance whose arcs contain them; the camera is then fitted to the identified trails (every trail point on its star's declination circle, uncut trail ends at the star's place at the end LST), more trails are joined at smaller gates, and the final fit uses the uncut trail ends as star places, as for the other frames (script sid_dense.py). Chance level: the same steps with the right ascensions of the catalogue stars shuffled among them.</li>
+<li><b>Pole pixel of the Gemini Leonid frame.</b> The centre of curvature of the trails within 600 px (as above) replaces the pole pixel of the Star Trails app layout, which lay 54 px from it.</li>
 <li><b>Stellarium check.</b> Stellarium 26.2 headless: site (latitude and longitude of the card, 4200 m), the UTC time with the solved LST, view centre = direction of the frame centre pixel through the fitted camera, projection = the fitted lens rule, vertical field from the frame height and the fitted focal length, no atmosphere glow and no landscape. The apparent altitude and azimuth of each star (core.getObjectInfo, looked up by HR number, kept when Stellarium's J2000 place agrees with the catalogue within 0.1°) are listed next to the computed and the measured values.</li></ol>
 <p class=m>Scripts: sid_core.py (catalogue, apparent places, lens rules, triangle matching), sid_solve.py (detection), sid_fit.py (fit in the horizon frame), sid_run.py and sid_cards.py (per-frame settings), sid_annotate.py (frames and records), sid_stellarium.py (renders), sid_compose.py, sid_page.py. Data: starid.json.</p></section>""")
     # per footage
@@ -250,13 +271,17 @@ def main():
         src = fr["source"]; cam = fr["camera"]; t = fr["time"]; st = fr["stellarium"]
         H.append(f'<section id="{fr["anchor"]}"><h2>{E(SHORT[fr["card"]])}</h2>')
         H.append(f'<p class=m>{E(src["title"])}. Credit: {E(src["author_credit"])}, licence {E(src["licence"])}. <a href="{E(src["url"])}">Source page</a>. '
-                 f'Site from the gallery card: {f2(fr["site"]["lat_deg"], 4)}° N, {f2(-fr["site"]["lon_deg"], 4)}° W. Frame {fr["image_size"][0]} × {fr["image_size"][1]} px.</p>')
+                 f'Site from the {E(src.get("site_source", "gallery card"))}: {f2(fr["site"]["lat_deg"], 4)}° N, {f2(-fr["site"]["lon_deg"], 4)}° W. Frame {fr["image_size"][0]} × {fr["image_size"][1]} px.</p>')
         tm = f"Fitted LST {f2(fr['lst_deg'], 2)}° ({f2(fr['lst_deg'] / 15, 3)} h), at the {E(fr['measured_feature'])}."
         if fr.get("other_end"):
             o = fr["other_end"]
             tm += (f" The other trail end (end {o['end']}, {o['matched']} stars, camera held) gives LST {f2(o['lst_deg'], 2)}°: the trails span "
                    f"{f2(o['span_deg'], 2)}° of the sky's turn, {f2(o['span_minutes_clock'], 1)} minutes of clock time.")
-        if t.get("file_clock"):
+        if t.get("frame_time_utc"):
+            tm = (f"LST {f2(fr['lst_deg'], 2)}° ({f2(fr['lst_deg'] / 15, 3)} h), from the frame time {E(t['frame_time_utc'])} UTC "
+                  f"(burned into the frame and in the file metadata); the camera roll is fitted. Check from the sky: the fitted lens axis "
+                  f"is {f2(90 - cam['axis_altitude_deg'], 2)}° from the zenith.")
+        elif t.get("file_clock"):
             tm += (f" File clock time {t['file_clock']} (no time zone in the file). Read as HST it gives LST {f2(t['lst_if_file_clock_is_hst_deg'], 2)}°; "
                    f"the fitted LST is {f2(t['solved_minus_file_deg'], 2)}° from it ({f2(t['solved_minus_file_minutes'], 1)} minutes).")
             if abs(t["solved_minus_file_deg"]) > 30:
@@ -266,13 +291,24 @@ def main():
         H.append(f"<p>Camera (computed): lens axis azimuth {f2(cam['axis_azimuth_deg'], 2)}°, altitude {f2(cam['axis_altitude_deg'], 2)}°, "
                  f"{E(fr['lens_rule'])} lens rule, focal length {f2(cam['focal_px'], 0)} px. Fit: {fr['fit']['matched']} catalogue stars matched, "
                  f"RMS residual {f2(fr['fit']['rms_px'])} px ({f2(fr['fit']['rms_deg'], 3)}°), median {f2(fr['fit']['median_px'])} px, largest {f2(fr['fit']['max_px'])} px. {tm}</p>")
+        cc = fr.get("chance_check")
+        if cc:
+            ct = (f"Chance level: with the fitted camera held and the sky turned about the pole by {cc['trials']} wrong LSTs, "
+                  f"{f2(cc['wrong_lst_mean'], 1)} of the {cc['detections']} measured places match a catalogue star on average and at most "
+                  f"{cc['wrong_lst_max']}, against {cc['matched']} at the fitted LST.")
+            pn = cc.get("pipeline_null")
+            if pn:
+                ct += (f" The whole search run again from the start with the right ascensions of the catalogue stars shuffled among them "
+                       f"({len(pn['end_pairs'])} runs): at most {max(pn['trails_joined'])} trails joined to catalogue stars ({pn['real_trails_joined']} "
+                       f"here) and at most {max(pn['end_pairs'])} trail ends matched ({pn['real_end_pairs']} here).")
+            H.append(f"<p>{ct}</p>")
         H.append(views_html(fr))
         so = [s for s in fr["stars"] if s["southern"]]
         if so:
             H.append(f"<h3>Matched stars with Dec &lt; 0 ({len(so)})</h3>" + star_rows(fr, sorted(so, key=lambda s: s["vmag"])))
         else:
             no = sorted(fr["stars"], key=lambda s: s["vmag"])[:10]
-            H.append("<h3>Matched stars</h3><p>No matched star in this frame has a declination below 0°: the frame looks west-northwest, "
+            H.append(f"<h3>Matched stars</h3><p>No matched star in this frame has a declination below 0°: the frame looks {compass(cam['axis_azimuth_deg'])}, "
                      f"from azimuth {f2(min(s['az_computed_deg'] for s in fr['stars']), 0)}° to {f2(max(s['az_computed_deg'] for s in fr['stars']), 0)}° for the matched stars. "
                      "The ten brightest matched stars:</p>" + star_rows(fr, no))
         t7 = [t for t in fr["table7"] if t["in_frame"]]
@@ -313,7 +349,10 @@ def main():
 <li>International Gemini Observatory/NOIRLab/NSF/AURA. (2006). <i>Star trail and LGS from Gemini North</i> (geminiann06026i) [Photograph]. CC BY 4.0. https://commons.wikimedia.org/wiki/File%3AStar_trail_and_LGS_from_Gemini_North_%28geminiann06026i%29.jpg</li>
 <li>International Gemini Observatory/NOIRLab/NSF/AURA. (2024). <i>The Path to Observation</i> (iotw2448a) [Photograph]. CC BY 4.0. https://commons.wikimedia.org/wiki/File%3AThe_Path_to_Observation_%28iotw2448a%29.jpg</li>
 <li>Dunens, E. (2013). <i>Star Trails (Subaru and Keck)</i> [Photograph]. Flickr. CC BY 2.0. https://www.flickr.com/photos/40883175@N06/10549839483/</li>
-<li>Not solved, listed under Limits: International Gemini Observatory/NOIRLab/NSF/AURA (Gemini Leonid star trails; Gemini North fisheye 2010; NOIRLab 2025), International Gemini Observatory/Joy Pollard (2016), NOIRLab/AURA/NSF (2016 Subaru; 2025 swirl), all CC BY 4.0, Wikimedia Commons; Nishioka, K. (2012, 2013), CC BY 2.0, Flickr. Source pages are linked in starid.json.</li>
+<li>International Gemini Observatory/NOIRLab/NSF/AURA. <i>Leonid Meteor Shower over Maunakea</i> (gemini-20080212-startrailleonid1) [Photograph]. CC BY 4.0. https://commons.wikimedia.org/wiki/File%3ALeonid_Meteor_Shower_over_Maunakea_%28gemini-20080212-startrailleonid1%29.jpg</li>
+<li>International Gemini Observatory/NOIRLab/NSF/AURA. <i>Laser and Star Trails over Gemini North</i> (gemini1101c) [Photograph]. CC BY 4.0. https://commons.wikimedia.org/wiki/File%3ALaser_and_Star_Trails_over_Gemini_North_%28gemini1101c%29.jpg</li>
+<li>ATLAS. (2026). <i>ATLAS MLO all-sky colour frames, night 61371</i> [Image sequence]. ATLAS project, University of Hawaii. https://fallingstar.com/weather/mlo/nn.html?nn=61371 (used for non-commercial scientific review)</li>
+<li>Not solved, listed under Limits: International Gemini Observatory/NOIRLab/NSF/AURA (NOIRLab 2025), International Gemini Observatory/Joy Pollard (2016), NOIRLab/AURA/NSF (2016 Subaru; 2025 swirl), all CC BY 4.0, Wikimedia Commons; Nishioka, K. (2012, 2013), CC BY 2.0, Flickr. Source pages are linked in starid.json.</li>
 </ul></section></main>"""+LB+"""</body></html>""")
     page = "\n".join(H)
     size = len(page.encode()) / 1e6

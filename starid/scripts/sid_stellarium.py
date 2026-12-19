@@ -61,7 +61,7 @@ def set_config(w, h):
 def script(rec, iso, view_alt, view_az, fov, proj, labels, planets, names, shot):
     lat, lon = rec["site"]["lat_deg"], rec["site"]["lon_deg"]
     L = ['core.setGuiVisible(false);',
-         f'core.setObserverLocation({lon}, {lat}, {ELEV}, 0, "site", "Earth");',
+         f'core.setObserverLocation({lon}, {lat}, {rec["site"].get("elev_m", ELEV)}, 0, "site", "Earth");',
          f'core.setDate("{iso}", "utc");', 'core.setTimeRate(0);',
          'LandscapeMgr.setFlagLandscape(false);', 'LandscapeMgr.setFlagAtmosphere(false);', 'LandscapeMgr.setFlagFog(false);',
          f'LandscapeMgr.setFlagCardinalPoints({str(labels).lower()});',
@@ -110,7 +110,9 @@ def run(card, date_mode):
     names += [f"HR {t['hr']}" for t in rec["table7"] if t["in_frame"] and f"HR {t['hr']}" not in names]
     out = {}
     for labels, shot in ((True, f"{card}_stellarium"), (False, f"{card}_stellarium_plain")):
-        txt = run_stel(script(rec, iso, valt, vaz, fov, PROJ[lens], labels, planets, names if labels else [], shot), w, h)
+        # Stellarium's field of view spans the smaller side of the window (the height for a landscape frame)
+        zoom = fov_for(lens, cam["f"] * w / W, min(w, h) / 2)
+        txt = run_stel(script(rec, iso, valt, vaz, zoom, PROJ[lens], labels, planets, names if labels else [], shot), w, h)
         if labels:
             for line in txt.splitlines():
                 p = line.split("|")
@@ -122,7 +124,7 @@ def run(card, date_mode):
     for shot in (f"{card}_stellarium", f"{card}_stellarium_plain"):
         shutil.copy(f"{SHOTS}/{shot}.png", os.path.join(WORK, f"{shot}.png"))
     st = dict(utc=iso, lst_deg=rec["lst_deg"], date_note=note, planets_shown=planets, view_alt_deg=valt, view_az_deg=vaz,
-              fov_vertical_deg=fov, projection=PROJ[lens], render_size=[w, h], elevation_m=ELEV, objects=out)
+              fov_vertical_deg=fov, projection=PROJ[lens], render_size=[w, h], elevation_m=rec["site"].get("elev_m", ELEV), objects=out)
     rec["stellarium"] = st
     json.dump(rec, open(os.path.join(WORK, f"{card}_record.json"), "w"), indent=1)
     print(card, iso, "view", round(valt, 2), round(vaz, 2), "fov", round(fov, 2), "objects", len(out))
@@ -136,6 +138,12 @@ DATES = {
         "capture date not recorded with the frame; the render uses a date with the solved LST (planets and Moon off)"),
     "MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome": (2006, 10, 10, 19.2, True,
         "file date 2006-10-10 (camera clock 19:10:04, no time zone); the render uses the UTC time on that local night that gives the solved LST"),
+    "MaunaKea_Hawaii_N19.8_Gemini_2004_Leonid": (2001, 11, 17, 0, False,
+        "capture date not recorded with the frame; the render uses a date with the solved LST (planets and Moon off)"),
+    "MaunaKea_Hawaii_N19.8_Gemini_2010_fisheye": (2010, 12, 1, 22, False,
+        "capture date not recorded with the frame; the render uses a date with the solved LST (planets and Moon off)"),
+    "MaunaLoa_Hawaii_N19.5_ATLAS_2026_blind14": (2026, 11, 26, 19.6, True,
+        "frame time 2026-11-27 05:36:44 UTC (burned into the frame and in the file metadata); the solved LST is the LST of that time"),
 }
 
 if __name__ == "__main__":
