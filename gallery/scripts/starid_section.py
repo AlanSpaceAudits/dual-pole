@@ -1,0 +1,59 @@
+"""Star identification section of the gallery: every frame of starid.json (photo next to Stellarium, the same stars
+labelled and joined) and any extra identification folders (e.g. iss_teide/). section(base) returns the HTML; base is the
+path of the starid folder as seen from the gallery page. Links to gallery cards use the card ids of card_anchors.json."""
+import html, json, os
+E = html.escape
+HERE = os.path.dirname(os.path.abspath(__file__))
+CARD = {"MaunaKea_Hawaii_N19.8_Gemini_2004_Leonid": "card-maunakea-hawaii-n19-8-gemini-2004-leonid",
+        "MaunaKea_Hawaii_N19.8_Gemini_2006_fulldome": "card-maunakea-hawaii-n19-8-gemini-2006-fulldome",
+        "MaunaKea_Hawaii_N19.8_Gemini_2010_fisheye": "card-maunakea-hawaii-n19-8-gemini-2010-fisheye",
+        "MaunaLoa_Hawaii_N19.5_ATLAS_2026_blind14": "card-blind14"}
+PAGE = "Hawaii_Southern_Stars_Identification.html"
+
+
+def section(base, starid_dir):
+    d = json.load(open(os.path.join(starid_dir, "starid.json")))
+    fig = lambda f, cap: f'<figure><a href="{base}img/{f}"><img loading="lazy" src="{base}img/{f}"></a><figcaption>{cap}</figcaption></figure>'
+    out = ['<section class=card id="starid"><h2 style="margin-top:.2em">Star identification: footage next to Stellarium</h2>',
+           '<p>Each frame below is matched star by star to the Yale Bright Star Catalogue: the camera and the sidereal time are fitted to the stars, '
+           'and the same site and time are rendered in Stellarium. Left: the frame with the matched stars labelled by declination and joined in numbered '
+           f'patterns. Right: Stellarium with the same stars and patterns. Full tables, every star and the method: <a href="{base}{PAGE}">star identification page</a>.</p>']
+    for f in d["frames"]:
+        c, s, fit = f["card"], f["source"], f["fit"]
+        south = [x for x in f["stars"] if x.get("dec_j2000_deg", 0) < 0]
+        sm = min(south, key=lambda x: x["dec_j2000_deg"]) if south else None
+        name = s.get("title") or c
+        links = f'<a href="{base}{PAGE}#{f["anchor"]}">identification</a>' + (f' · <a href="#{CARD[c]}">gallery card</a>' if c in CARD else "")
+        stat = (f'{fit["matched"]} stars matched, RMS {fit["rms_px"]:.2f} px ({fit["rms_deg"]:.3f}°); '
+                + (f'{len(south)} south of the celestial equator, down to {E(sm.get("name") or sm["bsc_name"])} ({sm["dec_j2000_deg"]:.2f}°).' if sm else 'the frame faces north; no matched star south of the celestial equator.'))
+        out.append(f'<h3 id="sid-{E(c.replace(".", "p"))}">{E(name)}, {E(s.get("place", ""))}</h3><p>{stat} {links}</p>'
+                   f'<div class=g2>{fig(c + "_linked_photo.webp", "The frame, stars identified")}{fig(c + "_linked_stellarium.webp", "Stellarium, same site and sidereal time")}</div>'
+                   f'<div class=g2>{fig(c + "_photo_in_view.webp", "The frame")}{fig(c + "_stellarium_trails.webp", "Stellarium star trails over the same span")}</div>'
+                   f'<p class=m>Credit: {E(s.get("author_credit", ""))}. {E(s.get("licence", ""))}. <a href="{E(s.get("url", ""))}">{E(s.get("url", ""))}</a></p>')
+    iss = os.path.join(starid_dir, "iss_teide", "iss_teide.json")
+    if os.path.exists(iss):
+        j = json.load(open(iss)); sec = j.get("gallery", {})
+        out.append(f'<h3 id="sid-iss-teide">{E(sec.get("title", "ISS passing Jupiter, Teide, 9 December 2021"))}</h3><p>{E(sec.get("summary", ""))} '
+                   f'<a href="{base}iss_teide/README.md">method and values</a></p><div class=g2>'
+                   + "".join(fig("../iss_teide/" + im, E(cap)) for im, cap in sec.get("figures", [])) + f'</div><p class=m>Credit: {E(sec.get("credit", ""))}</p>')
+    if d.get("not_solved"):
+        out.append('<p class=m><b>Not identified</b> (no match above the chance level): ' + "; ".join(f'{E(n["source"]["title"])} ({E(n["reason"])})' for n in d["not_solved"]) + '.</p>')
+    out.append('</section>')
+    return "".join(out)
+
+
+def inject(page, base, starid_dir):
+    """Put the section after the SDSS section, a Jump-to link, and a link on each identified card. Rerunnable."""
+    import re
+    page = re.sub(r'<section class=card id="starid">.*?</section>', '', page, flags=re.S)
+    i = page.index('<section class=card id="sdss82">'); j = page.index('</section>', i) + len('</section>')
+    page = page[:j] + section(base, starid_dir) + page[j:]
+    nav = '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sdss82">SDSS Stripe 82</a></span>'
+    if 'href="#starid"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
+        page = page.replace('<nav class=legend><b>Jump to</b>', '<nav class=legend><b>Jump to</b>' + nav, 1)
+    for card, cid in CARD.items():
+        m = re.search(rf'<h3><span class=anc id="{cid}"></span>.*?</h3>', page, re.S)
+        link = f'<p class="sidlink"><a href="#sid-{card.replace(".", "p")}">Star identification: this frame next to Stellarium</a></p>'
+        if m and link not in page:
+            page = page[:m.end()] + link + page[m.end():]
+    return page

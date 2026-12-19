@@ -15,7 +15,7 @@ BLIND = os.environ["STAR_TRAILS_BLIND_DIR"]
 W, Q = 1000, 55
 SDSS_VIDEO = os.path.join(os.path.dirname(HERE), "dualpole_dossier", "sdss_stripe82", "video")
 PAGE = "Star_Trails_Before_After_Gallery.html"
-SCRIPTS = ("build_gallery.py", "make_standalone.py", "web_player.py", "local_player.py", "make_repo_site.py", "lightbox.html")
+SCRIPTS = ("build_gallery.py", "make_standalone.py", "web_player.py", "local_player.py", "make_repo_site.py", "lightbox.html", "starid_section.py")
 ESO_FILES = os.path.join(HERE, "eso_files.json")
 NOT_RECORDED = "original source location not recorded"
 E = html.escape
@@ -182,6 +182,7 @@ def write(linked_page, order, manifest, dest, card_id):
             kind = "video/mp4" if f.endswith(".mp4") else "image/jpeg"
             page = page.replace(f"data:{kind};base64,{b}", f"../sdss-stripe82/video/{f}")
     page = page.replace('href="../dualpole_dossier/sdss_stripe82/', 'href="../sdss-stripe82/')
+    page = page.replace('"../dualpole_dossier/claim_tests/followup/starid/', '"../starid/')
     assert "base64," not in page, "embedded data left in the repo page"
     assert 'data-src="media/' not in page, "copied footage referenced"
     for bad in (os.path.expanduser("~"), "file://", "dualpole_dossier"):

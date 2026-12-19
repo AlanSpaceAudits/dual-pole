@@ -536,6 +536,7 @@ def montage(paths, cols, tile_w, name, labels=None):
 
 SDSS = f"{TD}/dualpole_dossier/sdss_stripe82"
 SDSS_DOC = "../dualpole_dossier/sdss_stripe82/SDSS_Stripe82_Parallel_Trails_Test.html"
+STARID_BASE = "../dualpole_dossier/claim_tests/followup/starid/"
 
 
 def sdss_videos():
@@ -717,6 +718,7 @@ When the whole sky turns about one axis, every star keeps its distance from the 
     ids = [card_id(r) for r in order]
     assert len(set(ids)) == len(ids), "card ids not unique"
     assert "—" not in page and not re.search(r"load.bearing|honest", page, re.I)
+    import starid_section; page = starid_section.inject(page, STARID_BASE, os.path.join(os.path.dirname(os.path.abspath(__file__)), STARID_BASE))
     open(f"{TMP}/gallery_build_linked.html", "w").write(page)  # build step only, never shared
     import make_standalone; make_standalone.main()  # the single-file page the user opens
     import local_player; print(local_player.write(page, order))  # local copy with the in-page source player
