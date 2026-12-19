@@ -51,6 +51,8 @@ def inject(page, base, starid_dir):
     nav = '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sdss82">SDSS Stripe 82</a></span>'
     if 'href="#starid"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
         page = page.replace('<nav class=legend><b>Jump to</b>', '<nav class=legend><b>Jump to</b>' + nav, 1)
+    if 'id="sid-iss-teide"' in page and 'href="#sid-iss-teide"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
+        page = page.replace('<span><a href="#starid">Star identification (Stellarium)</a></span>', '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sid-iss-teide">ISS passing Jupiter (Teide)</a></span>', 1)
     for card, cid in CARD.items():
         m = re.search(rf'<h3><span class=anc id="{cid}"></span>.*?</h3>', page, re.S)
         link = f'<p class="sidlink"><a href="#sid-{card.replace(".", "p")}">Star identification: this frame next to Stellarium</a></p>'

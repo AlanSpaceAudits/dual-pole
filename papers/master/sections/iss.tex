@@ -1,0 +1,30 @@
+\clearpage
+\section{The ISS passing Jupiter, Las Cañadas del Teide, 9 December 2021}\label{M-sec:iss}
+\begin{anabox}
+\ahead{\thesection.1 The footage}
+A time-lapse by the Instituto de Astrofísica de Canarias: a DSLR with a 15~mm semi-fisheye in Las Cañadas del Teide, Tenerife, records the ISS crossing the sky and passing beside Jupiter, with the Moon, Saturn and the Milky Way in the frame (D. López / IAC; YouTube olRBeAxRku8, ``Timelapse del paso de la ISS junto a Júpiter el 9 de diciembre de 2021''). Each exposure fills two video frames, 3.998~s apart in real time.
+\ahead{\thesection.2 The camera, from the sky}
+The camera is fitted to 442 stars, Jupiter and Saturn: an equisolid fisheye, focal length 597.8~px, axis at azimuth 200.34° and altitude 70.01°, roll 1.12°; residual \cbx{0.035°} for the stars.
+\ahead{\thesection.3 The orbit}
+The ISS orbit is the two-line element set in CelesTrak's \texttt{active.txt}, archived by the Wayback Machine on 7 December 2021 (epoch 2021-12-07 08:48:37.8~UTC), propagated with SGP4:
+\par\smallskip{\footnotesize\ttfamily 1 25544U 98067A   21341.36710411  .00002595  00000+0  55357-4 0  9993\\
+2 25544  51.6433 206.4142 0004124 281.1247 251.3870 15.48944880315432\par}\smallskip
+The ISS is close enough for its place on the sky to depend on the observer's position (parallax), so the site is fitted from the track itself: 28.2218°~N, 16.6665°~W ($\pm$0.006°), on the floor of the caldera.
+\ahead{\thesection.4 The match}
+\begin{tbl}{The ISS track computed from the archived orbit against the 75 exposures of the pass (iss\_teide.json).}{tab:iss}
+\begin{tabularx}{\linewidth}{@{}LR@{}}\toprule
+Quantity & Value\\\midrule
+First and last exposure with the ISS & 19:29:09 and 19:34:05~UTC (altitude 10.6° to 21.5°)\\
+Computed pass at the fitted site & rise 19:26:55, highest 19:32:17 (42.4°), set 19:37:36~UTC\\
+Track against the video, all 75 exposures & \hbx{0.049°} rms, median 0.020°\\
+Same, without the exposure that crosses Jupiter & \hbx{0.038°} rms; across the track 0.013°\\
+Closest approach to Jupiter (computed) & 19:32:34~UTC, \cbx{0.9'}; ISS at 41.2° altitude, 615~km away\\
+Exposure that crosses Jupiter in the video & mid-time 19:32:33~UTC\\
+Stellarium against the computation (planets, Moon, 7 stars) & within 1.6$''$\\\bottomrule
+\end{tabularx}\end{tbl}
+\fig{iss_teide_side_by_side.jpg}{1.0}{Left: stack of the video frames with the ISS track (video: D. López / IAC). Right: Stellarium 26.3 for the same site, time and lens geometry; the ISS track (orange) is computed from the archived orbit and overlaid, since Stellarium's satellite plugin did not draw it. Source: \pg{gallery/Star_Trails_Before_After_Gallery.html\#sid-iss-teide}{gallery, star identification}; \pg{starid/iss_teide/README.md}{method and values}.}{M-fig:iss}
+\fig{iss_teide_overlay.jpg}{0.8}{The computed ISS track on the video frame.}{M-fig:isso}
+\end{anabox}
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad One orbit, published two days before the pass, puts the ISS on the recorded track to \hbx{0.049°} and beside Jupiter in the exposure where the video shows it there. The satellite is 615~km away at closest approach, on an orbit inclined 51.64° that the same elements carry around the Earth every 93 minutes; section~\ref{R-sec:c1} tests the presenter's satellite claim with ranges and Doppler. \Hconc
+\end{conclbox}

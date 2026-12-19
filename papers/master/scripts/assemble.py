@@ -117,7 +117,7 @@ order = [
     ("kitty", take("F", "claim3")), ("a3", A["A3"]), ("flightsum", (OUT / "flightsum.tex").read_text()),
     ("poles", take("F", "claim4")), ("a4", A["A4"]), ("a5", A["A5"]), ("a6", A["A6"]), ("a1", A["A1"]),
     ("part6", r"\part{Satellites and GPS}"),
-    ("sats", take("R", "claim1")), ("a7", A["A7"]), ("a8", A["A8"]), ("gps", take("F", "claim5")),
+    ("sats", take("R", "claim1")), ("a7", A["A7"]), ("a8", A["A8"]), ("iss", (OUT / "iss.tex").read_text()), ("gps", take("F", "claim5")),
     ("partB", "\\clearpage\n\\part*{Back matter}\\addcontentsline{toc}{part}{Back matter}"),
     ("partT", "\\clearpage\n\\part{Bi-Polar Flat Earth: three sky claims}\n\\noindent The video \\emph{Bi-Polar Flat Earth} (Tree of Knowledge, Vimeo 399727902) proposes a second two-pole model. Its three claims about the sky are tested here; every quote links to its time in the video."),
     ("tce", take("T", "ce")), ("tpairs", take("T", "pairs")), ("tsun", take("T", "sunpaths")),
@@ -148,6 +148,8 @@ for l in tb.splitlines():
     if l.startswith(r"\item"): (data if "[Video]" not in l else []).append(re.sub(r"^\\item\s*", "", l))
 vids = [re.sub(r"^\\item\s*", "", l.strip()) for l in tb.splitlines() if l.strip().startswith(r"\item") and "[Video]" in l]
 vids += ["New Perspective. (2025, December 25). \\emph{\\vtitle{XM}} [Video]. YouTube. Used: \\yt{XM}{5889}{1:38:09}, \\yt{XM}{6726}{1:52:06}. \\url{https://www.youtube.com/watch?v=FFIblm_mOyk}"]
+vids += ["IAC Astrofísica. (2022, July 11). \\emph{Timelapse del paso de la ISS junto a Júpiter el 9 de diciembre de 2021} [Video]. YouTube. D. López / IAC. \\url{https://www.youtube.com/watch?v=olRBeAxRku8}"]
+data += ["CelesTrak. (2021). \\emph{Active satellites, two-line element sets} (active.txt) [Data set]. Archived 7 December 2021 by the Internet Archive. \\url{https://web.archive.org/web/20211207140727/https://celestrak.com/NORAD/elements/active.txt}"]
 vids += entries(rb, r"\subsection*{Videos and statements tested}", None) + entries(fb, r"\subsection*{Videos}", None)
 key = lambda e: re.sub(r"[^a-z0-9]", "", re.sub(r"\\[a-zA-Z]+", "", e.lower()))[:70]
 def dedup(L):

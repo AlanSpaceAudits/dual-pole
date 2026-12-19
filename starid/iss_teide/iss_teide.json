@@ -1,0 +1,1321 @@
+{
+ "title": "ISS pass beside Jupiter over Las Canadas del Teide, 9 December 2021",
+ "footage": {
+  "file": "IAC_ISS_Jupiter_timelapse_olRBeAxRku8.mp4",
+  "youtube_id": "olRBeAxRku8",
+  "channel": "IAC Astrofisica",
+  "uploaded": "2022-07-11",
+  "title": "Timelapse del paso de la ISS junto a Jupiter el 9 de diciembre de 2021",
+  "size_px": [
+   1920,
+   1080
+  ],
+  "fps": 25,
+  "duration_s": 20.64,
+  "note": "one exposure per two video frames (odd frame numbers carry new exposures in the ISS segment)"
+ },
+ "site": {
+  "lat_deg": 28.22183,
+  "lon_deg": -16.66647,
+  "elev_m": 2150.0,
+  "lat_sd_deg": 0.0062,
+  "lon_sd_deg": 0.0061,
+  "method": "latitude and longitude fitted from the ISS parallax: the ISS track (75 exposures) is fitted together with the frame clock; the stars fix the camera in the sky frame independently of the site. Elevation held at 2150 m (caldera floor); refitting with 2390 m moves it by less than 0.003 deg.",
+  "apriori": {
+   "name": "Teide Observatory",
+   "lat_deg": 28.3,
+   "lon_deg": -16.51,
+   "elev_m": 2390,
+   "iss_rms_px_with_clock_only": 9.55,
+   "note": "with the site held at the observatory the track residuals are 7-13 px (about 0.7-1.2 deg), systematic across the track"
+  },
+  "location_note": "the fitted point lies on the floor of Las Canadas caldera, about 18 km WSW of Teide Observatory"
+ },
+ "camera_fit": {
+  "frames": "mean of video frames 277-301 (odd), mid time 2021-12-09T19:32:33.040Z",
+  "lens_rule": "equisolid r = 2 f sin(theta/2) (1 + k1 theta^2 + k2 theta^4)",
+  "focal_px": 597.839,
+  "centre_px": [
+   955.66,
+   267.81
+  ],
+  "k1": 0.01253,
+  "k2": -0.00678,
+  "axis_azimuth_deg": 200.341,
+  "axis_altitude_deg": 70.0126,
+  "roll_deg": 1.1157,
+  "stars_matched": 442,
+  "planets_matched": [
+   "Jupiter",
+   "Saturn"
+  ],
+  "rms_px": 0.322,
+  "median_px": 0.216,
+  "star_rms_deg": 0.0348,
+  "star_median_deg": 0.0209,
+  "other_lens_rules": {
+   "equidistant_rms_px": 0.31,
+   "stereographic_rms_px": 0.29,
+   "note": "all three rules fit equally once k1, k2 are free; equisolid needs the smallest distortion terms"
+  },
+  "catalogue": "Yale Bright Star Catalogue 5th ed., apparent places of date; refraction Saemundsson, 785 hPa, 0 C",
+  "planets": "JPL DE421 via Skyfield"
+ },
+ "tle": {
+  "name": "ISS (ZARYA)",
+  "line1": "1 25544U 98067A   21341.36710411  .00002595  00000+0  55357-4 0  9993",
+  "line2": "2 25544  51.6433 206.4142 0004124 281.1247 251.3870 15.48944880315432",
+  "epoch_utc": "2021-12-07T08:48:37.795Z",
+  "source_url": "https://web.archive.org/web/20211207140727/https://celestrak.com/NORAD/elements/active.txt",
+  "source_note": "CelesTrak active.txt as archived by the Internet Archive on 2021-12-07 14:07:27 UTC; age at the pass 2.45 days",
+  "propagator": "SGP4 (python sgp4 2.x via Skyfield)"
+ },
+ "clock_fit": {
+  "model": "mid-exposure UTC of video frame k (odd, 187-335) = T187 + (k - 187)/2 x dt",
+  "T187_utc": "2021-12-09T19:29:09.153Z",
+  "T187_sd_s": 0.121,
+  "dt_s": 3.9978,
+  "dt_sd_s": 0.0008,
+  "timelapse_factor": 49.97,
+  "video_time_of_frame_187_s": 7.44,
+  "offset_note": "video time v (s) maps to UTC 19:29:09.15 + (v - 7.44) x 49.97 within the ISS segment"
+ },
+ "pass_fitted_site": {
+  "events": [
+   {
+    "event": "rise (0 deg)",
+    "utc": "2021-12-09T19:26:55Z",
+    "alt_deg": 0.009,
+    "az_deg": 309.6,
+    "range_km": 2361.6
+   },
+   {
+    "event": "culmination",
+    "utc": "2021-12-09T19:32:17Z",
+    "alt_deg": 42.422,
+    "az_deg": 230.521,
+    "range_km": 602.2
+   },
+   {
+    "event": "set (0 deg)",
+    "utc": "2021-12-09T19:37:36Z",
+    "alt_deg": -0.004,
+    "az_deg": 151.222,
+    "range_km": 2346.2
+   }
+  ],
+  "earth_shadow_entry": {
+   "utc": "2021-12-09T19:36:33.250Z",
+   "alt_deg": 4.276,
+   "az_deg": 153.784
+  },
+  "first_frame_with_iss": {
+   "frame": 187,
+   "utc": "2021-12-09T19:29:09.153Z",
+   "alt_deg": 10.59,
+   "az_deg": 302.53
+  },
+  "last_frame_with_iss": {
+   "frame": 335,
+   "utc": "2021-12-09T19:34:04.989Z",
+   "alt_deg": 21.54,
+   "az_deg": 169.69
+  },
+  "end_of_track_note": "after frame 335 the computed position lies behind the rock silhouette at the lower left; the ISS is still sunlit until 19:36:33 UTC",
+  "closest_approach_to_jupiter": {
+   "utc": "2021-12-09T19:32:34.150Z",
+   "separation_deg": 0.0157,
+   "iss_alt_deg": 41.2,
+   "iss_az_deg": 214.47,
+   "range_km": 614.7,
+   "nearest_frame": 289,
+   "video_frames": {
+    "frame": 289,
+    "utc": "2021-12-09T19:32:33.040Z",
+    "dash_centroid_to_jupiter_deg": 1.009,
+    "computed_at_that_time_deg": 0.743
+   }
+  }
+ },
+ "residuals_track_vs_video": {
+  "n_exposures": 75,
+  "all": {
+   "rms_deg": 0.0487,
+   "median_deg": 0.02,
+   "max_deg": 0.2656,
+   "rms_px": 0.481
+  },
+  "excluding_frame_289": {
+   "rms_deg": 0.038,
+   "median_deg": 0.019,
+   "max_deg": 0.1701,
+   "rms_px": 0.35
+  },
+  "along_track_rms_deg": 0.047,
+  "cross_track_rms_deg": 0.0126,
+  "frame_289_note": "the dash in frame 289 crosses Jupiter; its centroid is pulled by the overlap (residual 0.27 deg)",
+  "per_frame": [
+   {
+    "frame": 187,
+    "utc": "2021-12-09T19:29:09.153Z",
+    "measured_px": [
+     1729.07,
+     76.31
+    ],
+    "computed_px": [
+     1729.92,
+     76.09
+    ],
+    "res_deg": 0.1251
+   },
+   {
+    "frame": 189,
+    "utc": "2021-12-09T19:29:13.151Z",
+    "measured_px": [
+     1726.5,
+     79.74
+    ],
+    "computed_px": [
+     1727.0,
+     79.53
+    ],
+    "res_deg": 0.0751
+   },
+   {
+    "frame": 191,
+    "utc": "2021-12-09T19:29:17.149Z",
+    "measured_px": [
+     1723.49,
+     83.0
+    ],
+    "computed_px": [
+     1723.96,
+     83.11
+    ],
+    "res_deg": 0.0616
+   },
+   {
+    "frame": 193,
+    "utc": "2021-12-09T19:29:21.146Z",
+    "measured_px": [
+     1720.43,
+     86.78
+    ],
+    "computed_px": [
+     1720.8,
+     86.83
+    ],
+    "res_deg": 0.0491
+   },
+   {
+    "frame": 195,
+    "utc": "2021-12-09T19:29:25.144Z",
+    "measured_px": [
+     1717.21,
+     90.72
+    ],
+    "computed_px": [
+     1717.51,
+     90.7
+    ],
+    "res_deg": 0.041
+   },
+   {
+    "frame": 197,
+    "utc": "2021-12-09T19:29:29.142Z",
+    "measured_px": [
+     1714.05,
+     94.8
+    ],
+    "computed_px": [
+     1714.08,
+     94.72
+    ],
+    "res_deg": 0.0079
+   },
+   {
+    "frame": 199,
+    "utc": "2021-12-09T19:29:33.140Z",
+    "measured_px": [
+     1710.46,
+     98.83
+    ],
+    "computed_px": [
+     1710.5,
+     98.9
+    ],
+    "res_deg": 0.0065
+   },
+   {
+    "frame": 201,
+    "utc": "2021-12-09T19:29:37.138Z",
+    "measured_px": [
+     1706.85,
+     103.26
+    ],
+    "computed_px": [
+     1706.77,
+     103.25
+    ],
+    "res_deg": 0.0108
+   },
+   {
+    "frame": 203,
+    "utc": "2021-12-09T19:29:41.135Z",
+    "measured_px": [
+     1702.91,
+     107.97
+    ],
+    "computed_px": [
+     1702.86,
+     107.78
+    ],
+    "res_deg": 0.0149
+   },
+   {
+    "frame": 205,
+    "utc": "2021-12-09T19:29:45.133Z",
+    "measured_px": [
+     1698.81,
+     112.43
+    ],
+    "computed_px": [
+     1698.78,
+     112.49
+    ],
+    "res_deg": 0.0071
+   },
+   {
+    "frame": 207,
+    "utc": "2021-12-09T19:29:49.131Z",
+    "measured_px": [
+     1694.74,
+     117.38
+    ],
+    "computed_px": [
+     1694.5,
+     117.39
+    ],
+    "res_deg": 0.0314
+   },
+   {
+    "frame": 209,
+    "utc": "2021-12-09T19:29:53.129Z",
+    "measured_px": [
+     1690.16,
+     122.55
+    ],
+    "computed_px": [
+     1690.02,
+     122.5
+    ],
+    "res_deg": 0.0175
+   },
+   {
+    "frame": 211,
+    "utc": "2021-12-09T19:29:57.127Z",
+    "measured_px": [
+     1685.56,
+     127.75
+    ],
+    "computed_px": [
+     1685.31,
+     127.82
+    ],
+    "res_deg": 0.0326
+   },
+   {
+    "frame": 213,
+    "utc": "2021-12-09T19:30:01.124Z",
+    "measured_px": [
+     1680.8,
+     133.16
+    ],
+    "computed_px": [
+     1680.37,
+     133.37
+    ],
+    "res_deg": 0.0597
+   },
+   {
+    "frame": 215,
+    "utc": "2021-12-09T19:30:05.122Z",
+    "measured_px": [
+     1675.48,
+     139.02
+    ],
+    "computed_px": [
+     1675.17,
+     139.14
+    ],
+    "res_deg": 0.041
+   },
+   {
+    "frame": 217,
+    "utc": "2021-12-09T19:30:09.120Z",
+    "measured_px": [
+     1669.93,
+     145.12
+    ],
+    "computed_px": [
+     1669.7,
+     145.17
+    ],
+    "res_deg": 0.0288
+   },
+   {
+    "frame": 219,
+    "utc": "2021-12-09T19:30:13.118Z",
+    "measured_px": [
+     1664.2,
+     151.47
+    ],
+    "computed_px": [
+     1663.94,
+     151.45
+    ],
+    "res_deg": 0.0323
+   },
+   {
+    "frame": 221,
+    "utc": "2021-12-09T19:30:17.115Z",
+    "measured_px": [
+     1658.16,
+     157.91
+    ],
+    "computed_px": [
+     1657.86,
+     158.0
+    ],
+    "res_deg": 0.038
+   },
+   {
+    "frame": 223,
+    "utc": "2021-12-09T19:30:21.113Z",
+    "measured_px": [
+     1651.75,
+     164.73
+    ],
+    "computed_px": [
+     1651.44,
+     164.83
+    ],
+    "res_deg": 0.0388
+   },
+   {
+    "frame": 225,
+    "utc": "2021-12-09T19:30:25.111Z",
+    "measured_px": [
+     1644.99,
+     171.92
+    ],
+    "computed_px": [
+     1644.66,
+     171.95
+    ],
+    "res_deg": 0.0401
+   },
+   {
+    "frame": 227,
+    "utc": "2021-12-09T19:30:29.109Z",
+    "measured_px": [
+     1637.82,
+     179.19
+    ],
+    "computed_px": [
+     1637.49,
+     179.38
+    ],
+    "res_deg": 0.0433
+   },
+   {
+    "frame": 229,
+    "utc": "2021-12-09T19:30:33.107Z",
+    "measured_px": [
+     1630.17,
+     186.97
+    ],
+    "computed_px": [
+     1629.9,
+     187.12
+    ],
+    "res_deg": 0.0357
+   },
+   {
+    "frame": 231,
+    "utc": "2021-12-09T19:30:37.104Z",
+    "measured_px": [
+     1622.19,
+     195.03
+    ],
+    "computed_px": [
+     1621.86,
+     195.2
+    ],
+    "res_deg": 0.0422
+   },
+   {
+    "frame": 233,
+    "utc": "2021-12-09T19:30:41.102Z",
+    "measured_px": [
+     1613.46,
+     203.62
+    ],
+    "computed_px": [
+     1613.34,
+     203.63
+    ],
+    "res_deg": 0.0139
+   },
+   {
+    "frame": 235,
+    "utc": "2021-12-09T19:30:45.100Z",
+    "measured_px": [
+     1604.33,
+     212.52
+    ],
+    "computed_px": [
+     1604.3,
+     212.41
+    ],
+    "res_deg": 0.0101
+   },
+   {
+    "frame": 237,
+    "utc": "2021-12-09T19:30:49.098Z",
+    "measured_px": [
+     1594.89,
+     221.37
+    ],
+    "computed_px": [
+     1594.7,
+     221.55
+    ],
+    "res_deg": 0.0268
+   },
+   {
+    "frame": 239,
+    "utc": "2021-12-09T19:30:53.096Z",
+    "measured_px": [
+     1584.4,
+     231.1
+    ],
+    "computed_px": [
+     1584.51,
+     231.08
+    ],
+    "res_deg": 0.0125
+   },
+   {
+    "frame": 241,
+    "utc": "2021-12-09T19:30:57.093Z",
+    "measured_px": [
+     1573.52,
+     241.06
+    ],
+    "computed_px": [
+     1573.69,
+     241.0
+    ],
+    "res_deg": 0.02
+   },
+   {
+    "frame": 243,
+    "utc": "2021-12-09T19:31:01.091Z",
+    "measured_px": [
+     1562.35,
+     251.08
+    ],
+    "computed_px": [
+     1562.2,
+     251.31
+    ],
+    "res_deg": 0.0255
+   },
+   {
+    "frame": 245,
+    "utc": "2021-12-09T19:31:05.089Z",
+    "measured_px": [
+     1549.93,
+     261.98
+    ],
+    "computed_px": [
+     1549.98,
+     262.02
+    ],
+    "res_deg": 0.0068
+   },
+   {
+    "frame": 247,
+    "utc": "2021-12-09T19:31:09.087Z",
+    "measured_px": [
+     1536.68,
+     273.24
+    ],
+    "computed_px": [
+     1537.01,
+     273.14
+    ],
+    "res_deg": 0.0371
+   },
+   {
+    "frame": 249,
+    "utc": "2021-12-09T19:31:13.085Z",
+    "measured_px": [
+     1523.28,
+     284.41
+    ],
+    "computed_px": [
+     1523.24,
+     284.67
+    ],
+    "res_deg": 0.022
+   },
+   {
+    "frame": 251,
+    "utc": "2021-12-09T19:31:17.082Z",
+    "measured_px": [
+     1508.26,
+     296.66
+    ],
+    "computed_px": [
+     1508.62,
+     296.59
+    ],
+    "res_deg": 0.0383
+   },
+   {
+    "frame": 253,
+    "utc": "2021-12-09T19:31:21.080Z",
+    "measured_px": [
+     1492.99,
+     308.86
+    ],
+    "computed_px": [
+     1493.12,
+     308.91
+    ],
+    "res_deg": 0.0144
+   },
+   {
+    "frame": 255,
+    "utc": "2021-12-09T19:31:25.078Z",
+    "measured_px": [
+     1476.34,
+     321.68
+    ],
+    "computed_px": [
+     1476.7,
+     321.61
+    ],
+    "res_deg": 0.038
+   },
+   {
+    "frame": 257,
+    "utc": "2021-12-09T19:31:29.076Z",
+    "measured_px": [
+     1459.04,
+     334.78
+    ],
+    "computed_px": [
+     1459.34,
+     334.67
+    ],
+    "res_deg": 0.0327
+   },
+   {
+    "frame": 259,
+    "utc": "2021-12-09T19:31:33.073Z",
+    "measured_px": [
+     1440.64,
+     348.06
+    ],
+    "computed_px": [
+     1441.01,
+     348.06
+    ],
+    "res_deg": 0.0379
+   },
+   {
+    "frame": 261,
+    "utc": "2021-12-09T19:31:37.071Z",
+    "measured_px": [
+     1421.54,
+     361.72
+    ],
+    "computed_px": [
+     1421.69,
+     361.75
+    ],
+    "res_deg": 0.0161
+   },
+   {
+    "frame": 263,
+    "utc": "2021-12-09T19:31:41.069Z",
+    "measured_px": [
+     1401.14,
+     375.64
+    ],
+    "computed_px": [
+     1401.38,
+     375.7
+    ],
+    "res_deg": 0.0258
+   },
+   {
+    "frame": 265,
+    "utc": "2021-12-09T19:31:45.067Z",
+    "measured_px": [
+     1379.8,
+     389.91
+    ],
+    "computed_px": [
+     1380.1,
+     389.86
+    ],
+    "res_deg": 0.0294
+   },
+   {
+    "frame": 267,
+    "utc": "2021-12-09T19:31:49.065Z",
+    "measured_px": [
+     1357.79,
+     404.06
+    ],
+    "computed_px": [
+     1357.85,
+     404.18
+    ],
+    "res_deg": 0.0131
+   },
+   {
+    "frame": 269,
+    "utc": "2021-12-09T19:31:53.062Z",
+    "measured_px": [
+     1334.43,
+     418.64
+    ],
+    "computed_px": [
+     1334.69,
+     418.6
+    ],
+    "res_deg": 0.0252
+   },
+   {
+    "frame": 271,
+    "utc": "2021-12-09T19:31:57.060Z",
+    "measured_px": [
+     1310.79,
+     432.92
+    ],
+    "computed_px": [
+     1310.65,
+     433.04
+    ],
+    "res_deg": 0.0168
+   },
+   {
+    "frame": 273,
+    "utc": "2021-12-09T19:32:01.058Z",
+    "measured_px": [
+     1285.89,
+     447.31
+    ],
+    "computed_px": [
+     1285.82,
+     447.44
+    ],
+    "res_deg": 0.013
+   },
+   {
+    "frame": 275,
+    "utc": "2021-12-09T19:32:05.056Z",
+    "measured_px": [
+     1260.36,
+     461.73
+    ],
+    "computed_px": [
+     1260.29,
+     461.72
+    ],
+    "res_deg": 0.0071
+   },
+   {
+    "frame": 277,
+    "utc": "2021-12-09T19:32:09.054Z",
+    "measured_px": [
+     1233.98,
+     475.89
+    ],
+    "computed_px": [
+     1234.14,
+     475.8
+    ],
+    "res_deg": 0.0164
+   },
+   {
+    "frame": 279,
+    "utc": "2021-12-09T19:32:13.051Z",
+    "measured_px": [
+     1207.36,
+     489.65
+    ],
+    "computed_px": [
+     1207.5,
+     489.62
+    ],
+    "res_deg": 0.0137
+   },
+   {
+    "frame": 281,
+    "utc": "2021-12-09T19:32:17.049Z",
+    "measured_px": [
+     1180.35,
+     503.21
+    ],
+    "computed_px": [
+     1180.49,
+     503.1
+    ],
+    "res_deg": 0.0163
+   },
+   {
+    "frame": 283,
+    "utc": "2021-12-09T19:32:21.047Z",
+    "measured_px": [
+     1153.2,
+     516.33
+    ],
+    "computed_px": [
+     1153.25,
+     516.17
+    ],
+    "res_deg": 0.0152
+   },
+   {
+    "frame": 285,
+    "utc": "2021-12-09T19:32:25.045Z",
+    "measured_px": [
+     1125.79,
+     528.96
+    ],
+    "computed_px": [
+     1125.9,
+     528.78
+    ],
+    "res_deg": 0.0201
+   },
+   {
+    "frame": 287,
+    "utc": "2021-12-09T19:32:29.043Z",
+    "measured_px": [
+     1098.6,
+     540.97
+    ],
+    "computed_px": [
+     1098.6,
+     540.87
+    ],
+    "res_deg": 0.0098
+   },
+   {
+    "frame": 289,
+    "utc": "2021-12-09T19:32:33.040Z",
+    "measured_px": [
+     1074.16,
+     551.41
+    ],
+    "computed_px": [
+     1071.46,
+     552.41
+    ],
+    "res_deg": 0.2656
+   },
+   {
+    "frame": 291,
+    "utc": "2021-12-09T19:32:37.038Z",
+    "measured_px": [
+     1044.53,
+     563.53
+    ],
+    "computed_px": [
+     1044.62,
+     563.37
+    ],
+    "res_deg": 0.0177
+   },
+   {
+    "frame": 293,
+    "utc": "2021-12-09T19:32:41.036Z",
+    "measured_px": [
+     1018.22,
+     573.9
+    ],
+    "computed_px": [
+     1018.18,
+     573.73
+    ],
+    "res_deg": 0.0178
+   },
+   {
+    "frame": 295,
+    "utc": "2021-12-09T19:32:45.034Z",
+    "measured_px": [
+     991.76,
+     583.88
+    ],
+    "computed_px": [
+     992.26,
+     583.47
+    ],
+    "res_deg": 0.0612
+   },
+   {
+    "frame": 297,
+    "utc": "2021-12-09T19:32:49.031Z",
+    "measured_px": [
+     966.45,
+     592.95
+    ],
+    "computed_px": [
+     966.93,
+     592.6
+    ],
+    "res_deg": 0.0564
+   },
+   {
+    "frame": 299,
+    "utc": "2021-12-09T19:32:53.029Z",
+    "measured_px": [
+     941.79,
+     601.42
+    ],
+    "computed_px": [
+     942.28,
+     601.13
+    ],
+    "res_deg": 0.054
+   },
+   {
+    "frame": 301,
+    "utc": "2021-12-09T19:32:57.027Z",
+    "measured_px": [
+     917.99,
+     609.28
+    ],
+    "computed_px": [
+     918.35,
+     609.07
+    ],
+    "res_deg": 0.0403
+   },
+   {
+    "frame": 303,
+    "utc": "2021-12-09T19:33:01.025Z",
+    "measured_px": [
+     895.12,
+     616.45
+    ],
+    "computed_px": [
+     895.21,
+     616.44
+    ],
+    "res_deg": 0.008
+   },
+   {
+    "frame": 305,
+    "utc": "2021-12-09T19:33:05.023Z",
+    "measured_px": [
+     872.6,
+     623.42
+    ],
+    "computed_px": [
+     872.87,
+     623.26
+    ],
+    "res_deg": 0.0298
+   },
+   {
+    "frame": 307,
+    "utc": "2021-12-09T19:33:09.020Z",
+    "measured_px": [
+     851.06,
+     629.68
+    ],
+    "computed_px": [
+     851.35,
+     629.57
+    ],
+    "res_deg": 0.0289
+   },
+   {
+    "frame": 309,
+    "utc": "2021-12-09T19:33:13.018Z",
+    "measured_px": [
+     830.66,
+     635.46
+    ],
+    "computed_px": [
+     830.67,
+     635.4
+    ],
+    "res_deg": 0.0061
+   },
+   {
+    "frame": 311,
+    "utc": "2021-12-09T19:33:17.016Z",
+    "measured_px": [
+     810.64,
+     640.82
+    ],
+    "computed_px": [
+     810.83,
+     640.77
+    ],
+    "res_deg": 0.0179
+   },
+   {
+    "frame": 313,
+    "utc": "2021-12-09T19:33:21.014Z",
+    "measured_px": [
+     791.7,
+     645.78
+    ],
+    "computed_px": [
+     791.81,
+     645.72
+    ],
+    "res_deg": 0.0121
+   },
+   {
+    "frame": 315,
+    "utc": "2021-12-09T19:33:25.012Z",
+    "measured_px": [
+     773.46,
+     650.34
+    ],
+    "computed_px": [
+     773.6,
+     650.28
+    ],
+    "res_deg": 0.015
+   },
+   {
+    "frame": 317,
+    "utc": "2021-12-09T19:33:29.009Z",
+    "measured_px": [
+     756.32,
+     654.49
+    ],
+    "computed_px": [
+     756.19,
+     654.47
+    ],
+    "res_deg": 0.0121
+   },
+   {
+    "frame": 319,
+    "utc": "2021-12-09T19:33:33.007Z",
+    "measured_px": [
+     739.57,
+     658.33
+    ],
+    "computed_px": [
+     739.54,
+     658.34
+    ],
+    "res_deg": 0.0024
+   },
+   {
+    "frame": 321,
+    "utc": "2021-12-09T19:33:37.005Z",
+    "measured_px": [
+     723.66,
+     661.87
+    ],
+    "computed_px": [
+     723.64,
+     661.9
+    ],
+    "res_deg": 0.0037
+   },
+   {
+    "frame": 323,
+    "utc": "2021-12-09T19:33:41.003Z",
+    "measured_px": [
+     708.59,
+     665.14
+    ],
+    "computed_px": [
+     708.45,
+     665.18
+    ],
+    "res_deg": 0.0135
+   },
+   {
+    "frame": 325,
+    "utc": "2021-12-09T19:33:45.001Z",
+    "measured_px": [
+     693.98,
+     668.18
+    ],
+    "computed_px": [
+     693.95,
+     668.21
+    ],
+    "res_deg": 0.0053
+   },
+   {
+    "frame": 327,
+    "utc": "2021-12-09T19:33:48.998Z",
+    "measured_px": [
+     680.09,
+     671.0
+    ],
+    "computed_px": [
+     680.1,
+     671.01
+    ],
+    "res_deg": 0.001
+   },
+   {
+    "frame": 329,
+    "utc": "2021-12-09T19:33:52.996Z",
+    "measured_px": [
+     666.8,
+     673.59
+    ],
+    "computed_px": [
+     666.87,
+     673.6
+    ],
+    "res_deg": 0.0065
+   },
+   {
+    "frame": 331,
+    "utc": "2021-12-09T19:33:56.994Z",
+    "measured_px": [
+     654.19,
+     676.03
+    ],
+    "computed_px": [
+     654.24,
+     676.0
+    ],
+    "res_deg": 0.0052
+   },
+   {
+    "frame": 333,
+    "utc": "2021-12-09T19:34:00.992Z",
+    "measured_px": [
+     642.27,
+     678.22
+    ],
+    "computed_px": [
+     642.17,
+     678.23
+    ],
+    "res_deg": 0.0101
+   },
+   {
+    "frame": 335,
+    "utc": "2021-12-09T19:34:04.989Z",
+    "measured_px": [
+     632.36,
+     680.01
+    ],
+    "computed_px": [
+     630.64,
+     680.3
+    ],
+    "res_deg": 0.1701
+   }
+  ]
+ },
+ "stellarium": {
+  "version": "26.3",
+  "utc": "2021-12-09T19:32:33.040Z",
+  "projection": "ProjectionEqualArea",
+  "view_alt_deg": 70.0126,
+  "view_az_deg": 200.341,
+  "render_px": [
+   1920,
+   1630
+  ],
+  "fov_deg": 171.882,
+  "remap": "render resampled into the fitted camera geometry (centre, roll, k1, k2)",
+  "satellites_plugin": "the custom TLE was loaded into the Satellites plugin but Stellarium did not display or find the ISS in the headless run; the ISS track in the Stellarium image is computed (SGP4) and overlaid",
+  "check_geometric_alt_az": [
+   {
+    "object": "Jupiter",
+    "stellarium_alt_az_geometric": [
+     41.1909,
+     214.48
+    ],
+    "computed_alt_az_geometric": [
+     41.1911,
+     214.4794
+    ],
+    "diff_arcsec": 1.6
+   },
+   {
+    "object": "Saturn",
+    "stellarium_alt_az_geometric": [
+     27.4713,
+     226.5945
+    ],
+    "computed_alt_az_geometric": [
+     27.4715,
+     226.5941
+    ],
+    "diff_arcsec": 1.5
+   },
+   {
+    "object": "Moon",
+    "stellarium_alt_az_geometric": [
+     42.0173,
+     204.8404
+    ],
+    "computed_alt_az_geometric": [
+     42.0174,
+     204.8399
+    ],
+    "diff_arcsec": 1.4
+   },
+   {
+    "object": "Venus",
+    "stellarium_alt_az_geometric": [
+     13.9785,
+     233.7075
+    ],
+    "computed_alt_az_geometric": [
+     13.9788,
+     233.7072
+    ],
+    "diff_arcsec": 1.6
+   },
+   {
+    "object": "Fomalhaut",
+    "stellarium_alt_az_geometric": [
+     31.3991,
+     190.7279
+    ],
+    "computed_alt_az_geometric": [
+     31.3992,
+     190.7277
+    ],
+    "diff_arcsec": 0.8
+   },
+   {
+    "object": "Altair",
+    "stellarium_alt_az_geometric": [
+     32.953,
+     262.0662
+    ],
+    "computed_alt_az_geometric": [
+     32.9531,
+     262.0663
+    ],
+    "diff_arcsec": 0.1
+   },
+   {
+    "object": "Deneb",
+    "stellarium_alt_az_geometric": [
+     50.9498,
+     308.3348
+    ],
+    "computed_alt_az_geometric": [
+     50.9498,
+     308.3347
+    ],
+    "diff_arcsec": 0.3
+   },
+   {
+    "object": "Vega",
+    "stellarium_alt_az_geometric": [
+     27.6819,
+     301.4399
+    ],
+    "computed_alt_az_geometric": [
+     27.6818,
+     301.4399
+    ],
+    "diff_arcsec": 0.5
+   },
+   {
+    "object": "Enif",
+    "stellarium_alt_az_geometric": [
+     57.2989,
+     241.8339
+    ],
+    "computed_alt_az_geometric": [
+     57.299,
+     241.8337
+    ],
+    "diff_arcsec": 0.6
+   },
+   {
+    "object": "Markab",
+    "stellarium_alt_az_geometric": [
+     74.7597,
+     214.0167
+    ],
+    "computed_alt_az_geometric": [
+     74.7598,
+     214.0161
+    ],
+    "diff_arcsec": 0.6
+   },
+   {
+    "object": "Diphda",
+    "stellarium_alt_az_geometric": [
+     41.3964,
+     159.6066
+    ],
+    "computed_alt_az_geometric": [
+     41.3963,
+     159.6064
+    ],
+    "diff_arcsec": 0.4
+   }
+  ],
+  "max_diff_arcsec": 1.6,
+  "pixel_check": "Jupiter, Saturn, Moon and Venus in the raw render lie within 3 px of the positions from the projection model"
+ },
+ "credits": {
+  "video": "D. Lopez / IAC (Instituto de Astrofisica de Canarias), YouTube olRBeAxRku8",
+  "tle": "CelesTrak (T.S. Kelso), archived copy from the Internet Archive Wayback Machine",
+  "ephemeris": "JPL DE421",
+  "stars": "Yale Bright Star Catalogue, 5th revised ed. (Hoffleit and Warren 1991)",
+  "software": [
+   "Skyfield (Rhodes)",
+   "sgp4 (Vallado et al. 2006 via Rhodes)",
+   "pyerfa",
+   "OpenCV",
+   "Stellarium 26.3"
+  ]
+ },
+ "files": [
+  "iss_teide_side_by_side.jpg",
+  "iss_teide_stack.jpg",
+  "iss_teide_overlay.jpg",
+  "iss_teide_stellarium.jpg",
+  "iss_teide.json",
+  "README.md"
+ ],
+ "gallery": {
+  "title": "ISS passing Jupiter, Las Cañadas del Teide, 9 December 2021",
+  "summary": "The ISS orbit from an archived TLE (CelesTrak, epoch 2021-12-07 08:48 UTC), propagated with SGP4, matches the 75 exposures of the pass to 0.049° rms. Computed closest approach: 0.9′ from Jupiter at 19:32:34 UTC, inside the exposure whose ISS dash crosses Jupiter. The camera is fitted to 442 stars, Jupiter and Saturn (0.035°); Stellarium's places of the planets, the Moon and bright stars agree with the computation within 1.6″.",
+  "figures": [
+   [
+    "iss_teide_side_by_side.jpg",
+    "Left: stack of the video frames with the ISS track. Right: Stellarium for the same site, time and lens geometry, with the computed ISS track (orange, overlaid)."
+   ],
+   [
+    "iss_teide_overlay.jpg",
+    "The computed ISS track on the video frame."
+   ]
+  ],
+  "credit": "Video: D. López / IAC (Instituto de Astrofísica de Canarias), YouTube olRBeAxRku8. TLE: CelesTrak active.txt, Wayback Machine snapshot of 2021-12-07."
+ }
+}
