@@ -1,0 +1,161 @@
+% ================================================================ CLAIM 2
+\clearpage
+\section{The Sun: one degree a day, and the crossing on the same date every year \FTF}
+\label{R-sec:c2}
+
+\begin{claimbox}
+\q{``But it'll be one degree south. Um and then it'll go all the way around here one day. Then it'll be like two degrees south, three, four, five.''}
+  {Speaker: the presenter}{\vsrc{S14}, \yt{S14}{374}{6:14}}
+\q{``It literally picks one way or the other and it does it exactly on the same day every single day from time of memorial March 21st and September 21st.''}
+  {Speaker: the presenter}{\vsrc{S14}, \yt{S14}{454}{7:34}}
+\par\smallskip{\small\textbf{Register:} S14.2 (\yt{S14}{343}{5:43} to \yt{S14}{402}{6:42}), S14.3 (\yt{S14}{454}{7:34} to \yt{S14}{482}{8:02});
+summary row 6: ``Figure-8 Sun path between two fields; equinox on the same day every year''.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{After the crossing the Sun's declination changes by one degree a day (one degree south, then two, three, four and five degrees south on the following days) until it reaches 23.45°, and the Sun crosses the equator on March~21 and September~21 every year.}
+\Hzero{The Sun's declination does not change by one degree a day, and the crossing is not fixed on March~21 and September~21 every year.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item A measured daily change of the Sun's declination near \ang{1} a day between the crossing and the solstice.
+\item A measured climb of the Sun's declination from the crossing to 23.45° in about 23 days.
+\item Crossing dates on March~21 and September~21 in every year, measured or computed.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} The length of each day, from sunlight sensors, and from it the Sun's declination and its daily change.
+
+\textbf{Instruments and archive.} NOAA SURFRAD 1-minute global irradiance on a level sensor at two stations on open plains:
+Fort Peck, Montana (48.31°~N) and Bondville, Illinois (40.05°~N); 1,065 days in all, 2021 to 2025, in four windows each year (the March
+crossing, the June solstice, the September crossing, the December solstice). Archive: NOAA Global Monitoring Laboratory.
+
+\textbf{Method.}
+\begin{enumerate}
+\item Each day, sunrise is the first minute the global irradiance reaches \qty{10}{W/m^2} and stays there (10 minutes); sunset is the last such minute. The difference is the measured day length.
+\item Turn the day length into the Sun's declination with the standard sunrise equation (equation~\ref{R-eq:sun}).
+\item Solve the threshold height $h_0$ for each station and year from the measured June and December day lengths, on the one condition that the Sun's June and December limits are equal and opposite.
+\item Fit a straight line to the declination in each 40-day window. The slope is the measured change in degrees a day. The zero of the line near each crossing is the measured crossing date.
+\item Compare with the computed equinox times (astropy; the Sun's apparent ecliptic longitude 0° and 180°).
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{\thesection.1 The measurement: day length from sunlight sensors}
+At a fixed latitude the day length depends on the Sun's declination. $h_0$ is the Sun's height at which the light meets the threshold. It
+is not assumed. The presenter gives the southern limit as 23.45°: ``But the sun only goes to 23 uh 6 or 23.4 whatever five uh 23.45 south.''
+(\vsrc{S14}, \yt{S14}{673}{11:13})
+
+\bhead{Day length to declination (Bowditch, 2019; Meeus, 1998, ch.~15)}
+\begin{equation}\label{R-eq:sun}
+\cos H_0 = \frac{\sin h_0 - \sin\varphi\,\sin\delta}{\cos\varphi\,\cos\delta},\qquad H_0 = \ang{7.5}\times L
+\end{equation}
+\begin{where}
+\item $H_0$: half the Sun's daily arc above the threshold, degrees. $L$: measured day length, hours (7.5° per hour of day length).
+\item $h_0$: the Sun's height at which the irradiance meets \qty{10}{W/m^2}, degrees (solved per station and year).
+\item $\varphi$: station latitude, degrees. $\delta$: the Sun's declination, degrees (the unknown).
+\end{where}
+Equation~\ref{R-eq:sun} gives the Sun's declination on each day from the measured day length alone. The daily change of $\delta$ is the
+quantity the claim states.
+\boxkey
+\worked Fort Peck, 19 March 2023: $L = \mbx{\qty{713}{min}}$ (11~h~53~min), so $H_0 = \ang{7.5}\times\num{713}/60 = \mbx{\ang{89.125}}$ and
+$\cos H_0 = \num{0.01527}$. With $\varphi = \ang{48.31}$ and $h_0 = \ang{1.40}$ (solved for 2023), the equation holds at $\delta = \hbx{+\ang{1.09}}$
+(the station latitude $\varphi$ enters).
+
+\fig{sun_year.png}{0.92}{Fort Peck, the Sun's declination from the measured day length, 2021 to 2025 drawn on one calendar. The points climb or fall steeply near the March and September crossings and lie flat near the solstices. Source: NOAA SURFRAD; \gh{claim-tests/scripts/02_sun.py}{claim-test script 02}.}{R-fig:c2year}
+
+\ahead{\thesection.2 How fast the Sun's declination changes, measured}
+\begin{tbl}{Measured daily change of the Sun's declination (slope of the 40-day fit), with $h_0$ and the solstice declination solved per station and year.}{R-tab:c2rate}
+\begin{tabularx}{\linewidth}{@{}Lcrrrrrr@{}}
+\toprule
+Station & Year & March (°/day) & June (°/day) & September (°/day) & December (°/day) & $h_0$ solved & Solstice $\delta$ solved\\
+\midrule
+Fort Peck (48.3°~N) & 2021 & +0.393 & $-0.037$ & $-0.376$ & +0.021 & 1.04° & 22.91°\\
+Fort Peck (48.3°~N) & 2022 & +0.395 & $-0.017$ & $-0.388$ & +0.012 & 0.91° & 22.70°\\
+Fort Peck (48.3°~N) & 2023 & +0.405 & +0.048 & $-0.381$ & $-0.067$ & 1.40° & 23.32°\\
+Fort Peck (48.3°~N) & 2024 & +0.380 & +0.051 & $-0.383$ & $-0.016$ & 0.90° & 23.08°\\
+Fort Peck (48.3°~N) & 2025 & +0.383 & +0.177 & $-0.380$ & $-0.119$ & 0.97° & 23.51°\\
+Bondville (40.1°~N) & 2022 & +0.316 & +0.029 & $-0.355$ & $-0.050$ & 1.14° & 23.35°\\
+Bondville (40.1°~N) & 2023 & +0.444 & +0.140 & $-0.377$ & $-0.260$ & 1.61° & 23.65°\\
+Bondville (40.1°~N) & 2024 & +0.373 & $-0.011$ & $-0.388$ & +0.114 & 1.01° & 23.28°\\
+Bondville (40.1°~N) & 2025 & +0.357 & +0.193 & $-0.366$ & $-0.168$ & 0.79° & 23.20°\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+Near the crossings the measured change is \me{0.32° to 0.44° a day} (Fort Peck, every year: 0.38° to 0.41°). Near the solstices it is
+0.01° to 0.26° a day (Fort Peck 0.01° to 0.18°), close to zero. The change is never 1° a day. The Sun's motion against the stars along its yearly path is about 0.986° a day (360° in 365.24 days); the claim states the change in declination.
+At 1° a day the Sun would reach 23.4° in 23 days; the measured climb takes about 93 days. Single days scatter by about 1° because
+clouds at sunrise or sunset shorten the measured day; the fitted rate over the 40-day window is the value in the table.
+
+\ahead{\thesection.3 The crossing date}
+\fig{sun_crossings.png}{0.92}{Declination from the measured day length near each crossing, each year and station, drawn against days from that year's fitted crossing. Left: March. Right: September. Source: NOAA SURFRAD; \gh{claim-tests/scripts/02_sun.py}{claim-test script 02}.}{R-fig:c2cross}
+
+\begin{tbl}{Measured crossing dates from the fitted lines, with the statistical spread.}{R-tab:c2date}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Station & Year & March crossing, measured & September crossing, measured\\
+\midrule
+Fort Peck & 2021 & March 23 $\pm$ 0.5 d & September 22 $\pm$ 0.2 d\\
+Fort Peck & 2022 & March 24 $\pm$ 0.5 d & September 21 $\pm$ 0.3 d\\
+Fort Peck & 2023 & March 21 $\pm$ 0.4 d & September 22 $\pm$ 0.5 d\\
+Fort Peck & 2024 & March 22 $\pm$ 0.7 d & September 21 $\pm$ 0.3 d\\
+Fort Peck & 2025 & March 24 $\pm$ 0.6 d & September 22 $\pm$ 0.3 d\\
+Bondville & 2022 & March 26 $\pm$ 1.3 d & September 20 $\pm$ 0.6 d\\
+Bondville & 2023 & March 26 $\pm$ 1.2 d & September 23 $\pm$ 0.7 d\\
+Bondville & 2024 & March 25 $\pm$ 0.8 d & September 21 $\pm$ 0.5 d\\
+Bondville & 2025 & March 26 $\pm$ 1.1 d & September 21 $\pm$ 0.3 d\\
+\bottomrule
+\end{tabular}
+\end{tbl}
+
+\textbf{What the measured data can and cannot settle.} The fitted crossings fall between March~21 and March~26 and between September~20
+and September~23, with a statistical spread of 5 to 31 hours. $h_0$ is solved from the solstice days and held fixed for the year. A
+change of 0.1° in $h_0$ between seasons moves the crossing by about 8 to 10 hours, and the March fits sit later than the September fits
+in every year at both stations. This method therefore fixes the crossing to within a few days, not to one day. Missing: a measured record
+of the Sun's height (for example a calibrated meridian-altitude series) good to 0.1°, which would fix the crossing date within hours.
+Without it, the date below is \emph{computed}.
+
+\begin{tbl}{Computed equinox times (astropy; the Sun's apparent ecliptic longitude 0° and 180°). Not measured.}{R-tab:c2eq}
+\begin{tabular}{@{}lll@{\hspace{2.2em}}lll@{}}
+\toprule
+Year & March (UTC) & September (UTC) & Year & March (UTC) & September (UTC)\\
+\midrule
+2016 & March 20 04:30 & September 22 14:21 & 2024 & March 20 03:06 & September 22 12:43\\
+2017 & March 20 10:28 & September 22 20:01 & 2025 & March 20 09:01 & September 22 18:19\\
+2018 & March 20 16:15 & September 23 01:54 & 2026 & March 20 14:45 & September 23 00:05\\
+2019 & March 20 21:58 & September 23 07:50 & 2027 & March 20 20:24 & September 23 06:01\\
+2020 & March 20 03:49 & September 22 13:30 & 2028 & March 20 02:17 & September 22 11:45\\
+2021 & March 20 09:37 & September 22 19:21 & 2029 & March 20 08:01 & September 22 17:38\\
+2022 & March 20 15:33 & September 23 01:03 & 2030 & March 20 13:52 & September 22 23:26\\
+2023 & March 20 21:24 & September 23 06:49 & & & \\
+\bottomrule
+\end{tabular}
+\end{tbl}
+
+Computed: the March crossing is on March~20 (UTC) in every year from 2016 to 2030, never March~21. The September crossing is on
+September~22 or 23, never September~21. The time moves about 6 hours later each year and steps back after each leap day, so the crossing
+is not ``exactly on the same day'' (\yt{S14}{454}{S14 7:34}) in the way the presenter states. Computed daily change on 20 March 2025: 0.395° a day; on 21 June 2025:
+0.0001° a day. The measured rates in Table~\ref{R-tab:c2rate} agree with these.
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad Measured sunlight shows the Sun's declination changing by about 0.4° a day at the crossings ($\hbx{\text{0.32° to 0.44° a day}}$) and by
+almost nothing at the solstices ($\hbx{\text{0.26° a day or less}}$). The change is never 1° a day. The computed crossing is on
+$\cbx{\text{March 20 and September 22 or 23}}$ in every year from 2016 to 2030.
+
+\begin{tbl}{Section~\ref{R-sec:c2}: sub-claims, each with its own \HI{} and \HO{}.}{R-tab:c2v}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Presenter's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``But it'll be one degree south.'' (\yt{S14}{374}{S14 6:14}) & One day after the crossing the Sun is one degree from the equator. & One day after the crossing the Sun is not one degree from the equator. & \FTF & Measured 0.32° to 0.44° a day at the crossings.\\ \hline
+2 & ``But it'll be one degree south. [...] Then it'll be like two degrees south, three, four, five.'' (\yt{S14}{374}{S14 6:14}) & Then two, three, four and five degrees on the following days, one degree a day. & The Sun is not two, three, four and five degrees from the equator on the following days. & \FTF & At the measured 0.32° to 0.44° a day, the Sun is about 2° from the equator five days after the crossing, not 5°.\\ \hline
+3 & ``It literally picks one way or the other and it does it exactly on the same day every single day from time of memorial March 21st and September 21st.'' (\yt{S14}{454}{S14 7:34}) & The crossing is exactly March 21 and September 21 every year. & The crossing is not fixed on March 21 and September 21. & \FTF & Computed March~20 and September~22 or 23 in every year 2016 to 2030.\\ \hline
+\end{tabularx}\gridend
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 3. None is met. \FTF
+\Hconc
+\end{conclbox}

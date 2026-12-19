@@ -1,0 +1,51 @@
+% ================================================================ ONE SKY, TWO ROTATIONS
+\clearpage
+\section{One turning sky: one centre at each pole, two on the equator}
+\label{F-sec:tworot}
+The stream treats the two centres the stars turn around, the north celestial pole and the south celestial pole, as two separate
+wheels of stars:
+
+\q{``The northern and the southern stars are on two separate wheels. So they have to separate literally.'' (\yt{FN}{10876}{[3:01:16]})}
+  {Speaker: New Perspective (the host), speaker inferred from the conversation: the sentence before it is addressed to Gio}{\vsrc{FN}}
+
+\textbf{What was computed.} One celestial sphere turns east to west about one axis at the sidereal rate (\ang{360} in 23~h 56~min 4~s).
+An observer stands on a ball inside it. The 2,887 stars of the Yale Bright Star Catalogue to magnitude 5.5 (Hoffleit \& Warren, 1991)
+are drawn as the observer sees them, with the path each star takes over 3~hours. Figure~\ref{F-fig:c7rot} shows six views at one
+moment, all with a pinhole camera 120° across: each star is drawn where the straight line from the eye to the star meets a flat
+screen in front of the eye. Straight lines in space stay straight. No other mapping is applied. The views come from the
+\pg{two-rotations/One_Sky_Two_Rotations_Sim.html}{one-sky, two-rotations sim}, which also gives an outside view of the ball, the
+observer's horizon and the turning celestial sphere.
+
+\textbf{The computation.} For a star at right ascension $\alpha$ and declination $\delta$, and an observer at latitude $\phi$:
+\begin{equation}\label{F-eq:enu}
+H = \theta - \alpha,\qquad
+\begin{aligned}
+e &= -\cos\delta\,\sin H\\
+n &= \sin\delta\,\cos\phi - \cos\delta\,\cos H\,\sin\phi\\
+u &= \sin\delta\,\sin\phi + \cos\delta\,\cos H\,\cos\phi
+\end{aligned}
+\end{equation}
+\begin{where}
+\item $\theta$: local sidereal angle; it grows by 360° in 23~h 56~min 4.09~s, so the hour angle $H$ grows and each star moves east to west.
+\item $e, n, u$: east, north and up parts of the direction to the star; altitude $=\arcsin u$, azimuth $=\operatorname{atan2}(e, n)$ (Meeus, 1998, ch.~13). The star is above the horizon when $u > 0$.
+\end{where}
+\begin{equation}\label{F-eq:pinhole}
+x = \frac{\mathbf{d}\cdot\mathbf{r}}{\mathbf{d}\cdot\mathbf{f}},\qquad y = \frac{\mathbf{d}\cdot\mathbf{s}}{\mathbf{d}\cdot\mathbf{f}}
+\end{equation}
+\begin{where}
+\item $\mathbf{d}$: direction to the star $(e, n, u)$. $\mathbf{f}, \mathbf{r}, \mathbf{s}$: the camera's forward, right and up directions. $x, y$: position on the flat screen, before scaling to the image width.
+\end{where}
+Equation~\ref{F-eq:enu} places every star; equation~\ref{F-eq:pinhole} is the pinhole camera. The sim's script \gh{two-rotations/scripts/check_sim_math.py}{check\_sim\_math} compares equation~\ref{F-eq:enu} with astropy's full altitude--azimuth transformation for all 2,887 stars at five latitudes: the largest difference is 0.008° at the catalogue epoch (2000). In 2026 it is 0.38°, because the J2000 positions are not precessed. Not modelled: refraction (about 0.5° at the horizon), precession and nutation since 2000, aberration, light loss near the horizon.
+
+\fig{c7_two_rotations.jpg}{1.0}{One celestial sphere turning east to west about one axis, seen by an observer on a ball. All six
+views: pinhole perspective, 120° across, same moment, star paths over 3~h. (a) North Pole, looking up: every path circles the north
+celestial pole overhead. (b) South Pole, looking up: every path circles the south celestial pole overhead. (c) Equator, looking up:
+the paths cross the sky east to west. (d) Equator, looking north: the paths circle the north celestial pole on the north horizon.
+(e) Equator, looking east: the paths rise out of the east, bending toward the north on the left and toward the south on the right.
+(f) Equator, looking south: the paths circle the south celestial pole on the south horizon. Stars: Hoffleit \& Warren (1991). Source:
+\gh{papers/followup/scripts/c7_sky_shots.py}{script c7}\_sky\_shots.}{F-fig:c7rot}
+
+\textbf{Result.} One sky turning about one axis gives one centre of rotation at each pole, and two centres on the equator: the
+north celestial pole on the north horizon and the south celestial pole on the south horizon. Looking north, the paths circle one
+point; looking south, they circle the other; looking east, they bend toward both. The second centre comes from the direction the
+observer looks. The two centres are the two directions in the sky that do not move, and a pinhole camera shows them as they are.

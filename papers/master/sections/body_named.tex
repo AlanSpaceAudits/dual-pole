@@ -1,0 +1,577 @@
+% ================================================================ CLAIM 4
+\clearpage
+\section{The named zone: 1° N and 1° S very far apart near the date line \FTF}
+\label{R-sec:c4}
+
+\begin{claimbox}
+\q{Caller: +1° and $-1$° latitude are close near Africa but far apart at the date line, is that accurate? Reply: ``Yes. [...] one north and one south, as you get to the international day, you're going to be very far away from each other. Yes.'' (\yt{S17}{2481}{S17 41:21} to \yt{S17}{2493}{S17 41:33}) Caller: ``And so if we could show that that's not the case, then that would falsify that map.'' (\yt{S17}{2497}{S17 41:37}) Reply: ``Oh, yeah, for sure.'' (\yt{S17}{2503}{S17 41:43})}
+  {Speakers: a caller and the presenter (reply)}{\vsrc{S17}, \yt{S17}{2481}{41:21} to \yt{S17}{2493}{41:33}}
+\q{``the fossil viable uh data is going to be when you get to those positions like where um above let's say Tonga on the east and then on the west let's say uh French Polynesian up towards uh [...] Jarvis and Kabati in those areas that's where it's going to be''}
+  {Speaker: the presenter}{\vsrc{S18}, \yt{S18}{5596}{1:33:16}}
+\par\smallskip{\small\textbf{Register:} S17.1, S18.1. ``fossil viable'' (\yt{S18}{5596}{S18 1:33:16}) and ``Kabati'' (\yt{S18}{5596}{S18 1:33:16}) are caption errors for ``falsifiable'' and ``Kiribati''. The presenter also
+says the map's coordinates are the globe's: ``It's exactly the same and we can put it all on the map to where um it will represent exactly
+the same coordinates or data points that they have.'' (\vsrc{S9}, \yt{S9}{424}{7:04})\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{The ground distance between 1°~N and 1°~S near the 180° line is very large, as the presenter's map shows.}
+\Hzero{The ground distance between 1°~N and 1°~S near the 180° line is not very large.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item Measured distances across the equator in the named zone near the sheet values: about \qty{39853}{km} for Tarawa to Nauru and \qty{37000}{km} to \qty{40000}{km} for the other zone pairs.
+\item GNSS baselines (survey, single differences, Doppler zero crossings) between \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} near the sheet distance.
+\item Flight times, cable lengths, signal travel times, pressure-wave and seismic arrival times that need the sheet distances, not the globe distances.
+\item Measured satellite ranges that fit the links drawn on the presenter's map.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} The distance between places either side of the equator near the 180° line, inside the presenter's zone, and
+the speed that each measured time needs on the globe and on his sheet.
+
+\textbf{Instruments and archives.}
+\begin{itemize}
+\item Permanent GNSS stations \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} (Betio, Tarawa) and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} (Yaren, Nauru): NGL IGS20 daily positions, 6,350 common days, 2003.5 to 2026.9;
+  raw RINEX of 1~November 2026 and the broadcast navigation file (Geoscience Australia). Station photos and sketches: Lal et al. (2022, 2023).
+\item Other zone stations: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-TUVA}{TUVA}, FTNA, \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SAMO}{SAMO}, ASPA, \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-TONG}{TONG}, \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NIUM}{NIUM}, \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-CKIS}{CKIS}, \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-THTI}{THTI} and KRTM (Kiritimati, last solution 2015), NGL daily positions.
+\item Sentinel-6A DORIS segments (IDS/IGN), GPS closest-approach segments at 21 stations, scheduled flights (FlightConnections), undersea
+  cables (TeleGeography), internet round trips (Globalping).
+\item The presenter's map scan with its grid digitised; the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} and the \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{public DORIS pass simulator}.
+\end{itemize}
+
+\textbf{Pages.} \pg{tarawa-nauru/Tarawa_Nauru_Measured_Distance.html}{Tarawa to Nauru measured distance} (survey, GNSS, solar noon and the GNSS simulator), \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{Pacific pair explorer} and \pg{claim-tests/Dual_Pole_Claim_Tests.html}{claim tests}.
+
+\textbf{Method.}
+\begin{enumerate}
+\item Place each site on the presenter's sheet by the digitised grid and measure the straight line between the points (equation~\ref{R-eq:sheet}).
+\item Form the straight chord between the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} antennas from the daily positions (equation~\ref{R-eq:chord}), and the surface distance on the WGS84 ellipsoid.
+\item Check it from the raw files in three independent ways: shared-satellite single differences (equation~\ref{R-eq:sd}), double differences
+  (equation~\ref{R-eq:dd}), and Doppler zero crossings only (equations~\ref{R-eq:dT} and \ref{R-eq:gn}).
+\item For each satellite, DORIS segment, flight, cable and ping that crosses the equator in the zone, compare the globe distance and the
+  sheet distance with the measured time (equation~\ref{R-eq:v}) or the cable length.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{\thesection.1 The presenter's sheet}
+\fig{presenter_sheet.jpg}{0.62}{The presenter's map with Tarawa and Nauru placed by the digitised grid (rings every 15°, meridians every 15°). Tarawa is at the top edge, Nauru at the bottom. On the sheet they are \qty{39853}{km} apart (straight line, the map's own scale); the survey stations measure \qty{700.06}{km}. Source: the presenter's map scan, digitised.}{R-fig:c4sheet}
+
+\bhead{Distance on the presenter's sheet (standard definition used)}
+\begin{equation}\label{R-eq:sheet}
+d_\text{sheet} = \sqrt{(x_A - x_B)^2 + (y_A - y_B)^2},\qquad (x,y) = \mathrm{proj}(\varphi,\lambda)
+\end{equation}
+\begin{where}
+\item $d_\text{sheet}$: straight-line distance between two places on the presenter's sheet, km.
+\item $(x,y)$: the point on the sheet, km, at the map's own scale; $\mathrm{proj}$ is the digitised grid of the map scan.
+\item $\varphi$, $\lambda$: latitude and longitude of the place, degrees (the presenter accepts the globe's coordinates).
+\end{where}
+Equation~\ref{R-eq:sheet} gives the distance that the presenter's sheet predicts for any pair of coordinates. Every comparison in this
+claim sets a measurement against it.
+\boxkey
+\worked 1°~N and 1°~S on the 180° line go to $(0,\ \num{18578.6})$ and $(0,\ \num{-20919.1})$~km, so
+$d_\text{sheet} = \num{18578.6} + \num{20919.1} = \cbx{\qty{39497.7}{km}}$ (\qty{39498}{km}). On the 0° line the same pair is $\cbx{\qty{161}{km}}$ apart on
+the sheet. On the globe both pairs are $\cbx{\qty{222}{km}}$ apart.
+
+\ahead{\thesection.2 Tarawa and Nauru: the measured distance}
+Tarawa (Kiribati, 1.35°~N, 172.92°~E) and Nauru (0.55°~S, 166.93°~E) are either side of the equator near the 180° line, inside the
+presenter's zone. Each island has a permanent GNSS survey station.
+
+\begin{tbl}{Tarawa (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Nauru (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}): every measurement against the presenter's sheet.}{R-tab:c4tn}
+\begin{tabularx}{\linewidth}{@{}LLl@{}}
+\toprule
+Measurement & Measured & Presenter's sheet\\
+\midrule
+Survey stations, 6,350 daily solutions, 2003.5 to 2026.9 & \me{700,062.826 m} on the ellipsoid; day-to-day spread 3.1 mm & \sh{39,853 km}\\
+Straight chord between the antennas & 699,715.565 m & \\
+Our own solution from raw pseudoranges, 1 November 2026 & chord 699,717.2 m (+1.6 m from the survey) & \\
+Shared-satellite single differences & 699.718 km & \\
+Double difference G28 minus G10 & 699.716 km $\pm$ 0.8 m & \\
+Doppler zero crossings only (no pseudoranges) & 699.881 $\pm$ 0.268 km & \\
+GPS satellites tracked by both stations at the same moment & median 11 (range 8 to 14) & two receivers 39,853 km apart could not share one sky\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\fig{tn_gnss_baseline.png}{0.95}{Tarawa to Nauru on 6,350 days from 2003.5 to 2026.9, each day minus the mean. Mean \qty{700062.826}{m}; trend $-0.24$~mm a year (plate motion). Source: Nevada Geodetic Laboratory IGS20 daily solutions; \gh{tarawa-nauru/scripts/01_gnss_baseline.py}{Tarawa--Nauru script 01}.}{R-fig:c4base}
+
+\triple[4mm]{KIRI_GNSS_pillar_Betio_2019.jpg}{NAUR_GNSS_pillar_Yaren_2019.jpg}{NAUR_reference_marks_sketch.jpg}{Left: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} GNSS station, Betio, Tarawa, December 2019. Photo: Lal et al. (2022), CC BY 4.0. Centre: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} GNSS station, Yaren, Nauru, October 2019. Photo: Lal et al. (2023), CC BY 4.0. Right: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} and its three reference marks RM1 to RM3, 20.1 to 20.9~m away (magnetic bearings, not to scale). Sketch: Lal et al. (2023), CC BY 4.0. Survey teams from the Pacific Community and Geoscience Australia visited both stations and their tide gauges in 2019.}{R-fig:c4photos}
+
+\ahead{\thesection.a How the distance is made, from the raw signal up}
+\textbf{The hardware.} \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} are permanent GNSS receivers on fixed monuments. \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} is a SEPT POLARX5 receiver with a TRM59800.00 NONE
+antenna. Both run all day, every day, and log every satellite in view (GPS, Galileo, GLONASS, BeiDou) every 30 seconds.
+
+\textbf{The raw data (RINEX observation file).} This is the line for GPS satellite G19 in \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}'s file at 00:00:00 GPS time on
+1~November 2026 (31 October, 23:59:42 UTC):
+
+\smallskip\noindent\resizebox{\linewidth}{!}{\ttfamily G19\ \ 23732377.940 6 124714388.17806\ \ \ \ \ \ -143.262 6\ \ \ \ \ \ \ \ 39.995\ \ \ \ 23732376.577 4\ \ \ \ \ \ \ \ 24.528\ \ \ \ 23732382.549 4\ \ 97180005.00704\ \ \ \ \ \ -111.651 4}\smallskip
+
+\begin{tbl}{The fields of the RINEX line.}{R-tab:c4rinex}
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+Field & Value & What it is\\
+\midrule
+C1C & 23732377.940 m & Pseudorange: the travel time of the signal multiplied by the speed of light, read on the receiver's own clock\\
+L1C & 124714388.178 cycles & Carrier phase: a count of the radio wave's cycles; precise to millimetres, but it starts with an unknown whole number of cycles\\
+D1C & $-143.262$ Hz & Doppler shift: negative here, so the satellite was moving away (equation~\ref{R-eq:rdot}: $\dot r = +\qty{27.262}{m/s}$)\\
+S1C & 39.995 & Signal strength (dB-Hz)\\
+C2W, L2W \ldots & & The same on the second and third frequencies\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+A full day is 2,880 epochs $\times$ about 10 satellites $\times$ several frequencies for each station. For each satellite at each epoch
+the measured pseudorange is the true range plus the clock errors and the delays in the air (equation~\ref{R-eq:pr}); two frequencies
+remove the ionosphere (equation~\ref{R-eq:pif}). That leaves 4 unknowns per epoch ($X$, $Y$, $Z$ and the receiver clock) against 8 to 14
+satellites in view. A least-squares fit finds the $X$, $Y$, $Z$ that make every measured range agree. It is trilateration: many measured
+ranges to known points, solved for the one point that fits them all. Nothing in this fit assumes a shape for the Earth: it places a point
+in three dimensions against satellites at known three-dimensional positions.
+
+\textbf{The daily solutions.} The Nevada Geodetic Laboratory runs the carrier phase of the whole day through precise point positioning with
+the precise orbit and clock files of NASA's Jet Propulsion Laboratory. That brings each daily position from metres down to millimetres.
+The last line for \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}:
+
+\smallskip\noindent\resizebox{0.9\linewidth}{!}{\ttfamily \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} 26NOV07 2026.8501 -0.632782225859970E+07 0.785605637013486E+06 0.149769762234194E+06\ \ ($\sigma$ 3.4, 0.9, 0.8 mm)}\smallskip
+
+That is $X$, $Y$, $Z$ in metres in the IGS20 reference frame (origin at the Earth's centre of mass), with the uncertainty of each.
+
+\bhead{The chord between the antennas (standard definition used)}
+\begin{equation}\label{R-eq:chord}
+\text{chord} = \sqrt{(X_\text{KIRI}-X_\text{NAUR})^2 + (Y_\text{KIRI}-Y_\text{NAUR})^2 + (Z_\text{KIRI}-Z_\text{NAUR})^2}
+\end{equation}
+\begin{where}
+\item $X$, $Y$, $Z$: daily antenna positions of \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} in the IGS20 frame, m.
+\item chord: straight line in three dimensions between the two antennas, m.
+\end{where}
+The chord uses $X$, $Y$, $Z$ alone: no ellipsoid, no map. Converted to latitude, longitude and height on the WGS84 ellipsoid, the shortest
+path over the surface is \qty{700062.8}{m}.
+\worked Mean over the 6,350 common days: chord $= \cbx{\qty{699715.6}{m}}$. Each day lies within about \qty{1}{cm} of the mean for 23 years, with a
+slow $-0.24$~mm a year drift as the two islands ride the Pacific plate (Figure~\ref{R-fig:c4base}).
+
+\textbf{Our own check from the raw files.} We solved each position ourselves from the raw RINEX of both stations for 1~November 2026 and
+the broadcast navigation file (ionosphere-free pseudorange, least squares, every 5 minutes, then the median). The chord comes out at
+\qty{699717.2}{m}, \qty{1.6}{m} from the laboratory's millimetre solution (\qty{699715.6}{m}): the expected accuracy of this simpler,
+code-only method. At every epoch the two receivers tracked a median of 11 of the same GPS satellites; at 12:00:00 GPS time (11:59:42 UTC)
+both saw G01, G02, G03, G04, G08, G16, G26, G27, G31, G32.
+
+\textbf{What it rests on.} The satellite positions and clocks come from the orbit data, itself solved from a worldwide network of ground
+stations, and the ranges from signal timing at the speed of light. No assumption about the Earth's shape enters the $X$, $Y$, $Z$ solution
+or the chord. The ellipsoid enters only when $X$, $Y$, $Z$ are turned into latitude, longitude and the surface distance.
+
+\fig{pe_shared_satellites.jpg}{0.98}{\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{Pair explorer}, globe view at 09:00:00 UTC, 1 November 2026: the 9 GPS satellites recorded by both \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} at this epoch. Each line is a measured range; the table gives $r_\text{KIRI}$, $r_\text{NAUR}$, the measured $\Delta r$ against the orbit value, the light-time difference and the residual. The baseline from these shared satellites alone is \qty{699.718}{km}. Land: Natural Earth. Source: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} screenshot.}{R-fig:c4shared}
+
+\ahead{\thesection.b The raw Doppler: closest approach of each satellite at both stations}
+A GNSS receiver does not wait for a satellite to cross the meridian or the zenith. It measures ranges to all the satellites in view at the
+same moment. But the raw files also hold the Doppler shift (D1C) of every satellite every 30~s, and the Doppler crosses zero at the moment
+the satellite is closest to the receiver (equation~\ref{R-eq:tca}). That moment is measured directly, not computed. For every GPS satellite
+that both \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} tracked on 1~November 2026, we found the time the measured Doppler crosses zero at each station (straight-line fit
+over $\pm$10 minutes of data, as in the DORIS chain of claim~1), and the time between the two stations' closest approaches. The prediction
+is the time of minimum range from the broadcast orbit to each station's measured position.
+
+\fig{tn_gnss_doppler.png}{1.0}{Measured Doppler of three satellites at Tarawa (yellow) and Nauru (blue); the vertical lines are the two zero crossings, the closest approaches. Source: Geoscience Australia RINEX; \gh{tarawa-nauru/scripts/09_gnss_doppler_sim.py}{Tarawa--Nauru script 09}.}{R-fig:c4dop}
+
+\begin{tbl}{Closest approaches at both stations, 1 November 2026.}{R-tab:c4dop}
+\begin{tabularx}{\linewidth}{@{}LL@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Satellite passes with a closest approach at both stations & 41 passes of 32 satellites\\
+Time between the two closest approaches & median 351 s; 159 to 1429 s\\
+Measured minus orbit prediction (globe, measured positions) & median $-1.5$ s; 38 of 41 passes within 10 s; rms 16.1 s\\
+Each station alone against the orbit & median +0.5 s (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}), $-0.1$ s (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR})\\
+Satellite speed (ground-fixed frame, from the orbit) & about 3.18 km/s\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+The measured times agree with the orbit prediction for the two measured station positions, about \qty{700}{km} apart, to a median of
+\qty{1.5}{s}. On the presenter's map the stations are \qty{39853}{km} apart. If the satellite's two closest approaches were that far apart,
+the satellite would have to cover them in the measured time: a median of \qty{114}{km/s}, against the \qty{3.18}{km/s} of its orbit. And
+through the whole pass both receivers track the same satellite at the same moments, which needs both stations under the same patch of sky.
+The closest-approach times are GPS time, 18~s ahead of UTC.
+
+\begin{tbl}{All 41 passes: closest approach at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} (GPS time), measured and orbit $\Delta$, satellite speed and the speed the presenter's map needs.}{R-tab:c4passes}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrrrrr@{\hspace{1.4em}}lllrrrrr@{}}
+\toprule
+Sat & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} & Meas. $\Delta$ & Orbit $\Delta$ & Diff. & km/s & Map & Sat & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} & Meas. $\Delta$ & Orbit $\Delta$ & Diff. & km/s & Map\\
+\midrule
+G13 & 00:39:13 & 00:32:49 & $-383.2$ & $-382.0$ & $-1.2$ & 3.18 & 104 & G08 & 13:47:11 & 13:50:30 & +199.3 & +199.3 & +0.0 & 3.11 & 200\\
+G12 & 00:40:53 & 00:34:38 & $-374.8$ & $-373.7$ & $-1.1$ & 3.18 & 106 & G04 & 14:59:07 & 14:53:13 & $-354.4$ & $-353.1$ & $-1.3$ & 3.20 & 112\\
+G20 & 01:08:03 & 01:11:52 & +229.2 & +230.2 & $-1.0$ & 3.19 & 174 & G14 & 15:21:19 & 15:24:00 & +160.2 & +163.1 & $-2.9$ & 3.16 & 249\\
+G15 & 01:42:35 & 01:45:14 & +158.8 & +159.8 & $-1.1$ & 3.16 & 251 & G02 & 15:51:00 & 15:57:46 & +405.2 & +406.6 & $-1.5$ & 3.14 & 98\\
+G25 & 01:52:42 & 01:44:13 & $-508.7$ & $-506.9$ & $-1.8$ & 3.18 & 78 & G09 & 16:00:42 & 15:54:47 & $-355.0$ & $-353.8$ & $-1.2$ & 3.19 & 112\\
+G23 & 02:25:46 & 02:30:01 & +254.4 & +255.8 & $-1.4$ & 3.27 & 157 & G01 & 16:25:40 & 16:29:40 & +240.0 & +242.6 & $-2.6$ & 3.16 & 166\\
+G24 & 03:22:54 & 03:20:12 & $-162.2$ & $-154.8$ & $-7.4$ & 3.09 & 246 & G22 & 16:37:37 & 16:28:48 & $-529.2$ & $-429.4$ & $-99.9$ & 3.10 & 75\\
+G10 & 03:38:51 & 03:42:57 & +246.2 & +250.1 & $-3.8$ & 3.28 & 162 & G17 & 17:16:07 & 17:19:27 & +199.1 & +200.3 & $-1.2$ & 3.16 & 200\\
+G29 & 03:51:28 & 03:45:28 & $-360.8$ & $-359.3$ & $-1.5$ & 3.17 & 110 & G07 & 17:42:04 & 17:33:21 & $-522.8$ & $-520.8$ & $-2.0$ & 3.15 & 76\\
+G32 & 05:34:48 & 05:38:04 & +196.2 & +197.0 & $-0.8$ & 3.22 & 203 & G19 & 18:04:01 & 18:07:07 & +186.0 & +186.6 & $-0.6$ & 3.22 & 214\\
+G18 & 06:04:24 & 05:57:38 & $-405.7$ & $-403.9$ & $-1.9$ & 3.18 & 98 & G30 & 18:58:19 & 18:51:38 & $-400.4$ & $-399.4$ & $-0.9$ & 3.12 & 100\\
+G28 & 07:27:45 & 07:31:04 & +198.9 & +199.4 & $-0.5$ & 3.19 & 200 & G20 & 19:45:21 & 19:27:02 & $-1099.1$ & $-1084.3$ & $-14.9$ & 3.16 & 36\\
+G27 & 07:53:26 & 07:29:38 & $-1428.6$ & $-1413.5$ & $-15.1$ & 3.14 & 28 & G06 & 19:48:19 & 19:52:03 & +223.7 & +224.8 & $-1.1$ & 3.22 & 178\\
+G23 & 08:11:19 & 08:00:23 & $-655.8$ & $-650.6$ & $-5.2$ & 3.22 & 61 & G14 & 20:47:09 & 20:36:14 & $-655.1$ & $-651.5$ & $-3.6$ & 3.13 & 61\\
+G31 & 08:15:23 & 08:18:57 & +213.6 & +214.3 & $-0.7$ & 3.16 & 187 & G11 & 20:50:13 & 20:53:30 & +197.6 & +198.6 & $-1.1$ & 3.20 & 202\\
+G10 & 09:08:42 & 09:00:24 & $-497.8$ & $-495.3$ & $-2.5$ & 3.23 & 80 & G22 & 21:29:39 & 21:21:09 & $-509.3$ & $-507.3$ & $-2.1$ & 3.20 & 78\\
+G26 & 09:44:39 & 09:47:35 & +176.0 & +177.0 & $-1.0$ & 3.09 & 226 & G21 & 22:28:39 & 22:32:07 & +207.9 & +208.9 & $-1.0$ & 3.19 & 192\\
+G02 & 10:02:34 & 09:55:26 & $-428.6$ & $-426.5$ & $-2.1$ & 3.23 & 93 & G24 & 23:02:14 & 22:42:51 & $-1163.1$ & $-1155.7$ & $-7.5$ & 3.12 & 34\\
+G16 & 10:57:26 & 11:00:49 & +202.3 & +203.8 & $-1.5$ & 3.15 & 197 & G05 & 23:21:58 & 23:25:32 & +214.7 & +215.1 & $-0.4$ & 3.23 & 186\\
+G01 & 11:06:20 & 10:55:51 & $-629.6$ & $-624.9$ & $-4.7$ & 3.17 & 63 & & & & & & & & \\
+G27 & 12:29:23 & 12:32:04 & +160.9 & +162.7 & $-1.9$ & 3.13 & 248 & & & & & & & & \\
+G03 & 13:01:09 & 12:55:18 & $-350.8$ & $-349.7$ & $-1.1$ & 3.26 & 114 & & & & & & & & \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\scriptsize $\Delta$ and Diff.\ in seconds; km/s: satellite speed from the orbit; Map: km/s the presenter's map needs.
+\end{tbl}
+
+\ahead{\thesection.f Three independent ways to the same distance}
+The \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} solves the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} distance from the raw files of 1~November 2026 in three more ways. Each way uses a different part of the signal.
+
+\bhead{Shared-satellite single difference (standard definition used)}
+\begin{equation}\label{R-eq:sd}
+\mathit{SD}_i = (P_\text{IF} + c\,\mathit{dt}_s)^i_\text{KIRI} - (P_\text{IF} + c\,\mathit{dt}_s)^i_\text{NAUR}
+ = \lvert\mathbf{S}_i - \mathbf{X}_\text{KIRI}\rvert - \lvert\mathbf{S}_i - \mathbf{X}_\text{NAUR}\rvert + d
+\end{equation}
+\begin{where}
+\item $\mathit{SD}_i$: single difference for satellite $i$ at one epoch, m. $P_\text{IF}$: ionosphere-free pseudorange (equation~\ref{R-eq:pif}), m.
+\item $c\,\mathit{dt}_s$: satellite clock term, m; it is the same at both stations and cancels.
+\item $\mathbf{S}_i$: satellite position, m. $\mathbf{X}_\text{NAUR}$: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}'s surveyed position, held fixed. $\mathbf{X}_\text{KIRI}$: unknown, m.
+\item $d$: receiver clock difference of the two stations, m (unknown).
+\end{where}
+The satellite clock cancels. A least-squares fit of $\mathbf{X}_\text{KIRI}$ and $d$ to all shared satellites at one epoch, starting from
+\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}'s position, gives the baseline from the shared satellites alone.
+\worked G10 at 09:00:00 GPS time: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} $P_\text{IF} = \qty{21853076.730}{m}$, \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} $P_\text{IF} = \qty{22296731.259}{m}$, $c\,\mathit{dt}_s = \qty{-149020.332}{m}$
+at both. $\mathit{SD} = \num{21704056.398} - \num{22147710.927} = \mbx{\qty{-443654.529}{m}}$. With each station's own receiver clock term
+(\qty{10.414}{m}, \qty{13.084}{m}) removed, $\Delta r = \hbx{\qty{-443651.859}{m}}$; the orbit gives $\cbx{\qty{-443655.082}{m}}$; residual $\cbxmc{\qty{3.223}{m}}$.
+The fit over the 9 shared satellites at this epoch gives $\cbx{\qty{699.718}{km}}$; the day median over 288 epochs is $\cbx{\qty{699.718}{km}}$.
+
+\bhead{Double difference (standard definition used)}
+\begin{equation}\label{R-eq:dd}
+\mathit{DD}^{jk} = \mathit{SD}_j - \mathit{SD}_k
+\end{equation}
+\begin{where}
+\item $\mathit{DD}^{jk}$: double difference of satellites $j$ and $k$ at one epoch, m. $\mathit{SD}$: single differences (equation~\ref{R-eq:sd}), m.
+\end{where}
+The receiver clock difference $d$ is the same for both satellites and cancels too, so no clock of any kind is left. Fitting
+$\mathbf{X}_\text{KIRI}$ to the double differences over a whole pass gives the baseline.
+\worked G28 minus G10 at 07:20:00 GPS time: $\mathit{SD}_{28} = \qty{-13989.483}{m}$, $\mathit{SD}_{10} = \qty{-51575.527}{m}$, so
+$\mathit{DD} = \mbx{\qty{37586.044}{m}}$. Over 71 epochs the fit gives $\cbx{\qty{699.716}{km}\pm\qty{0.8}{m}}$.
+
+\bhead{One satellite's range difference: projection on the baseline (standard definition used)}
+\begin{equation}\label{R-eq:proj}
+\Delta r = r_\text{KIRI} - r_\text{NAUR} \approx b\cos\theta
+\end{equation}
+\begin{where}
+\item $\Delta r$: measured range difference for one satellite, km. $b$: the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} baseline, km.
+\item $\theta$: angle between the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} line and the direction to the satellite, degrees.
+\end{where}
+For one satellite, the measured $\Delta r$ is the baseline projected on the direction to that satellite. This explains why one satellite's
+$\Delta r$ is not \qty{699.7}{km}, and it is a check of the baseline with every satellite.
+\worked G28 at 07:20 GPS time is 84.2° high at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}, $\theta = \ang{91.146}$: $\num{699.716}\times\cos\ang{91.146} = \cbx{\qty{-13.992}{km}}$, and the
+measured $\Delta r$ is $\mbx{\qty{-13.991}{km}}$. The largest $\lvert\Delta r\rvert$ of the day is G19 at 00:50 GPS time: $\mbx{\qty{-678.649}{km}}$ at 17.0°
+elevation ($\theta = \ang{165.91}$). A low satellite nearly in line with the two islands gives a $\lvert\Delta r\rvert$ near the full distance.
+
+\noindent\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=0.92\linewidth]{figs/pe_deriv_G10_card.jpg}
+\captionof{figure}{\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{Pair explorer} derivation card, G10 at 09:00:00 GPS time: the two raw records (C1C, D1C), one transmitted signal and its two arrivals, and the single difference step by step (equation~\ref{R-eq:sd}). Source: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} screenshot.}\label{R-fig:c4card}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=0.92\linewidth]{figs/pe_deriv_G28_proj.jpg}
+\captionof{figure}{\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{Pair explorer} derivation card, G28 at 07:20:00 GPS time, with ``Why $\Delta r$ is not 699.7 km'': $\num{699.716}\times\cos\ang{91.146} = \qty{-13.992}{km}$ against the measured \qty{-13.991}{km} (equation~\ref{R-eq:proj}). Source: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} screenshot.}\label{R-fig:c4proj}
+\end{minipage}
+\par\addvspace{6pt}
+
+\bhead{Doppler zero-crossing time difference (standard definition used)}
+\begin{equation}\label{R-eq:dT}
+\Delta T = t_K - t_N,\qquad f(t,\mathbf{X}) = (\mathbf{S}(t)-\mathbf{X})\cdot\mathbf{V}(t) = 0 \ \text{at}\ t = t_K\ \text{or}\ t_N
+\end{equation}
+\begin{where}
+\item $t_K$, $t_N$: measured closest approach (Doppler zero crossing, cubic fit) at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}, s (GPS time).
+\item $\Delta T$: measured time between the two closest approaches, s.
+\item $\mathbf{S}$, $\mathbf{V}$: satellite position (m) and velocity (m/s) from the broadcast orbit, ground-fixed frame, with signal travel time. $\mathbf{X}$: station position, m.
+\end{where}
+The model closest approach at a station is the root of $f$. The difference of the two measured zero crossings depends on where the two
+stations are, so the 41 measured $\Delta T$ fix the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} position with no pseudorange at all.
+\worked G05: $t_K$ = 23:21:57.641 ($\sigma$ \qty{0.187}{s}), $t_N$ = 23:25:33.011 ($\sigma$ \qty{0.204}{s}), so $\Delta T = \mbx{\qty{-215.370}{s}}$. From
+the solved \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} position the model gives $\cbx{\qty{-215.074}{s}}$; residual $\cbxmc{\qty{-0.296}{s}}$.
+
+\bhead{The Doppler-only baseline: Gauss-Newton step (method of the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} script)}
+\begin{equation}\label{R-eq:gn}
+\Delta\mathbf{x} = (\mathbf{H}^\mathsf{T}\mathbf{W}\mathbf{H})^{-1}\mathbf{H}^\mathsf{T}\mathbf{W}\,\mathbf{y},\qquad
+y_i = \Delta T_i^\text{meas} - \Delta T_i^\text{model}(\mathbf{x}),\qquad
+\frac{\partial t_K}{\partial\mathbf{X}} = \frac{\mathbf{V}}{\lvert\mathbf{V}\rvert^2 + (\mathbf{S}-\mathbf{X})\cdot\mathbf{A}}
+\end{equation}
+\begin{where}
+\item $\mathbf{x} = (\varphi_K, \lambda_K, \tau)$: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} latitude and longitude on the WGS84 ellipsoid (height held at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}'s), degrees, and a common receiver-time offset $\tau$, s.
+\item $\mathbf{H}$: rows $(\partial t_K/\partial\varphi_K,\ \partial t_K/\partial\lambda_K,\ 1)$, from $\partial t_K/\partial\mathbf{X}$ and the ellipsoid. $\mathbf{A}$: satellite acceleration, m/s$^2$.
+\item $\mathbf{W}$: diagonal weights $1/(\sigma_K^2+\sigma_N^2)$, the cubic-fit sigmas, s$^{-2}$. $\mathbf{y}$: residuals of the 41 pass pairs, s.
+\end{where}
+Each step moves the \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} position to make the model time differences match the measured ones; the step is capped at 3° per iteration. \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}
+is held at its surveyed position, and the start is \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}'s position, so the distance grows from zero to the value the timing data need.
+\worked Iteration 1 from \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}: $\Delta\varphi = \ang{0.9535}$, $\Delta\lambda = \ang{3.0}$ (capped), baseline \qty{350.16}{km}, rms \qty{475.2}{s}.
+Iteration 2: \qty{695.87}{km}, rms \qty{261.9}{s}. Iteration 5: \qty{699.98}{km}, rms \qty{6.10}{s}. After 8 iterations:
+\[\text{baseline} = \cbx{\qty{699.881}{km}\pm\qty{0.268}{km}},\]
+$\tau = \qty{-0.0048}{s}$, rms \qty{0.76}{s}, $\cbx{\qty{0.171}{km}}$ from the surveyed \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} position.
+
+\begin{tbl}{Three more ways to the same distance (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer}).}{R-tab:c4three}
+\begin{tabularx}{\linewidth}{@{}LLL@{}}
+\toprule
+Method & What cancels or is not used & Result\\
+\midrule
+Shared-satellite pseudorange single differences & satellite clock cancels & 699.718 km, day median over 288 epochs (5 min); at 09:00 GPS time 699.718 km from 9 satellites\\
+One satellite over its pass: G28 alone & each station's receiver clock from its own solution & 699.719 km $\pm$ 3.6 m (71 epochs)\\
+One satellite over its pass: G10 alone & each station's receiver clock from its own solution & 699.717 km $\pm$ 0.3 m (112 epochs)\\
+Double difference G28 minus G10 & satellite and receiver clocks cancel & 699.716 km $\pm$ 0.8 m (71 epochs)\\
+Doppler zero crossings only & no pseudoranges & 699.881 $\pm$ 0.268 km (41 pass pairs)\\
+Survey (NGL IGS20 positions) & & 699.716 km\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\fig{pe_doppler_baseline.jpg}{0.98}{\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{Pair explorer}, ``Distance from the Doppler zero crossings alone'': \qty{699.881}{km} $\pm$ \qty{0.268}{km} from 41 pass pairs, against \qty{699.718}{km} (pseudorange single differences) and \qty{699.716}{km} (survey). Middle: G05 measured Doppler at \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} (yellow) and \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} (blue) with the two zero crossings, $\Delta T = \qty{-215.370}{s}$. Bottom: $\Delta T$ predicted from the solved \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} position against $\Delta T$ measured, on the line of equality. Source: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} screenshot.}{R-fig:c4dopbase}
+
+\ahead{\thesection.g Distance change from Doppler alone (no model)}
+The measured Doppler gives the range rate (equation~\ref{R-eq:rdot}); its sum over the pass gives the change of distance (equation~\ref{R-eq:dr}).
+No orbit, no coordinates and no shape of the Earth enter. For G29 the distance shrank by \qty{5099.9}{km} (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) and \qty{5203.8}{km} (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR})
+to the closest approach and grew by \qty{5269.2}{km} and \qty{4863.8}{km} after (Table~\ref{R-tab:c1g29}). \textbf{Both stations together:} from
+00:32 to 06:52 GPS time, $r_\text{KIRI} - r_\text{NAUR}$ changed by \qty{-1003824}{m} from Doppler alone, and by \qty{-1003779}{m} from the
+measured C1C single difference. The largest gap between the two over 96 common 4-minute epochs is \qty{81}{m} (Figure~\ref{R-fig:c1perc}).
+
+\fig{pe_links_presenter.jpg}{0.98}{\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{Pair explorer}, the presenter's map at 09:00:00 UTC. Red lines: each satellite's link to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} and to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} drawn on the presenter's map, labelled with the map length against the measured range (for example G10 \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}: map 44,707~km, measured 21,704~km, off by 23,003~km). Links that fit this map: 0 of 20. Satellites that keep one speed with the stations \qty{39853}{km} apart: 0 of 32 (globe: 32 of 32). Source: \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#pair=KIRI-NAUR}{pair explorer} screenshot.}{R-fig:c4links}
+
+\fig{doris_betb.jpg}{0.98}{The \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{public DORIS pass simulator} with the Betio to Futuna segment selected (measured 343.08~s). On the presenter's map the segment needs \qty{112.65}{km/s}; on the globe \qty{5.79}{km/s} along the lap. Source: \pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{DORIS pass simulator} screenshot.}{R-fig:c4betb}
+
+\ahead{\thesection.3 More pairs in the named zone}
+\textbf{Jarvis.} Jarvis Island (0.37°~S, 160.00°~W) has no GNSS station, no DORIS beacon, no airport and no cable landing in our sources. The
+nearest station is Kiritimati, Kiribati (KRTM), \qty{391}{km} away. Kiritimati stands in for Jarvis below.
+
+\begin{tbl}{GNSS survey stations across the equator in the zone (Nevada Geodetic Laboratory daily positions; Kiritimati's last solution is from 2015).}{R-tab:c4gnss}
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+Pair (north to south of the equator) & Measured, ellipsoid km & Presenter's sheet km & Sheet $\div$ measured\\
+\midrule
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Nauru (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}) & \me{700.1} & \sh{39,853} & 57$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Funafuti, Tuvalu (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-TUVA}{TUVA}) & \me{1,295.5} & \sh{39,058} & 30$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Futuna, Wallis and Futuna (FTNA) & \me{1,993.9} & \sh{38,760} & 19$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Apia, Samoa (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SAMO}{SAMO}) & \me{2,385.5} & \sh{38,863} & 16$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Pago Pago, American Samoa (ASPA) & \me{2,501.7} & \sh{38,841} & 16$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Nukuʻalofa, Tonga (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-TONG}{TONG}) & \me{2,805.9} & \sh{37,930} & 14$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Niue (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NIUM}{NIUM}) & \me{2,936.8} & \sh{38,245} & 13$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Rarotonga, Cook Islands (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-CKIS}{CKIS}) & \me{3,878.4} & \sh{38,026} & 10$\times$\\
+Tarawa, Kiribati (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI}) to Tahiti, French Polynesia (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-THTI}{THTI}) & \me{4,611.0} & \sh{38,597} & 8$\times$\\
+Kiritimati, Kiribati (KRTM) to Nauru (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR}) & \me{3,975.7} & \sh{40,109} & 10$\times$\\
+Kiritimati, Kiribati (KRTM) to Funafuti, Tuvalu (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-TUVA}{TUVA}) & \me{2,843.5} & \sh{38,824} & 14$\times$\\
+Kiritimati, Kiribati (KRTM) to Futuna, Wallis and Futuna (FTNA) & \me{2,910.4} & \sh{38,484} & 13$\times$\\
+Kiritimati, Kiribati (KRTM) to Apia, Samoa (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SAMO}{SAMO}) & \me{2,361.8} & \sh{38,476} & 16$\times$\\
+Kiritimati, Kiribati (KRTM) to Pago Pago, American Samoa (ASPA) & \me{2,328.6} & \sh{38,443} & 17$\times$\\
+Kiritimati, Kiribati (KRTM) to Nukuʻalofa, Tonga (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-TONG}{TONG}) & \me{3,211.5} & \sh{37,618} & 12$\times$\\
+Kiritimati, Kiribati (KRTM) to Niue (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NIUM}{NIUM}) & \me{2,706.3} & \sh{37,844} & 14$\times$\\
+Kiritimati, Kiribati (KRTM) to Rarotonga, Cook Islands (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-CKIS}{CKIS}) & \me{2,584.4} & \sh{37,395} & 14$\times$\\
+Kiritimati, Kiribati (KRTM) to Tahiti, French Polynesia (\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-THTI}{THTI}) & \me{2,334.8} & \sh{37,596} & 16$\times$\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{DORIS: Sentinel-6A segments between beacons (measured times; sub-points from the element set). Speeds from equation~\ref{R-eq:v}.}{R-tab:c4doris}
+\begin{tabularx}{\linewidth}{@{}cLrrrrrc@{}}
+\toprule
+Chain & Segment & Measured time & Globe km & Globe km/s & Sheet km & Sheet km/s & Crosses equator near 180°\\
+\midrule
+A & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-OWGC}{OWGC} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} & 544.28 s & 3,132.7 & \me{5.756} & 3,453 & 6.3 & no\\
+A & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} & 225.64 s & 1,299.9 & \me{5.761} & 699 & 3.1 & no\\
+A & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-KOLB}{KOLB} & 566.11 s & 3,260.8 & \me{5.760} & 37,227 & \sh{65.8} & yes\\
+B & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-MLAC}{MLAC} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-KOLB}{KOLB} & 260.26 s & 1,498.7 & \me{5.758} & 1,274 & 4.9 & no\\
+B & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-KOLB}{KOLB} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} & 219.92 s & 1,266.9 & \me{5.761} & 1,081 & 4.9 & no\\
+B & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} & 343.09 s & 1,976.5 & \me{5.761} & 38,648 & \sh{112.6} & yes\\
+B & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-NOXC}{NOXC} & 67.42 s & 388.3 & \me{5.760} & 288 & 4.3 & no\\
+B & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-NOXC}{NOXC} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-PAUB}{PAUB} & 205.54 s & 1,183.4 & \me{5.758} & 1,468 & 7.1 & no\\
+B & \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-PAUB}{PAUB} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-OWGC}{OWGC} & 282.22 s & 1,623.6 & \me{5.753} & 1,883 & 6.7 & no\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+One satellite, one orbit: 5.753 to \qty{5.761}{km/s} on every segment on the globe. On the sheet the speed jumps to 65.8 and
+\qty{112.6}{km/s} on exactly the segments that cross the equator near the 180° line (\pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-KOLB}{KOLB}, \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC}) and stays at 3.1 to
+\qty{7.1}{km/s} on all the others.
+\worked \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-BETB}{BETB} to \pg{claim-tests/Dual_Pole_Claim_Tests.html\#doris-FUUC}{FUUC} (equation~\ref{R-eq:v}): globe $\num{1976.5}/\num{343.09} = \hbx{\qty{5.761}{km/s}}$; sheet $\num{38647.6}/\num{343.09} = \hbx{\qty{112.6}{km/s}}$.
+
+\begin{tbl}{GPS: closest-approach segments across the equator near 180° (21 stations, 1 November 2026).}{R-tab:c4gps}
+\begin{tabularx}{\linewidth}{@{}lLrrrrr@{}}
+\toprule
+Satellite & Segment & Measured time & Globe km & Globe km/s & Sheet km & Sheet km/s\\
+\midrule
+G28 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-PNGM}{PNGM} & 176.7 s & 135 & \me{0.766} & 39,813 & \sh{225.3}\\
+G12 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-PNGM}{PNGM} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-HNIS}{HNIS} & 196.7 s & 150 & \me{0.764} & 39,583 & \sh{201.2}\\
+G06 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} & 224.8 s & 173 & \me{0.771} & 39,748 & \sh{176.8}\\
+G07 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-POHN}{POHN} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MAJU}{MAJU} & 252.4 s & 189 & \me{0.750} & 39,571 & \sh{156.8}\\
+G04 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} & 353.3 s & 270 & \me{0.765} & 39,463 & \sh{111.7}\\
+G29 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} & 359.8 s & 273 & \me{0.759} & 39,717 & \sh{110.4}\\
+G09 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-PNGM}{PNGM} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} & 458.6 s & 351 & \me{0.766} & 39,495 & \sh{86.1}\\
+G30 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-POHN}{POHN} & 636.2 s & 474 & \me{0.746} & 39,392 & \sh{61.9}\\
+G18 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-KIRI}{KIRI} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-POHN}{POHN} & 822.6 s & 625 & \me{0.759} & 39,285 & \sh{47.8}\\
+G05 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-PNGM}{PNGM} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SOLO}{SOLO} & 1182.0 s & 915 & \me{0.774} & 39,186 & \sh{33.2}\\
+G15 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SOLO}{SOLO} & 1273.3 s & 968 & \me{0.760} & 39,024 & \sh{30.6}\\
+G21 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SOLO}{SOLO} & 1291.7 s & 989 & \me{0.766} & 39,123 & \sh{30.3}\\
+G16 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SOLO}{SOLO} & 1351.2 s & 1,013 & \me{0.750} & 39,028 & \sh{28.9}\\
+G26 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SOLO}{SOLO} & 1413.2 s & 1,041 & \me{0.737} & 39,059 & \sh{27.6}\\
+G08 & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-NAUR}{NAUR} to \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-SOLO}{SOLO} & 1469.5 s & 1,087 & \me{0.740} & 39,030 & \sh{26.6}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+Over all 740 GPS segments the sub-point speed on the globe has a median of \qty{0.752}{km/s}. The 15 segments that cross the equator near
+180° give the same value on the globe and 27 to \qty{225}{km/s} on the sheet.
+
+\begin{tbl}{Scheduled flights across the equator in the zone (fastest block time).}{R-tab:c4fl}
+\begin{tabularx}{\linewidth}{@{}lLrrrrr@{}}
+\toprule
+Route & Airline & Block time & Globe km & Globe km/h & Sheet km & Sheet km/h\\
+\midrule
+INU to TRW & Nauru Airlines & 75 min & 725 & \me{580} & 39,857 & \sh{31,886}\\
+NAN to TRW & Fiji Airways & 190 min & 2,180 & \me{688} & 38,323 & \sh{12,102}\\
+CXI to NAN & Fiji Airways & 295 min & 3,528 & \me{718} & 38,105 & \sh{7,750}\\
+APW to HNL & Fiji Airways & 335 min & 4,200 & \me{752} & 36,788 & \sh{6,589}\\
+HNL to PPG & Alaska & 345 min & 4,202 & \me{731} & 36,754 & \sh{6,392}\\
+HNL to PPT & Alaska & 355 min & 4,416 & \me{746} & 36,037 & \sh{6,091}\\
+HNL to NAN & Fiji Airways & 410 min & 5,107 & \me{747} & 36,379 & \sh{5,324}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{Undersea cables across the equator in the zone. The cable between two landings is at most the system's published length.}{R-tab:c4cab}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lLrrr@{}}
+\toprule
+Cable & Landings & Globe km & Whole system, km & Sheet km\\
+\midrule
+Bulikula & Papenoo, French Polynesia to Kapolei, HI, United States & 4,421 & \me{21,600} & \sh{36,041}\\
+Bulikula & Faratea, French Polynesia to Kapolei, HI, United States & 4,446 & \me{21,600} & \sh{36,007}\\
+Bulikula & Mitirapa, French Polynesia to Kapolei, HI, United States & 4,447 & \me{21,600} & \sh{36,005}\\
+Bulikula & Papenoo, French Polynesia to Tinian, Northern Mariana Islands & 7,983 & \me{21,600} & \sh{37,895}\\
+Bulikula & Mitirapa, French Polynesia to Tinian, Northern Mariana Islands & 8,004 & \me{21,600} & \sh{37,862}\\
+Bulikula & Faratea, French Polynesia to Tinian, Northern Mariana Islands & 8,005 & \me{21,600} & \sh{37,865}\\
+Bulikula & Papenoo, French Polynesia to Piti, Guam & 8,005 & \me{21,600} & \sh{38,024}\\
+Bulikula & Mitirapa, French Polynesia to Piti, Guam & 8,025 & \me{21,600} & \sh{37,992}\\
+Bulikula & Faratea, French Polynesia to Piti, Guam & 8,027 & \me{21,600} & \sh{37,995}\\
+EMCS & Tarawa, Kiribati to Yaren, Nauru & 705 & \me{2,250} & \sh{39,857}\\
+EMCS & Kosrae, Micronesia to Yaren, Nauru & 785 & \me{2,250} & \sh{39,427}\\
+EMCS & Pohnpei, Micronesia to Yaren, Nauru & 1,271 & \me{2,250} & \sh{39,223}\\
+Hawaiki & Pago Pago, American Samoa to Kapolei, HI, United States & 4,193 & \me{14,000} & \sh{36,759}\\
+Hawaiki & Neiafu, Tonga to Kapolei, HI, United States & 4,772 & \me{14,000} & \sh{36,241}\\
+Hawaiki & Pago Pago, American Samoa to Hillsboro, OR, United States & 8,193 & \me{14,000} & \sh{33,949}\\
+Hawaiki & Neiafu, Tonga to Hillsboro, OR, United States & 8,792 & \me{14,000} & \sh{33,465}\\
+Honomoana & Papenoo, French Polynesia to San Diego, CA, United States & 6,555 & \me{15,215} & \sh{33,633}\\
+Honomoana & Faratea, French Polynesia to San Diego, CA, United States & 6,567 & \me{15,215} & \sh{33,597}\\
+Honotua & Vaitape, French Polynesia to Kawaihae, HI, United States & 4,088 & \me{4,805} & \sh{36,294}\\
+Honotua & Uturoa, French Polynesia to Kawaihae, HI, United States & 4,117 & \me{4,805} & \sh{36,252}\\
+Honotua & Huahine, French Polynesia to Kawaihae, HI, United States & 4,123 & \me{4,805} & \sh{36,238}\\
+Honotua & Moorea, French Polynesia to Kawaihae, HI, United States & 4,230 & \me{4,805} & \sh{36,081}\\
+Honotua & Papenoo, French Polynesia to Kawaihae, HI, United States & 4,234 & \me{4,805} & \sh{36,069}\\
+Southern Cross NEXT & Tabwakea, Kiribati to Nukunonu, Tokelau & 2,012 & \me{13,700} & \sh{38,750}\\
+Southern Cross NEXT & Savusavu, Fiji to Tabwakea, Kiribati & 3,287 & \me{13,700} & \sh{38,234}\\
+Southern Cross NEXT & Suva, Fiji to Tabwakea, Kiribati & 3,453 & \me{13,700} & \sh{38,065}\\
+Southern Cross NEXT & Tabwakea, Kiribati to Takapuna, New Zealand & 5,170 & \me{13,700} & \sh{35,749}\\
+Southern Cross NEXT & Alexandria, NSW, Australia to Tabwakea, Kiribati & 6,675 & \me{13,700} & \sh{36,036}\\
+Southern Cross NEXT & Nukunonu, Tokelau to Hermosa Beach, CA, United States & 7,387 & \me{13,700} & \sh{34,997}\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\scriptsize EMCS: East Micronesia Cable System.
+\end{tbl}
+
+The Honotua cable joins Tahiti to Hawaii with \qty{4805}{km} of cable in all; the sheet puts its two ends about \qty{36000}{km} apart. The
+East Micronesia Cable System joins Tarawa, Nauru, Kosrae and Pohnpei with \qty{2250}{km} in all; the sheet puts Tarawa and Nauru
+\qty{39857}{km} apart.
+
+\begin{tbl}{Internet round trips across the equator near 180° (fastest). The bound is half the round trip times $c$ (equation~\ref{R-eq:ping}).}{R-tab:c4ping}
+\begin{tabularx}{\linewidth}{@{}LLrrrr@{}}
+\toprule
+Probe & Target & Minimum round trip & Globe km & Most the path can be, km & Sheet km\\
+\midrule
+Dededo Village & Yaren & 35.6 ms & 2,896 & \me{5,336} & \sh{38,432}\\
+Sydney & South Tarawa & 53.0 ms & 4,527 & \me{7,945} & \sh{35,738}\\
+Auckland & South Tarawa & 71.7 ms & 4,249 & \me{10,748} & \sh{35,894}\\
+Auckland & South Tarawa & 72.2 ms & 4,249 & \me{10,823} & \sh{35,894}\\
+Brisbane & South Tarawa & 74.0 ms & 3,848 & \me{11,092} & \sh{36,537}\\
+Sydney & South Tarawa & 77.9 ms & 4,535 & \me{11,677} & \sh{35,739}\\
+Noumea & South Tarawa & 82.3 ms & 2,718 & \me{12,336} & \sh{37,563}\\
+Honiara & South Tarawa & 96.1 ms & 1,875 & \me{14,405} & \sh{38,844}\\
+Dededo Village & Suva & 106.0 ms & 5,094 & \me{15,889} & \sh{37,198}\\
+Dededo Village & Papeete & 118.0 ms & 7,982 & \me{17,688} & \sh{38,022}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+A signal cannot go faster than light. Every pair is shorter than its sheet distance by a wide margin. The Guam probe bounds Tarawa to
+Nauru directly: Guam to Nauru 35.68~ms plus Guam to Tarawa 105.49~ms gives at most \me{21,161 km} between the two islands, against the
+sheet's \sh{39,853 km} (amendment~\hyperref[R-sec:a5]{A5}).
+
+\ahead{Ping caps on the island legs (mtr, 12 December 2026)}
+Traceroutes (mtr, ICMP, 16 cycles) ran on 12 December 2026 at 18:33 UTC from a connection in the continental United States to Nauru
+(Cenpac Net) and to South Tarawa (Ocean Link Kiribati; ATH Kiribati) (Aether Cosmology Research
+Group, 2026). The route to Tarawa passes the Tata router at Piti, Guam; the route to Nauru passes the Micronesian
+Telecommunications router at Saipan. The time of the last leg is the target's best round trip minus that hop's best round
+trip; half of it, times the speed of light, caps the length of that leg.
+
+\bhead{Light-time cap on one network segment (standard definition used)}
+\begin{equation}\label{R-eq:pingcap}
+d_\text{max} = \frac{\mathit{RTT}_\text{seg}}{2}\cdot\frac{c}{n},\qquad \mathit{RTT}_\text{seg} = \mathit{RTT}_\text{target} - \mathit{RTT}_\text{hop}
+\end{equation}
+\begin{where}
+\item $d_\text{max}$: the longest the path from the hop to the target can be, km.
+\item $\mathit{RTT}_\text{target}$, $\mathit{RTT}_\text{hop}$: best (minimum) round-trip times of the target and of the last identified hop, over 16 cycles, ms.
+\item $c$: vacuum speed of light, \qty{299792.458}{km/s}. $n$: refractive index of fibre, 1.468, so $c/n = \qty{204218}{km/s}$ (as in the dossier's ping analysis); $n = 1$ gives the vacuum cap.
+\end{where}
+A signal cannot travel faster than light, and in fibre it travels at $c/n$. The cap is the most distance the measured time allows for the
+last leg, on any shape of the Earth.
+\worked Guam to Tarawa: $\mathit{RTT}_\text{seg} = \num{195.9} - \num{155.0} = \mbx{\qty{40.9}{ms}}$, one way \qty{20.45}{ms}.
+$d_\text{max} = \qty{0.02045}{s}\times\qty{204218}{km/s} = \mbx{\qty{4176}{km}}$ in fibre; $\times\,\qty{299792.458}{km/s} = \mbx{\qty{6131}{km}}$ in vacuum.
+The globe distance is $\cbx{\qty{3381}{km}}$, so the fibre cap is $\hbx{1.24\times}$ the globe distance.
+
+\begin{tbl}{Ping caps on the island legs (mtr, 16 cycles, best round trips; 12 December 2026). Green: measured times and the caps from them. Blue: distances from coordinates (globe, sphere $R = \qty{6371}{km}$) and on the presenter's sheet (digitised grid, equation~\ref{R-eq:sheet}). Gold: comparisons.}{R-tab:pingcaps}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}LrrrrrL@{}}
+\toprule
+Leg & Segment RTT & Cap (fibre) & Cap (vacuum) & Globe distance & Cap $\div$ globe (fibre) & Presenter's sheet\\
+\midrule
+Guam (Tata, Piti) $\to$ Tarawa (Ocean Link) & \me{40.9 ms} & \me{4,176 km} & \me{6,131 km} & \mo{3,381 km} & \cmpc{1.24} & \mo{3,756 km}: \cmpc{under the cap}\\
+Saipan (MTC) $\to$ Nauru (Cenpac) & \me{35.4 ms} & \me{3,615 km} & \me{5,306 km} & \mo{2,911 km} & \cmpc{1.24} & \mo{38,331 km}: \cmpc{10.6$\times$ the fibre cap}\\
+Tarawa $\to$ Nauru through Guam and Saipan (loose ceiling: the two caps plus the Guam to Saipan leg, \mo{219 km}) & & \me{8,010 km} & \me{11,657 km} & \mo{706 km} & \cmpc{11.3} & \mo{39,855 km}: \cmpc{5.0$\times$ the fibre ceiling}\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\scriptsize Station coordinates: Guam 13.44°~N, 144.79°~E; Saipan 15.18°~N, 145.75°~E; Tarawa 1.35°~N, 172.98°~E; Nauru 0.55°~S, 166.92°~E. The ATH Kiribati target gives 41.8~ms on the same Guam leg (4,268~km in fibre).
+\end{tbl}
+
+\begin{itemize}
+\item The caps are $\hbx{1.24\times}$ the globe distance on both legs. That is normal for cable routes and router delay: the cable from Guam
+  to Tarawa runs by Pohnpei and Kosrae, about $\cbx{\qty{1634}{km}} + \cbx{\qty{1753}{km}}$ on the globe (airport coordinates, OurAirports).
+\item Guam to Tarawa does not separate the models: both ends are north of the equator, and the sheet's \qty{3756}{km} is under the cap too.
+\item Saipan to Nauru crosses the equator. The sheet puts the two ends \qty{38331}{km} apart, $\hbx{10.6\times}$ the fibre cap of \qty{3615}{km}
+  and $\hbx{7.2\times}$ the vacuum cap.
+\item Tarawa to Nauru through Guam and Saipan is a loose ceiling, not a measurement of the cable between the islands: $\mbx{\qty{8010}{km}}$ in
+  fibre ($\mbx{\qty{11657}{km}}$ in vacuum), against $\cbx{\qty{39855}{km}}$ on the sheet.
+\end{itemize}
+\textbf{Limit.} A router can be slow to reply, which makes its hop look farther and shrinks the segment; the minimum of 16 round trips is used
+to keep this small. The direct East Micronesia Cable System segment between Tarawa and Nauru cannot be isolated: both islands route by
+Guam or Saipan, and no probe sits on either island.
+
+\fig{pairs_zone.png}{0.92}{Measured or bounded distance (green) against the presenter's sheet (red), for pairs across the equator in the named zone. Source: \gh{claim-tests/scripts/05_pairs.py}{claim-test script 05}.}{R-fig:c4zone}
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad In the zone the presenter chose, every measured pair across the equator matches the globe distance and is $\hbx{\text{8 to 57 times}}$
+shorter than the sheet. Tarawa to Nauru measures $\cbx{\qty{700.1}{km}}$ by survey and by three independent GNSS methods; the sheet gives
+$\cbx{\qty{39853}{km}}$. By the test the presenter accepted (section~\ref{R-sec:c4}), the sheet distance does not match the measurements.
+
+\begin{tbl}{Section~\ref{R-sec:c4}: sub-claims, each with its own \HI{} and \HO{}.}{R-tab:c4v}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Presenter's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``Yes. [...] one north and one south, as you get to the international day, you're going to be very far away from each other.'' (\yt{S17}{2481}{S17 41:21}) & 1°~N and 1°~S are very far apart near the date line. & 1°~N and 1°~S are not very far apart near the date line. & \FTF & Tarawa to Nauru 700.1~km measured; sheet 39,853~km.\\ \hline
+2 & ``Oh, yeah, for sure.'' (\yt{S17}{2503}{S17 41:43}) & Showing they are not far apart falsifies the map. & Showing they are not far apart does not falsify the map. & \HZF & The presenter's own test, applied in this section.\\ \hline
+3 & ``the fossil viable uh data is going to be when you get to those positions like where um above let's say Tonga on the east [...] Jarvis and Kabati in those areas that's where it's going to be'' (\yt{S18}{5596}{S18 1:33:16}) & The falsifiable data is near Tonga, French Polynesia, Jarvis and Kiribati. & The falsifiable data is not in that zone. & \HZF & Zone pairs measure 700 to 4,611~km; sheet 37,000 to 40,000~km.\\ \hline
+\end{tabularx}\gridend
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 4. None is met. \FTF
+\Hconc
+\end{conclbox}

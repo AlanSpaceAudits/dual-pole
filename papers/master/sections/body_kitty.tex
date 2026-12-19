@@ -1,0 +1,181 @@
+% ================================================================ CLAIM 3
+\clearpage
+\section{No flight crosses the kitty-corner zone \FTF}
+\label{F-sec:c3}
+
+\begin{claimbox}
+\q{``But he one checked all the flight and the shipping routes and he says they never crossed those areas that would actually you know debunk this.'' (\yt{FN}{4341}{[1:12:21]}) ``You can go you can go uh across the lines on the blue side of the ball, but you can't go over Kitty corner'' (\yt{FN}{4356}{[1:12:36]})}
+  {Speaker: a participant arguing for the dual-pole model; the captions write E One as he one and E1}{\vsrc{FN}}
+\q{``Like like who's going north and south from from uh from the Pacific Ocean. Like I want to know who's going to go past the equator. North who's going north to south past the equator in the Pacific Ocean because that's what would be necessary'' (\yt{FN}{5017}{[1:23:37]})}
+  {Speaker: a participant arguing for the dual-pole model}{\vsrc{FN}}
+\q{``E1's checked all those flight routes as far as I can tell. All the ones that would actually debunk it and there's no wraparound required.'' (\yt{FN}{5566}{[1:32:46]})}
+  {Speaker: a participant arguing for the dual-pole model}{\vsrc{FN}}
+\par\smallskip{\small\textbf{Reading of the claim.} On the presenter's sheet the 180° meridian is torn at the outer edge. A route from
+Hawaii or the North American west coast (north of the equator, west longitudes) to New Zealand or Australia (south of the equator, east
+longitudes) crosses the equator and the 180° line together: the diagonal across the Pacific that the stream calls the kitty corner.
+The claim is that no flight makes this crossing.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{No flight crosses the Pacific kitty corner: north to south past the equator across the 180° line, between Hawaii or the North American west coast and New Zealand or Australia.}
+\Hzero{Flights cross the Pacific kitty corner, north to south past the equator across the 180° line.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item No flown flight in the ADS-B archive of 29~November to 2~December 2026 with position reports on both sides of the equator in the Pacific between the two quadrants.
+\item Flight times that fit the sheet distances at the aircraft's own broadcast ground speed (813 to 1,016~km/h), not the globe distances.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} Flown flights that cross the equator in the Pacific between the two quadrants: the aircraft's own position
+and ground-speed reports, the airborne time, and the distance each flight needs on the globe and on the presenter's sheet.
+
+\textbf{Instruments and archives.} ADS-B position reports broadcast by the aircraft and stored by the open adsb.lol network, daily
+archives of 29~November to 2~December 2026 (adsb.lol, 2026); scheduled block times (FlightConnections, 2026); airport coordinates
+(OurAirports, 2026); the presenter's sheet, digitised (section~\ref{M-sec:dist}).
+
+\textbf{Method.}
+\begin{enumerate}
+\item Keep every flown flight whose two ends are on opposite sides of the equator and whose reported track (gaps joined by a great
+  circle) crosses the equator between 90°~E and 90°~W, with both ends within 60~km of a named airport.
+\item For each route and direction between Hawaii or the US west coast and New Zealand or Australia, take one flight: the one with the
+  most reports more than 500~km from both airports.
+\item Measure the airborne time (first to last airborne report) and the aircraft's broadcast ground speed at or above 25,000~ft.
+\item Compute the WGS84 geodesic between the airports and the straight line between the same airports on the presenter's sheet, and the
+  speed each needs over the measured time (equation~\ref{F-eq:v}).
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{\thesection.1 Speed that a distance needs over the measured time (standard definition used)}
+\begin{equation}\label{F-eq:v}
+v = \frac{d}{\Delta t}
+\end{equation}
+\begin{where}
+\item $v$: average speed the flight needs, km/h.
+\item $d$: distance between the two airports, km: the WGS84 geodesic (globe), or the straight line on the presenter's sheet.
+\item $\Delta t$: measured airborne time, first to last airborne ADS-B report, h.
+\end{where}
+Equation~\ref{F-eq:v} sets each distance against the time the aircraft took. The aircraft's own broadcast ground speed is the check.
+\boxkey
+\worked Air New Zealand NZ10 (\pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-ANZ10-20261129}{ANZ10}, ZK-NZE), Auckland to Honolulu, 29~November 2026: airborne \me{484.8~min} (8.080~h). Globe:
+$\num{7063.4}/\num{8.080} = \hbx{\qty{874.2}{km/h}}$. Sheet: $\num{33972.2}/\num{8.080} = \hbx{\qty{4204.5}{km/h}}$. The aircraft
+broadcast a median cruise ground speed of $\mbx{\qty{900.8}{km/h}}$.
+
+\ahead{\thesection.2 Flown flights across the zone}
+The four daily archives hold $\mbx{170}$ flown flights that cross the equator between 90°~E and 90°~W with their ends on opposite sides
+of it; $\mbx{162}$ of them also cross the 180° line. Table~\ref{F-tab:c3fl} gives one flight per route and direction for the routes named
+in the test.
+Every flight, with its track on the globe and on the sheet, its speeds and its raw archive records, is on the \pg{flights/Pacific_Equator_Flights_ADSB.html}{Pacific equator flights page}; the routes and callsigns in Table~\ref{F-tab:c3fl} link to it.
+
+\begin{tbl}{Flown flights, one per route and direction. Elapsed: first to last airborne ADS-B report (measured). GS: the aircraft's broadcast ground speed, median at or above 25,000~ft (measured). Distances airport to airport (computed); needed speeds from equation~\ref{F-eq:v}. Source: adsb.lol (2026).}{F-tab:c3fl}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}llLrrrrrr@{}}
+\toprule
+Route & Date & Callsign, hex & Elapsed & Globe & Sheet & Globe needs & Sheet needs & GS\\
+ & (UTC) & & min & km & km & km/h & km/h & km/h\\
+\midrule
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-HNL-AKL}{HNL--AKL} & 29 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-QFA7552-20261129}{QFA7552}, a4cf26 & \me{487.8} & 7,063 & \sh{33,972} & 869 & \sh{4,179} & \me{866}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-AKL-HNL}{AKL--HNL} & 29 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-ANZ10-20261129}{ANZ10}, c820d1 & \me{484.8} & 7,063 & \sh{33,972} & 874 & \sh{4,204} & \me{901}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-SYD-HNL}{SYD--HNL} & 29 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-QFA103-20261129}{QFA103}, 7c5328 & \me{555.5} & 8,153 & \sh{34,206} & 881 & \sh{3,695} & \me{861}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-BNE-HNL}{BNE--HNL} & 30 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-ASY825-20261130}{ASY825}, 7cf9c4 & \me{527.4} & 7,538 & \sh{35,028} & 858 & \sh{3,985} & \me{934}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-ZQN-HNL}{ZQN--HNL} & 29 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-N481GV-20261129}{N481GV}, a5ecfa & \me{590.6} & 8,087 & \sh{33,047} & 822 & \sh{3,357} & \me{871}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-KOA-MEL}{KOA--MEL} & 2 Dec & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-VHLEP-20261202}{VHLEP}, 7c384f & \me{660.8} & 8,865 & \sh{33,778} & 805 & \sh{3,067} & \me{813}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-LAX-AKL}{LAX--AKL} & 2 Dec & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-DAL65-20261202}{DAL65}, a69bd9 & \me{747.4} & 10,468 & \sh{32,136} & 840 & \sh{2,580} & \me{827}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-AKL-LAX}{AKL--LAX} & 30 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-DAL64-20261130}{DAL64}, a68cfd & \me{700.7} & 10,468 & \sh{32,136} & 896 & \sh{2,752} & \me{1,016}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-SFO-AKL}{SFO--AKL} & 29 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-UAL917-20261129}{UAL917}, aa6ba4 & \me{762.8} & 10,488 & \sh{31,939} & 825 & \sh{2,512} & \me{855}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-AKL-SFO}{AKL--SFO} & 30 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-UAL916-20261130}{UAL916}, aa6ba4 & \me{695.7} & 10,488 & \sh{31,939} & 905 & \sh{2,755} & \me{979}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-LAX-SYD}{LAX--SYD} & 29 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-UAL839-20261129}{UAL839}, a2cb12 & \me{889.1} & 12,051 & \sh{32,686} & 813 & \sh{2,206} & \me{838}\\
+\pg{flights/Pacific_Equator_Flights_ADSB.html\#route-SYD-LAX}{SYD--LAX} & 29 Nov & \pg{flights/Pacific_Equator_Flights_ADSB.html\#flight-QFA11-20261129}{QFA11}, 7c4928 & \me{781.9} & 12,051 & \sh{32,686} & 925 & \sh{2,508} & \me{947}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{Where each flight in Table~\ref{F-tab:c3fl} was last reported leaving the origin and first reported arriving (measured), and where its track crosses the equator.}{F-tab:c3fix}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lLLrr@{}}
+\toprule
+Route & Last report leaving the origin (UTC, lat, lon) & First report arriving (UTC, lat, lon) & Oceanic reports & Equator at\\
+\midrule
+HNL--AKL & 14:23:05, 18.45°~N, 159.22°~W & 21:19:24, 33.40°~S, 178.04°~E & 7 & 166.79°~W\\
+AKL--HNL & 10:01:53, 32.76°~S, 176.22°~E & 16:51:43, 18.71°~N, 159.76°~W & 7 & 167.98°~W\\
+SYD--HNL & 10:23:35, 30.77°~S, 154.93°~E & 18:39:29, 20.63°~N, 159.12°~W & 154 & 176.81°~W\\
+BNE--HNL & 01:54:00, 25.35°~S, 156.69°~E & 09:32:26, 18.91°~N, 159.89°~W & 0 & 177.94°~W\\
+ZQN--HNL & 05:51:35, 41.15°~S, 171.87°~E & 14:16:50, 17.03°~N, 157.76°~W & 503 & 165.42°~W\\
+KOA--MEL & 07:34:09, 18.69°~N, 159.93°~W & 17:11:45, 35.21°~S, 149.46°~E & 274 & 176.36°~W\\
+LAX--AKL & 08:46:14, 31.71°~N, 121.21°~W & 19:58:27, 34.56°~S, 179.42°~E & 22 & 149.14°~W\\
+AKL--LAX & 09:10:40, 34.58°~S, 179.39°~E & 19:34:40, 31.47°~N, 121.27°~W & 18 & 149.03°~W\\
+SFO--AKL & 08:00:54, 35.15°~N, 126.54°~W & 19:21:45, 33.83°~S, 178.62°~E & 30 & 154.56°~W\\
+AKL--SFO & 03:41:18, 33.04°~S, 177.33°~E & 13:56:17, 37.38°~N, 127.94°~W & 113 & 167.10°~W\\
+LAX--SYD & 08:44:48, 31.31°~N, 122.62°~W & 22:07:49, 29.53°~S, 152.25°~E & 748 & 170.12°~W\\
+SYD--LAX & 01:35:39, 31.21°~S, 155.41°~E & 13:13:34, 34.10°~N, 123.79°~W & 216 & 175.46°~W\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+Oceanic reports are reports more than 500~km from both airports. Over open ocean the reports stop where no ground receiver hears the
+aircraft; the equator crossing is where the reported track, with its gaps joined by a great circle, meets the equator.
+
+\fig{c3_tracks.png}{0.97}{(a) The twelve flights of Table~\ref{F-tab:c3fl}: position reports (solid) and gaps joined by a great circle (dashed). Every one crosses the equator and the 180° line. (b) For each flight: the speed the globe distance needs (blue), the speed the sheet distance needs (orange), and the aircraft's own broadcast ground speed (black bar). ADS-B: adsb.lol, ODbL 1.0. Land: Natural Earth, 1:110m. Source: \gh{papers/followup/scripts/c3_flights.py}{script c3}\_flights.}{F-fig:c3tracks}
+
+Over all 170 flights, the globe distance needs $\hbx{0.87}$ to $\hbx{1.13}$ times the aircraft's broadcast cruise ground speed
+(median 0.98); the sheet distance needs $\hbx{1.69}$ to $\hbx{4.82}$ times it (median 2.74).
+
+\ahead{\thesection.3 Island routes from Honolulu}
+Alaska Airlines flies Honolulu to Pago Pago and to Papeete, and Fiji Airways flies Honolulu to Nadi. No open ADS-B receiver reported any
+aircraft within \qty{1141}{km} of Nadi, \qty{1309}{km} of Pago Pago or \qty{1437}{km} of Papeete on the days searched, so only the
+Honolulu end of each flight is recorded. On two of the routes, one aircraft's last report going out and its first report coming back
+bound the round trip.
+
+\begin{tbl}{Island round trips from Honolulu: one aircraft, last ADS-B report outbound and first report inbound (measured). The time between them holds both flights and the ground stop, so the speeds are lower bounds. Distances: report to island airport to report (computed).}{F-tab:c3rt}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lLrrrrr@{}}
+\toprule
+Island & Aircraft, reports (UTC) & Time & Globe & Sheet & Globe $\geq$ & Sheet $\geq$\\
+ & & h & km & km & km/h & km/h\\
+\midrule
+Pago Pago & a45233, ASA865 out 1 Dec 03:18:43 at 18.25°~N, 159.36°~W; ASA866 back 15:13:38 at 18.24°~N, 159.76°~W & \me{11.915} & 7,611 & \sh{74,181} & 639 & \sh{6,226}\\
+Papeete & a4470e, ASA881 out 29 Nov 02:11:33 at 18.09°~N, 155.71°~W; ASA882 back 14:17:30 at 16.56°~N, 157.80°~W & \me{12.099} & 7,878 & \sh{72,723} & 651 & \sh{6,011}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{Scheduled block times (gate to gate) of the island routes and of Air New Zealand to Auckland, with the speed each distance needs (equation~\ref{F-eq:v}). Source: FlightConnections (2026), accessed 2 December 2026.}{F-tab:c3sched}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lLrrrrr@{}}
+\toprule
+Route & Flight & Block min & Globe km & Sheet km & Globe needs km/h & Sheet needs km/h\\
+\midrule
+HNL--PPG & Alaska AS 865 & 345 & 4,184 & \sh{36,754} & 728 & \sh{6,392}\\
+PPG--HNL & Alaska AS 866 & 335 & 4,184 & \sh{36,754} & 749 & \sh{6,583}\\
+HNL--PPT & Alaska AS 881 & 355 & 4,395 & \sh{36,037} & 743 & \sh{6,091}\\
+PPT--HNL & Alaska AS 882 & 355 & 4,395 & \sh{36,037} & 743 & \sh{6,091}\\
+HNL--NAN & Fiji Airways FJ 821 & 410 & 5,090 & \sh{36,379} & 745 & \sh{5,324}\\
+NAN--HNL & Fiji Airways FJ 820 & 395 & 5,090 & \sh{36,379} & 773 & \sh{5,526}\\
+HNL--AKL & Air New Zealand NZ 9 & 535 & 7,063 & \sh{33,972} & 792 & \sh{3,810}\\
+AKL--HNL & Air New Zealand NZ 10 & 510 & 7,063 & \sh{33,972} & 831 & \sh{3,997}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad In four days the open ADS-B archive holds $\mbx{170}$ flown flights that cross the equator in the Pacific between
+the two quadrants, $\mbx{162}$ of them across the 180° line as well: Honolulu and Kona to Auckland, Sydney, Brisbane, Queenstown and
+Melbourne, and Los Angeles and San Francisco to Auckland and Sydney. Each flight's time fits the globe distance at the aircraft's own
+ground speed; the sheet distance needs 1.7 to 4.8 times that speed.
+
+\begin{tbl}{Section~\ref{F-sec:c3}: sub-claims, each with its own \HI{} and \HO{}.}{F-tab:c3v}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Speaker's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``Like like who's going north and south from from uh from the Pacific Ocean. [...] who's going north to south past the equator in the Pacific Ocean'' (\yt{FN}{5017}{[1:23:37]}) & No flight crosses the kitty corner (north to south past the equator in the Pacific, across the 180° line). & Flights cross the kitty corner. & \FTF & 162 flown flights in 4 days cross the equator and the 180° line.\\ \hline
+2 & ``You can go you can go uh across the lines on the blue side of the ball, but you can't go over Kitty corner'' (\yt{FN}{4356}{[1:12:36]}) & Flights in this zone cover the sheet's distances. & Flights in this zone do not cover the sheet's distances. & \FTF & Sheet needs 2,206 to 4,204~km/h; the aircraft broadcast 813 to 1,016~km/h.\\ \hline
+\end{tabularx}\gridend
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 2. None is met. \FTF
+\Hconc
+\end{conclbox}

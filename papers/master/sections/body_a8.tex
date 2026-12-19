@@ -1,0 +1,251 @@
+% ---------------------------------------------------------------- A8
+\clearpage
+\section{Laser ranging: every satellite, every direction \FTF}\label{R-sec:a8}
+\begin{amendbox}{A8. Laser ranging: every satellite, every direction}
+\textbf{What it is.} ILRS laser normal points for 20 satellites from 27 stations in both hemispheres, 1 to 10 December 2026 (Sentinel-6A:
+23 November to 10 December 2026). Every range is a measured light time (International Laser Ranging Service, 2026b; Pearlman et al., 2019).
+\textbf{Applies to:} \hyperref[R-sec:c1]{section~\ref*{R-sec:c1}}, \hyperref[R-sec:c4]{section~\ref*{R-sec:c4}}.
+\bhead{Conditions for falsifiability of \HO{} (\HO{} of the claim it applies to)}
+Laser ranges near \qty{100}{km}, and satellites ranged from stations north and south of the equator that do not cross between them in the measured times.
+
+\textbf{The claim restated.}
+\q{``So, you'd have to be at 3600 degree uh 3600 amps or whatever the static charge is on the outside of the item that you're sitting up there going in this C circuit.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{2312}{38:32}}
+\q{``just like a rocket going up to whatever it was 61 62 miles.''}
+  {Speaker: the presenter}{\vsrc{S13}, \yt{S13}{3902}{65:02}}
+
+\textbf{Method.} A laser station fires a short pulse at a satellite that carries reflectors and times the echo. The range is the two-way
+time multiplied by $c/2$ ($c = \qty{299792.458}{km/s}$). Each normal point is the mean of many echoes over a few seconds to a few minutes.
+Every pass was run through \gh{apps/}{Doppler Kit}'s laser mode. It reads the same records and fits a straight path past the station within 3 minutes
+of the shortest range. That gives the closest distance $d$ and the speed $v$ from the ranges alone. Station positions come from the ILRS
+site logs (International Laser Ranging Service, 2026a). Some stations also log the telescope's own pointing angle from its encoders (CRD
+record 30, origin 3 = measured; ILRS Data Format and Procedures Working Group, 2019). Where they do, the range and the measured elevation
+give the height on a flat plane. No orbit and no globe enter.
+
+\bhead{Laser range from the time of flight (standard definition used)}
+\begin{equation}\label{R-eq:a8slr}
+r = \frac{c\,t_\text{tof}}{2},\qquad h_\text{flat} = r\sin e
+\end{equation}
+\begin{where}
+\item $r$: one-way range from the station to the satellite, km. $t_\text{tof}$: measured two-way time of flight of the pulse, s.
+\item $c$: speed of light, \qty{299792.458}{km/s}.
+\item $e$: elevation of the telescope, measured by its encoders, degrees. $h_\text{flat}$: height above the tangent plane at the station (the level plane square to the station's vertical, the 0° elevation plane), measured along the vertical, km.
+\end{where}
+The same equation as equation~\ref{R-eq:slr}, applied to every satellite. The range is the distance to the satellite; with the measured
+elevation, the flat-plane height needs no orbit and no globe.
+\worked The shortest range of any satellite, \qty{442.9}{km} (Swarm A, Arequipa), is a time of flight of
+$2\times\num{442.9}/\num{299792.458} = \mbx{\qty{2.955}{ms}}$. Swarm A at Izana: $r = \qty{697}{km}$ at $e = \ang{33.7}$, so
+$h_\text{flat} = \num{697}\times\sin\ang{33.7} = \mbx{\qty{387}{km}}$. At that elevation a satellite \qty{100}{km} up would be
+$\num{100}/\sin\ang{33.7} = \mbx{\qty{180}{km}}$ away.
+
+\bhead{Straight-path fit of one pass (\gh{apps/}{Doppler Kit} laser mode)}
+\begin{equation}\label{R-eq:a8fit}
+r(t)^2 = d^2 + \bigl(v\,(t - t_0)\bigr)^2
+\end{equation}
+\begin{where}
+\item $r(t)$: measured range at time $t$, km. $d$: closest distance of the straight path to the station, km.
+\item $v$: speed of the satellite past the station, km/s. $t_0$: time of the closest approach, s.
+\end{where}
+The fit gives the satellite's own speed past each station from the ranges of one pass, within 3 minutes of the shortest range.
+\worked Stella past Yarragadee, 2026-12-06: shortest measured range \qty{833.4}{km}; the fit gives $d = \mbx{\qty{832.8}{km}}$ and $v = \mbx{\qty{7.081}{km/s}}$ (Figure~\ref{R-fig:a8dk1}).
+
+\fig{slr_min_range.png}{0.92}{Shortest measured laser range for each of the 20 satellites (log scale). The red line is 100~km, the height the presenter gives. Each blue bar spans the shortest range at each station, from the lowest to the highest. Source: ILRS normal points via EDC; \gh{claim-tests/scripts/06_slr.py}{claim-test script 06}.}{R-fig:a8min}
+
+\begin{tbl}{A8 data.}{R-tab:a8data}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Data & Value\\
+\midrule
+Window & 1 to 10 December 2026 (Sentinel-6A: 23 November to 10 December 2026)\\
+Satellites / stations / passes / measured ranges & 20 / 27 / 1,441 / 17,274\\
+Stations, south to north (ILRS site log positions) & Yarragadee, Australia (29.0° S), Hartebeesthoek, South Africa (25.9° S), Papeete, Tahiti (17.6° S), Arequipa, Peru (16.5° S), Haleakala, Hawaii (20.7° N), Izana, Tenerife (28.3° N), Wuhan, China (30.5° N), Shanghai, China (31.1° N), Monument Peak, USA (32.9° N), Simosato, Japan (33.6° N), Tsukuba, Japan (36.1° N), San Fernando, Spain (36.5° N), Greenbelt, USA (39.0° N), Beijing, China (39.6° N), Yebes, Spain (40.5° N), Matera, Italy (40.6° N), Grasse, France (43.8° N), Changchun, China (43.8° N), Katzively, Crimea (44.4° N), Graz, Austria (47.1° N), Wettzell, Germany (49.1° N), Herstmonceux, UK (50.9° N), Badary, Russia (51.8° N), Irkutsk, Russia (52.2° N), Potsdam, Germany (52.4° N), Mendeleevo, Russia (56.0° N), Svetloe, Russia (60.5° N)\\
+Repeated passes in the files counted once & 60\\
+Shortest measured range of any satellite at any station & 442.9 km, 4.4 times 100 km (62 miles)\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{A8: shortest measured laser range per satellite, 1 to 10 December 2026 (Sentinel-6A from 23 November). Every range is measured.}{R-tab:a8sat}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lLrLlr@{}}
+\toprule
+Satellite & Stations (south to north) & Passes & Shortest measured range (station, UTC) & Each station's shortest & $\div$ 100 km\\
+\midrule
+Swarm A & 10 (29.0° S to 52.4° N) & 21 & \me{442.9 km}, Arequipa, Peru, 2026-12-09 22:57 UTC & 443 to 926 km & 4$\times$\\
+Swarm B & 10 (29.0° S to 52.2° N) & 33 & \me{483.0 km}, Greenbelt, USA, 2026-12-09 07:04 UTC & 483 to 708 km & 5$\times$\\
+ICESat-2 & 5 (29.0° S to 52.4° N) & 26 & \me{533.6 km}, Greenbelt, USA, 2026-12-08 22:12 UTC & 534 to 658 km & 5$\times$\\
+CryoSat-2 & 14 (29.0° S to 52.4° N) & 65 & \me{725.0 km}, Graz, Austria, 2026-12-03 15:12 UTC & 725 to 1,080 km & 7$\times$\\
+Stella & 22 (29.0° S to 52.4° N) & 109 & \me{808.4 km}, Wettzell, Germany, 2026-12-05 20:22 UTC & 808 to 1,481 km & 8$\times$\\
+Sentinel-3A & 9 (29.0° S to 52.4° N) & 51 & \me{811.9 km}, Arequipa, Peru, 2026-12-01 02:56 UTC & 812 to 955 km & 8$\times$\\
+Sentinel-3B & 10 (29.0° S to 52.4° N) & 47 & \me{824.5 km}, Greenbelt, USA, 2026-12-01 02:33 UTC & 824 to 1,578 km & 8$\times$\\
+Starlette & 17 (29.0° S to 52.4° N) & 176 & \me{849.3 km}, Yarragadee, Australia, 2026-12-02 12:06 UTC & 849 to 1,420 km & 8$\times$\\
+Jason-3 & 15 (29.0° S to 52.4° N) & 87 & \me{1,327.5 km}, Yebes, Spain, 2026-12-10 04:01 UTC & 1,327 to 1,683 km & 13$\times$\\
+Sentinel-6A & 20 (29.0° S to 52.4° N) & 173 & \me{1,355.6 km}, Irkutsk, Russia, 2026-12-07 06:49 UTC & 1,356 to 1,962 km & 14$\times$\\
+LARES & 16 (29.0° S to 52.4° N) & 112 & \me{1,457.6 km}, Greenbelt, USA, 2026-12-09 10:16 UTC & 1,458 to 2,084 km & 15$\times$\\
+Ajisai & 19 (29.0° S to 52.4° N) & 205 & \me{1,499.3 km}, Changchun, China, 2026-12-09 16:42 UTC & 1,499 to 2,539 km & 15$\times$\\
+LAGEOS-2 & 14 (29.0° S to 52.4° N) & 102 & \me{5,696.7 km}, Yarragadee, Australia, 2026-12-06 11:09 UTC & 5,697 to 6,416 km & 57$\times$\\
+LARES-2 & 19 (29.0° S to 56.0° N) & 116 & \me{5,930.7 km}, Matera, Italy, 2026-12-04 11:27 UTC & 5,931 to 7,552 km & 59$\times$\\
+LAGEOS-1 & 18 (29.0° S to 60.5° N) & 93 & \me{5,937.9 km}, Izana, Tenerife, 2026-12-07 00:25 UTC & 5,938 to 7,085 km & 59$\times$\\
+Etalon-2 & 6 (28.3° N to 47.1° N) & 14 & \me{19,280.1 km}, Graz, Austria, 2026-12-07 15:26 UTC & 19,280 to 20,231 km & 193$\times$\\
+Etalon-1 & 3 (39.0° N to 40.6° N) & 5 & \me{19,603.0 km}, Yebes, Spain, 2026-12-08 10:35 UTC & 19,603 to 20,121 km & 196$\times$\\
+BeiDou-3 M3 & 2 (40.6° N to 43.8° N) & 2 & \me{21,763.3 km}, Changchun, China, 2026-12-07 20:05 UTC & 21,763 to 21,979 km & 218$\times$\\
+Galileo 214 & 2 (31.1° N to 43.8° N) & 2 & \me{23,375.2 km}, Changchun, China, 2026-12-10 18:05 UTC & 23,375 to 23,817 km & 234$\times$\\
+Galileo 210 & 2 (43.8° N to 47.1° N) & 2 & \me{23,391.9 km}, Graz, Austria, 2026-12-02 12:54 UTC & 23,392 to 23,422 km & 234$\times$\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{A8 per satellite, continued. The flat-plane height uses only measured values (range $\times$ sin of the telescope's measured elevation, equation~\ref{R-eq:a8slr}). The last column is computed from the CelesTrak element sets (epochs 2026-12-08, 2026-12-10, 2026-12-11) and serves only as a check.}{R-tab:a8sat2}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lLlLL@{}}
+\toprule
+Satellite & Height on a flat plane (measured range at measured elevation, station) & Shortest repeat at one station (measured) & North-south pairs under 60 min & Height band; period; inclination (element set, computed)\\
+\midrule
+Swarm A & 387 km (697 km at 33.7°, Izana, Tenerife) & 674.7 min & 1 (1 north, 0 south) & 415 to 419 km; 92.8 min; 87.3°\\
+Swarm B & 456 km (708 km at 40.1°, Izana, Tenerife) & 93.5 min & 3 (1 north, 2 south) & 482 to 487 km; 94.1 min; 87.7°\\
+ICESat-2 & no measured angles in the files & 93.8 min & 4 (3 north, 1 south) & 485 to 491 km; 94.2 min; 92.0°\\
+CryoSat-2 & 718 km (742 km at 75.5°, Izana, Tenerife) & 97.8 min & 7 (4 north, 3 south) & 725 to 728 km; 99.2 min; 92.0°\\
+Stella & 800 km (822 km at 76.6°, Tsukuba, Japan) & 97.5 min & 14 (10 north, 4 south) & 802 to 813 km; 100.9 min; 98.8°\\
+Sentinel-3A & no measured angles in the files & 99.0 min & 6 (6 north, 0 south) & 809 to 810 km; 100.9 min; 98.6°\\
+Sentinel-3B & no measured angles in the files & 97.6 min & 5 (4 north, 1 south) & 809 to 811 km; 100.9 min; 98.6°\\
+Starlette & 1,060 km (1,070 km at 82.4°, Izana, Tenerife) & 105.2 min & 43 (12 north, 31 south) & 812 to 1,114 km; 104.2 min; 49.8°\\
+Jason-3 & 1,300 km (1,406 km at 67.6°, Tsukuba, Japan) & 110.2 min & 7 (2 north, 5 south) & 1,312 to 1,324 km; 111.8 min; 66.0°\\
+Sentinel-6A & 1,331 km (1,418 km at 69.8°, Tsukuba, Japan) & 109.1 min & 19 (13 north, 6 south) & 1,339 to 1,351 km; 112.4 min; 66.0°\\
+LARES & 1,505 km (1,566 km at 73.8°, Tsukuba, Japan) & 114.4 min & 15 (12 north, 3 south) & 1,442 to 1,460 km; 114.7 min; 69.5°\\
+Ajisai & 1,480 km (1,522 km at 76.5°, Izana, Tenerife) & 116.4 min & 43 (15 north, 28 south) & 1,486 to 1,503 km; 115.7 min; 50.0°\\
+LAGEOS-2 & 5,861 km (5,909 km at 82.8°, Izana, Tenerife) & 227.5 min & 1 (1 north, 0 south) & 5,623 to 5,959 km; 222.5 min; 52.6°\\
+LARES-2 & 5,865 km (5,936 km at 81.1°, Tsukuba, Japan) & 220.1 min & 5 (0 north, 5 south) & 5,889 to 5,903 km; 225.4 min; 70.1°\\
+LAGEOS-1 & 5,894 km (5,938 km at 83.0°, Izana, Tenerife) & 193.8 min & 3 (0 north, 3 south) & 5,846 to 5,955 km; 225.5 min; 109.8°\\
+Etalon-2 & 15,976 km (20,197 km at 52.3°, Izana, Tenerife) & 1,321.6 min & none: no southern pass in the window & 19,075 to 19,182 km; 675.4 min; 64.8°\\
+Etalon-1 & no measured angles in the files & 1,317.2 min & none: no southern pass in the window & 19,073 to 19,193 km; 675.6 min; 65.1°\\
+BeiDou-3 M3 & no measured angles in the files & one pass per station & none: no southern pass in the window & 21,516 to 21,554 km; 773.2 min; 56.8°\\
+Galileo 214 & no measured angles in the files & one pass per station & none: no southern pass in the window & 23,225 to 23,233 km; 844.7 min; 55.6°\\
+Galileo 210 & no measured angles in the files & one pass per station & none: no southern pass in the window & 23,227 to 23,232 km; 844.7 min; 55.0°\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+8 satellites (LAGEOS-2, LARES-2, LAGEOS-1, Etalon-2, Etalon-1, BeiDou-3 M3, Galileo 214, Galileo 210) were never closer than \qty{5697}{km}
+to any station. Galileo 210 was never closer than \qty{23392}{km}. On a flat plane, with the telescope's own elevation, the heights are
+387 to \qty{15976}{km}. The lowest of these is Swarm A: \qty{697}{km} measured at 33.7° elevation. At that elevation a satellite
+\qty{100}{km} up would be \qty{180}{km} away.
+
+\ahead{North and south of the equator, minutes apart}
+A north-south pair is one satellite ranged at a station 15°~S or farther south and at a station 15°~N or farther north, with the two
+shortest ranges under 60 minutes apart. 176 such pairs were found; 106 are different satellite and station pairs. The satellite crossed the
+equator between the two measurements.
+
+\begin{tbl}{A8: the 14 north-south pairs with the shortest time between them (of 106 different satellite and station pairs). The satellite crossed the equator between the two measurements.}{R-tab:a8ns}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lLLrrl@{}}
+\toprule
+Satellite & First station, UTC & Second station, UTC & Time between (measured) & Shortest ranges (measured) & Direction\\
+\midrule
+Sentinel-6A & Wuhan, China (30.5° N), 11-24 11:40 UTC & Yarragadee, Australia (29.0° S), 11-24 11:52 UTC & 11.9 min & 2,881 / 2,834 km & moving south\\
+ICESat-2 & Greenbelt, USA (39.0° N), 12-09 09:39 UTC & Arequipa, Peru (16.5° S), 12-09 09:53 UTC & 13.6 min & 1,314 / 658 km & moving south\\
+Sentinel-6A & Yarragadee, Australia (29.0° S), 11-30 20:26 UTC & Shanghai, China (31.1° N), 11-30 20:40 UTC & 13.9 min & 2,197 / 2,627 km & moving north\\
+Sentinel-6A & Yarragadee, Australia (29.0° S), 11-30 20:26 UTC & Simosato, Japan (33.6° N), 11-30 20:40 UTC & 13.9 min & 2,197 / 1,907 km & moving north\\
+CryoSat-2 & Greenbelt, USA (39.0° N), 12-09 08:55 UTC & Arequipa, Peru (16.5° S), 12-09 09:10 UTC & 14.7 min & 914 / 941 km & moving south\\
+Stella & Arequipa, Peru (16.5° S), 12-09 03:08 UTC & Greenbelt, USA (39.0° N), 12-09 03:23 UTC & 14.8 min & 921 / 1,295 km & moving north\\
+Sentinel-3A & Arequipa, Peru (16.5° S), 12-01 02:56 UTC & Greenbelt, USA (39.0° N), 12-01 03:11 UTC & 15.2 min & 812 / 1,086 km & moving north\\
+Swarm B & Shanghai, China (31.1° N), 12-05 18:19 UTC & Yarragadee, Australia (29.0° S), 12-05 18:34 UTC & 15.5 min & 536 / 605 km & moving south\\
+Stella & Yarragadee, Australia (29.0° S), 12-04 13:44 UTC & Shanghai, China (31.1° N), 12-04 14:00 UTC & 15.8 min & 1,599 / 1,045 km & moving north\\
+Ajisai & Greenbelt, USA (39.0° N), 12-09 09:09 UTC & Arequipa, Peru (16.5° S), 12-09 09:25 UTC & 16.2 min & 2,612 / 2,010 km & moving south\\
+CryoSat-2 & Yarragadee, Australia (29.0° S), 12-05 08:12 UTC & Shanghai, China (31.1° N), 12-05 08:29 UTC & 16.2 min & 1,038 / 886 km & moving north\\
+Sentinel-6A & Arequipa, Peru (16.5° S), 12-08 08:19 UTC & Greenbelt, USA (39.0° N), 12-08 08:36 UTC & 17.1 min & 1,453 / 2,535 km & moving north\\
+Swarm A & Yarragadee, Australia (29.0° S), 12-05 10:34 UTC & Shanghai, China (31.1° N), 12-05 10:52 UTC & 17.7 min & 647 / 812 km & moving north\\
+Stella & Simosato, Japan (33.6° N), 12-04 01:05 UTC & Yarragadee, Australia (29.0° S), 12-04 01:23 UTC & 17.7 min & 867 / 1,216 km & moving south\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{A8: far south and far north within one orbit. Pairs of a station 25°~S or farther south and one 45°~N or farther north, inside one element-set period.}{R-tab:a8far}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lLlLlrr@{}}
+\toprule
+Satellite & Southern station & UTC & Northern station & UTC & Time between & Shortest ranges\\
+\midrule
+Sentinel-3B & Hartebeesthoek, South Africa (25.9° S) & 12-07 19:50 & Graz, Austria (47.1° N) & 12-07 20:10 & 19.7 min & 1,273 / 859 km\\
+Sentinel-3B & Hartebeesthoek, South Africa (25.9° S) & 12-03 19:54 & Graz, Austria (47.1° N) & 12-03 20:14 & 19.8 min & 1,279 / 851 km\\
+Sentinel-3A & Hartebeesthoek, South Africa (25.9° S) & 12-03 20:31 & Graz, Austria (47.1° N) & 12-03 20:52 & 21.3 min & 914 / 1,020 km\\
+Sentinel-3A & Hartebeesthoek, South Africa (25.9° S) & 12-01 19:43 & Potsdam, Germany (52.4° N) & 12-01 20:05 & 22.0 min & 1,386 / 864 km\\
+Stella & Hartebeesthoek, South Africa (25.9° S) & 12-01 20:08 & Potsdam, Germany (52.4° N) & 12-01 20:30 & 22.1 min & 931 / 826 km\\
+Starlette & Hartebeesthoek, South Africa (25.9° S) & 12-01 03:42 & Irkutsk, Russia (52.2° N) & 12-01 04:10 & 27.3 min & 1,643 / 1,380 km\\
+Starlette & Hartebeesthoek, South Africa (25.9° S) & 12-02 02:11 & Irkutsk, Russia (52.2° N) & 12-02 02:42 & 30.5 min & 1,139 / 1,424 km\\
+Starlette & Yarragadee, Australia (29.0° S) & 12-02 13:56 & Graz, Austria (47.1° N) & 12-02 13:22 & 34.0 min & 1,849 / 1,331 km\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\fig{slr_map.png}{0.98}{The laser stations (positions from the ILRS site logs) and the north-south pairs. Each line joins two stations that ranged the same satellite under 60 minutes apart, along the great circle between them. Red: that line crosses the equator within 40° of the 180° line. Land: Natural Earth. Source: \gh{claim-tests/scripts/06_slr.py}{claim-test script 06}.}{R-fig:a8map}
+
+\ahead{The presenter's zone: across the equator near the 180° line}
+The lowest speed that links two passes follows from the measured ranges alone.
+
+\bhead{Lowest speed between two passes: triangle inequality (standard definition used)}
+\begin{equation}\label{R-eq:a8bound}
+v_\text{min} = \max_{i,j}\ \frac{D - r_{1,i} - r_{2,j}}{\lvert t_{2,j} - t_{1,i}\rvert}
+\end{equation}
+\begin{where}
+\item $v_\text{min}$: lowest speed at which the satellite can link the two passes, km/s.
+\item $D$: distance between the two stations, km: the straight line on the globe (ILRS site log positions) or the distance on the presenter's sheet (his grid, digitised, equation~\ref{R-eq:sheet}).
+\item $r_{1,i}$, $r_{2,j}$: measured ranges from the first and the second station, km, at times $t_{1,i}$ and $t_{2,j}$, s.
+\end{where}
+If the stations are $D$ apart and the satellite is $r_1$ from the first station and $r_2$ from the second, the satellite moved at least
+$D - r_1 - r_2$ between the two times. This is true on any flat sheet or in any space. The script takes the largest such value over every
+pair of measured ranges in the two passes and divides by their time apart.
+\worked Ajisai, Changchun 16:42:59 to Papeete 17:17:48 UTC on 9 December 2026, \qty{34.8}{min} (\qty{2088.3}{s}) apart, shortest ranges
+\qty{1499.3}{km} and \qty{2539.3}{km}. With the two shortest ranges alone:
+\begin{align*}
+\text{globe: } (\num{9647.9} - \num{1499.3} - \num{2539.3})/\num{2088.3} &= \hbx{\qty{2.69}{km/s}},\\
+\text{sheet: } (\num{34801.7} - \num{1499.3} - \num{2539.3})/\num{2088.3} &= \hbx{\qty{14.73}{km/s}}.
+\end{align*}
+The largest value over every pair of normal points gives $\hbx{\qty{2.77}{km/s}}$ on the globe and $\hbx{\qty{16.02}{km/s}}$ on the sheet.
+\gh{apps/}{Doppler Kit} measures the satellite at $\mbx{\text{5.84 to 6.07 km/s}}$.
+
+\begin{tbl}{A8: north-south pairs whose station line crosses the equator near the 180° line, in the presenter's zone. Lowest speeds from equation~\ref{R-eq:a8bound}; measured speeds from equation~\ref{R-eq:a8fit}.}{R-tab:a8zone}
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}lLP{0.85cm}P{1.55cm}P{0.95cm}P{1.05cm}P{0.95cm}P{1.3cm}P{0.95cm}P{1.4cm}@{}}
+\toprule
+Satellite & Stations and UTC (measured) & Time between & Shortest ranges & Crosses equator at & Globe, straight line & Lowest speed, globe (km/s) & Presenter's sheet & Lowest speed, sheet (km/s) & Measured speed (\gh{apps/}{Doppler Kit}, km/s)\\
+\midrule
+Ajisai & Changchun, China (43.8° N) 12-09 16:42\newline Papeete, Tahiti (17.6° S) 12-09 17:17 & 34.8 min & 1,499 / 2,539 km & 167° W & 9,648 km & \me{2.77} & 34,802 km & \sh{16.02} & \me{5.84 to 6.07}\\
+Stella & Matera, Italy (40.6° N) 12-10 19:46\newline Papeete, Tahiti (17.6° S) 12-10 20:29 & 42.4 min & 1,121 / 1,455 km & 142° W & 12,423 km & \me{3.98} & 25,179 km & \sh{9.27} & \me{7.02 to 7.12}\\
+Sentinel-6A & Papeete, Tahiti (17.6° S) 11-23 16:04\newline Herstmonceux, UK (50.9° N) 11-23 16:47 & 43.1 min & 1,518 / 1,372 km & 140° W & 11,937 km & \me{3.60} & 25,913 km & \sh{9.69} & \me{6.31 to 6.33}\\
+Sentinel-3B & Papeete, Tahiti (17.6° S) 12-02 08:34\newline Graz, Austria (47.1° N) 12-02 09:18 & 43.5 min & 1,054 / 962 km & 144° W & 12,254 km & \me{3.99} & 25,826 km & \sh{9.57} & \me{7.07 to 7.09}\\
+Sentinel-6A & Papeete, Tahiti (17.6° S) 11-23 16:04\newline Wettzell, Germany (49.1° N) 11-23 16:49 & 44.8 min & 1,518 / 1,677 km & 143° W & 12,168 km & \me{3.44} & 25,977 km & \sh{9.07} & \me{6.31 to 6.34}\\
+Sentinel-6A & Papeete, Tahiti (17.6° S) 11-23 16:04\newline Graz, Austria (47.1° N) 11-23 16:51 & 47.5 min & 1,518 / 1,870 km & 144° W & 12,254 km & \me{3.11} & 25,826 km & \sh{7.96} & \me{6.29 to 6.31}\\
+Ajisai & Yarragadee, Australia (29.0° S) 12-10 01:07\newline Monument Peak, USA (32.9° N) 12-10 01:57 & 49.3 min & 2,581 / 1,584 km & 171° E & 11,811 km & \me{2.73} & 33,527 km & \sh{11.62} & \me{5.83 to 6.09}\\
+Sentinel-6A & Matera, Italy (40.6° N) 11-24 05:27\newline Papeete, Tahiti (17.6° S) 11-24 06:20 & 52.5 min & 2,361 / 2,288 km & 142° W & 12,423 km & \me{2.60} & 25,179 km & \sh{7.08} & \me{6.17 to 6.29}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+In the zone, the sheet needs 7.08 to \qty{16.02}{km/s}. The globe needs 2.60 to \qty{3.99}{km/s}. \gh{apps/}{Doppler Kit} measures 5.83 to
+\qty{7.12}{km/s}. Over all 98 north-south pairs of the near satellites (shortest range under \qty{3000}{km}), 87 need more speed on the
+sheet than the satellite's measured speed. The globe needs less than the measured speed in all 98. For the high satellites \gh{apps/}{Doppler Kit}'s
+straight path does not apply. There the sheet still needs up to \qty{20.3}{km/s} (LAGEOS-1, LAGEOS-2, LARES-2); on the globe the station
+distance is shorter than the two ranges together, so no minimum speed follows.
+
+\noindent\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/slr_dk_stella_yarragadee.jpg}
+\captionof{figure}{\gh{apps/}{Doppler Kit}, Laser tab (plot panel): Stella past Yarragadee (29.0°~S), 2026-12-06 14:27 UTC. Measured ranges (blue), shortest 833.4~km; straight-path fit $d = \qty{832.8}{km}$, $v = \qty{7.081}{km/s}$. Source: \gh{apps/}{Doppler Kit} render.}\label{R-fig:a8dk1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/slr_dk_sentinel6a_tahiti.jpg}
+\captionof{figure}{\gh{apps/}{Doppler Kit}, Laser tab (plot panel): Sentinel-6A past Papeete, Tahiti (17.6°~S), in the presenter's zone, 2026-11-24 06:16 UTC. Shortest range 2,287.9~km; $d = \qty{2287.8}{km}$, $v = \qty{6.170}{km/s}$. Source: \gh{apps/}{Doppler Kit} render.}\label{R-fig:a8dk2}
+\end{minipage}
+\par\addvspace{6pt}
+
+\textbf{Missing.} No GLONASS normal points on the archive used. No pass from Mount Stromlo, San Juan, McDonald or Ny-Ålesund in these files
+for 1 to 10 December 2026. Etalon, Galileo and BeiDou were ranged only from northern stations in the window. Sentinel-3A/3B and ICESat-2
+files carry no measured angles.
+
+\textbf{What it shows for the claim.} The presenter puts every satellite 62 miles (100 km) up, held at one latitude. The laser puts the
+nearest satellite \qty{443}{km} from the nearest station and the farthest ones \qty{23392}{km} and more away. The same satellites cross the
+equator between stations in the south and the north minutes apart: 106 station pairs. Across the equator near the 180° line his sheet needs
+speeds above the satellites' measured speeds.
+
+\textbf{Related claim:} Satellites 62 miles up at one latitude (section~\ref{R-sec:c1}). Outcome for \HO{} of section~\ref{R-sec:c1}: \FTF
+\Hconc
+\end{amendbox}

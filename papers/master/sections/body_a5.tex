@@ -1,0 +1,85 @@
+% ---------------------------------------------------------------- A5
+\clearpage
+\section{Pings and traceroutes: the Guam bound \FTF}\label{R-sec:a5}
+\begin{amendbox}{A5. Pings and traceroutes: the Guam bound}
+\textbf{What it is.} Globalping probes ran mtr (traceroute with repeated pings) to hosts on both islands. No probe sits on either island,
+but the probe in Guam reaches both.
+\textbf{Applies to:} \hyperref[R-sec:c4]{section~\ref*{R-sec:c4}}.
+\bhead{Conditions for falsifiability of \HO{} (\HO{} of the claim it applies to)}
+Round-trip times from Guam to both islands long enough for the sheet distance of \qty{39853}{km} between them.
+
+\bhead{Light-time bound on a distance (standard definition used)}
+\begin{equation}\label{R-eq:ping}
+d_{AB} \le d_{GA} + d_{GB} \le \frac{c}{2}\left(\mathit{RTT}_{GA} + \mathit{RTT}_{GB}\right)
+\end{equation}
+\begin{where}
+\item $d_{AB}$: distance between the two islands, km. $d_{GA}$, $d_{GB}$: path lengths from the Guam probe to each island, km.
+\item $\mathit{RTT}$: minimum measured round-trip time, s. $c$: vacuum speed of light, \qty{299792.458}{km/s}.
+\end{where}
+A signal cannot go faster than light, so half the round trip times $c$ is the longest a one-way path can be. The paths Guam to Tarawa and
+Guam to Nauru together are at least as long as Tarawa to Nauru, on any shape of the Earth (triangle inequality). The bound uses the vacuum
+speed of light because part of a path may run over satellites.
+\worked $(\num{35.68} + \num{105.49})/2\ \text{ms} \times c = \num{0.070585}\ \text{s}\times\qty{299792.458}{km/s} = \mbx{\qty{21161}{km}}$ (round trips and $c$ alone).
+
+\begin{tbl}{The Guam bound.}{R-tab:a5}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Path & Minimum round trip (ms)\\
+\midrule
+Guam to Nauru (Cenpac Net) & 35.68\\
+Guam to Tarawa (Ocean Link Kiribati) & 105.49\\
+\textbf{Tarawa to Nauru, at most} & (35.68 + 105.49) / 2 ms $\times$ $c$ = \me{21,161 km} at the vacuum speed of light; 14,415 km at the speed in fibre\\
+Presenter's sheet & \sh{39,853 km}: needs at least 266 ms for the two round trips together\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\noindent\begin{minipage}[t]{0.45\linewidth}
+\captionof{table}{Traceroute: Guam to Nauru (hop round trips).}\label{R-tab:a5n}
+\footnotesize\begin{tabularx}{\linewidth}{@{}rlLr@{}}
+\toprule
+Hop & ASN & Name & Min RTT (ms)\\
+\midrule
+1 & 152735 & \_gateway & 0.195\\
+2 & & & 35.637\\
+3 & 55722 & \nolinkurl{sys.ge0-0-5.cr2.core.cenpac.net.nr} & 35.68\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}
+\captionof{table}{Traceroute: Guam to Tarawa.}\label{R-tab:a5t}
+\footnotesize\begin{tabularx}{\linewidth}{@{}rlLr@{}}
+\toprule
+Hop & ASN & Name & Min RTT (ms)\\
+\midrule
+1 & 395400 & \_gateway & 0.418\\
+2 & 395400 & xe-0-0-1-br1.uog.edu & 0.411\\
+3 & 3605 & & 0.769\\
+4 & 3605 & & 29.626\\
+5 & 3605 & & 29.732\\
+6 & & & 30.31\\
+7 & 2497 & tky009bb11.IIJ.Net & 32.208\\
+8 & & no reply & \\
+9 & 6453 & & 30.721\\
+10 & 6453 & & 63.281\\
+11 & 6453 & if-ae-51-2.tcore1.tv2-tokyo.as6453.net & 61.976\\
+12 & 6453 & if-bundle-3-2.qhar1.pv4-piti.as6453.net & 62.757\\
+13 & 6453 & & 104.285\\
+14 & & no reply & \\
+15 & 132486 & & 105.491\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\par\addvspace{6pt}
+
+\textbf{Ping caps on the island legs.} Traceroutes of 12 December 2026 time the last legs into the islands (Table~\ref{R-tab:pingcaps}):
+Guam to Tarawa $\mbx{\qty{40.9}{ms}}$, at most $\mbx{\qty{4176}{km}}$ of fibre (globe \qty{3381}{km}); Saipan to Nauru $\mbx{\qty{35.4}{ms}}$, at most
+$\mbx{\qty{3615}{km}}$ (globe \qty{2911}{km}; sheet \qty{38331}{km}, $\hbx{10.6\times}$ the cap). Through Guam and Saipan, Tarawa to Nauru is at most
+\qty{8010}{km} of fibre, a loose ceiling against the sheet's \qty{39855}{km}.
+
+\textbf{What it shows for the claim.} The signal timing caps Tarawa to Nauru at \qty{21161}{km}; the sheet puts them \qty{39853}{km} apart.
+
+\textbf{Related claim:} 1°~N and 1°~S very far apart near the date line (section~\ref{R-sec:c4}). Outcome for \HO{} of section~\ref{R-sec:c4}: \FTF
+\Hconc
+\end{amendbox}
+

@@ -1,0 +1,45 @@
+% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{8mm}
+\includegraphics[width=42mm]{figs/ac_logo.png}\par
+\vspace{10mm}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont Bi-Polar Flat Earth:\\[2pt] Three Sky Claims Tested\par}
+\vspace{6mm}
+{\sffamily\Large Aether Cosmology Research Group\par}
+\vspace{4mm}
+{\large \builddate\par}
+\vspace{10mm}
+\begin{minipage}{0.86\textwidth}
+\begin{tcolorbox}[enhanced,colback=boxgrey,colframe=claimframe,boxrule=0.6pt,arc=1.5pt,left=9pt,right=9pt,top=7pt,bottom=7pt,
+  title={Abstract},fonttitle=\sffamily\bfseries]
+\small\justifying
+The video \emph{Bi-Polar Flat Earth} (Tree of Knowledge, Vimeo 399727902) makes three claims about the sky that it says a spherical Earth cannot explain. Each is tested in the classical Popperian form: \HI{}, the video's claim is true; \HO{}, the claim is false.
+\textbf{Claim 1}: on a globe each latitude would see a different celestial equator, while the observed one is fixed.
+\textbf{Claim 2}: stars rising in the east move apart as they cross to the west, which a globe does not allow.
+\textbf{Claim 3}: spherical trigonometry requires the Sun's solstice and equinox paths to be straight and parallel, and the sun path charts show curves.
+
+The tests use the almanac altitude and azimuth formula, the Sun's place (Meeus, 1998), Hipparcos star places (ESA, 1997), refraction (Bennett, 1982), and the video's own charts at the latitudes it names.
+One celestial equator is seen from every latitude: it rises at azimuth 90°, sets at 270°, and stands 90°~$-$~|latitude| high on the meridian, leaning south at 50°~N and north at 35°~S as in the video's own pictures.
+The angle between two stars stays at its catalogue value all night to 0.001° for ten pair and latitude cases; refraction narrows a low pair by at most 0.51°, and the 360° panorama the video shows draws the same pairs up to 24.1° wider.
+The three daily paths of the Sun are circles 23.44° apart at every hour and latitude; drawn edge-on they are the straight parallel lines of the textbooks, and on polar and stereographic sun path charts they are the curves the video shows.
+\textbf{Outcome:} for all three claims the tests failed to falsify \HO{}. \HI{} cannot be true.
+Sim: \url{https://alanspaceaudits.github.io/dual-pole/sky-paths/Sky_Paths_Sim.html}. Every quote links to its time in the video.
+\end{tcolorbox}
+\end{minipage}
+\vfill
+{\small Aether Cosmology Research Group\par}
+\end{titlepage}
+
+\section*{Summary}
+\begin{tbl}{The three claims and the outcome of each test.}{tab:sum}
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}LLp{2.4cm}@{}}\toprule
+Claim & The video says & Computed for a spherical Earth & Outcome\\\midrule
+1. Celestial equator & It should follow each observer from latitude to latitude (\vm{4m42s}{4:42}). & One circle over the Earth's equator; at every latitude it rises at 90°, sets at 270°, meridian altitude 90°~$-$~|latitude|. & \FTF\\
+2. Star separations & Stars A and B move apart as they head west (\vm{5m48s}{5:48}). & The angle between two stars has no hour-angle term; constant to 0.001°. & \FTF\\
+3. Sun paths & Spherical trigonometry demands straight, parallel paths (\vm{7m30s}{7:30}). & Three circles 23.44° apart; straight only when seen edge-on, curved on every sun path chart. & \FTF\\\bottomrule
+\end{tabularx}\end{tbl}
+\noindent\textbf{Method.} For each claim: the quotes with links to their times in the video; the hypotheses \HI{} (the claim is true) and \HO{} (the claim is false); the conditions that would falsify \HO{}; the test; and the analysis. All values are computed by the Sky Paths sim (Aether Cosmology Research Group, 2026), from the same code the page runs; its self-test checks the celestial equator, the separation of the Sun's paths and the constant angle of every star pair.
+\boxkey
+\clearpage

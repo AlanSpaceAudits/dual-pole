@@ -1,0 +1,443 @@
+% ================================================================ CLAIM 5, SDSS Stripe 82
+\clearpage
+\section{Drift scans at the celestial equator (SDSS Stripe 82) \FTF}
+\label{R-sec:c5sdss}
+Do stars just north and just south of the celestial equator cross a fixed telescope in parallel straight lines at one rate? This test
+uses the raw drift-scan frames of the Sloan Digital Sky Survey (SDSS DR17; Abdurro'uf et al., 2022). Images: Sloan Digital Sky Survey (SDSS DR17).
+
+\begin{claimbox}
+\textbf{Dave, New Perspective stream, 12 December 2026.} The quotes come from a Whisper machine transcript. Its timestamps are machine
+timestamps, and it does not name the speakers. The speaker names come from context: at 44:25 a speaker says ``That's what
+Dave's been saying.'' (\yt{NP}{2665}{NP 44:25})
+\q{``Do you agree with the same thing parallel and truly didn't converge or diverge, you should be able to show many examples of star trails of the north and south looking like they don't converge and diverge. You have none.''}
+  {Speaker: Dave (inferred from context; machine transcript)}{\vsrc{NP}, \yt{NP}{105}{1:45} to \yt{NP}{117}{1:57}}
+\q{``So then where's your rectilinear lens at the equator showing them all parallel then?''}
+  {Speaker: Dave (inferred from context; machine transcript)}{\vsrc{NP}, \yt{NP}{2659}{44:19}; repeated at \yt{NP}{2692}{44:52}, \yt{NP}{2703}{45:03}, \yt{NP}{2715}{45:15}}
+\q{``And right at the celestial equator, there's a divergence and convergence that's consistent at certain longitude separations, like between the 90 east and 90 west, is where they would be somewhat parallel. But outside of that, we don't have anything showing them, say, parallel.''}
+  {Speaker: Dave (inferred from context; machine transcript)}{\vsrc{NP}, \yt{NP}{2842}{47:22} to \yt{NP}{2858}{47:38}}
+\par\smallskip The question put to Dave about two observers under the ground points of two stars, 15 miles north and 15 miles south of the
+equator, as both go west:
+\q{Question: ``So the 30 mile distance between them, as they just keep traveling west, is that 30 miles going to go 30 miles?'' (\yt{NP}{2872}{47:52} to \yt{NP}{2876}{47:56}) Dave: ``It would get wider and wider apart, yeah.'' (\yt{NP}{2877}{47:57}) Question: ``So you do think that would happen though, 31 miles, 32?'' (\yt{NP}{2881}{48:01}) Dave: ``I do, yes, I do.'' (\yt{NP}{2884}{48:04})}
+  {Speakers: the questioner and Dave (inferred from context; machine transcript)}{\vsrc{NP}}
+\par\smallskip\textbf{The dual-pole model (E1) and the stream speakers in the dossier.}
+\q{``when they move to the West they diverge away from each other and then if you go to the other side ... they converge right here''}
+  {Speaker: the presenter}{\vsrc{S2}, \yt{S2}{204}{3:24} to \yt{S2}{222}{3:42}}
+\q{``No, they don't. Show me that. Show me the the north and the south of stars staying parallel around a 360 degree ball. They converge and diverge no matter what you do with star trails.''}
+  {Speakers: the stream's speakers arguing for the model (Tayler and Dave), not the presenter}{\vsrc{S19}, \yt{S19}{10335}{2:52:15}}
+\q{``They literally go the opposite direction and they're separate completely and they do converge and diverge unless you can show me any different.''}
+  {Speakers: the stream's speakers arguing for the model (Tayler and Dave), not the presenter}{\vsrc{S19}, \yt{S19}{10773}{2:59:33}}
+\par\smallskip{\small Dossier register S2.3, S19.1, S19.2. The S19 captions do not name the speakers; the dossier gives these lines to the
+stream's speakers who argue for the model. The model summary lists ``Two star discs that converge and diverge across the celestial
+equator'' (row 7).\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{No rectilinear image shows stars north and south of the celestial equator moving parallel; stars 15 miles north and south of the equator drift wider apart going west; they are parallel only between 90°~E and 90°~W.}
+\Hzero{A rectilinear image shows stars north and south of the celestial equator moving parallel at one rate, and those stars do not drift apart going west.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item Star images in the raw drift-scan frames elongated across the scan: streaks of 9 to 46~px (presenter sheet) or 512~px (drifting sky).
+\item A measured cross-scan drift $\kappa$ different from zero, near $507\times10^{-5}$ per degree turned (presenter sheet).
+\item Different crossing rates for stars north and south of the equator.
+\item A declination of each star that changes over a night.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What is tested.}
+\begin{itemize}
+\item An image from a flat-field telescope camera (a rectilinear, gnomonic projection) that shows north and south equator stars moving in parallel straight lines at one rate.
+\item Whether stars north and south of the equator move apart as they go west, at the rate the presenter's sheet gives for ground points 15 miles north and 15 miles south.
+\item Whether the parallel motion holds outside 90°~E to 90°~W.
+\end{itemize}
+\textbf{Instrument and archive.} The SDSS 2.5~m telescope at Apache Point Observatory (32.8°~N, 105.8°~W) parked at declination 0° (Gunn et
+al., 2006). Its camera has 30 CCDs in 6 columns (camcols, 13.5′ wide each) and 5 rows (filters r, i, u, z, g in the order a star crosses
+them; Gunn et al., 1998; York et al., 2000). Stripe 82 is the equatorial stripe scanned on many nights (Annis et al., 2014). We used 162 raw
+idR frames and 5 asTrans files (365 MB) from the SDSS DR17 Science Archive Server: 11 sky fields, 5 nights from 1998 to 2002, right
+ascension 20.6h to 3.7h, declination $-1.27$° to +1.27° (Sloan Digital Sky Survey, 2021).
+
+The page with every figure and both videos: \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html}{SDSS Stripe 82 parallel-trails test}; videos \pg{sdss-stripe82/video/SDSS_Stripe82_Drift_Scan_Raw_Data.mp4}{raw data} and \pg{sdss-stripe82/video/SDSS_Stripe82_If_Dual_Pole_Were_True.mp4}{if the dual pole were true}; scripts in \gh{sdss-stripe82/scripts/}{sdss-stripe82/scripts}.
+
+\textbf{What drift scanning is.} The sky turns through the field at the sidereal rate, 15.04″ per second (15° per hour; the sidereal day is
+about 4 minutes shorter than the Sun's period). Each star image crosses each CCD from top to bottom in about 54~s. The CCDs work in
+time-delay-and-integrate mode (TDI): the charge in each CCD column moves down one row every 26.322~ms, at the same rate as the star images.
+A star stays round only if its image moves straight down its column at the clock rate. A sideways drift would read out as a streak across
+the scan; a different rate north and south would read out as a streak along the scan. The camera has one clock for all 30 CCDs.
+
+\textbf{Method.}
+\begin{enumerate}
+\item Calibrate each raw frame: subtract the median of the prescan and overscan columns, divide each column by its median (the TDI flat), subtract a $64\times64$~px block-median background. No resampling, no interpolation, no change of the pixel grid.
+\item Detect sources (Gaussian smoothing $\sigma = 1.5$~px, peaks above 10 times the noise) and keep only clean, isolated, unsaturated, point-like stars with signal-to-noise above 40.
+\item Measure each star's shape with adaptive Gaussian-weighted second moments (equations~\ref{R-eq:s82mom} and \ref{R-eq:s82e}).
+\item Give each star a sky position with the SDSS asTrans solution (equation~\ref{R-eq:s82astrans}) and a time from the header row clock (equation~\ref{R-eq:s82time}).
+\item Match the same star in five filters (runs \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3360}{3360} and 3384, four fields, all six camcols) and measure the cross-scan drift and the along-scan crossing time from r to g (287~s).
+\item Check whole nights with asTrans: right-ascension rate and declination at a fixed pixel of camcol 1 (south edge) and camcol 6 (north edge), for 5 to 8 hours.
+\item Predict the same quantities for the two divergence models from the same stars, and compare.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\fig{sdss_f01_drift_scan.png}{0.95}{A fixed telescope; the sky drifts through it. The SDSS 2.5~m telescope stays parked on the celestial equator; the sky turns west through the field. The camera has 30 CCDs in 6 columns (camcols) and 5 rows (filters r, i, u, z, g in the order a star crosses them). Source: SDSS Stripe 82 test, figure 1.}{R-fig:s82f01}
+
+\noindent\begin{minipage}[t]{0.56\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/site_sdss_camera_faceplate_annotated.jpg}
+\captionof{figure}{The SDSS imaging camera faceplate: 30 CCDs in 6 columns (camcols) $\times$ 5 filter rows. Our annotation marks the columns and filters this analysis used; it does not label which strip is camcol 1 (orientation unknown). Photo: Sloan Digital Sky Survey, CC BY 4.0 (annotation added).}\label{R-fig:s82cam}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/site_sdss_telescope_observing_gaulme.jpg}
+\captionof{figure}{The Sloan Foundation 2.5~m telescope at Apache Point Observatory observing at night, with the enclosure rolled away. Photo: SDSS/Patrick Gaulme, CC BY 4.0.}\label{R-fig:s82tel}
+\end{minipage}
+\par\addvspace{6pt}
+
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figs/sdss_frame_real_30.jpg}\\[-1pt]{\small (a)}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figs/sdss_frame_real_46.jpg}\\[-1pt]{\small (b)}\end{minipage}\par\vspace{4pt}
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figs/sdss_frame_real_62.jpg}\\[-1pt]{\small (c)}\end{minipage}\par\vspace{2pt}
+\captionof{figure}{Frames from our time-lapse of the raw SDSS data (run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}, filter r; six CCD columns from $-1.06$° to +1.27°). (a) The raw TDI strip as a time-lapse, 20 times faster; each star draws a straight, parallel trail; the circled pair, north edge to south edge, stays 2.1655° apart at every moment. (b) The same stars in five filters, r, i, u, z, g, 287~s from first to last: the same column in every filter. (c) The split screen, the same strip with every star moved by the two divergence models (simulation from the real star positions). Source: SDSS DR17 raw idR frames; our time-lapse.}\label{R-fig:s82real}\end{minipage}\par\addvspace{6pt}
+
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figs/sdss_frame_dual_34.jpg}\\[-1pt]{\small (a)}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figs/sdss_frame_dual_58.jpg}\\[-1pt]{\small (b)}\end{minipage}\par\vspace{4pt}
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figs/sdss_frame_dual_74.jpg}\\[-1pt]{\small (c)}\end{minipage}\par\vspace{2pt}
+\captionof{figure}{(a) Simulation from the real star positions, model: presenter-sheet divergence, rate $\kappa = 0.00507$ per degree turned (ground point 129.3°~W); green lines: the real straight path of each circled star. (b) Simulation from the real star positions, model: drifting sky, rate 0.25° of declination per degree turned; each star smears 512 raw px across the scan in every 54~s crossing and leaves its CCD. (c) Real data (top) stacked with the two simulations; same strip, same stars, same speed; only the model moves them. Source: SDSS DR17 raw idR frames; our simulation.}\label{R-fig:s82dual}\end{minipage}\par\addvspace{6pt}
+
+\fig{sdss_f03_real_stamps.png}{0.72}{One measured star in every camcol (rows, north edge at top) for seven fields (columns): three right ascensions in run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}, and four more nights. Raw idR pixels after bias, flat and background only. Source: SDSS DR17; SDSS Stripe 82 test, figure 3.}{R-fig:s82f03}
+
+\begin{tbl}{SDSS Stripe 82 data: the five runs measured. ``Ground point'' is the longitude of the point on the ground that has the stars in the field at its zenith when they cross the camera; it is the same for every star in a run.}{R-tab:s82runs}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}rllcLLcrrr@{}}
+\toprule
+Run & Date (UTC) & Time (UTC) & Strip & Fields & Right ascension & Filters & Altitude & Hour angle & Ground point\\
+\midrule
+94 & 1998-09-19 & 07:09 to 09:48 & N & 168, 435 & 0.0h, 2.6h & r & 57.3° & +0.1° & 105.9° W\\
+125 & 1998-09-25 & 06:45 to 10:24 & S & 74, 442 & 0.0h, 3.6h & r & 57.3° & +0.0° & 105.8° W\\
+1755 & 2000-10-02 & 05:28 to 08:27 & S & 76, 376 & 21.0h, 0.0h & r & 44.7° & +33.1° & 138.9° W\\
+3360 & 2002-10-05 & 04:06 to 07:30 & S & 27, 361 & 20.6h, 0.0h & riuzg & 52.1° & +20.0° & 125.8° W\\
+3384 & 2002-10-10 & 04:00 to 11:03 & N & 35, 369, 736 & 20.7h, 0.0h, 3.7h & riuzg & 50.6° & +23.5° & 129.3° W\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\ahead{The sky's turn and the scan rate}
+\begin{equation}\label{R-eq:s82omega}
+\omega = \frac{\ang{360.98565}}{\qty{86400}{s}} = \qty{15.04107}{\arcsecond\per\second},\qquad v(\delta) = \omega\cos\delta
+\end{equation}
+\begin{where}
+\item $\omega$: angle the sky turns per second of time (sidereal rate), ″/s. $\delta$: declination, degrees.
+\item $v$: angular speed of a star image along the scan, ″/s.
+\end{where}
+$v(\delta)$ is the speed of a point on a sphere turning about one axis. North and south stars at the same $\lvert\delta\rvert$ have the same speed.
+\worked $v(\ang{0}) = \qty{15.0411}{\arcsecond\per\second}$; $v(\pm\ang{1.25}) = \num{15.0411}\times\num{0.999762} = \cbx{\qty{15.0375}{\arcsecond\per\second}}$, the same north and south.
+
+\ahead{The TDI clock and the crossing time}
+\begin{equation}\label{R-eq:s82clock}
+v_\text{clock} = \frac{p}{t_\text{row}},\qquad T = N_\text{rows}\,t_\text{row},\qquad \Delta\lambda_T = \omega T
+\end{equation}
+\begin{where}
+\item $p$: pixel scale, 0.396″ per px. $t_\text{row}$: row clock from the header, 26.322~ms. $N_\text{rows}$: rows per CCD, 2048.
+\item $T$: time to cross one CCD, s. $\Delta\lambda_T$: angle the sky turns in that time, degrees.
+\end{where}
+The camera's own clock sets the rate a star must move to stay round; the crossing time sets how long any drift has to act.
+\worked $v_\text{clock} = \num{0.396}/\num{0.026322} = \mbx{\qty{15.04}{\arcsecond\per\second}}$, the sidereal rate. $T = \num{2048}\times\qty{0.026322}{s} = \mbx{\qty{53.91}{s}}$.
+$\Delta\lambda_T = \qty{53.91}{s}\times\qty{15.0411}{\arcsecond\per\second} = \qty{810.8}{\arcsecond} = \mbx{\ang{0.2252}}$.
+
+\ahead{Along-scan smear from a rate difference}
+\begin{equation}\label{R-eq:s82along}
+L_\text{along} = \frac{\lvert v(\delta) - v(0)\rvert\,T}{p} = \frac{\omega\,(1-\cos\delta)\,T}{p}
+\end{equation}
+\begin{where}
+\item $L_\text{along}$: length of the smear along the scan in one crossing, px.
+\end{where}
+One rotation about one axis gives north and south stars the same small rate difference from the equator; equation~\ref{R-eq:s82along}
+predicts the smear it causes, to compare with the measured shapes.
+\worked At $\delta = \pm\ang{1.25}$: $L_\text{along} = \num{15.0411}\times\num{0.000238}\times\num{53.91}/\num{0.396} = \hbx{\qty{0.49}{px}}$ (0.19″), the same north and south: no visible along-scan smear across the stripe.
+
+\ahead{A divergence becomes a cross-scan smear}
+\begin{equation}\label{R-eq:s82across}
+L_\text{across} = \left\lvert\frac{\mathrm{d}\delta}{\mathrm{d}\lambda}\right\rvert\,\Delta\lambda_T\,\frac{3600}{p}
+\end{equation}
+\begin{where}
+\item $L_\text{across}$: length of the smear across the scan in one crossing, px.
+\item $\mathrm{d}\delta/\mathrm{d}\lambda$: change of a star's declination per degree the sky turns (the divergence rate). $\Delta\lambda_T$ in degrees; $3600/p$ converts degrees to pixels.
+\end{where}
+Any divergence of north and south stars moves each star across its CCD column while it crosses, so the TDI charge lands in more and more
+columns. Drifting-sky rule (the Star Trails \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery}'s contrast model): $\mathrm{d}\delta/\mathrm{d}\lambda = \pm\num{0.25}$.
+\worked $L_\text{across} = \num{0.25}\times\ang{0.2252}\times3600/\num{0.396} = \hbx{\qty{512}{px}}$ (203″) in one crossing. Over r $\to$ g
+(286.88~s, $\Delta\lambda = \ang{1.1986}$): $\num{0.25}\times\num{1.1986}\times3600/\num{0.396} = \hbx{\qty{2724}{px}}$, more than the CCD width (2048~px).
+
+\bhead{The presenter's sheet: divergence from the gap between ground points}
+\begin{equation}\label{R-eq:s82kappa}
+\delta(\lambda) = \delta_0\,\frac{g(\lambda)}{g(\lambda_0)}\quad\Rightarrow\quad \frac{\mathrm{d}\delta}{\mathrm{d}\lambda} = \delta\,\kappa(\lambda),\qquad \kappa(\lambda) = \frac{\mathrm{d}\ln g}{\mathrm{d}\lambda}
+\end{equation}
+\begin{where}
+\item $g(\lambda)$: distance on the presenter's sheet between the points (+0.217°, $\lambda$) and ($-0.217$°, $\lambda$), miles (15 statute miles = 0.217° of latitude; equation~\ref{R-eq:sheet}).
+\item $\lambda$: longitude of the ground point, degrees (east positive; going west, $\lambda$ falls).
+\item $\kappa$: fractional growth of the gap per degree turned west, from the sheet by central difference over $\pm$0.5°.
+\end{where}
+This takes Dave's statement that the gap between the ground points of a star 15~mi north and a star 15~mi south grows as they go west, and,
+as his argument implies, lets the angle between two stars track the gap between their ground points. Each star then moves away from the
+equator in proportion to its own declination.
+\worked Run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}, ground point 129.3°~W: $g = \cbx{\qty{22923}{mi}}$ on the sheet at 130°~W, $\kappa = \cbx{\num{0.00507}}$ per degree. For
+$\delta = +\ang{1.25}$: $\mathrm{d}\delta/\mathrm{d}\lambda = \num{1.25}\times\num{0.00507} = \cbx{\num{0.00633}}$;
+$L_\text{across} = \num{0.00633}\times\num{0.2252}\times3600/\num{0.396} = \hbx{\qty{13.0}{px}}$ (5.1″). Run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-94}{94} (ground point 105.9°~W,
+$\kappa = \num{0.0179}$): $\hbx{\qty{45.7}{px}}$. For the same star from r to g in run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}:
+$\num{1.25}\times\num{0.00507}\times\num{1.1986}\times3600/\num{0.396} = \hbx{\qty{69}{px}}$.
+
+\fig{sdss_f10_presenter_sheet.png}{0.95}{Left: gap on the presenter's sheet between ground points 15~mi north and 15~mi south of the equator (globe: 30~mi everywhere). Right: $\kappa$, the growth of that gap per degree turned; coloured lines mark the ground point of each run. Near 0° the sheet's equator tear makes $\kappa$ jump; the runs are far from it. Source: SDSS Stripe 82 test, figure 10.}{R-fig:s82f10}
+
+\ahead{Ground point and hour angle}
+\begin{equation}\label{R-eq:s82ha}
+H = \mathrm{LST} - \alpha,\qquad \lambda_g = \alpha - \mathrm{GMST}
+\end{equation}
+\begin{where}
+\item $\alpha$: right ascension of the boresight, degrees. LST, GMST: local and Greenwich mean sidereal time at the frame's first row (from TAI), degrees.
+\item $H$: hour angle, degrees (+ west). $\lambda_g$: longitude of the ground point, degrees.
+\end{where}
+Right ascension is a position on the sky. The ground point of a star is its right ascension minus the Greenwich sidereal time, and it moves
+west at 15° per hour. In a drift scan every star in a run crosses the camera at one ground-point longitude.
+\worked Run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}, field 369, camcol 6, r: first row at 2002-10-10 07:19:54 UTC, $\alpha = \ang{359.4289}$, GMST $= \ang{128.705}$, LST $= \ang{22.884}$.
+$H = \cbx{+\ang{23.46}}$, $\lambda_g = \cbx{\ang{-129.28}}$ (129.28°~W). The header altitude is 50.59°; $\delta = 0$ seen from 32.78°~N at this
+hour angle is at 50.47° (before refraction and the boresight offset).
+
+\ahead{Second moments, elongation and position angle}
+\begin{equation}\label{R-eq:s82mom}
+M_{ij} = \frac{\sum w(\mathbf{x})\,I(\mathbf{x})\,(x_i-\bar x_i)(x_j-\bar x_j)}{\sum w(\mathbf{x})\,I(\mathbf{x})},\qquad
+w = \exp\!\left(-\tfrac12(\mathbf{x}-\bar{\mathbf{x}})^\mathsf{T}C^{-1}(\mathbf{x}-\bar{\mathbf{x}})\right),\qquad C \leftarrow 2M
+\end{equation}
+\begin{equation}\label{R-eq:s82e}
+\begin{gathered}
+a^2, b^2 = \text{eigenvalues of } C,\qquad e = 1 - \frac{b}{a},\qquad \theta = \tfrac12\operatorname{atan2}(2C_{xy},\,C_{yy}-C_{xx}),\\
+\mathrm{FWHM} = 2.3548\sqrt{C}\,p,\qquad e_\times = \frac{C_{xx}-C_{yy}}{C_{xx}+C_{yy}}
+\end{gathered}
+\end{equation}
+\begin{where}
+\item $I$: background-subtracted pixel value, ADU. $x$: column (across the scan); $y$: row (along the scan), px.
+\item $w$: Gaussian weight, matched to the star by iteration (for a Gaussian star $C$ converges to its covariance). $C$: covariance, px$^2$.
+\item $e$: elongation, 0 for round. $\theta$: position angle of the long axis from the scan direction, degrees. FWHM across uses $C_{xx}$, along uses $C_{yy}$, ″.
+\item $e_\times$: positive if the star is longer across the scan, negative if longer along it.
+\end{where}
+These measure the shape of each star on the raw pixels. A drift across the scan, or a rate difference along it, would show as an elongation.
+\worked The star of the ground-point example (row 398.71, column 1193.58): $C_{xx} = \num{2.477}$, $C_{yy} = \num{2.703}$, $C_{xy} = \num{-0.198}$~px$^2$.
+$e = \mbx{\num{0.085}}$, $\theta = \mbx{\ang{-30.2}}$, FWHM across $= \mbx{\qty{1.47}{\arcsecond}}$, along $= \mbx{\qty{1.53}{\arcsecond}}$.
+
+\bhead{A smear added to a real star}
+\begin{equation}\label{R-eq:s82smear}
+C'_{xx} = C_{xx} + \frac{L^2}{12}
+\end{equation}
+\begin{where}
+\item $L$: length of a uniform motion across the scan, px. $C'_{xx}$: variance across the scan after the smear, px$^2$.
+\end{where}
+A uniform motion of length $L$ adds $L^2/12$ to the variance along the motion. The predictions add this to each real star's own moments and recompute $e$.
+\worked With the median star ($\sqrt{C_{xx}} = \qty{1.385}{px}$), $L = \qty{13.0}{px}$ gives $e = 1 - \num{1.385}/\sqrt{\num{1.385}^2 + \num{13.0}^2/12} = \hbx{\num{0.65}}$;
+$L = \qty{512}{px}$ gives $e = \hbx{\num{0.991}}$.
+
+\ahead{Pixels to sky (asTrans)}
+\begin{align}
+\mathit{row}_m &= \mathit{row} + d\mathit{Row}_0 + d\mathit{Row}_1\,c + d\mathit{Row}_2\,c^2 + d\mathit{Row}_3\,c^3,\qquad
+\mathit{col}_m = c + d\mathit{Col}_0 + d\mathit{Col}_1\,c + d\mathit{Col}_2\,c^2 + d\mathit{Col}_3\,c^3 \notag\\
+\mu &= a + b\,\mathit{row}_m + c'\,\mathit{col}_m,\qquad \nu = d + e'\,\mathit{row}_m + f\,\mathit{col}_m \label{R-eq:s82astrans}\\
+\alpha &= \operatorname{atan2}(y, x) + \Omega,\quad \delta = \arcsin z,\quad
+(x, y, z) = R_x(i)\,\bigl(\cos(\mu-\Omega)\cos\nu,\ \sin(\mu-\Omega)\cos\nu,\ \sin\nu\bigr) \notag
+\end{align}
+\begin{where}
+\item $c$: CCD column, px. $\mu$, $\nu$: great-circle longitude and latitude of the scan, degrees.
+\item $a$, $b$, $c'$, $d$, $e'$, $f$, $d\mathit{Row}$, $d\mathit{Col}$: per-field coefficients in asTrans (written $c'$, $e'$ here to keep them apart from the column and the elongation; colour terms left out, below 0.1″).
+\item $\Omega$: node (right ascension of the ascending node); $i$: inclination of the scan circle; $R_x(i)$ turns $(y, z)$ by $i$. For Stripe 82, $i\approx0$, so $\nu\approx\delta$.
+\end{where}
+The SDSS astrometric solution (Pier et al., 2003) gives each measured star its right ascension and declination; it is used only for sky
+positions and the whole-night declination check.
+\worked Same star: $a = \num{359.91554}$, $b = \num{1.1001e-04}$, $c' = \num{3.8155e-08}$, $d = \num{1.03926}$, $e' = \num{9.1810e-09}$, $f = \num{1.1000e-04}$;
+$\mathit{row}_m = \num{398.72}$, $\mathit{col}_m = \num{1193.49}$. $\mu = \ang{359.95944}$, $\nu = \ang{1.17055}$. With $\Omega = \ang{276.2824}$, $i = \ang{0.001112}$:
+$\alpha = \cbx{\ang{359.95944}}$, $\delta = \cbx{+\ang{1.17166}}$.
+
+\ahead{Time of a star and the filter-to-filter offsets}
+\begin{equation}\label{R-eq:s82time}
+t = \mathrm{TAI}_\text{frame} + \mathit{row}\cdot t_\text{row},\qquad \Delta t_{r\to g} = t_g - t_r,\qquad \Delta x_{r\to g} = \mathit{col}_g - \mathit{col}_r
+\end{equation}
+\begin{equation}\label{R-eq:s82dxpred}
+\Delta x_\text{pred} = \frac{\mathrm{d}\delta}{\mathrm{d}\lambda}\,\omega\,\Delta t_{r\to g}\,\frac{3600}{p}
+\end{equation}
+\begin{where}
+\item $t$: time of a star on a frame, s (TAI of the frame's first row plus the row times the row clock).
+\item $\Delta t_{r\to g}$: time between the r and g crossings of the same star, s. $\Delta x_{r\to g}$: measured cross-scan shift, px.
+\item $\Delta x_\text{pred}$: cross-scan shift a divergence would give over the same time, px.
+\end{where}
+The same star crosses five CCDs, one per filter, in 287~s. A divergence would shift it across the scan between the first and last filter.
+\worked Median $\Delta t_{r\to g} = \mbx{\qty{286.88}{s}}$, so the sky turns $\mbx{\ang{1.1986}}$. Camcol 6 of run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384} ($\delta\approx+\ang{1.15}$):
+presenter sheet $\Delta x = \num{1.15}\times\num{0.00507}\times\num{1.1986}\times3600/\num{0.396} = \hbx{+\qty{63}{px}}$; drifting sky $\hbx{+\qty{2724}{px}}$.
+Measured: $\mbx{+\qty{1.14}{px}\pm\qty{0.69}{px}}$.
+
+\ahead{Measured divergence per degree turned}
+\begin{equation}\label{R-eq:s82kmeas}
+\kappa_\text{meas} = \frac{\mathrm{d}A}{\mathrm{d}\delta}\cdot\frac{p}{3600}\cdot\frac{1}{\Delta\lambda_{r\to g}}
+\end{equation}
+\begin{where}
+\item $A$: per-CCD cross-scan offset r $\to$ g at the CCD centre, px. $\mathrm{d}A/\mathrm{d}\delta$: slope of $A$ against declination across the six camcols, px per degree.
+\item $\kappa_\text{meas}$: measured divergence per degree turned. A real divergence $\delta\kappa$ would give $\mathrm{d}A/\mathrm{d}\delta = \kappa\,\Delta\lambda_{r\to g}\cdot3600/p$.
+\end{where}
+This turns the measured filter-to-filter shifts into the same quantity the presenter's sheet gives, $\kappa$.
+\worked $\mathrm{d}A/\mathrm{d}\delta = \mbx{-0.11\pm0.28\ \text{px per degree}}$; $\kappa_\text{meas} = \mbx{(-1.0\pm2.6)\times10^{-5}}$ per degree turned.
+Presenter sheet for these runs: $\kappa = \cbx{507\times10^{-5}}$ (run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}) and $\cbx{581\times10^{-5}}$ (run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3360}{3360}).
+
+\ahead{Results: shapes across the stripe (single crossing, 54 s)}
+\begin{tbl}{Shapes across the stripe, single crossing (54 s): all runs, r filter, 7,221 point-like stars. The last two columns are the predictions for the same stars.}{R-tab:s82shape}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}cLrLLrrLL@{}}
+\toprule
+Camcol & Dec range (°) & Stars & Elongation $e$ (median $\pm$ boot.) & $e_\times$ (+ = longer across) & FWHM along (″) & FWHM across (″) & $e$, presenter sheet (edge, run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}) & $e$, drifting sky\\
+\midrule
+1 & -1.27 to -0.84 & 1190 & \me{0.055 ± 0.002} & -0.010 ± 0.002 & 1.28 & 1.28 & \sh{0.66} & \sh{0.99}\\
+2 & -0.85 to -0.42 & 1261 & \me{0.058 ± 0.001} & +0.008 ± 0.001 & 1.29 & 1.30 & \sh{0.52} & \sh{0.99}\\
+3 & -0.43 to -0.01 & 1191 & \me{0.061 ± 0.001} & -0.027 ± 0.001 & 1.26 & 1.21 & \sh{0.27} & \sh{0.99}\\
+4 & -0.00 to +0.42 & 1182 & \me{0.075 ± 0.002} & -0.036 ± 0.001 & 1.29 & 1.25 & \sh{0.26} & \sh{0.99}\\
+5 & +0.42 to +0.83 & 1195 & \me{0.080 ± 0.002} & -0.042 ± 0.002 & 1.38 & 1.29 & \sh{0.51} & \sh{0.99}\\
+6 & +0.83 to +1.25 & 1202 & \me{0.115 ± 0.003} & -0.082 ± 0.003 & 1.48 & 1.36 & \sh{0.65} & \sh{0.99}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+All runs, r filter, 7,221 point-like stars. Per star, the elongation rises with $\lvert\delta\rvert$ by 0.022~$\pm$~0.002 per degree (from 0.076
+at the equator). The cross-scan part $e_\times$ changes by $-0.016\pm0.002$ per degree: the stars near the edges are a little longer along the
+scan, not across it. The rise is larger at the north edge (camcol 6, $e = 0.115$) than at the south edge (camcol 1, $e = 0.055$), and it
+changes from night to night with the seeing (Figure~\ref{R-fig:s82f06}). It is a property of the camera field, not of the sky's motion: a
+divergence draws stars across the scan, the same north and south, every night. FWHM across the scan grows by 0.117~$\pm$~0.008″ per degree
+of $\lvert\delta\rvert$ (FWHM along: 0.153~$\pm$~0.009″ per degree). If all of the cross-scan growth were a smear, it would be at most
+$\mbx{\qty{0.89}{\arcsecond}}$ (2.2~px) at $\lvert\delta\rvert = \ang{1.2}$. The presenter sheet predicts 3.6″ to 17.5″; the drifting sky 203″.
+
+\fig{sdss_f06_elongation_vs_dec.png}{0.98}{Left: median elongation per CCD (dots, one colour per night) and the predictions from the same stars (orange: presenter sheet at the ground point of runs \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-94}{94} and 3384; red: drifting sky). Right: FWHM across the scan (dots) and along it (triangles) against the predicted cross-scan FWHM. Source: SDSS Stripe 82 test, figure 6.}{R-fig:s82f06}
+
+\ahead{The same stars in five filters (287 s)}
+\begin{tbl}{The same stars in five filters (287 s). Cross-scan offset $A$ and crossing time measured; the last two columns are the predictions.}{R-tab:s82five}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}crrLLrr@{}}
+\toprule
+Camcol & Mean Dec (°) & Matched stars r $\to$ g & Cross-scan offset $A$ (px, mean $\pm$ s.d., 4 fields, 2 nights) & r $\to$ g time (s) & Presenter sheet $\Delta x$ (px, run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}) & Drifting sky $\Delta x$ (px)\\
+\midrule
+1 & -1.00 & 431 & \me{+0.43 ± 0.78} & \me{286.897 ± 0.029} & \sh{-55} & \sh{-2724}\\
+2 & -0.58 & 498 & \me{+0.49 ± 0.87} & \me{286.865 ± 0.037} & \sh{-32} & \sh{-2724}\\
+3 & -0.16 & 501 & \me{+0.34 ± 0.69} & \me{286.849 ± 0.036} & \sh{-9} & \sh{-2724}\\
+4 & +0.27 & 503 & \me{-1.24 ± 1.14} & \me{286.866 ± 0.044} & \sh{+15} & \sh{+2724}\\
+5 & +0.68 & 544 & \me{-0.14 ± 0.76} & \me{286.852 ± 0.047} & \sh{+38} & \sh{+2724}\\
+6 & +1.11 & 454 & \me{+1.14 ± 0.69} & \me{286.899 ± 0.048} & \sh{+61} & \sh{+2724}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+10,286 matches over all filter pairs, 2,938 for r $\to$ g. The full-frame offset search found one peak for every CCD pair, at a cross-scan
+offset of $-2.2$ to +2.1~px and an along-scan offset of 2 to 13~px (the fixed placement of the CCDs). The scatter of single stars about the
+fit is 0.17~px. Across the six camcols the offset changes by $-0.11\pm0.28$~px per degree of declination, so
+$\kappa_\text{meas} = (-1.0\pm2.6)\times10^{-5}$ per degree turned (equation~\ref{R-eq:s82kmeas}), against $507\times10^{-5}$ on the presenter
+sheet. Inside each CCD the g positions are $4.6\times10^{-4}$ wider than the r positions (about 0.9~px across the chip), with the same sign in
+all six camcols and on both nights. It does not continue from one camcol to the next, so it is a scale difference between the g and r CCDs
+and optics, not a motion of the sky. Inside one chip the presenter sheet predicts a change of 12.5~px from edge to edge; the measured
+change is 0.9~px.
+
+\fig{sdss_f07_crossscan_drift.png}{0.98}{Median cross-scan offset of the same stars in i, u, z and g from their r position, for the north edge (camcol 6) and the south edge (camcol 1), runs \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384} and 3360. Orange: presenter sheet. Red: drifting sky (right, full scale; the shaded band is one CCD). Source: SDSS Stripe 82 test, figure 7.}{R-fig:s82f07}
+
+\ahead{One rate north and south}
+The r $\to$ g crossing time is 286.88~s. Camcol 6 minus camcol 1 (north edge minus south edge), per field: $-0.032$~s, +0.019~s, +0.012~s,
++0.009~s. The largest difference is $\mbx{\qty{0.032}{s}}$, $1.1\times10^{-4}$ of the crossing time: north and south stars move at one rate to
+within $\mbx{0.011\,\%}$. The time is a little longer at both edges than at the centre; a fit gives a quadratic term of 207~$\pm$~5~s per
+rad$^2$/2 (one rotation alone, equation~\ref{R-eq:s82omega}, gives 287~s) and a north-south linear term of $+0.040\pm0.028$~s per radian,
+which is zero.
+
+\fig{sdss_f08_along_scan_time.png}{0.8}{Median r $\to$ g crossing time per camcol against declination, four fields on two nights. Source: SDSS Stripe 82 test, figure 8.}{R-fig:s82f08}
+
+\ahead{Whole nights: the declination at a fixed pixel}
+\begin{tbl}{Whole nights: the right-ascension rate and the declination at a fixed pixel of camcol 1 (south edge) and camcol 6 (north edge), from the asTrans solutions. The last two columns are the predictions.}{R-tab:s82night}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}rlLrrLrrr@{}}
+\toprule
+Run & Date & Length (sky turn) & RA rate camcol 1 (″/s) & RA rate camcol 6 (″/s) & Dec slope camcol 1 / 6 (″/h) & Dec scatter (″ rms) & Presenter sheet (″/h, $\pm$1.15°) & Drifting sky (″/h)\\
+\midrule
+94 & 1998-09-19 & 5.3 h (80°) & 15.04164 & 15.04163 & \me{-0.01 / +0.08} & \me{0.16} & \sh{±1112} & \sh{±13537}\\
+125 & 1998-09-25 & 5.7 h (86°) & 15.04188 & 15.04188 & \me{+0.03 / +0.10} & \me{0.30} & \sh{±1119} & \sh{±13537}\\
+1755 & 2000-10-02 & 6.2 h (93°) & 15.04512 & 15.04511 & \me{-0.15 / -0.03} & \me{0.33} & \sh{±229} & \sh{±13537}\\
+3360 & 2002-10-05 & 5.1 h (77°) & 15.04401 & 15.04402 & \me{-0.06 / +0.09} & \me{0.23} & \sh{±362} & \sh{±13537}\\
+3384 & 2002-10-10 & 7.8 h (117°) & 15.04458 & 15.04457 & \me{-0.23 / -0.06} & \me{0.50} & \sh{±316} & \sh{±13537}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+The asTrans solution of every field ties the pixel grid to catalogue stars. Over 5 to 8 hours (75° to 117° of the sky's turn) the
+declination seen at the centre of camcol 1 and camcol 6 changes by at most $\mbx{\qty{0.23}{\arcsecond}}$ per hour, with a scatter of at
+most 0.50″, and the north and south edges move together. The right-ascension rate is the same at the north and south edges to
+0.00001″/s ($0.9\times10^{-6}$) and equals the sidereal rate (15.0411″/s) to within 0.03\,\%.
+
+\fig{sdss_f09_whole_run_dec.png}{0.85}{Declination at the centre of camcol 1 (dashed) and camcol 6 (solid), field by field, for the whole of each run. The scale is $\pm$3″. Source: SDSS Stripe 82 test, figure 9.}{R-fig:s82f09}
+
+\ahead{If Dave and E1 were right}
+Both models are applied to the same real stars, with the scan parameters above. The drifting-sky rule is the contrast model of the Star
+Trails \pg{gallery/Star_Trails_Before_After_Gallery.html}{before-and-after gallery}: each star moves 0.25° away from the celestial equator per degree turned. The presenter-sheet model uses
+Dave's statement that the ground points 15 miles north and 15 miles south move apart going west, with $\kappa$ read from the sheet at each
+run's ground point (equation~\ref{R-eq:s82kappa}).
+
+\begin{tbl}{Both models applied to the same real stars, per run. $\kappa$ is read from the presenter's sheet at each run's ground point.}{R-tab:s82model}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}rrrLLrr@{}}
+\toprule
+Run & Ground point & $\kappa$ on the sheet (per °) & Presenter sheet, 54 s smear at $\pm$1.25° & Presenter sheet, r $\to$ g shift at $\pm$1.25° & Drifting sky, 54 s smear & Drifting sky, r $\to$ g shift\\
+\midrule
+94 & 105.9° W & 0.0179 & \sh{45.7 px (18.1″)} & \sh{243 px} & \sh{512 px} & \sh{2724 px}\\
+125 & 105.8° W & 0.0180 & \sh{46.0 px (18.2″)} & \sh{245 px} & \sh{512 px} & \sh{2724 px}\\
+1755 & 138.9° W & 0.0037 & \sh{9.4 px (3.7″)} & \sh{50 px} & \sh{512 px} & \sh{2724 px}\\
+3360 & 125.8° W & 0.0058 & \sh{14.9 px (5.9″)} & \sh{79 px} & \sh{512 px} & \sh{2724 px}\\
+3384 & 129.3° W & 0.0051 & \sh{13.0 px (5.1″)} & \sh{69 px} & \sh{512 px} & \sh{2724 px}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{Measured against the two models.}{R-tab:s82cmp}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}LLLL@{}}
+\toprule
+Quantity & Measured & Presenter sheet & Drifting sky\\
+\midrule
+Elongation at |δ| > 0.9° & \me{0.085 (centre 0.069)} & \sh{0.61} & \sh{0.990}\\
+Cross-scan smear at |δ| = 1.2° (upper limit) & \me{$\leq$ 2.2 px} & \sh{9 to 44 px} & \sh{512 px}\\
+Cross-scan shift r $\to$ g, camcol 6 minus camcol 1 & \me{+0.7 px} & \sh{+116 px} & \sh{+5448 px}\\
+Divergence per degree turned, κ & \me{(-1.0 ± 2.6) × 10⁻⁵} & \sh{507 × 10⁻⁵} & \sh{0.25 / |δ| (step at 0°)}\\
+Declination drift at a fixed pixel & \me{$\leq$ 0.23″/h} & \sh{229 to 1119″/h} & \sh{13537″/h}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\fig{sdss_f05_star_real_vs_predicted.png}{0.9}{One star per row (north edge, near the equator, south edge; run \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3384}{3384}, field 369, RA 0.0h). Left: the real raw image. Middle: the same star with the presenter-sheet smear. Right: the same star on the drifting-sky rule, a 512~px streak. Same display stretch in each row. Source: SDSS DR17; SDSS Stripe 82 test, figure 5.}{R-fig:s82f05}
+
+\fig{sdss_f04_strips_real_vs_predicted.png}{0.9}{Full-width strips of three CCDs. For each: the real raw frame, the same frame with every source drawn out by the presenter-sheet smear, and the same frame on the drifting-sky rule. The real frames have round stars; the drifting sky would turn every star into a line one quarter of the chip long. Source: SDSS DR17; SDSS Stripe 82 test, figure 4.}{R-fig:s82f04}
+
+\textbf{Limits.} No measured star has its ground point between 90°~E and 90°~W; from Apache Point (105.8°~W) that needs a scan more than 16°
+east of the meridian, and these runs are at hour angle 0° to +33°. Five-filter data were measured only for runs \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-3360}{3360} and 3384 (four fields);
+runs \pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html\#run-94}{94}, 125 and 1755 were measured in r only. The growth of the PSF toward camcols 5 and 6 is not modelled; the flat field is the column
+median of each frame's own sky. The quadratic rise of the r $\to$ g time toward the edges includes the camera's optical distortion, which
+was not modelled. $\kappa$ comes from the digitised grid of the presenter's sheet (bilinear between 1° nodes); the step from a gap between
+ground points to an angle between stars is the assumption stated with equation~\ref{R-eq:s82kappa}. Sky positions use the SDSS asTrans
+solutions; shapes, offsets and times are measured on the raw pixels.
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad Stars just north and just south of the celestial equator move across a fixed telescope in parallel straight lines at one
+rate, the sky's turn of 15.04″ per second. In 162 raw frames the stars are round (median $e = \mbx{0.071}$), show no cross-scan drift over
+287~s ($\kappa_\text{meas} = \mbx{(-1.0\pm2.6)\times10^{-5}}$ per degree), cross at equal times north and south to $\mbx{0.011\,\%}$, and
+hold their declination to $\mbx{\pm\qty{2}{\arcsecond}}$ over whole nights. The presenter sheet predicts streaks of $\hbx{\text{9 to 46 px}}$ and a
+filter-to-filter shift of about $\hbx{\qty{63}{px}}$; the drifting sky predicts 512~px streaks. The raw frames show neither predicted pattern.
+
+\begin{tbl}{SDSS Stripe 82: sub-claims, each with its own \HI{} and \HO{}.}{R-tab:s82v}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Presenter's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``You have none'' (\yt{NP}{105}{NP 1:45}); ``where's your rectilinear lens at the equator showing them all parallel then?'' (\yt{NP}{2659}{NP 44:19}) & No rectilinear image shows north and south equator stars parallel. & A rectilinear image shows north and south equator stars parallel. & \FTF & 162 raw frames: round stars (median $e$ = 0.071); north and south rates equal to 0.011\,\%.\\ \hline
+2 & ``wider and wider apart'' (\yt{NP}{2877}{NP 47:57}); ``31 miles, 32'' (\yt{NP}{2881}{NP 48:01}) & Stars 15 miles north and south of the equator drift apart going west. & Stars 15 miles north and south of the equator do not drift apart going west. & \FTF & Measured $\kappa$ = ($-1.0$ $\pm$ 2.6) $\times$ 10$^{-5}$ per degree; sheet 0.0037 to 0.0180.\\ \hline
+3 & ``outside of that, we don't have anything showing them, say, parallel'' (\yt{NP}{2842}{NP 47:22}) & Stars are parallel only between 90°~E and 90°~W. & Stars are also parallel outside 90°~E to 90°~W. & \FTF & Ground points 105.8°~W to 138.9°~W, outside 90°~E to 90°~W; the stars there are parallel.\\ \hline
+\end{tabularx}\gridend
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 4. None is met. \FTF
+\Hconc
+\end{conclbox}

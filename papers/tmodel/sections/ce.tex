@@ -1,0 +1,64 @@
+\section{Claim 1. One celestial equator for every latitude \FTF}
+\begin{claimbox}
+\q{``Furthermore this model explains exactly why we have a celestial equator and why the celestial equator remains fixed at one location regardless of where it is observed on earth something that classic heliocentric theory fails to explain at all.''}{\vsrcT}{\vm{4m15s}{4:15}}
+\q{``officially the celestial equator is caused by earth's alleged rotation but if the motion of the stars is caused by earth's rotation the celestial equator should in fact follow each observer from latitude to latitude as any observation of it must be 90 degrees perpendicular to earth's axis of rotation which causes people at different latitudes to observe different celestial equators.''}{\vsrcT}{\vm{4m42s}{4:42}}
+\q{``for on a spinning ball the celestial equator would in fact be a matter of perspective whereas the actual celestial equator remains geographically fixed proving once again that earth is not a spinning ball.''}{\vsrcT}{\vm{6m8s}{6:08}}
+\pair{v_290.jpg}{v_275.jpg}{The video's drawing at \vm{4m50s}{4:50} (``If the motion of the stars is caused by a rotation the celestial equator should follow the observer from latitude to latitude'') and its star-trail photograph with the celestial equator marked, at \vm{4m35s}{4:35}.}{fig:cevid}
+\par\smallskip{\small\textbf{Reading of the claim.} The drawing places a plane through the observer, at right angles to the axis, and calls the circle where it meets the sky the observer's celestial equator. Since that plane moves with the observer, the claim is that each latitude would see its own celestial equator in a different place among the stars.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{On a spherical Earth observers at different latitudes see different celestial equators; the one fixed celestial equator that is observed rules the sphere out.}
+\Hzero{On a spherical Earth every observer sees the same circle of stars as the celestial equator: it rises at azimuth 90°, sets at 270°, and stands 90°~$-$~|latitude| high on the meridian.}
+\end{hypbox}
+\begin{falsbox}
+\HO{} is falsified if, at any latitude, the celestial equator computed for a spherical Earth does not rise exactly east, does not set exactly west, or does not stand 90°~$-$~|latitude| high on the meridian; or if a plane through the observer parallel to the equator meets the sky in a different circle from the plane through the centre.
+\end{falsbox}
+
+\begin{testbox}
+\begin{enumerate}
+\item Compute the altitude and azimuth of declination 0° at every hour angle from 89°~S to 89°~N (equation~\ref{eq:alt}).
+\item Compute the angle between the plane through the observer and the plane through the centre, as seen against the nearest star.
+\item Compare the computed lean of the celestial equator at 50°~N and 35°~S with the video's own pictures A-1 and A-2.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{1.1 The circle in the sky}
+A star at declination $\delta$ and hour angle $H$, seen from latitude $\varphi$, has altitude $h$ and azimuth $A$ (Meeus, 1998, eq.~13.5, 13.6):
+\begin{equation}\label{eq:alt}
+\sin h=\sin\varphi\sin\delta+\cos\varphi\cos\delta\cos H,\qquad \tan A=\frac{-\cos\delta\sin H}{\sin\delta\cos\varphi-\cos\delta\cos H\sin\varphi}
+\end{equation}
+\begin{where}
+\item $h$: altitude above the horizon, degrees
+\item $A$: azimuth from north through east, degrees
+\item $\varphi$: observer's latitude; $\delta$: declination; $H$: hour angle, west of the meridian
+\end{where}
+The celestial equator is $\delta = 0$. Then $\sin h = \cos\varphi\cos H$: on the meridian ($H = 0$) $h = 90°-|\varphi|$, and $h = 0$ at $H = \pm 90°$, where the azimuth is exactly 90° (east) and 270° (west). Its angle with the horizon where it rises is $90°-|\varphi|$. These hold at every latitude; the sim's self-test checks them every 10° from 80°~S to 80°~N: ``celestial equator meridian altitude and rising azimuth ok''.
+\begin{tbl}{The celestial equator seen from five latitudes (equation~\ref{eq:alt}).}{tab:ce}
+\begin{tabularx}{\linewidth}{@{}lRRRR@{}}\toprule
+Latitude & Highest point (meridian) & Angle with the horizon at rising & Rises at & Sets at\\\midrule
+66.6°~N & 23.4°, south & 23.4° & 90° & 270°\\
+50°~N (A-1) & \cbx{40.0°}, south & \cbx{40.0°} & 90° & 270°\\
+0° & 90.0°, zenith & 90.0° & 90° & 270°\\
+35°~S (A-2) & \cbx{55.0°}, north & \cbx{55.0°} & 90° & 270°\\
+66.6°~S & 23.4°, north & 23.4° & 90° & 270°\\\bottomrule
+\end{tabularx}\end{tbl}
+\triple{v_262.jpg}{sim_ce_east_n50.png}{sim_ce_east_s35.png}{Left: the video's pictures A-1 (50°~N) and A-2 (35°~S), looking east, at \vm{4m22s}{4:22}. Middle and right: the celestial equator computed for 50°~N and 35°~S, in a camera view looking east (straight lines are great circles). At 50°~N it climbs to the south (right) at 40°; at 35°~S it climbs to the north (left) at 55°, the leans shown in A-1 and A-2. Source: \pg{sky-paths/Sky_Paths_Sim.html\#tab=ce\&lat=50}{Sky Paths sim}.}{fig:ceeast}
+
+\ahead{1.2 The plane through the observer}
+The plane through the observer parallel to the equator and the plane through the Earth's centre are 6,371~km$\times\sin\varphi$ apart at most. Seen from a star, that offset subtends
+\begin{equation}\label{eq:par}
+\theta = \frac{R}{d} = \frac{\SI{6371}{km}}{\SI{3.995e13}{km}} = \cbx{\SI{1.59e-7}{rad} = 0.033''}
+\end{equation}
+\begin{where}
+\item $R$: radius of the Earth, 6,371~km
+\item $d$: distance to the nearest star, Proxima Centauri, from its Hipparcos parallax of 772.33~mas: 1.295~pc (ESA, 1997)
+\end{where}
+The two planes meet the sky in one circle: for every other star the angle is smaller still. The plane in the video's drawing therefore points at the same stars as the plane through the centre. Every observer sees the one celestial equator, tilted by $90°-|\varphi|$ from their horizon, which is what ``fixed at one location regardless of where it is observed'' describes.
+\fig{sim_ce_sec_n50.png}{0.62}{Section through the Earth and the sky at 50°~N (not to scale): the equator plane through the centre (dashed) and the parallel plane through the observer (solid) point at the same star; the angle between the observer's horizon and that direction is 40°. Source: \pg{sky-paths/Sky_Paths_Sim.html\#tab=ce\&lat=50}{Sky Paths sim}.}{fig:cesec}
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad A spherical Earth gives one celestial equator for every observer: it rises at azimuth 90°, sets at 270° and stands $90°-|\varphi|$ high on the meridian at every latitude (Table~\ref{tab:ce}). The plane through the observer and the plane through the centre point at the same stars to within \cbx{0.033''}. The leans in the video's own pictures A-1 and A-2 are the computed ones. \Hconc
+\end{conclbox}

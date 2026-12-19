@@ -1,0 +1,26 @@
+\clearpage
+\section{Flights across the Pacific: every check on the globe, the AE disc and the DP sheet \FTF}\label{M-sec:flightsum}
+\begin{anabox}
+\ahead{\thesection.1 The data}
+170 airliner flights across the Pacific, 29 November to 2 December 2026, from the adsb.lol ADS-B archive: every airborne report the aircraft broadcast (GPS position, time, ground speed, track), heard by receivers on land. The same reports are placed on three maps: the globe (WGS84 geodesics), the one-pole flat disc (AE: 111.195~km per degree north--south, each ring $2\pi R(90°-\varphi)$ around) and the presenter's sheet (DP, section~\ref{M-sec:dist}).
+\ahead{\thesection.2 The checks}
+\textbf{Speed needed}: the map's airport-to-airport distance ÷ measured Air Time. The airliner range runs from the lowest Own~v of any flight (726~km/h) to the 99th percentile of every ground speed broadcast at or above 25,000~ft (1,113~km/h). \textbf{Every leg}: the same on each part of the flight between departure, island and arrival coverage. \textbf{Predicted Air Time}: the map's distance ÷ Own~v (median broadcast ground speed at cruise; the wind is already in it), within ±15\,\% of the measured Air Time. \textbf{Island mid point}: 36 flights are heard by island receivers in mid-ocean (Hawaii, New Caledonia, Lord Howe Island) with blind ocean on both sides; one constant speed from takeoff and landing predicts the arrival there, within ±30~min. \textbf{Direction}: the broadcast track at each ocean gap end against the bearing on each map, measured from local north, within 45°.
+\begin{tbl}{Every check, 170 flights (Pacific Equator Flights page, Summary of checks).}{tab:flsum}
+\begin{tabularx}{\linewidth}{@{}LRRR@{}}\toprule
+Check & Globe & AE disc & DP sheet\\\midrule
+Speed needed over the whole flight, km/h & \hbx{790 to 956} & \hbx{911 to 1,194} & \sh{1,752 to 4,205}\\
+Within the airliner range & 170 of 170 & 109 of 170 & 0 of 170\\
+Every leg within the range & 170 of 170 & 66 of 170 & 0 of 170\\
+Predicted minus measured Air Time, h & $-1.76$ to $+2.11$ & $+0.04$ to $+6.21$ & \sh{$+10.44$ to $+32.58$}\\
+Predicted Air Time within ±15\,\% & 170 of 170 & 55 of 170 & 0 of 170\\
+Island arrival, predicted minus measured, min & $-24$ to $+16$ & $-62$ to $+75$ & \sh{$-254$ to $+224$}\\
+Island arrival within ±30~min & 36 of 36 & 25 of 36 & 0 of 36\\
+Island: speed needed minus speed broadcast there, km/h & $-116$ to $+51$ & $+28$ to $+387$ & \sh{$+1,635$ to $+2,545$}\\
+Direction within 45° of the broadcast track & 146 of 147 & 93 of 147 & 3 of 147\\
+Largest direction difference on a flight & 1° to 54° & 6° to 87° & 17° to 180°\\\bottomrule
+\end{tabularx}\end{tbl}
+Source: \pg{flights/Pacific_Equator_Flights_ADSB.html\#tab-summary}{Pacific Equator Flights, Summary of checks}.
+\end{anabox}
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad From the aircraft's own measured positions, times and speeds, the globe passes every speed, Air Time and island check on all 170 flights. The DP sheet passes none: it needs \sh{1,752 to 4,205~km/h} and misses the island arrival by \sh{$-254$ to $+224$~min}. \Hconc
+\end{conclbox}

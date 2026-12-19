@@ -1,0 +1,35 @@
+% ---------------------------------------------------------------- A3
+\clearpage
+\section{Flights and ADS-B \FTF}\label{R-sec:a3}
+\begin{amendbox}{A3. Flights and ADS-B}
+\textbf{What it is.} Scheduled block times (FlightConnections) and one day of open ADS-B position reports (adsb.lol, 1 December 2026).
+\textbf{Applies to:} \hyperref[R-sec:c4]{section~\ref*{R-sec:c4}}.
+\bhead{Conditions for falsifiability of \HO{} (\HO{} of the claim it applies to)}
+Block times and ADS-B tracks that need the sheet distances: ground speeds of \qty{5324}{km/h} to \qty{31886}{km/h}.
+
+Nauru Airlines flies Nauru to Tarawa in 75 minutes gate to gate for \qty{725}{km}: \me{580 km/h}. On the sheet the flight would need
+\sh{31,882 km/h}.
+\worked Equation~\ref{R-eq:v}: $\num{725}\ \text{km}/\num{1.25}\ \text{h} = \hbx{\qty{580}{km/h}}$.
+
+\begin{tbl}{Open ADS-B reports of Nauru Airlines aircraft, 1 December 2026.}{R-tab:a3}
+\begin{tabularx}{\linewidth}{@{}llrLLr@{}}
+\toprule
+Aircraft & Type & Reports & First report (UTC, lat, lon) & Last report & Nearest to either island (km)\\
+\midrule
+VH-INU & B737 & 836 & 2026-12-01T19:08 ($-27.42$, 153.1) & 2026-12-01T23:25 ($-12.39$, 130.8) & 3,262\\
+VH-ONU & B733 & 601 & 2026-12-01T09:06 ($-24.23$, 155.48) & 2026-12-01T09:51 ($-27.4$, 153.11) & 2,908\\
+7c3c56 & & 1024 & 2026-12-01T02:43 ($-25.08$, 156.84) & 2026-12-01T20:22 ($-26.45$, 148.07) & 2,935\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+We searched 68,442 aircraft traces of 1 December 2026. No aircraft was reported within \qty{600}{km} of Tarawa or Nauru: no open ADS-B
+receiver covers the islands. Missing: a flown ADS-B track of a Nauru to Tarawa flight.
+
+\textbf{What it shows for the claim.} On the globe the zone's block times give 580 to 776~km/h gate to gate. The sheet needs 5,324 to
+31,886~km/h (Table~\ref{R-tab:c4fl}).
+
+\textbf{Related claim:} 1°~N and 1°~S very far apart near the date line (section~\ref{R-sec:c4}). Outcome for \HO{} of section~\ref{R-sec:c4}: \FTF
+\Hconc
+\end{amendbox}
+

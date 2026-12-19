@@ -1,0 +1,66 @@
+\section{The angle between two stars \FTF}\label{T-sec:pairs}
+\begin{claimbox}
+\q{``Stars like A and B rising up from the east are propelled further and further apart as they head westward causing real stars within the night sky to slowly stretch and expand away from one another. This separation of stars as we observe them is simply not possible upon a rapidly spinning ball''}{\vsrcT}{\vm{5m48s}{5:48}}
+\pair{v_350.jpg}{v_365.jpg}{The video's picture of stars A and B at \vm{5m50s}{5:50} (``Stars like A \& B separate throughout their cycle''): a 360° panorama of star trails stitched into one strip; and the field-line drawing at \vm{6m5s}{6:05} (``The separation of stars as we observe it is not possible on a spinning ball'').}{T-fig:abvid}
+\par\smallskip{\small\textbf{Reading of the claim.} The claim is that the angle between two stars grows as they cross the sky from east to west, shown by the gap between A and B on a 360° panorama.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{The angle between two stars grows as they cross the sky from east to west; on a spherical Earth this cannot happen.}
+\Hzero{The angle between two stars stays at its catalogue value while they cross the sky; only refraction changes it near the horizon, by less than 1°.}
+\end{hypbox}
+\begin{falsbox}
+\HO{} is falsified if the angle between two stars, computed from their altitudes and azimuths through the night for a spherical Earth, changes by more than refraction allows; or if a measured angle between a pair at rising and at setting differs by more than refraction.
+\end{falsbox}
+
+\begin{testbox}
+\begin{enumerate}
+\item Bring six pairs of bright stars from the Hipparcos catalogue to 17 December 2026 and compute their altitude and azimuth every 5 minutes at 40°~N and 30°~S (equation~\ref{T-eq:alt}).
+\item Compute the angle between the two stars from those altitudes and azimuths; again with refraction; and as drawn on a 360° panorama (azimuth degrees across, altitude up).
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\ahead{\thesection.1 The angle has no time in it}
+The angle $\theta$ between two stars follows from their declinations and right ascensions alone:
+\begin{equation}\label{T-eq:sep}
+\cos\theta=\sin\delta_1\sin\delta_2+\cos\delta_1\cos\delta_2\cos(\alpha_1-\alpha_2)
+\end{equation}
+\begin{where}
+\item $\theta$: angle between the two stars on the sky
+\item $\alpha_1,\alpha_2$: right ascensions; $\delta_1,\delta_2$: declinations
+\end{where}
+The hour angle and the latitude do not appear: as both stars turn about the celestial pole at the same rate, the angle between them stays the same. The altitude and azimuth of each star change all night; the angle computed from them does not.
+
+\ahead{\thesection.2 Refraction and the panorama}
+Refraction lifts a star near the horizon (Bennett, 1982):
+\begin{equation}\label{T-eq:ref}
+R = \cot\!\left(h+\frac{7.31}{h+4.4}\right)\ \text{arcmin}
+\end{equation}
+\begin{where}
+\item $R$: refraction, arcminutes; $h$: altitude, degrees (standard air)
+\end{where}
+At the horizon $R$ = 34.5$'$ (0.58°); at 20° it is 2.7$'$. The lower star of a pair is lifted more, so a low pair looks slightly narrower, never wider.
+A 360° panorama draws one degree of azimuth the same width at every altitude, while on the sky it spans $\cos h$ degrees. The strip stretches each pair sideways by $1/\cos h$; the same two stars are drawn farther apart the higher they stand and the more their azimuths differ.
+\begin{tbl}{Six pairs through the night starting 17 December 2026 (noon to noon UTC, longitude 0°) (equations~\ref{T-eq:alt}, \ref{T-eq:sep}, \ref{T-eq:ref}). Ranges over the hours both stars are above the horizon. Dubhe--Merak is below the horizon from 30°~S and Acrux--Gacrux from 40°~N.}{T-tab:pairs}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lrrrRRR@{}}\toprule
+Pair & Latitude & Catalogue & Hours up & On the sky & With refraction & On a 360° panorama\\\midrule
+Dubhe--Merak & 40° N & 5.37° & 24.1 & 5.373° to 5.373° & 5.31° to 5.37° & \sh{5.4° to 10.9°}\\
+Betelgeuse--Rigel & 40° N & 18.61° & 11.1 & 18.606° to 18.606° & 18.14° to 18.60° & \sh{18.6° to 24.4°}\\
+Sirius--Procyon & 40° N & 25.70° & 10.1 & 25.701° to 25.701° & 25.19° to 25.69° & \sh{25.7° to 31.1°}\\
+Alnitak--Mintaka & 40° N & 2.74° & 11.8 & 2.736° to 2.736° & 2.47° to 2.74° & \sh{2.7° to 3.9°}\\
+Castor--Pollux & 40° N & 4.50° & 15.4 & 4.503° to 4.503° & 4.22° to 4.50° & \sh{4.5° to 19.2°}\\
+Betelgeuse--Rigel & 30° S & 18.61° & 11.3 & 18.606° to 18.606° & 18.20° to 18.60° & \sh{18.6° to 30.7°}\\
+Sirius--Procyon & 30° S & 25.70° & 11.5 & 25.701° to 25.701° & 25.34° to 25.70° & \sh{25.7° to 49.8°}\\
+Alnitak--Mintaka & 30° S & 2.74° & 11.9 & 2.736° to 2.736° & 2.47° to 2.74° & \sh{2.7° to 5.2°}\\
+Acrux--Gacrux & 30° S & 6.01° & 20.6 & 6.011° to 6.011° & 5.64° to 6.01° & \sh{6.0° to 8.9°}\\
+Castor--Pollux & 30° S & 4.50° & 9.2 & 4.503° to 4.503° & 4.26° to 4.50° & \sh{4.5° to 4.8°}\\
+\bottomrule
+\end{tabularx}\end{tbl}
+\pair{sim_pair_plot.png}{sim_pair_pano.png}{Betelgeuse and Rigel from 40°~N on 17 December 2026. Left: the angle between them on the sky (green, constant at 18.61°), with refraction (blue) and as drawn on a 360° panorama (red). Right: the two stars on a panorama, with the line between them every hour. Source: \pg{sky-paths/Sky_Paths_Sim.html\#tab=pair\&lat=40}{Sky Paths sim}.}{T-fig:pair}
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad The angle between two stars depends on their declinations and right ascensions only (equation~\ref{T-eq:sep}). For ten pair and latitude cases it stays at the catalogue value to \cbx{0.001°} all night; refraction narrows a low pair by at most \cbx{0.51°}. The growing gap in the video's picture is the 360° panorama, which draws the same pairs up to \cbx{24.1°} wider (Sirius--Procyon from 30°~S: 25.7° on the sky, 49.8° on the strip). \Hconc
+\end{conclbox}

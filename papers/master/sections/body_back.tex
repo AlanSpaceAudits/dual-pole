@@ -1,0 +1,305 @@
+\section{Data availability}
+\label{R-sec:data}
+All measured data in this document come from the public archives listed in the references. The table states, claim by claim, what data are
+missing, as the \pg{claim-tests/Dual_Pole_Claim_Tests.html}{claim-tests page} states it.
+
+The data, scripts and pages of this document are in the public repository \gh{}{dual-pole} (Aether Cosmology Research Group, 2026). The
+data index \gh{data/README.md}{data/README.md} lists each data set with its source and access date; raw archives too large for the
+repository are release assets. Each page below opens in a browser.
+
+\begin{tbl}{Pages and tools of this document in the repository.}{R-tab:pages}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Page & Used for\\
+\midrule
+\pg{claim-tests/Dual_Pole_Claim_Tests.html}{Claim tests} & Claims 1 to 5: satellites, the Sun, the compass, the named zone, star trails\\
+\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{Pacific pair explorer} & Claim 4 and section~\ref{R-sec:c1}: raw RINEX, shared satellites, Doppler baselines\\
+\pg{tarawa-nauru/Tarawa_Nauru_Measured_Distance.html}{Tarawa to Nauru measured distance} & Claim 4, A2: survey, GNSS, solar noon, GNSS simulator\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html}{Magnetic field globe} & Section~\ref{R-sec:c3}: measured needles, IGRF-14 field lines, the presenter's sheet\\
+\pg{gallery/Star_Trails_Before_After_Gallery.html}{Star Trails before-and-after gallery} & Section~\ref{R-sec:c5}: every footage, fixed and drifting sky\\
+\pg{sdss-stripe82/SDSS_Stripe82_Parallel_Trails_Test.html}{SDSS Stripe 82 parallel-trails test} & Section~\ref{R-sec:c5}: raw drift-scan frames and videos\\
+\pg{doris-sim/Pacific_Distance_Measurements_Simulator.html}{DORIS pass simulator} & Claim 4, A7: Sentinel-6A passes on the globe and on the sheet\\
+\gh{papers/}{papers/} & This review and the follow-up: PDF, HTML, LaTeX sources and build scripts\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{Missing data, by claim.}{R-tab:missing}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}L@{}}
+\toprule
+Claim & What is missing\\
+\midrule
+1. Satellites & Nothing for the verdict. No laser station is on Tarawa or Nauru (A7). For A8: no GLONASS normal points on the archive used; no pass from Mount Stromlo, San Juan, McDonald or Ny-Ålesund in these files for 1 to 10 December 2026; Etalon, Galileo and BeiDou were ranged only from northern stations in the window; Sentinel-3A/3B and ICESat-2 files carry no measured angles.\\
+2. The Sun & A measured record of the Sun's height (for example a calibrated meridian-altitude series) good to 0.1°, which would fix the crossing date within hours. Without it, the crossing date is computed (astropy), not measured; the day lengths fix it only to within a few days.\\
+3. The compass & Nothing for the verdict. Mbour, Antananarivo and Dumont d'Urville had only variation data for these days and are left out. No conjugate point for THL, RES and SBA: their model field lines reach past 25 Earth radii.\\
+4. The named zone & Jarvis Island has no GNSS station, no DORIS beacon, no airport and no cable landing in our sources (Kiritimati stands in; its last solution is from 2015). No Globalping probe sits on Tarawa or Nauru (A5). A flown ADS-B track of a Nauru to Tarawa flight: no open ADS-B receiver covers the islands (A3).\\
+5. Star trails & Nothing for the verdict. 44 footage give no verdict (pole at the frame edge, lens not known, streak directions disagree).\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+% ================================================================ REFERENCES
+
+
+
+All measured data in this document come from the public archives and published sources listed in the references. The table states, claim
+by claim, what could not be obtained.
+
+The data, scripts and pages of this follow-up are in the public repository \gh{}{dual-pole}. The repository holds the
+\gh{papers/followup/scripts/}{follow-up scripts}, their \gh{papers/followup/data/}{derived data}, the \gh{data/README.md}{data index},
+the \pg{gallery/Star_Trails_Before_After_Gallery.html}{Star Trails before-and-after gallery}, the
+\pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html}{Pacific pair explorer} and the \gh{apps/}{source code of the apps}.
+
+\begin{tbl}{What could not be obtained, by claim.}{F-tab:missing}
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.22\linewidth}L@{}}
+\toprule
+Claim & What is missing\\
+\midrule
+1. Star trails past 90° & Nothing for the verdict. Six \pg{gallery/Star_Trails_Before_After_Gallery.html}{gallery} cards list no longitude and are not counted. The app gives no latitude from the stars on the 14 Hawaii cards (framing or lens not fixed by the footage).\\
+2. Southern stars from Hawaii & Nothing for the verdict. No run's southern limit (10 segments per 5° band) reaches Canopus, Achernar, Crux or Alpha Centauri ($-52.7°$ to $-63.1°$); single segments on the Mauna Loa video reach $-65.3°$. Exposure times are not used, so the table gives declination ranges, not which star was in frame.\\
+3. Flights & Flown records with both ends at the airports for Honolulu to Sydney and to Brisbane (none in the four days). The island ends of the Pago Pago, Nadi and Papeete flights: no open ADS-B receiver within 1,141 to 1,437~km of those airports; the Apia flights were not found. No open AIS archive covers ship positions on the open equatorial Pacific: the US archive stops 40 to 50 miles from the coast (NOAA Office for Coastal Management \& BOEM, 2026).\\
+4. Flights over both poles & Pan Am Flight 50 leg times and leg distances: no 1977 newspaper or Flight International page could be fetched; the FAI leg pages give speeds only. One More Orbit leg times for Mauritius to Punta Arenas and Punta Arenas to Kennedy, and all its leg distances: not in any fetched source. The fai.org pages were read through the FAI's www-2025.fai.org copy, as fai.org refuses automated reads.\\
+5. GNSS & \pg{pair-explorer/Pacific_Pair_Evidence_Explorer.html\#station-MAJU}{MAJU} has no NGL position (the NGL file of that name is another site). AUSPOS and IGS combination residuals were not used.\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+% ================================================================ REFERENCES
+
+\section*{References}\addcontentsline{toc}{section}{References}
+\begingroup\small
+\setlength{\parindent}{-1.6em}\setlength{\leftskip}{1.6em}\setlength{\parskip}{3pt}\RaggedRight
+\subsection*{Data, papers, records and software}
+
+Abdurro'uf, et al. (2022). The seventeenth data release of the Sloan Digital Sky Surveys: Complete release of MaNGA, MaStar, and APOGEE-2 data. \emph{The Astrophysical Journal Supplement Series, 259}, 35. \url{https://doi.org/10.3847/1538-4365/ac4414}
+
+adsb.lol. (2026). \emph{Daily ADS-B archives, 29 November to 2 December 2026} [Data set]. Open Database License 1.0. \url{https://github.com/adsblol/globe_history_2026}
+
+adsb.lol. (2026). \emph{globe\_history\_2026, 1 December 2026} [Data set]. ODbL 1.0. \url{https://github.com/adsblol/globe_history_2026}
+
+adsb.lol. (2026). \emph{globe\_history\_2026: daily readsb archives, 29 November to 2 December 2026} [Data set]. GitHub. ODbL 1.0. \url{https://github.com/adsblol/globe_history_2026} (accessed 3 to 4 and 13 December 2026)
+
+Aether Cosmology Research Group. (2026c). \emph{dual-pole} [Data and software repository]. GitHub. \url{https://github.com/AlanSpaceAudits/dual-pole}
+
+Aether Cosmology Research Group. (2026). \emph{dual-pole} [Data and software repository]. GitHub. \url{https://github.com/AlanSpaceAudits/dual-pole}. Pages: \url{https://alanspaceaudits.github.io/dual-pole/}
+
+Aether Cosmology Research Group. (2026). \emph{mtr traceroutes (ICMP, 16 cycles) to Cenpac Net, Nauru, and Ocean Link and ATH, Kiribati, 12 December 2026, 18:33 UTC} [Data set].
+
+Albuquerque Seismological Laboratory/USGS. (2014). \emph{Global Seismograph Network (GSN - IRIS/USGS)} [Data set]. \url{https://doi.org/10.7914/SN/IU}
+
+Annis, J., Soares-Santos, M., Strauss, M.~A., Becker, A.~C., et al. (2014). The Sloan Digital Sky Survey coadd: 275 deg$^2$ of deep Sloan Digital Sky Survey imaging on Stripe 82. \emph{The Astrophysical Journal, 794}, 120. arXiv:1111.6619. \url{https://arxiv.org/abs/1111.6619}
+
+Astropy Collaboration. (2022). The Astropy Project: Sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package. \emph{The Astrophysical Journal, 935}(2), 167. \url{https://doi.org/10.3847/1538-4357/ac7c74}
+
+ATLAS. (2026a). \emph{ATLAS HKO all-sky colour frames, night 61369} [Image sequence]. ATLAS project, University of Hawaii. \url{https://fallingstar.com/weather/hko/nn.html?nn=61369} (used for non-commercial scientific review)
+
+ATLAS. (2026b). \emph{ATLAS MLO all-sky colour frames, night 61371} [Image sequence]. ATLAS project, University of Hawaii. \url{https://fallingstar.com/weather/mlo/nn.html?nn=61371} (used for non-commercial scientific review)
+
+Aussie Airliners. (n.d.). \emph{N533PA Boeing 747SP-21}. \url{https://www.aussieairliners.org/b-747sp/21025-273/n533pa.html} (accessed 13 December 2026)
+
+Bennett, G. G. (1982). The calculation of astronomical refraction in marine navigation. \emph{Journal of Navigation, 35}(2), 255--259.
+
+Blewitt, G., Hammond, W.~C., \& Kreemer, C. (2018). Harnessing the GPS data explosion for interdisciplinary science. \emph{Eos, 99}. \url{https://doi.org/10.1029/2018EO104623} (Nevada Geodetic Laboratory IGS20 time series, accessed 3 to 11 December 2026)
+
+Bowditch, N. (1977). \emph{American practical navigator} (Pub. No. 9, Vol. I). Defense Mapping Agency Hydrographic Center. DTIC ADA082196. \url{https://archive.org/details/DTIC_ADA082196}
+
+Bowditch, N. (2019). \emph{The American practical navigator} (Pub. No. 9). National Geospatial-Intelligence Agency.
+
+Brady, V. (2014). Star trails over Delicate Arch [Photograph]. In R. Nemiroff \& J. Bonnell (Eds.), \emph{Astronomy Picture of the Day}, 17 March 2014. \url{https://apod.nasa.gov/apod/ap140317.html}
+
+Brady, V. (2017). \emph{Astro Arches 360: Nocturnal time-lapse video} [Video]. YouTube. \url{https://www.youtube.com/watch?v=nB7XiD4e6TA}
+
+Brummel, E. (2020, November 3). \emph{Crater Lake: Stabilized sky timelapse, visualization of Earth's rotation, 4K} [Video]. YouTube. \url{https://youtu.be/zRTJ5ISmVXE}
+
+CelesTrak. (2026a). \emph{Element sets for the 20 laser-ranged satellites}. Accessed 11 December 2026. \url{https://celestrak.org}
+
+CelesTrak. (2026b). \emph{Sentinel-6A element set, NORAD 46984}. Accessed 3 December 2026. \url{https://celestrak.org}
+
+Collins, E. B. (1942). \emph{Star finder} (U.S. Patent No. 2,304,797). U.S. Patent Office.
+
+Doppler Kit, v0.2.1. (2026). [Computer software]. MIT licence. \url{https://alanspaceaudits.github.io/theorema-egregium/doppler_kit/}
+
+Dunens, E. (2013). \emph{Star trails (Subaru and Keck)} [Photograph]. Flickr. CC BY 2.0. \url{https://www.flickr.com/photos/40883175@N06/10549839483/}
+
+Epstein, C. (2019, July 11). G650ER crew sets new polar circumnavigation record. \emph{AIN Online}. \url{https://www.ainonline.com/aviation-news/business-aviation/2019-07-11/g650er-crew-sets-new-polar-circumnavigation-record} (accessed 13 December 2026)
+
+ESO. (n.d.). \emph{La Silla fulldome footage} [Video]. \url{https://www.eso.org/public/videos/}
+
+ESO/Salgado, J.~F. (n.d.). \emph{VLT fisheye time-lapse} [Video]. \url{https://www.eso.org/public/videos/vltfisheyetimelapse/}
+
+European Space Agency. (1997). \emph{The Hipparcos and Tycho catalogues} (ESA SP-1200).
+
+Fédération Aéronautique Internationale. (2019, July 12). \emph{One More Orbit team circle the globe in under 47 hours}. \url{https://www.fai.org/news/one-more-orbit-team-circle-globe-under-47-hours} (accessed 13 December 2026)
+
+Fédération Aéronautique Internationale. (n.d.). \emph{FAI records database: records 1280, 2006, 2186, 3796, 3797, 3798, 5608, 14671, 15200, 15717, 15837, 16236, 16237, 17087, 17088, 17406, 18103 and 18990 to 19002; type of record ``Speed around the world over both the Earth's poles''} [Database]. \url{https://www.fai.org/records} (accessed 13 December 2026)
+
+FlightConnections. (2026). \emph{Route pages for Pacific flights}. Accessed 2 December 2026. \url{https://www.flightconnections.com}
+
+Geoscience Australia. (2026). \emph{GNSS data archive: daily 30 s RINEX 3 observation files of 21 Pacific stations and broadcast navigation file, 1 November 2026} [Data set]. \url{https://data.gnss.ga.gov.au}
+
+Geoscience Australia. (2026). \emph{GNSS data archive: daily RINEX observation files, 1 November 2026} [Data set].
+
+Globalping. (2026). \emph{Measurements API (mtr and ping)} [Data set]. \url{https://globalping.io}
+
+Greendale Observatory. (2026, November 28). \emph{All-sky camera ASK056, Greendale, New Zealand} [Time-lapse video]. AllSkyKamera network. \url{https://www.allskykamera.space/kamera.php?k=ASK056} (used for non-commercial scientific review)
+
+Guisard, S. (2010). \emph{Star trails photograph, Equator, Ecuador, all-sky}. The World at Night (TWAN).
+
+Gunn, J.~E., Carr, M., Rockosi, C., Sekiguchi, M., et al. (1998). The Sloan Digital Sky Survey photometric camera. \emph{The Astronomical Journal, 116}, 3040--3081. arXiv:astro-ph/9809085. \url{https://arxiv.org/abs/astro-ph/9809085}
+
+Gunn, J.~E., Siegmund, W.~A., Mannery, E.~J., Owen, R.~E., et al. (2006). The 2.5 m telescope of the Sloan Digital Sky Survey. \emph{The Astronomical Journal, 131}, 2332--2359. arXiv:astro-ph/0602326. \url{https://arxiv.org/abs/astro-ph/0602326}
+
+Heyer. (n.d.). \emph{Star trails photograph, Paranal, Chile}. ESO.
+
+Hickson, P., \& Richardson, E.~H. (1998). A curvature-compensated corrector for drift-scan observations. \emph{Publications of the Astronomical Society of the Pacific} (in press). arXiv:astro-ph/9806303. \url{https://arxiv.org/abs/astro-ph/9806303}
+
+Hoffleit, D., \& Warren, W.~H. (1991). \emph{The Bright Star Catalogue} (5th rev. ed.). NASA HEASARC / CDS catalogue V/50.
+
+IAGA Division V, Working Group V-MOD. (n.d.). \emph{International Geomagnetic Reference Field, 14th generation (IGRF-14): Schmidt semi-normalised spherical harmonic coefficients, degree 1 to 13} [Data file igrf14coeffs.txt]. NOAA National Centers for Environmental Information. \url{https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt} (accessed 11 December 2026). \url{https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field}
+
+ILRS Data Format and Procedures Working Group. (2019). \emph{Consolidated laser ranging data format (CRD), version 2.01} (revised 24 September 2026). International Laser Ranging Service. \url{https://ilrs.gsfc.nasa.gov/docs/2026/crd_v2.01e5.pdf}
+
+INTERMAGNET. (2026). \emph{One-minute geomagnetic data, 22 observatories} [Data set], via the British Geological Survey GIN web service. \url{https://imag-data.bgs.ac.uk/GIN_V1/} (accessed 11 December 2026). \url{https://intermagnet.org}
+
+International DORIS Service. (2026). \emph{Sentinel-6A RINEX DORIS data, 1 December 2026} [Data set]. IGN data centre. \url{ftp://doris.ign.fr/pub/doris/data/s6a/} (accessed 3 December 2026)
+
+International Gemini Observatory/NOIRLab/NSF/AURA. (n.d.-a). \emph{Laser and star trails over Gemini North (gemini1101c)} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:Laser_and_Star_Trails_over_Gemini_North_(gemini1101c).jpg}
+
+International Gemini Observatory/NOIRLab/NSF/AURA. (n.d.-b). \emph{Leonid meteor shower over Maunakea} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:Leonid_Meteor_Shower_over_Maunakea_(gemini-20080212-startrailleonid1).jpg}
+
+International Gemini Observatory/NOIRLab/NSF/AURA. (n.d.-c). \emph{Star trail and LGS from Gemini North (geminiann06026i)} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:Star_trail_and_LGS_from_Gemini_North_(geminiann06026i).jpg}
+
+International Gemini Observatory/NOIRLab/NSF/AURA. (n.d.-d). \emph{Star trails above Gemini North (iotw2506a)} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:Star_Trails_Above_Gemini_North_(iotw2506a).jpg}
+
+International Gemini Observatory/NOIRLab/NSF/AURA. (n.d.-e). \emph{The path to observation (iotw2448a)} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:The_Path_to_Observation_(iotw2448a).jpg}
+
+International Gemini Observatory/Pollard, J. (n.d.). \emph{Maunakea star trails over Gemini North's photo voltaic panels} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:Maunakea_Star_Trails_Over_Gemini_North\%27s_Photo_Voltaic_Panels_(gemini-gn-pv-tl-star-trails-dark-fin).jpg}
+
+International GNSS Service RINEX Working Group \& RTCM-SC104. (2018). \emph{RINEX: The receiver independent exchange format, version 3.04}. International GNSS Service.
+
+International Laser Ranging Service. (2026a). \emph{ILRS site logs} [Data set]. EUROLAS Data Center (EDC), DGFI-TUM. \url{ftp://edc.dgfi.tum.de/pub/slr/slrlog/} (accessed 11 December 2026)
+
+International Laser Ranging Service. (2026b). \emph{Normal points (CRD v2) for Ajisai, BeiDou-3 M3, CryoSat-2, Etalon-1, Etalon-2, Galileo 210, Galileo 214, ICESat-2, Jason-3, LAGEOS-1, LAGEOS-2, LARES, LARES-2, Sentinel-3A, Sentinel-3B, Sentinel-6A, Starlette, Stella, Swarm A and Swarm B, 1 to 10 December 2026} [Data set]. EUROLAS Data Center (EDC), DGFI-TUM. \url{ftp://edc.dgfi.tum.de/pub/slr/data/npt_crd_v2/} (accessed 11 December 2026)
+
+International Laser Ranging Service. (2026c). \emph{Sentinel-6A normal points, 23 November to 2 December 2026} [Data set]. \url{https://ilrs.gsfc.nasa.gov}
+
+IOC. (2026). \emph{Sea Level Station Monitoring Facility} [Data set]. \url{https://www.ioc-sealevelmonitoring.org}
+
+Johnston, G., Riddell, A., \& Hausler, G. (2017). The International GNSS Service. In P.~J.~G. Teunissen \& O. Montenbruck (Eds.), \emph{Springer handbook of global navigation satellite systems} (pp.~967--982). Springer. \url{https://doi.org/10.1007/978-3-319-42928-1_33}
+
+JPB Trans Consulting. (n.d.). \emph{The Pan Am series, Part XII: The Boeing 747SP}. \url{https://jpbtransconsulting.com/tag/pole-to-pole-round-the-world/} (accessed 13 December 2026)
+
+Lal, A., Rattan, V., Kalouniviti, M., Begg, Z., Brown, N.~J., \& Thomas, B.~R. (2022). \emph{Pacific Sea Level and Geodetic Monitoring Project: Levelling \& GNSS monitoring survey report, Tarawa, Kiribati, December 2019} (Record 2022/24). Geoscience Australia. CC BY 4.0. \url{https://d28rz98at9flks.cloudfront.net/146976/146976_00_0.pdf}
+
+Lal, A., Rattan, V., Kalouniviti, M., Begg, Z., Brown, N.~J., \& Thomas, B.~R. (2023). \emph{Pacific Sea Level and Geodetic Monitoring Project: Levelling \& GNSS monitoring survey report, Yaren, Nauru, October 2019} (Record 2023/21). Geoscience Australia. CC BY 4.0. \url{https://d28rz98at9flks.cloudfront.net/148872/148872_00_0.pdf}
+
+Long, C. (2013). \emph{Basic measurements of radiation at station Nauru Island (2003-06)} [Data set]. PANGAEA. \url{https://doi.org/10.1594/PANGAEA.806845}
+
+Meeus, J. (1998). \emph{Astronomical algorithms} (2nd ed.). Willmann-Bell.
+
+NASA. (2024, July 16). \emph{International Space Station facts and figures}. \url{https://www.nasa.gov/international-space-station/space-station-facts-and-figures/}
+
+Natural Earth. (2026). \emph{1:110m land polygons} [Data set]. Public domain. \url{https://www.naturalearthdata.com}
+
+Natural Earth. (2026a). \emph{1:110m land polygons} [Data set]. Public domain. \url{https://www.naturalearthdata.com}
+
+Natural Earth. (2026b). \emph{1:110m admin 0 countries} [Data set]. Public domain. \url{https://github.com/nvkelso/natural-earth-vector} (accessed 13 December 2026)
+
+Nemiroff, R., \& Bonnell, J. (2014, March 17). \emph{Star trails over Delicate Arch}. Astronomy Picture of the Day. \url{https://apod.nasa.gov/apod/ap140317.html}
+
+Nevada Geodetic Laboratory. (2026a). \emph{IGS20 tenv3 daily position time series} [Data set]. \url{https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/} (accessed 13 December 2026)
+
+Nevada Geodetic Laboratory. (2026b). \emph{Station steps file (steps.txt)} [Data set]. \url{https://geodesy.unr.edu/NGLStationPages/steps.txt} (accessed 13 December 2026)
+
+Nishioka, K. (2012). \emph{Kaena Point star trails} [Photograph]. Flickr. CC BY 2.0. \url{https://www.flickr.com/photos/55254782@N00/7772179764/}
+
+Nishioka, K. (2013). \emph{Mokuleia star trails 3} [Photograph]. Flickr. CC BY 2.0. \url{https://www.flickr.com/photos/55254782@N00/8470456868/}
+
+NOAA Global Monitoring Laboratory. (2026). \emph{SURFRAD 1-minute radiation data, Fort Peck, Montana, and Bondville, Illinois, 2021 to 2025} [Data set]. \url{https://gml.noaa.gov/aftp/data/radiation/surfrad/} (accessed 11 December 2026)
+
+NOAA Office for Coastal Management \& BOEM. (2026). \emph{AIS FAQs}. MarineCadastre.gov. \url{https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf} (accessed 13 December 2026)
+
+NOIRLab. (2026). \emph{Time-lapse videos: Gemini North west webcam, 27 November 2026} [Time-lapse video]. \url{https://noirlab.edu/science/observing-noirlab/weather-webcams/time-lapse} (used for non-commercial scientific review)
+
+NOIRLab/AURA/NSF. (n.d.). \emph{Star trails over Maunakea (Subaru observing run)} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:Star_Trails_over_Maunakea_(01172016-295-Subaru-Observing-Run-CC).jpg}
+
+NOIRLab/NSF/AURA. (n.d.). \emph{Stars swirl above Gemini North} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:Stars_Swirl_above_Gemini_North_(5D-54206-seq-CC5).jpg}
+
+O'Connor, K. (2019, July 12). Team sets global circumnavigation speed record. \emph{AVweb}. \url{https://avweb.com/air-shows-events/team-sets-global-circumnavigation-speed-record/} (accessed 13 December 2026)
+
+One More Orbit. (2019--2020). \emph{Press release} [Releases of 8 July 2019, 11 July 2019, 15 July 2019 and 9 March 2020]. \url{https://www.onemoreorbit.com/press-release} (accessed 13 December 2026)
+
+One More Orbit. (n.d.). \emph{One More Orbit} [Home page and mission statistics]. \url{https://www.onemoreorbit.com/} (accessed 13 December 2026)
+
+OpenStreetMap contributors. (2026). \emph{Nominatim search results for Delicate Arch, Crater Lake and La Silla Observatory} [Data set]. ODbL 1.0. \url{https://nominatim.openstreetmap.org} (accessed 13 December 2026)
+
+OurAirports. (2026). \emph{airports.csv} [Data set]. Public domain. \url{https://davidmegginson.github.io/ourairports-data/airports.csv} (accessed 2 December 2026)
+
+Patrier. (2013). \emph{Star trails photograph, Quilotoa, Ecuador}.
+
+Patterson, T. (2018, July 6). How Pan Am Flight 50 flew from pole to pole. \emph{CNN Travel}. \url{https://edition.cnn.com/travel/article/pole-to-pole-pan-am-flight-50/index.html} (accessed 13 December 2026)
+
+Pearlman, M.~R., Noll, C.~E., Pavlis, E.~C., Lemoine, F.~G., Combrink, L., Degnan, J.~J., Kirchner, G., \& Schreiber, U. (2019). The ILRS: Approaching 20 years and planning for the future. \emph{Journal of Geodesy, 93}(11), 2161--2180. \url{https://doi.org/10.1007/s00190-019-01241-1}
+
+Pearlman, R. (2019, July 10--11). \emph{One More Orbit release} [Forum thread quoting the mission's updates]. collectSPACE. \url{https://www.collectspace.com/ubb/Forum3/HTML/005379.html} (accessed 13 December 2026)
+
+Pier, J.~R., Munn, J.~A., Hindsley, R.~B., Hennessy, G.~S., et al. (2003). Astrometric calibration of the Sloan Digital Sky Survey. \emph{The Astronomical Journal, 125}, 1559--1579. arXiv:astro-ph/0211375. \url{https://arxiv.org/abs/astro-ph/0211375}
+
+Rude, G. T. (1921). \emph{Star finder and identifier} (U.S. Patent No. 1,401,446). U.S. Patent Office.
+
+SDSS/Gaulme, P. (n.d.). \emph{SDSS and du Pont telescopes 02} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:SDSS_and_du_Pont_Telescopes_02.jpg} (accessed 11 December 2026)
+
+Sloan Digital Sky Survey. (2021). \emph{SDSS DR17 Science Archive Server} [Data set]: photo/data (idR raw frames) and photo/redux/301 (asTrans). \url{https://data.sdss.org/sas/dr17/} (accessed 11 December 2026). Funding for SDSS has been provided by the Alfred P. Sloan Foundation, the participating institutions, the National Science Foundation and the U.S. Department of Energy Office of Science; \url{https://www.sdss.org}.
+
+Sloan Digital Sky Survey. (n.d.-a). \emph{Data model: asTrans}. \url{https://data.sdss.org/datamodel/files/PHOTO_REDUX/RERUN/RUN/astrom/asTrans.html} (accessed 11 December 2026)
+
+Sloan Digital Sky Survey. (n.d.-b). \emph{Data model: frame}. \url{https://data.sdss.org/datamodel/files/BOSS_PHOTOOBJ/frames/RERUN/RUN/CAMCOL/frame.html} (accessed 11 December 2026)
+
+Sloan Digital Sky Survey. (n.d.-c). \emph{Data model: idR}. \url{https://data.sdss.org/datamodel/files/PHOTO_DATA/RUN/fields/CAMCOL/idR.html} (accessed 11 December 2026)
+
+Sloan Digital Sky Survey. (n.d.-d). \emph{SDSS camera faceplate} [Photograph]. Wikimedia Commons. CC BY 4.0. \url{https://commons.wikimedia.org/wiki/File:SDSS_Camera.jpg} (accessed 11 December 2026)
+
+Snyder, J. P. (1987). \emph{Map projections: A working manual} (U.S. Geological Survey Professional Paper 1395). U.S. Government Printing Office.
+
+Space Systems Command. (2022). \emph{Interface specification IS-GPS-200N: Navstar GPS space segment / navigation user segment interfaces}. United States Space Force.
+
+Star Trails app, v0.2.7. (2026). Aether Cosmology Research Group [Computer software]. \url{https://github.com/AlanSpaceAudits/star-trails}
+
+TeleGeography. (2026). \emph{Submarine Cable Map}. Accessed 2 December 2026. \url{https://www.submarinecablemap.com}
+
+This Day in Aviation. (n.d.). \emph{N533PA} [Tag archive]. \url{https://www.thisdayinaviation.com/tag/n533pa/} (accessed 13 December 2026)
+
+VERITAS Collaboration. (2026, November 27). \emph{VERITAS all-sky camera, Fred Lawrence Whipple Observatory basecamp, Arizona} [Time-lapse video]. \url{https://veritas.sao.arizona.edu} (used for non-commercial scientific review)
+
+\subsection*{Videos and statements tested}
+
+Dual-pole model summary (screenshots supplied to the authors, November 2026): items 2, 4, 6 and 7.
+
+New Perspective. (2025, December 25). \emph{\vtitle{XM}} [Video]. YouTube. Used: \yt{XM}{5889}{1:38:09}, \yt{XM}{6726}{1:52:06}. \url{https://www.youtube.com/watch?v=FFIblm_mOyk}
+
+New Perspective. (2026, December 12). \emph{Roohif claims a rectilinear lense shows converging \& diverging N/S stars...} [Video]. YouTube. Whisper machine transcript; speakers inferred from context. Used: \yt{NP}{105}{1:45} to \yt{NP}{117}{1:57}, \yt{NP}{2659}{44:19} to \yt{NP}{2715}{45:15}, \yt{NP}{2842}{47:22} to \yt{NP}{2884}{48:04}. \url{https://www.youtube.com/watch?v=nvuEbv_QKaU}
+
+New Perspective. (2026, December 13). \emph{\vtitle{FN}} [Video]. YouTube. Platform automatic captions (en-orig); speakers inferred from the conversation where stated. \url{https://www.youtube.com/watch?v=foIN7Sh8Lvc}
+
+New Perspective. (2026, January 30). \emph{\vtitle{EA}} [Video]. YouTube. Platform automatic captions (en-orig); speakers inferred from the conversation. \url{https://www.youtube.com/watch?v=CTgxNmDjO60}
+
+\vtitle{S12} [Video]. (2026, October 11). YouTube. Used: \yt{S12}{6483}{1:48:03}. \url{https://www.youtube.com/watch?v=qrC-2lEq8ps}
+
+\vtitle{S13} [Video]. (2025, December 18). YouTube. Used: \yt{S13}{2285}{38:05} to \yt{S13}{2727}{45:27}, \yt{S13}{3902}{65:02}, \yt{S13}{4101}{68:21} to \yt{S13}{4131}{68:51}. \url{https://www.youtube.com/watch?v=CejUuLaoXmQ}
+
+\vtitle{S14} [Video]. (2025, October 25). YouTube. Used: \yt{S14}{30}{0:30} to \yt{S14}{482}{8:02}, \yt{S14}{673}{11:13}. \url{https://www.youtube.com/watch?v=OiFwuwn59oU}
+
+\vtitle{S15} [Video]. (2025, December 21). YouTube. Used: \yt{S15}{4614}{1:16:54} to \yt{S15}{4667}{1:17:47}, \yt{S15}{5571}{1:32:51}. \url{https://www.youtube.com/watch?v=-NaQcW4upnA}
+
+\vtitle{S17} [Video]. (2026, January 30). YouTube. Used: \yt{S17}{2481}{41:21} to \yt{S17}{2493}{41:33}. \url{https://www.youtube.com/watch?v=O-JCeYxbzMs}
+
+\vtitle{S18} [Video]. (2026, May 5). YouTube. Used: \yt{S18}{5596}{1:33:16}. \url{https://www.youtube.com/watch?v=UuCCfi7FeiY}
+
+\vtitle{S19} [Video]. (2026, November 21). YouTube. Used: \yt{S19}{10307}{2:51:47} to \yt{S19}{11215}{3:06:55}. \url{https://www.youtube.com/watch?v=SOtjq61iKbo}
+
+\vtitle{S2} [Video]. (2019, July 18). YouTube. Used: \yt{S2}{204}{3:24} to \yt{S2}{247}{4:07}. \url{https://www.youtube.com/watch?v=ouXf0ftgeRE}
+
+\vtitle{S9} [Video]. (2026, October 27). YouTube. Used: \yt{S9}{424}{7:04}. \url{https://www.youtube.com/watch?v=qYaNg4izRtc}
+
+Tree of Knowledge. (n.d.). \emph{Bi-Polar Flat Earth} [Video]. Vimeo. \url{https://vimeo.com/399727902}
+\endgroup

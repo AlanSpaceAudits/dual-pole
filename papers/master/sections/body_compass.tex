@@ -1,0 +1,341 @@
+% ================================================================ CLAIM 3
+\clearpage
+\section{The compass: only level, it would point at your feet, and only north \FTF}
+\label{R-sec:c3}
+
+\begin{claimbox}
+\q{``A compass works only level; on a ball it would point at your feet; it points only north.''}
+  {Source: dual-pole model summary, item S1.4; summary row 4}{Screenshots supplied to the authors, November 2026}
+\q{``If you move your compass from level and you move it at any direction, where's it's got to be over, you know, 10° or so, your compass doesn't work.''}
+  {Speaker: the presenter}{\vsrc{S15}, \yt{S15}{4614}{1:16:54} to \yt{S15}{4623}{1:17:03}}
+\q{``as soon as you pull it down to the earth, it doesn't work right. And if you that's what you would have to do if you were on a ball. It would continuously you would have you would be pointing at the earth. >> Yeah. You' be pointing at your feet.''}
+  {Speakers: the presenter (\yt{S15}{4656}{S15 1:17:36}); ``You'd be pointing at your feet'' (\yt{S15}{4667}{S15 1:17:47}) is said by the other speaker and agreed}{\vsrc{S15}, \yt{S15}{4656}{1:17:36}}
+\q{``your compass only goes to the north. There's it doesn't go to the south. [...] if you reversed the compass, you should be pointing to the south and it doesn't work that way.''}
+  {Speaker: unclear in the captions (dossier note)}{\vsrc{S14}, \yt{S14}{88}{1:28}}
+\par\smallskip{\small\textbf{Register:} S1.4 (summary), S14.1 (\yt{S14}{30}{0:30} to \yt{S14}{147}{2:27}), S11.8. The S15 quote is from the stream transcript.\par}
+\end{claimbox}
+
+\begin{hypbox}
+\Hone{A compass works only when level; on a ball the needle would point at your feet, so a compass could not work; and a compass points only north, not south.}
+\Hzero{On a ball a level compass would not point at your feet and would still work, and a compass does not point only north.}
+\end{hypbox}
+
+\begin{falsbox}
+\HO{} is falsified if the measurements show:
+\begin{enumerate}
+\item A measured level field $H$ of zero, or near zero, at observatories away from the poles, so that a level needle has nothing to turn it.
+\item A field that does not dip into the ground in the north and out of it in the south in the way one field around one body gives (no match between measured dip and the IGRF-14 model).
+\item A horizontal field that points north at one end of the needle only, with no opposite direction along the same line.
+\end{enumerate}
+\end{falsbox}
+
+
+\begin{testbox}
+\textbf{What was measured.} The full magnetic field vector at the ground, and from it the dip of the field and its level part.
+
+\textbf{Instruments and archive.} INTERMAGNET observatories measure X (toward geographic north), Y (east) and Z (down) every minute, in
+nanotesla. One day of 1-minute data from 22 observatories, from 77.5°~N to 77.8°~S, through the British Geological Survey's INTERMAGNET
+web service. Only definitive, quasi-definitive and provisional data are used; ``variation'' data have no absolute baseline and are left out
+(Mbour, Antananarivo and Dumont d'Urville had only variation data for these days).
+
+\textbf{Method.}
+\begin{enumerate}
+\item Average X, Y and Z over the day at each observatory.
+\item Form the horizontal strength $H$, the dip $I$ and the declination $D$ (equation~\ref{R-eq:mag}).
+\item Read the sign of $Z$ and of $I$ against latitude, and check that $H$ is not zero at any observatory.
+\end{enumerate}
+\end{testbox}
+
+\begin{anabox}
+\bhead{Horizontal strength, dip and declination (standard definitions, IAGA)}
+\begin{equation}\label{R-eq:mag}
+H = \sqrt{X^2 + Y^2},\qquad I = \arctan\frac{Z}{H},\qquad D = \arctan\frac{Y}{X}
+\end{equation}
+\begin{where}
+\item $X$, $Y$, $Z$: field toward geographic north, east and down, nT.
+\item $H$: horizontal (level) strength, nT. $I$: inclination (dip), degrees, positive when the field points down.
+\item $D$: declination, the angle of a level needle from geographic north, degrees.
+\end{where}
+A level compass needle lines up with $H$; a needle free to tilt lines up with the whole field, at the dip $I$. The claim turns on both
+quantities.
+\boxkey
+\worked Resolute Bay, Canada, 1 June 2024: $X = \qty{3111.7}{\nT}$, $Y = \qty{-899.8}{\nT}$, $Z = \qty{57320.5}{\nT}$.
+$H = \sqrt{\num{3111.7}^2+\num{899.8}^2} = \mbx{\qty{3239.2}{\nT}}$; $I = \arctan(\num{57320.5}/\num{3239.2}) = \mbx{+\ang{86.77}}$;
+$D = \arctan(\num{-899.8}/\num{3111.7}) = \mbx{\ang{-16.13}}$ (measured, from geographic north).
+
+\fig{compass_dip.png}{0.92}{Measured inclination against latitude at 22 INTERMAGNET observatories. The field points down into the ground in the north (positive), passes through level near the magnetic equator, and points up out of the ground in the south (negative). Source: INTERMAGNET via BGS; \gh{claim-tests/scripts/03_compass.py}{claim-test script 03}.}{R-fig:c3dip}
+
+\begin{tbl}{Measured field at 22 observatories (one day of 1-minute data).}{R-tab:c3}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lLrlcrrrr@{}}
+\toprule
+Code & Observatory & Latitude & Data type & Day & $H$ (nT) & $Z$ (nT), + down & $I$ & $D$\\
+\midrule
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-THL}{THL} & Qaanaaq & +77.47° & Provisional & 2025-06-01 & 4,395 & +56,196 & \textbf{+85.53°} & $-37.59$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-RES}{RES} & Resolute Bay, Canada & +74.69° & Definitive & 2024-06-01 & 3,239 & +57,321 & \textbf{+86.77°} & $-16.13$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-BRW}{BRW} & Barrow & +71.32° & Provisional & 2025-06-01 & 9,245 & +56,389 & \textbf{+80.69°} & +10.07°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-LER}{LER} & Lerwick & +60.13° & quasi-definitive & 2025-06-01 & 15,046 & +48,950 & \textbf{+72.91°} & +0.49°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ESK}{ESK} & Eskdalemuir & +55.32° & quasi-definitive & 2025-06-01 & 17,596 & +46,777 & \textbf{+69.38°} & $-0.59$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-FRD}{FRD} & Fredericksburg & +38.20° & quasi-definitive & 2025-06-01 & 21,712 & +45,240 & \textbf{+64.36°} & $-10.55$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KAK}{KAK} & Kakioka & +36.23° & quasi-definitive & 2025-06-01 & 30,071 & +36,003 & \textbf{+50.13°} & $-8.03$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HON}{HON} & Honolulu & +21.32° & quasi-definitive & 2025-06-01 & 26,962 & +21,166 & \textbf{+38.13°} & +9.57°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-GUA}{GUA} & Guam & +13.59° & quasi-definitive & 2025-06-01 & 35,914 & +7,651 & \textbf{+12.03°} & +0.44°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ASC}{ASC} & Ascension Island & $-7.95$° & quasi-definitive & 2025-06-01 & 20,081 & $-20,399$ & \textbf{$-$45.45°} & $-13.31$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HUA}{HUA} & Huancayo, Peru & $-12.04$° & Definitive & 2025-06-01 & 24,217 & $-742$ & \textbf{$-$1.75°} & $-4.70$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KDU}{KDU} & Kakadu, Australia & $-12.69$° & Definitive & 2025-06-01 & 35,419 & $-29,522$ & \textbf{$-$39.81°} & +2.49°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-API}{API} & Apia & $-13.81$° & Provisional & 2025-06-01 & 33,100 & $-19,882$ & \textbf{$-$30.99°} & +12.38°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PPT}{PPT} & Pamatai & $-17.57$° & quasi-definitive & 2025-06-01 & 29,551 & $-18,658$ & \textbf{$-$32.27°} & +11.45°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CTA}{CTA} & Charters Towers & $-20.09$° & quasi-definitive & 2025-06-01 & 31,475 & $-37,596$ & \textbf{$-$50.06°} & +7.20°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HER}{HER} & Hermanus, South Africa & $-34.42$° & Definitive & 2025-06-01 & 10,793 & $-22,676$ & \textbf{$-$64.55°} & $-27.33$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CNB}{CNB} & Canberra, Australia & $-35.31$° & Definitive & 2025-06-01 & 23,542 & $-52,949$ & \textbf{$-$66.03°} & +12.81°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-EYR}{EYR} & Eyrewell, New Zealand & $-43.47$° & Definitive & 2025-06-01 & 20,839 & $-53,261$ & \textbf{$-$68.63°} & +24.47°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PST}{PST} & Falkland Islands & $-51.70$° & quasi-definitive & 2024-06-01 & 17,713 & $-21,535$ & \textbf{$-$50.56°} & +2.32°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MCQ}{MCQ} & Macquarie Island, Australia & $-54.50$° & Definitive & 2025-06-01 & 12,712 & $-62,650$ & \textbf{$-$78.53°} & +34.25°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MAW}{MAW} & Mawson & $-67.60$° & quasi-definitive & 2025-06-01 & 18,502 & $-45,703$ & \textbf{$-$67.96°} & $-70.31$°\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-SBA}{SBA} & Scott Base & $-77.83$° & Provisional & 2025-06-01 & 13,585 & $-61,132$ & \textbf{$-$77.47°} & +132.60°\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\fig{compass_needles.png}{1.0}{Side view of the measured field at eight observatories. A free dip needle (red) lines up with the whole field and tilts with it. A level needle (blue) can only turn in the level plane and lines up with $H$. Source: INTERMAGNET via BGS; \gh{claim-tests/scripts/03_compass.py}{claim-test script 03}.}{R-fig:c3needles}
+
+\ahead{\thesection.1 What the measurements say about a compass}
+\begin{itemize}
+\item \textbf{The field dips, measured.} At 9 northern observatories the field points down into the ground ($Z$ positive); at 13 southern
+  ones it points up ($Z$ negative). The dip reaches +86.8° at Resolute Bay, Canada and $-78.5$° at Macquarie Island, Australia. Near
+  Huancayo, Peru it is $-1.75$°, almost level.
+\item \textbf{A free needle points into the ground.} A needle free to tilt (a dip needle) lines up with the whole field. At Resolute Bay,
+  Canada it points 87° below level, almost at the feet. This is the measured field on the ground people stand on. It is the reason
+  compasses are made with a level card or a balanced needle.
+\item \textbf{A level needle has a level field to follow everywhere.} $H$ is \qty{3239}{\nT} at Resolute Bay, Canada and \qty{35914}{\nT}
+  at Guam, and it is not zero at any of the 22 observatories. A level compass lines up with $H$ at all of them. ``Level'' at each
+  observatory means perpendicular to the local plumb line there.
+\item \textbf{A needle has two ends.} The measured horizontal field gives one line through each observatory. The needle's north end points
+  one way along it, its south end the other way. In the north the field dips under the north end; in the south it dips under the south
+  end. At Scott Base the level field points 133° east of geographic north, so there the north end of a needle points to the south-east.
+\end{itemize}
+
+\ahead{\thesection.2 The measured field on a globe and on the sheet}
+The \pg{magnetic-globe/Magnetic_Field_Globe.html}{magnetic field globe} sets the same 22 measured needles in three dimensions, with the IGRF-14 model field lines around them, and then
+on the presenter's dual-pole sheet. \textbf{Green} is measured (INTERMAGNET), \textbf{blue} is model (IGRF-14), \textbf{gold} is the
+comparison (INTERMAGNET, 2026; IAGA Division V, Working Group V-MOD, n.d.).
+
+\textbf{The green needles (measured).} Each green needle is one day of one-minute X, Y, Z data at one of 22 INTERMAGNET observatories
+(definitive, quasi-definitive or provisional data only; the same data as Table~\ref{R-tab:c3}). The needle points along (X north, Y east,
+Z down), with the north end at the arrow head; its length is set by the total field $F$, $\mbx{\qty{24229}{\nT}}$ at Huancayo, Peru to
+$\mbx{\qty{63927}{\nT}}$ at Macquarie Island, Australia. In the north the north end points down into the ground: $I = \mbx{+\ang{86.8}}$ at
+Resolute Bay, Canada. In the south it points up out of the ground: $I = \mbx{\ang{-78.5}}$ at Macquarie Island. At the magnetic equator it
+is level: $I = \mbx{\ang{-1.75}}$ at Huancayo. The field goes down into the ground at 9 observatories and comes up out of it at 13. All 22
+of 22 sit on the side of the model magnetic equator that their dip sign gives.
+
+\textbf{The blue field lines (model).} The IGRF-14 model of the field for 2026.0, from the official Schmidt semi-normalised coefficients to
+degree 13 (reference radius \qty{6371.2}{km}; secular variation added after 2025.0). Field lines start from 40 footpoints in the southern
+magnetic hemisphere (geomagnetic latitude $-20$° to $-60$° in 10° steps, every 45° of geomagnetic longitude) and are followed along the
+field until they reach the ground again (equation~\ref{R-eq:magtrace}). All 40 full-model lines and all 40 dipole lines close on the ground in
+the north. The magnetic equator is the model ground line where $Z = 0$. Model poles for 2026.0: north dip pole
+$\cbx{\text{85.53° N, 135.42° E}}$; south dip pole $\cbx{\text{63.82° S, 134.91° E}}$; north geomagnetic pole (dipole axis)
+$\cbx{\text{80.83° N, 72.80° W}}$; south geomagnetic pole $\cbx{\text{80.83° S, 107.20° E}}$. Dipole strength
+$B_0 = \sqrt{g_1^{0\,2} + g_1^{1\,2} + h_1^{1\,2}} = \cbx{\qty{29717}{\nT}}$ ($g_1^0 = \num{-29337.4}$, $g_1^1 = \num{-1400.3}$, $h_1^1 = \qty{4524.0}{\nT}$).
+
+\noindent\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/mag_globe_default.png}
+\captionof{figure}{\pg{magnetic-globe/Magnetic_Field_Globe.html}{Magnetic field globe}, default view. Green: measured needles at the 22 observatories (arrow = north end; length set by $F$). Blue: IGRF-14 field lines for 2026.0 and the model magnetic equator (dashed). Source: \pg{magnetic-globe/Magnetic_Field_Globe.html}{magnetic field globe}, headless-chromium screenshot.}\label{R-fig:magdef}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/mag_globe_dipole.png}
+\captionof{figure}{The same view with the dipole-only model ($g_1^0$, $g_1^1$, $h_1^1$): the plain tilted-dipole shape; its magnetic equator is the geomagnetic equator. Source: \pg{magnetic-globe/Magnetic_Field_Globe.html}{magnetic field globe} screenshot.}\label{R-fig:magdip}
+\end{minipage}
+\par\addvspace{6pt}
+
+\triple[3mm]{mag_globe_north.png}{mag_globe_pacific.png}{mag_globe_south.png}{\pg{magnetic-globe/Magnetic_Field_Globe.html}{Magnetic field globe}. Left: north pole view; the north ends of the measured needles point down into the ground. Centre: Pacific view, with the stations around the 180° line (\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KDU}{KDU}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-API}{API}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PPT}{PPT}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CTA}{CTA}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CNB}{CNB}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-EYR}{EYR}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MCQ}{MCQ} in the south; \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HON}{HON}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KAK}{KAK}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-BRW}{BRW} in the north). Right: south pole view; the north ends point up out of the ground. Blue diamonds: model dip poles; blue crossed circles: model geomagnetic poles. Source: \pg{magnetic-globe/Magnetic_Field_Globe.html}{magnetic field globe} screenshots.}{R-fig:magviews}
+
+\bhead{Total field, and the measured needles from the raw file}
+The needle quantities are those of equation~\ref{R-eq:mag}, with the total field
+\begin{equation}\label{R-eq:magF}
+F = \sqrt{H^2 + Z^2}
+\end{equation}
+\begin{where}
+\item $F$: total field strength, nT. $H$: horizontal strength (equation~\ref{R-eq:mag}), nT. $Z$: vertical component, nT, positive down.
+\end{where}
+$F$ sets the needle length on the globe; $I$ and $D$ set its direction.
+\worked From the raw INTERMAGNET file of Resolute Bay (\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-RES}{RES}), 2024-06-01 00:00:00 UTC (definitive data): $X = \qty{3048.80}{\nT}$,
+$Y = \qty{-914.90}{\nT}$, $Z = \qty{57283.20}{\nT}$. Then $H = \sqrt{\num{3048.80}^2 + \num{914.90}^2} = \mbx{\qty{3183.1}{\nT}}$,
+$I = \arctan(\num{57283.20}/\num{3183.1}) = \mbx{+\ang{86.82}}$, $D = \arctan(\num{-914.90}/\num{3048.80}) = \mbx{\ang{-16.70}}$ (from geographic
+north), $F = \sqrt{\num{3183.1}^2 + \num{57283.20}^2} = \mbx{\qty{57371.6}{\nT}}$ (the file's own F column: \qty{57371.57}{\nT}). The day
+mean is $H = \qty{3239}{\nT}$, $I = +\ang{86.77}$ (Table~\ref{R-tab:c3}).
+
+\bhead{The standard dipole relation}
+\begin{equation}\label{R-eq:magdipole}
+\tan I = 2\tan\lambda_m
+\end{equation}
+\begin{where}
+\item $I$: dip of a pure dipole field at the ground, degrees.
+\item $\lambda_m$: geomagnetic latitude, the geocentric angle from the dipole equator, degrees; from $g_1^0$, $g_1^1$, $h_1^1$ at the observation date.
+\end{where}
+The dip a pure tilted dipole gives at each observatory. It is the simplest model of one field around one body, and a second check on the
+measured needles besides the full IGRF-14.
+\worked Honolulu (\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HON}{HON}): $\lambda_m = \cbx{+\ang{21.66}}$, so $I = \arctan(2\tan\ang{21.66}) = \cbx{+\ang{38.47}}$; measured $\mbx{+\ang{38.13}}$; measured minus
+dipole $\hbx{\ang{-0.33}}$. Ascension Island (\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ASC}{ASC}): $\lambda_m = \ang{-3.02}$, dipole $I = \cbx{\ang{-6.03}}$; measured $\mbx{\ang{-45.45}}$; measured minus
+dipole $\hbx{\ang{-39.43}}$, the largest. The full IGRF-14 gives $\cbx{\ang{-44.56}}$ at \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ASC}{ASC}, measured minus model $\hbx{\ang{-0.89}}$.
+
+\textbf{The check: measured dip against the model.} For each observatory the measured dip is set against IGRF-14 at the observation date,
+place and height, and against the dipole formula.
+
+\begin{tbl}{Measured minus IGRF-14, 22 observatories (gold: comparison).}{R-tab:magigrf}
+\begin{tabularx}{0.8\linewidth}{@{}Lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Dip I: mean $\lvert$difference$\lvert$ & \cmpc{0.47°}\\
+Dip I: RMS / largest & \cmpc{1.06° / 3.79° (\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-API}{API})}\\
+Dip I within 0.5° / within 1° & \cmpc{18 / 19 of 22}\\
+Dip sign the same & \cmpc{22 of 22}\\
+Correlation of measured and model I & \cmpc{r = 0.99985}\\
+Declination D: mean $\lvert$difference$\lvert$ / RMS & \cmpc{0.65° / 1.71°}\\
+Total field F: mean $\lvert$difference$\lvert$ / RMS & \cmpc{296 nT / 635 nT (0.71\% / 1.55\%)}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\begin{tbl}{Measured minus the dipole formula $\tan I = 2\tan\lambda_m$ (gold: comparison).}{R-tab:magdip}
+\begin{tabularx}{0.8\linewidth}{@{}Lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Dip I: mean $\lvert$difference$\lvert$ / RMS & \cmpc{5.70° / 9.95°}\\
+Dip I within 5° & \cmpc{15 of 22}\\
+Largest & \cmpc{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ASC}{ASC} −39.4°, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MAW}{MAW} +13.3°, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HER}{HER} −11.0°}\\
+Dip sign the same & \cmpc{22 of 22}\\
+Correlation of measured and model I & \cmpc{r = 0.9869}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+\fig{mag_check_scatter.png}{0.55}{Check panel: measured dip (x) against model dip (y). Blue dots: IGRF-14 at the observation date. Light blue squares: dipole formula $\tan I = 2\tan\lambda_m$. Gold dashed line: model equal to measurement. Source: \pg{magnetic-globe/Magnetic_Field_Globe.html}{magnetic field globe} screenshot.}{R-fig:magscatter}
+
+\begin{tbl}{Measured dip, declination and total field at the 22 observatories against IGRF-14 at the observation date, place and height, and against the dipole formula. Green: measured. Blue: model. Gold: measured minus model.}{R-tab:magcheck}
+\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Dip $I$, IGRF-14} & \multicolumn{3}{c}{Dip $I$, dipole formula} & \multicolumn{2}{c}{Declination $D$} & \multicolumn{3}{c}{Total field $F$ (nT)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}\cmidrule(lr){11-13}
+Code & Lat. & Meas. & IGRF & Meas.$-$IGRF & $\lambda_m$ & atan(2 tan $\lambda_m$) & Meas.$-$dip. & Meas. & IGRF & Meas. & IGRF & Meas.$-$IGRF\\
+\midrule
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-THL}{THL} & +77.47° & \me{+85.53°} & \mo{+85.58°} & \cmpc{−0.05°} & \mo{+86.52°} & \mo{+88.26°} & \cmpc{−2.73°} & \me{−37.59°} & \mo{−38.33°} & \me{56,368} & \mo{56,298} & \cmpc{+70}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-RES}{RES} & +74.69° & \me{+86.77°} & \mo{+86.79°} & \cmpc{−0.03°} & \mo{+82.33°} & \mo{+86.15°} & \cmpc{+0.62°} & \me{−16.13°} & \mo{−16.23°} & \me{57,412} & \mo{57,311} & \cmpc{+101}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-BRW}{BRW} & +71.32° & \me{+80.69°} & \mo{+80.73°} & \cmpc{−0.04°} & \mo{+70.06°} & \mo{+79.72°} & \cmpc{+0.97°} & \me{+10.07°} & \mo{+10.79°} & \me{57,142} & \mo{57,196} & \cmpc{−54}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-LER}{LER} & +60.13° & \me{+72.91°} & \mo{+72.72°} & \cmpc{+0.20°} & \mo{+61.63°} & \mo{+74.89°} & \cmpc{−1.97°} & \me{+0.49°} & \mo{−0.22°} & \me{51,210} & \mo{51,223} & \cmpc{−13}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ESK}{ESK} & +55.32° & \me{+69.38°} & \mo{+69.38°} & \cmpc{+0.01°} & \mo{+57.34°} & \mo{+72.23°} & \cmpc{−2.84°} & \me{−0.59°} & \mo{−0.51°} & \me{49,977} & \mo{50,027} & \cmpc{−50}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-FRD}{FRD} & +38.20° & \me{+64.36°} & \mo{+64.34°} & \cmpc{+0.02°} & \mo{+47.18°} & \mo{+65.14°} & \cmpc{−0.78°} & \me{−10.55°} & \mo{−10.43°} & \me{50,180} & \mo{50,052} & \cmpc{+128}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KAK}{KAK} & +36.23° & \me{+50.13°} & \mo{+50.13°} & \cmpc{+0.00°} & \mo{+28.20°} & \mo{+47.00°} & \cmpc{+3.13°} & \me{−8.03°} & \mo{−7.98°} & \me{46,909} & \mo{47,011} & \cmpc{−102}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HON}{HON} & +21.32° & \me{+38.13°} & \mo{+38.28°} & \cmpc{−0.15°} & \mo{+21.66°} & \mo{+38.47°} & \cmpc{−0.33°} & \me{+9.57°} & \mo{+9.33°} & \me{34,277} & \mo{34,640} & \cmpc{−363}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-GUA}{GUA} & +13.59° & \me{+12.03°} & \mo{+11.94°} & \cmpc{+0.09°} & \mo{+6.17°} & \mo{+12.20°} & \cmpc{−0.17°} & \me{+0.44°} & \mo{+0.34°} & \me{36,720} & \mo{36,678} & \cmpc{+43}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ASC}{ASC} & −7.95° & \me{−45.45°} & \mo{−44.56°} & \cmpc{−0.89°} & \mo{−3.02°} & \mo{−6.03°} & \cmpc{−39.43°} & \me{−13.31°} & \mo{−13.72°} & \me{28,625} & \mo{29,073} & \cmpc{−448}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HUA}{HUA} & −12.04° & \me{−1.75°} & \mo{−1.76°} & \cmpc{+0.01°} & \mo{−2.78°} & \mo{−5.54°} & \cmpc{+3.79°} & \me{−4.70°} & \mo{−4.78°} & \me{24,229} & \mo{24,265} & \cmpc{−36}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KDU}{KDU} & −12.69° & \me{−39.81°} & \mo{−39.75°} & \cmpc{−0.06°} & \mo{−20.88°} & \mo{−37.34°} & \cmpc{−2.47°} & \me{+2.49°} & \mo{+2.54°} & \me{46,109} & \mo{46,190} & \cmpc{−81}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-API}{API} & −13.81° & \me{−30.99°} & \mo{−34.78°} & \cmpc{+3.79°} & \mo{−17.51°} & \mo{−32.25°} & \cmpc{+1.26°} & \me{+12.38°} & \mo{+11.38°} & \me{38,612} & \mo{41,300} & \cmpc{−2,688}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PPT}{PPT} & −17.57° & \me{−32.27°} & \mo{−30.77°} & \cmpc{−1.49°} & \mo{−15.15°} & \mo{−28.43°} & \cmpc{−3.83°} & \me{+11.45°} & \mo{+13.01°} & \me{34,948} & \mo{35,710} & \cmpc{−762}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CTA}{CTA} & −20.09° & \me{−50.06°} & \mo{−49.70°} & \cmpc{−0.36°} & \mo{−26.98°} & \mo{−45.52°} & \cmpc{−4.54°} & \me{+7.20°} & \mo{+7.26°} & \me{49,032} & \mo{49,502} & \cmpc{−470}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HER}{HER} & −34.42° & \me{−64.55°} & \mo{−64.42°} & \cmpc{−0.12°} & \mo{−34.06°} & \mo{−53.52°} & \cmpc{−11.03°} & \me{−27.33°} & \mo{−27.34°} & \me{25,113} & \mo{25,126} & \cmpc{−13}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CNB}{CNB} & −35.31° & \me{−66.03°} & \mo{−65.96°} & \cmpc{−0.07°} & \mo{−41.68°} & \mo{−60.68°} & \cmpc{−5.35°} & \me{+12.81°} & \mo{+12.70°} & \me{57,947} & \mo{58,018} & \cmpc{−71}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-EYR}{EYR} & −43.47° & \me{−68.63°} & \mo{−68.58°} & \cmpc{−0.05°} & \mo{−46.52°} & \mo{−64.63°} & \cmpc{−4.00°} & \me{+24.47°} & \mo{+24.54°} & \me{57,193} & \mo{57,265} & \cmpc{−72}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PST}{PST} & −51.70° & \me{−50.56°} & \mo{−50.59°} & \cmpc{+0.03°} & \mo{−42.54°} & \mo{−61.42°} & \cmpc{+10.85°} & \me{+2.32°} & \mo{+2.36°} & \me{27,883} & \mo{27,889} & \cmpc{−6}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MCQ}{MCQ} & −54.50° & \me{−78.53°} & \mo{−78.74°} & \cmpc{+0.21°} & \mo{−59.27°} & \mo{−73.44°} & \cmpc{−5.09°} & \me{+34.25°} & \mo{+34.27°} & \me{63,927} & \mo{64,075} & \cmpc{−148}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MAW}{MAW} & −67.60° & \me{−67.96°} & \mo{−67.99°} & \cmpc{+0.03°} & \mo{−72.86°} & \mo{−81.23°} & \cmpc{+13.27°} & \me{−70.31°} & \mo{−70.08°} & \me{49,306} & \mo{49,475} & \cmpc{−169}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-SBA}{SBA} & −77.83° & \me{−77.47°} & \mo{−80.16°} & \cmpc{+2.69°} & \mo{−79.08°} & \mo{−84.49°} & \cmpc{+7.02°} & \me{+132.60°} & \mo{+140.28°} & \me{62,623} & \mo{61,993} & \cmpc{+630}\\
+\bottomrule
+\end{tabular*}
+\end{tbl}
+
+The two largest IGRF-14 dip differences are at Apia ($\hbx{+\ang{3.79}}$, $F$ \qty{-2688}{\nT}) and Scott Base ($\hbx{+\ang{2.69}}$). The dipole formula
+has its largest differences at Ascension Island, Mawson and Hermanus, South Africa: the places where the higher IGRF terms are largest. The
+dipole alone puts the zero-dip line at the geomagnetic equator; the measured zero-dip line (Huancayo, $-1.75$°) sits 12.0° south of the
+geographic equator.
+
+\bhead{Field-line trace}
+\begin{equation}\label{R-eq:magtrace}
+\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}s} = \pm\frac{\mathbf{B}(\mathbf{r})}{\lvert\mathbf{B}(\mathbf{r})\rvert}
+\end{equation}
+\begin{where}
+\item $\mathbf{r}$: position along the field line, in Earth radii from the centre. $s$: arc length along the line, Earth radii.
+\item $\mathbf{B}$: IGRF-14 model field (2026.0) at $\mathbf{r}$, nT. The sign is $+$ from a southern start and $-$ from a northern start.
+\end{where}
+The line is followed with a fourth-order Runge-Kutta step of 0.01 times the radius until it reaches the ground again ($r < 1$) or passes 25
+Earth radii. The ground point where it ends is the model conjugate point of the observatory.
+\worked Kakadu, Australia (\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KDU}{KDU}, 12.69°~S, 132.47°~E): the field line rises to $\cbx{1.15}$ Earth radii and comes back to the ground at
+$\cbx{\text{27.75° N, 131.97° E}}$. For \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-THL}{THL}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-RES}{RES} and \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-SBA}{SBA} the model field lines reach past 25 Earth radii, so no conjugate point is shown.
+
+\bhead{The needle against the direction to its conjugate point}
+\begin{equation}\label{R-eq:magconj}
+\Delta = \bigl(\mathrm{dir}_\text{needle} - \mathrm{az} + 180°\bigr) \bmod 360° - 180°,\qquad
+\mathrm{az} = \operatorname{atan2}\bigl(\sin\Delta\lambda\cos\varphi_2,\ \cos\varphi_1\sin\varphi_2 - \sin\varphi_1\cos\varphi_2\cos\Delta\lambda\bigr)
+\end{equation}
+\begin{where}
+\item $\mathrm{dir}_\text{needle}$: the horizontal direction of the needle end that points along the field line's path: $D$ where $I < 0$ (north end), $D + 180°$ where $I > 0$ (south end), degrees from north.
+\item $\mathrm{az}$: on the globe, the start direction of the great circle from the observatory ($\varphi_1$) to its conjugate point ($\varphi_2$), $\Delta\lambda$ the longitude difference, degrees; on the sheet, the direction of the straight sheet line to the conjugate point, set against the sheet image of a 0.5° ground step along the measured level field.
+\item $\Delta$: the miss, degrees; 0° means the needle points straight at its conjugate point.
+\end{where}
+One field around one body puts each field line's two ends where the needle points. On the globe the needle should point toward its
+conjugate point; on the sheet the same needle can be set against the straight sheet line to the same place.
+\worked \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KDU}{KDU}: $I = \mbx{\ang{-39.81}}$, so the north end is used, $\mathrm{dir}_\text{needle} = D = \mbx{+\ang{2.49}}$. The great circle to the
+conjugate point starts at $\mathrm{az} = \cbx{\ang{-0.68}}$, so $\Delta_\text{globe} = \num{2.49} - (\num{-0.68}) = \hbx{+\ang{3.2}}$. On the sheet the
+conjugate point is $\cbx{\qty{33604}{km}}$ away across the sheet, and the needle misses the straight line to it by $\hbx{\ang{-155.1}}$.
+
+\fig{mag_sheet.png}{0.98}{The same 22 measured needles on the presenter's dual-pole sheet, at the places the digitised sheet grid gives. Green arrow: the measured level field (length set by $H$), turned by the measured $D$ from the sheet's own local north. Ring: cross, the field goes down into the sheet; dot, it comes up out of it. Blue rings (code$'$): model conjugate points, dotted to their observatory. Source: \pg{magnetic-globe/Magnetic_Field_Globe.html}{magnetic field globe} screenshot.}{R-fig:magsheet}
+
+\begin{tbl}{Conjugate points (IGRF-14, 2026.0) and the angle between the needle end that points along the field line's path and the direction to the conjugate point: on the globe (great-circle start direction) and on the presenter's sheet (straight sheet line). Pacific stations in bold. No conjugate point for \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-THL}{THL}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-RES}{RES} and \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-SBA}{SBA}: their model field lines reach past 25 Earth radii.}{R-tab:magconj}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lRRrrr@{}}
+\toprule
+Code & Conjugate point (model) & Field line reaches (Earth radii) & Globe miss & Sheet miss & Sheet distance to conjugate point\\
+\midrule
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-BRW}{BRW} & \mo{60.85° S, 159.45° E} & \mo{8.87} & \cmpc{$-$18.8°} & \cmpc{$-$175.0°} & \mo{25,990 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-LER}{LER} & \mo{57.22° S, 28.85° E} & \mo{3.48} & \cmpc{+18.7°} & \cmpc{$-$9.8°} & \mo{13,791 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ESK}{ESK} & \mo{49.93° S, 18.49° E} & \mo{2.65} & \cmpc{+13.8°} & \cmpc{$-$13.9°} & \mo{12,273 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-FRD}{FRD} & \mo{60.27° S, 77.28° W} & \mo{2.12} & \cmpc{$-$10.5°} & \cmpc{$-$87.4°} & \mo{18,006 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KAK}{KAK} & \mo{20.17° S, 139.42° E} & \mo{1.32} & \cmpc{$-$8.9°} & \cmpc{+140.6°} & \mo{32,850 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HON}{HON} & \mo{20.03° S, 165.80° W} & \mo{1.15} & \cmpc{$-$1.4°} & \cmpc{$-$174.7°} & \mo{35,990 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-GUA}{GUA} & \mo{1.91° N, 144.51° E} & \mo{1.01} & \cmpc{$-$1.3°} & \cmpc{+2.9°} & \mo{1,045 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-ASC}{ASC} & \mo{29.22° N, 19.76° W} & \mo{1.14} & \cmpc{$-$5.6°} & \cmpc{+18.5°} & \mo{4,211 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HUA}{HUA} & \mo{9.29° S, 75.57° W} & \mo{1.00} & \cmpc{+0.3°} & \cmpc{$-$0.3°} & \mo{598 km}\\
+\textbf{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KDU}{KDU}} & \mo{27.75° N, 131.97° E} & \mo{1.15} & \cmpc{+3.2°} & \cmpc{$-$155.1°} & \mo{33,604 km}\\
+\textbf{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-API}{API}} & \mo{22.59° N, 177.62° E} & \mo{1.11} & \cmpc{+3.4°} & \cmpc{$-$134.5°} & \mo{36,948 km}\\
+\textbf{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PPT}{PPT}} & \mo{13.95° N, 143.76° W} & \mo{1.09} & \cmpc{+0.8°} & \cmpc{+133.6°} & \mo{36,142 km}\\
+\textbf{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CTA}{CTA}} & \mo{35.85° N, 148.65° E} & \mo{1.31} & \cmpc{+4.9°} & \cmpc{$-$166.8°} & \mo{33,589 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HER}{HER} & \mo{47.28° N, 10.14° E} & \mo{1.85} & \cmpc{$-$21.1°} & \cmpc{+16.6°} & \mo{9,439 km}\\
+\textbf{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CNB}{CNB}} & \mo{51.12° N, 156.65° E} & \mo{2.00} & \cmpc{+8.2°} & \cmpc{$-$165.7°} & \mo{30,780 km}\\
+\textbf{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-EYR}{EYR}} & \mo{52.95° N, 166.17° W} & \mo{2.41} & \cmpc{+11.6°} & \cmpc{+150.8°} & \mo{30,364 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PST}{PST} & \mo{33.14° N, 69.42° W} & \mo{1.72} & \cmpc{+12.0°} & \cmpc{+38.4°} & \mo{14,440 km}\\
+\textbf{\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MCQ}{MCQ}} & \mo{66.73° N, 170.93° W} & \mo{5.17} & \cmpc{+20.5°} & \cmpc{+154.6°} & \mo{27,262 km}\\
+\pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MAW}{MAW} & \mo{72.38° N, 6.49° E} & \mo{9.07} & \cmpc{$-$44.4°} & \cmpc{+30.0°} & \mo{17,148 km}\\
+\bottomrule
+\end{tabularx}
+\end{tbl}
+
+On the globe, the needle end that points along the field line's path is within 25° of the direction to its conjugate point at
+$\hbx{\text{18 of 19}}$ observatories (mean $\hbx{\ang{11.0}}$). On the sheet, the same needle is within 25° of the straight line to its conjugate point
+at $\hbx{\text{6 of 19}}$, and points more than 90° away from it at $\hbx{\text{10 of 19}}$ (mean $\hbx{\ang{93.1}}$). The misfit is around the Pacific, where
+the 180° line runs. On the sheet \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KDU}{KDU}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-API}{API}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-PPT}{PPT}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CTA}{CTA}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-CNB}{CNB}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-EYR}{EYR} and \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-MCQ}{MCQ} sit in the lower half, and their needles point outward, toward the
+bottom edge. Their conjugate points sit in the upper half, $\cbx{\text{27,262 to 36,948 km}}$ away across the sheet. \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-HON}{HON}, \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-KAK}{KAK} and \pg{magnetic-globe/Magnetic_Field_Globe.html\#obs-BRW}{BRW} sit in the
+upper half with their conjugate points in the lower half. On the globe each of these field lines crosses the equator in one unbroken arc.
+
+\end{anabox}
+
+\begin{conclbox}{vfalse}
+\noindent\FTF\quad The measured field dips into the ground in the north (up to $\mbx{+\ang{86.8}}$) and out of it in the south (down to $\mbx{\ang{-78.5}}$), and it
+has a level part $H$ of $\mbx{\qty{3239}{\nT}\text{ to }\qty{35914}{\nT}}$ at every observatory from 77°~N to 78°~S. That is what a compass needs, so a
+level compass works at every observatory. The measured dip matches one field around one body: IGRF-14 gives it to a mean $\hbx{\ang{0.47}}$
+(sign the same at $\hbx{\text{22 of 22}}$, $r = \hbx{0.99985}$). Each needle points along its field line to the conjugate point on the globe
+($\hbx{\text{18 of 19}}$ within 25°); on the presenter's sheet $\hbx{\text{10 of 19}}$ point more than 90° away from it (\thesection.2).
+
+\begin{tbl}{Section~\ref{R-sec:c3}: sub-claims, each with its own \HI{} and \HO{}.}{R-tab:c3v}\gridsetup
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3mm}|>{\hsize=1.4\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\hsize=0.85\hsize\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{29mm}|>{\hsize=0.9\hsize\raggedright\arraybackslash}X|}
+\hline\rowcolor{boxgrey}\# & Presenter's words & \HI{} & \HO{} & Outcome & Reason\\ \hline
+1 & ``If you move your compass from level and you move it at any direction, where's it's got to be over, you know, 10° or so, your compass doesn't work.'' (\yt{S15}{4614}{S15 1:16:54}) & A compass works only when held level. & A compass also works when tilted far from level. & \HZF & A level compass reads the level field $H$; tilted far from level the needle binds.\\ \hline
+2 & ``as soon as you pull it down to the earth, it doesn't work right. [...] You' be pointing at your feet.'' (\yt{S15}{4656}{S15 1:17:36}) & On a ball the needle would point at your feet, so a compass could not work. & On a ball a level compass would still work. & \FTF & $H$ is never zero at the 22 observatories; dip up to 87°.\\ \hline
+3 & ``your compass only goes to the north. There's it doesn't go to the south.'' (\yt{S14}{88}{S14 1:28}) & A compass only points north; reversed, it does not point south. & A compass needle lies along one line and points both north and south. & \FTF & One horizontal field line; the dip changes sign from north to south.\\ \hline
+\end{tabularx}\gridend
+\end{tbl}
+\par\smallskip\noindent\textbf{Conditions for falsifiability checked:} 1 to 3. None is met. \FTF
+\Hconc
+\end{conclbox}
