@@ -55,6 +55,12 @@ def section(base, starid_dir):
                    + vid("Orion_26_Hours_South_Pole_2018_Inverted.mp4", o + "orion_2018_inverted.jpg", "2018, inverted") + vid("Orion_24_Hours_South_Pole_2015_Dark.mp4", o + "orion_2015_dark.jpg", "South Pole, 17 to 18 May 2015, 24 hours") + '</div><div class=g2>'
                    + vid("Orion_25_Hours_South_Pole_Stars_Dark.mp4", "orion_southpole/orion_25h_dark.jpg", "South Pole, 2019, 25 hours") + vid("Orion_25_Hours_South_Pole_Stars_Inverted.mp4", "orion_southpole/orion_25h_inverted.jpg", "2019, inverted")
                    + f'</div><p class=m><a href="{REL}Orion_24_Hours_South_Pole_2015_Inverted.mp4">2015, inverted</a>. Footage: Robert Schwarz, <a href="https://vimeo.com/283200445">A day at the South Pole</a> (2018), <a href="https://vimeo.com/128852321">24h star trails</a> (2015), <a href="https://vimeo.com/347774393">24h fisheye footage</a> (2019).</p>')
+    if os.path.exists(os.path.join(starid_dir, "orion_relay_2026", "README.md")):
+        y = "orion_relay_2026/"
+        out.append('<h3 id="sid-orion-relay">Orion from around the world: 12 cameras, 8 countries, 25 hours, December 2026</h3><p>Australia, Türkiye, Slovenia, Italy, South Africa, Spain, Chile and the United States hand Orion from camera to camera. The middle star of the belt is followed for 25 hours with no gap longer than 6.4 minutes. '
+                   "Each camera's height, bearing and clock give the star's ground point: a median of 9 km from the catalogue over 9,131 measurements, with Orion and Sirius kept out of every lens fit. At a height of 30° all twelve cameras are 6,542 to 6,747 km from the ground point on the globe; on the presenter's sheet, 6,415 to 38,644 km. "
+                   f'<a href="{base}{y}README.md">cameras, owners, method and values</a></p>' + vid("Orion_Never_Sets_12_Cameras_25_Hours.mp4", y + "orion_relay.jpg", "Each dot on the equator comes from one camera. Below: the same patch of sky from every camera") + '<div class=g2>'
+                   + fig("../" + y + "relay_height_distance.jpg", "Twelve cameras: height against distance, globe and presenter's map") + fig("../orion_southpole_2018_2015/same_dates_chile.jpg", "Same dates as the South Pole films: Orion from La Silla, Chile") + '</div><p class=m>Footage: the camera owners named in the method page. La Silla: <a href="https://allsky-dk154.asu.cas.cz/raw/">Danish 1.54 m telescope all-sky archive</a>.</p>')
     if os.path.exists(os.path.join(starid_dir, "resolute_2017", "README.md")):
         r = "resolute_2017/"
         out.append('<h3 id="sid-resolute">Stars that never set: 25 hours at Resolute, Arctic Canada, 74.7° N, December 2017</h3><p>A fixed all-sky camera with the time in every frame. The Big Dipper, Cassiopeia, Capella, Vega and Deneb circle Polaris and stay above the horizon for the whole turn. '
@@ -84,6 +90,8 @@ def inject(page, base, starid_dir):
         page = page.replace('<span><a href="#starid">Star identification (Stellarium)</a></span>', '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sid-orion-southpole">Orion for 25 hours (South Pole)</a></span>', 1)
     if 'id="sid-resolute"' in page and 'href="#sid-resolute"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
         page = page.replace('<span><a href="#sid-orion-southpole">Orion for 25 hours (South Pole)</a></span>', '<span><a href="#sid-orion-southpole">Orion for 25 hours (South Pole)</a></span><span><a href="#sid-orion-films">Orion films 2015, 2018, 2019</a></span><span><a href="#sid-resolute">Stars that never set (Arctic)</a></span>', 1)
+    if 'id="sid-orion-relay"' in page and 'href="#sid-orion-relay"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
+        page = page.replace('<span><a href="#sid-resolute">', '<span><a href="#sid-orion-relay">Orion around the world (12 cameras)</a></span><span><a href="#sid-resolute">', 1)
     for card, cid in CARD.items():
         m = re.search(rf'<h3><span class=anc id="{cid}"></span>.*?</h3>', page, re.S)
         link = f'<p class="sidlink"><a href="#sid-{card.replace(".", "p")}">Star identification: this frame next to Stellarium</a></p>'

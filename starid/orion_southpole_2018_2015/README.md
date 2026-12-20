@@ -20,3 +20,5 @@ Method: stars found in 48 frames are matched to the Hipparcos catalogue with one
 Sirius and Rigel are measured in all twelve 30-degree sectors of direction in both films. Mintaka is not detected. The heights use a lens calibration without Orion and its neighbours. Within 10 degrees of the horizon the 2015 heights read 0.2 to 0.4 degrees low and the 2018 heights 0.1 to 0.25 degrees low.
 
 Files: `orion_2018_2015.json`, `orion_2018_dark.jpg`, `orion_2018_inverted.jpg`, `orion_2015_dark.jpg`, `scripts/` (base, fit, meas, date, render3). The scripts read a local folder `data/`.
+
+Same dates from Chile: the all-sky camera of the Danish 1.54 m telescope at La Silla (29.26 S, 70.74 W), https://allsky-dk154.asu.cas.cz/raw/, 09:10 to 10:52 UT on 11 July 2018 and 22:37 to 23:57 UT on 18 May 2015. Lens fits: 2,835 and 3,447 matches, 0.42 and 0.41 px rms. All three belt stars are detected. Chart: `same_dates_chile.jpg`. Scripts: `scripts/lasilla_*.py`, `scripts/same.py`.

@@ -107,7 +107,7 @@ order = [
     ("sf", take("D", "starfinder")),
     ("part2", r"\part{The turning sky}"),
     ("trails", take("R", "claim5")), ("sdss", take("R", "claim5_sdss").replace("\\subsection{Drift scans", "\\clearpage\n\\section{Drift scans", 1)),
-    ("tworot", take("F", "tworotations")), ("past90", take("F", "claim1")), ("hawaii", hawaii(take("F", "claim2"))), ("orion", (OUT / "orion.tex").read_text()), ("resolute", (OUT / "resolute.tex").read_text()),
+    ("tworot", take("F", "tworotations")), ("past90", take("F", "claim1")), ("hawaii", hawaii(take("F", "claim2"))), ("orion", (OUT / "orion.tex").read_text()), ("resolute", (OUT / "resolute.tex").read_text()), ("relay", (OUT / "relay.tex").read_text()),
     ("part3", r"\part{The Sun}"),
     ("sun", take("R", "claim2")), ("a2", A["A2"]),
     ("part4", r"\part{The compass}"),

@@ -365,9 +365,9 @@ window.CLAIMS = {
  "flights": [
   {
    "title": "No flight crosses the kitty-corner zone ",
-   "section": "18",
-   "page": "119",
-   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=120",
+   "section": "19",
+   "page": "121",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=122",
    "quotes": [
     {
      "q": "“But he one checked all the flight and the shipping routes and he says they never crossed those areas that would actually you know debunk this.” (<a class=\"cp-clip\" data-v=\"foIN7Sh8Lvc\" data-s=\"4341\" href=\"https://www.youtube.com/watch?v=foIN7Sh8Lvc&amp;t=4341s\" target=\"_blank\">[1:12:21]</a>) “You can go you can go uh across the lines on the blue side of the ball, but you can't go over Kitty corner” (<a class=\"cp-clip\" data-v=\"foIN7Sh8Lvc\" data-s=\"4356\" href=\"https://www.youtube.com/watch?v=foIN7Sh8Lvc&amp;t=4356s\" target=\"_blank\">[1:12:36]</a>)",
@@ -413,9 +413,9 @@ window.CLAIMS = {
   },
   {
    "title": "The torn zone at the 180° line: satellites, two islands and the flights across ",
-   "section": "17",
-   "page": "113",
-   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=114",
+   "section": "18",
+   "page": "115",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=116",
    "quotes": [
     {
      "q": "Caller: +1° and -1° latitude are close near Africa but far apart at the date line, is that accurate? Reply: “Yes. [...] one north and one south, as you get to the international day, you're going to be very far away from each other. Yes.” (<a class=\"cp-clip\" data-v=\"O-JCeYxbzMs\" data-s=\"2481\" href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2481s\" target=\"_blank\">S17 41:21</a> to <a class=\"cp-clip\" data-v=\"O-JCeYxbzMs\" data-s=\"2493\" href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2493s\" target=\"_blank\">S17 41:33</a>) Caller: “And so if we could show that that's not the case, then that would falsify that map.” (<a class=\"cp-clip\" data-v=\"O-JCeYxbzMs\" data-s=\"2497\" href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2497s\" target=\"_blank\">S17 41:37</a>) Reply: “Oh, yeah, for sure.” (<a class=\"cp-clip\" data-v=\"O-JCeYxbzMs\" data-s=\"2503\" href=\"https://www.youtube.com/watch?v=O-JCeYxbzMs&amp;t=2503s\" target=\"_blank\">S17 41:43</a>)",
@@ -461,9 +461,9 @@ window.CLAIMS = {
   },
   {
    "title": "Flights across the Pacific: every check on the globe, the AE disc and the DP sheet ",
-   "section": "20",
-   "page": "124",
-   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=125",
+   "section": "21",
+   "page": "126",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=127",
    "quotes": [],
    "reading": "",
    "h1": "",
@@ -474,9 +474,9 @@ window.CLAIMS = {
  "magnetic": [
   {
    "title": "The compass: only level, it would point at your feet, and only north ",
-   "section": "14",
-   "page": "85",
-   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=86",
+   "section": "15",
+   "page": "87",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=88",
    "quotes": [
     {
      "q": "“A compass works only level; on a ball it would point at your feet; it points only north.”",
@@ -530,9 +530,9 @@ window.CLAIMS = {
  "skypaths": [
   {
    "title": "One celestial equator for every latitude ",
-   "section": "31",
-   "page": "162",
-   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=163",
+   "section": "32",
+   "page": "164",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=165",
    "quotes": [
     {
      "q": "“Furthermore this model explains exactly why we have a celestial equator and why the celestial equator remains fixed at one location regardless of where it is observed on earth something that classic heliocentric theory fails to explain at all.”",
@@ -577,13 +577,13 @@ window.CLAIMS = {
    "reading": "The drawing places a plane through the observer, at right angles to the axis, and calls the circle where it meets the sky the observer's celestial equator. Since that plane moves with the observer, the claim is that each latitude would see its own celestial equator in a different place among the stars.",
    "h1": "On a spherical Earth observers at different latitudes see different celestial equators; the one fixed celestial equator that is observed rules the sphere out.",
    "h0": "On a spherical Earth every observer sees the same circle of stars as the celestial equator: it rises at azimuth 90°, sets at 270°, and stands 90° - |latitude| high on the meridian.",
-   "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> A spherical Earth gives one celestial equator for every observer: it rises at azimuth 90°, sets at 270° and stands 90°-|φ| high on the meridian at every latitude (Table 101). The plane through the observer and the plane through the centre point at the same stars to within 0.033″. The leans in the video's own pictures A-1 and A-2 are the computed ones. <b>H<sub>1</sub> cannot be true.</b>"
+   "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> A spherical Earth gives one celestial equator for every observer: it rises at azimuth 90°, sets at 270° and stands 90°-|φ| high on the meridian at every latitude (Table 103). The plane through the observer and the plane through the centre point at the same stars to within 0.033″. The leans in the video's own pictures A-1 and A-2 are the computed ones. <b>H<sub>1</sub> cannot be true.</b>"
   },
   {
    "title": "The Sun's daily paths: circles, drawn straight or curved ",
-   "section": "33",
-   "page": "167",
-   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=168",
+   "section": "34",
+   "page": "169",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=170",
    "quotes": [
     {
      "q": "“In fact, spherical trigonometry demands these paths be straight and parallel and heliocentrism absolutely insists upon this as well.”",
@@ -628,13 +628,13 @@ window.CLAIMS = {
    "reading": "The textbook drawings show the June solstice, equinox and December solstice paths as three straight parallel lines. The claim is that a spherical Earth requires the same straight parallel lines on a sun path chart, and that the curved paths on the charts at 27° N, 20° N, 17° N, 8° N, 2° N, 0° and Jakarta (6.2° S) rule the sphere out.",
    "h1": "On a spherical Earth the Sun's solstice and equinox paths are straight and parallel on a sun path chart; the curved paths on the charts rule the sphere out.",
    "h0": "On a spherical Earth the three paths are circles of the sky at declinations +ε, 0 and -ε, a constant ε = 23.44° apart. Seen edge-on they are straight parallel lines; on a polar or stereographic sun path chart they are curves.",
-   "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> On a spherical Earth the Sun's solstice and equinox paths are circles a constant 23.44° apart along every hour circle, at every latitude in Table 103. Seen edge-on they are the straight parallel lines of the textbooks; on polar and stereographic charts they are the curves of the video's charts at 17° N, 8° N, 2° N, 0° and 6.2° S. At 17° N the June Sun reaches 83.6° at noon, not the zenith. <b>H<sub>1</sub> cannot be true.</b>"
+   "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> On a spherical Earth the Sun's solstice and equinox paths are circles a constant 23.44° apart along every hour circle, at every latitude in Table 105. Seen edge-on they are the straight parallel lines of the textbooks; on polar and stereographic charts they are the curves of the video's charts at 17° N, 8° N, 2° N, 0° and 6.2° S. At 17° N the June Sun reaches 83.6° at noon, not the zenith. <b>H<sub>1</sub> cannot be true.</b>"
   },
   {
    "title": "The angle between two stars ",
-   "section": "32",
-   "page": "164",
-   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=165",
+   "section": "33",
+   "page": "166",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=167",
    "quotes": [
     {
      "q": "“Stars like A and B rising up from the east are propelled further and further apart as they head westward causing real stars within the night sky to slowly stretch and expand away from one another. This separation of stars as we observe them is simply not possible upon a rapidly spinning ball”",
