@@ -4,7 +4,7 @@ H0 = os.getcwd(); sys.path.insert(0, "presenter_proj_folder"); os.chdir(sys.path
 N = {"Rigel": 24436, "Saiph": 27366, "Alnitak": 26727, "Alnilam": 26311, "Mintaka": 25930, "Bellatrix": 25336, "Betelgeuse": 27989, "Sirius": 32349}; D = np.pi/180; R = []; K = []
 for n in C:
     if not os.path.exists(f"meas_{n}.json"): continue
-    la, lo = C[n][:2]; s = json.load(open(f"meas_{n}.json"))["stars"]
+    la, lo = C[n][:2]; n_, n = n, n.replace("16", ""); s = json.load(open(f"meas_{n_}.json"))["stars"]
     for k in s:
         de = DE[HIP == N[k]][0]
         for q in s[k]:
