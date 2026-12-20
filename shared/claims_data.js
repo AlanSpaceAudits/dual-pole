@@ -526,5 +526,134 @@ window.CLAIMS = {
    "h0": "On a ball a level compass would not point at your feet and would still work, and a compass does not point only north.",
    "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> The measured field dips into the ground in the north (up to +86.8°) and out of it in the south (down to -78.5°), and it has a level part H of 3239 nT to 35914 nT at every observatory from 77° N to 78° S. That is what a compass needs, so a level compass works at every observatory. The measured dip matches one field around one body: IGRF-14 gives it to a mean 0.47° (sign the same at 22 of 22, r = 0.99985). Each needle points along its field line to the conjugate point on the globe (18 of 19 within 25°); on the presenter's sheet 10 of 19 point more than 90° away from it (.2)."
   }
+ ],
+ "skypaths": [
+  {
+   "title": "One celestial equator for every latitude ",
+   "section": "29",
+   "page": "152",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=152",
+   "quotes": [
+    {
+     "q": "“Furthermore this model explains exactly why we have a celestial equator and why the celestial equator remains fixed at one location regardless of where it is observed on earth something that classic heliocentric theory fails to explain at all.”",
+     "who": "Speaker: the presenter. Video: <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, Vimeo)",
+     "src": "<a class=\"cp-clip\" data-p=\"vimeo\" data-v=\"399727902\" data-s=\"255\" href=\"https://vimeo.com/399727902#t=4m15s\" target=\"_blank\">4:15</a>",
+     "clip": {
+      "p": "vimeo",
+      "v": "399727902",
+      "start": 253,
+      "end": 280,
+      "title": "Bi-Polar Flat Earth",
+      "date": "Tree of Knowledge, Vimeo"
+     }
+    },
+    {
+     "q": "“officially the celestial equator is caused by earth's alleged rotation but if the motion of the stars is caused by earth's rotation the celestial equator should in fact follow each observer from latitude to latitude as any observation of it must be 90 degrees perpendicular to earth's axis of rotation which causes people at different latitudes to observe different celestial equators.”",
+     "who": "Speaker: the presenter. Video: <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, Vimeo)",
+     "src": "<a class=\"cp-clip\" data-p=\"vimeo\" data-v=\"399727902\" data-s=\"282\" href=\"https://vimeo.com/399727902#t=4m42s\" target=\"_blank\">4:42</a>",
+     "clip": {
+      "p": "vimeo",
+      "v": "399727902",
+      "start": 280,
+      "end": 318,
+      "title": "Bi-Polar Flat Earth",
+      "date": "Tree of Knowledge, Vimeo"
+     }
+    },
+    {
+     "q": "“for on a spinning ball the celestial equator would in fact be a matter of perspective whereas the actual celestial equator remains geographically fixed proving once again that earth is not a spinning ball.”",
+     "who": "Speaker: the presenter. Video: <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, Vimeo)",
+     "src": "<a class=\"cp-clip\" data-p=\"vimeo\" data-v=\"399727902\" data-s=\"368\" href=\"https://vimeo.com/399727902#t=6m8s\" target=\"_blank\">6:08</a>",
+     "clip": {
+      "p": "vimeo",
+      "v": "399727902",
+      "start": 366,
+      "end": 391,
+      "title": "Bi-Polar Flat Earth",
+      "date": "Tree of Knowledge, Vimeo"
+     }
+    }
+   ],
+   "reading": "The drawing places a plane through the observer, at right angles to the axis, and calls the circle where it meets the sky the observer's celestial equator. Since that plane moves with the observer, the claim is that each latitude would see its own celestial equator in a different place among the stars.",
+   "h1": "On a spherical Earth observers at different latitudes see different celestial equators; the one fixed celestial equator that is observed rules the sphere out.",
+   "h0": "On a spherical Earth every observer sees the same circle of stars as the celestial equator: it rises at azimuth 90°, sets at 270°, and stands 90° - |latitude| high on the meridian.",
+   "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> A spherical Earth gives one celestial equator for every observer: it rises at azimuth 90°, sets at 270° and stands 90°-|φ| high on the meridian at every latitude (Table 94). The plane through the observer and the plane through the centre point at the same stars to within 0.033″. The leans in the video's own pictures A-1 and A-2 are the computed ones. <b>H<sub>1</sub> cannot be true.</b>"
+  },
+  {
+   "title": "The Sun's daily paths: circles, drawn straight or curved ",
+   "section": "31",
+   "page": "157",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=157",
+   "quotes": [
+    {
+     "q": "“In fact, spherical trigonometry demands these paths be straight and parallel and heliocentrism absolutely insists upon this as well.”",
+     "who": "Speaker: the presenter. Video: <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, Vimeo)",
+     "src": "<a class=\"cp-clip\" data-p=\"vimeo\" data-v=\"399727902\" data-s=\"450\" href=\"https://vimeo.com/399727902#t=7m30s\" target=\"_blank\">7:30</a>",
+     "clip": {
+      "p": "vimeo",
+      "v": "399727902",
+      "start": 448,
+      "end": 465,
+      "title": "Bi-Polar Flat Earth",
+      "date": "Tree of Knowledge, Vimeo"
+     }
+    },
+    {
+     "q": "“Remember during the June solstice the sun is supposed to be directly 90 degrees overhead moving straight across. Yet even at 17 degrees north latitude where a dashed black line showing perfectly level has been added the orange colored line up top showing the sun's path right over the Tropic of Cancer is clearly not straight.”",
+     "who": "Speaker: the presenter. Video: <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, Vimeo)",
+     "src": "<a class=\"cp-clip\" data-p=\"vimeo\" data-v=\"399727902\" data-s=\"491\" href=\"https://vimeo.com/399727902#t=8m11s\" target=\"_blank\">8:11</a>",
+     "clip": {
+      "p": "vimeo",
+      "v": "399727902",
+      "start": 489,
+      "end": 525,
+      "title": "Bi-Polar Flat Earth",
+      "date": "Tree of Knowledge, Vimeo"
+     }
+    },
+    {
+     "q": "“Remember ball earth geometry demands three parallel paths especially at the equator and all heliocentric diagrams insist on three parallel paths especially at the equator. Yet here we find ourselves directly on the equator at zero degrees asking do these colored paths look perfectly parallel to you and without any deviation?”",
+     "who": "Speaker: the presenter. Video: <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, Vimeo)",
+     "src": "<a class=\"cp-clip\" data-p=\"vimeo\" data-v=\"399727902\" data-s=\"589\" href=\"https://vimeo.com/399727902#t=9m49s\" target=\"_blank\">9:49</a>",
+     "clip": {
+      "p": "vimeo",
+      "v": "399727902",
+      "start": 587,
+      "end": 620,
+      "title": "Bi-Polar Flat Earth",
+      "date": "Tree of Knowledge, Vimeo"
+     }
+    }
+   ],
+   "reading": "The textbook drawings show the June solstice, equinox and December solstice paths as three straight parallel lines. The claim is that a spherical Earth requires the same straight parallel lines on a sun path chart, and that the curved paths on the charts at 27° N, 20° N, 17° N, 8° N, 2° N, 0° and Jakarta (6.2° S) rule the sphere out.",
+   "h1": "On a spherical Earth the Sun's solstice and equinox paths are straight and parallel on a sun path chart; the curved paths on the charts rule the sphere out.",
+   "h0": "On a spherical Earth the three paths are circles of the sky at declinations +ε, 0 and -ε, a constant ε = 23.44° apart. Seen edge-on they are straight parallel lines; on a polar or stereographic sun path chart they are curves.",
+   "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> On a spherical Earth the Sun's solstice and equinox paths are circles a constant 23.44° apart along every hour circle, at every latitude in Table 96. Seen edge-on they are the straight parallel lines of the textbooks; on polar and stereographic charts they are the curves of the video's charts at 17° N, 8° N, 2° N, 0° and 6.2° S. At 17° N the June Sun reaches 83.6° at noon, not the zenith. <b>H<sub>1</sub> cannot be true.</b>"
+  },
+  {
+   "title": "The angle between two stars ",
+   "section": "30",
+   "page": "154",
+   "pdf": "https://alanspaceaudits.github.io/dual-pole/papers/Dual_Pole_Claims_Tested.pdf#page=154",
+   "quotes": [
+    {
+     "q": "“Stars like A and B rising up from the east are propelled further and further apart as they head westward causing real stars within the night sky to slowly stretch and expand away from one another. This separation of stars as we observe them is simply not possible upon a rapidly spinning ball”",
+     "who": "Speaker: the presenter. Video: <i>Bi-Polar Flat Earth</i> (Tree of Knowledge, Vimeo)",
+     "src": "<a class=\"cp-clip\" data-p=\"vimeo\" data-v=\"399727902\" data-s=\"348\" href=\"https://vimeo.com/399727902#t=5m48s\" target=\"_blank\">5:48</a>",
+     "clip": {
+      "p": "vimeo",
+      "v": "399727902",
+      "start": 346,
+      "end": 380,
+      "title": "Bi-Polar Flat Earth",
+      "date": "Tree of Knowledge, Vimeo"
+     }
+    }
+   ],
+   "reading": "The claim is that the angle between two stars grows as they cross the sky from east to west, shown by the gap between A and B on a 360° panorama.",
+   "h1": "The angle between two stars grows as they cross the sky from east to west; on a spherical Earth this cannot happen.",
+   "h0": "The angle between two stars stays at its catalogue value while they cross the sky; only refraction changes it near the horizon, by less than 1°.",
+   "outcome": "<span class=\"cp-badge\">Failed to falsify H<sub>0</sub></span> The angle between two stars depends on their declinations and right ascensions only (equation 62). For ten pair and latitude cases it stays at the catalogue value to 0.001° all night; refraction narrows a low pair by at most 0.51°. The growing gap in the video's picture is the 360° panorama, which draws the same pairs up to 24.1° wider (Sirius–Procyon from 30° S: 25.7° on the sky, 49.8° on the strip). <b>H<sub>1</sub> cannot be true.</b>"
+  }
  ]
 };

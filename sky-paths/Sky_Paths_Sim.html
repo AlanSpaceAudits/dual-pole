@@ -204,7 +204,7 @@ function drawPair() {
 /* ---------------- tabs, controls, hash ---------------- */
 function showTab(t) { st.tab = t; for (const b of $$("#tabs button")) b.classList.toggle("on", b.dataset.t === t); for (const v of $$(".view")) v.classList.toggle("on", v.id === "v-" + t); draw(); }
 function $$(s) { return [...document.querySelectorAll(s)]; }
-function draw() { if (st.tab === "ce") drawCE(); else if (st.tab === "sun") drawSun(); else drawPair(); history.replaceState(null, "", `#tab=${st.tab}&lat=${st.tab === "ce" ? st.ceLat : st.tab === "sun" ? st.sunLat : st.pLat}${st.tab === "pair" ? `&pair=${encodeURIComponent(st.pair)}&date=${st.pDate}` : ""}`); }
+function draw() { if (st.tab === "ce") drawCE(); else if (st.tab === "sun") drawSun(); else drawPair(); if (location.hash !== "#claim") history.replaceState(null, "", `#tab=${st.tab}&lat=${st.tab === "ce" ? st.ceLat : st.tab === "sun" ? st.sunLat : st.pLat}${st.tab === "pair" ? `&pair=${encodeURIComponent(st.pair)}&date=${st.pDate}` : ""}`); }
 $("tabs").onclick = e => { if (e.target.dataset.t) showTab(e.target.dataset.t); };
 $("ceLat").oninput = e => { st.ceLat = +e.target.value; draw(); }; $("sunLat").oninput = e => { st.sunLat = +e.target.value; draw(); }; $("pLat").oninput = e => { st.pLat = +e.target.value; draw(); };
 for (const b of $$("[data-cl]")) b.onclick = () => { st.ceLat = +b.dataset.cl; $("ceLat").value = st.ceLat; draw(); };
@@ -223,4 +223,4 @@ function selftest() { const out = [];
   const keep = [st.pair, st.pLat]; let wp = 0; for (const k of Object.keys(PAIRS)) { st.pair = k; for (const l of [-40, 0, 40]) { st.pLat = l; const {out: o, cat} = pairSeries(); for (const x of o) if (x.up) wp = Math.max(wp, Math.abs(x.tru - cat)); } } [st.pair, st.pLat] = keep;
   out.push(`pair angle constant ${wp < 1e-6 ? "ok" : "FAIL " + wp}`);
   $("selftest").textContent = "Self-test: " + out.join("; "); document.body.dataset.selftest = out.join("; "); }
-</script></body></html>
+</script><script src="../shared/claims_data.js"></script><script src="../shared/claim_panel.js" data-key="skypaths" data-tabbar="#tabs"></script></body></html>
