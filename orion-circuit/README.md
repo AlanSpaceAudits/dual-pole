@@ -2,7 +2,7 @@
 
 Launch: https://alanspaceaudits.github.io/dual-pole/orion-circuit/Orion_Circuit_Sim.html
 
-The celestial sphere turns east to west round a still ball, once every 23 h 56 min. Under the three stars of Orion's belt their ground points travel round the ball. Coloured dots are ground points worked out from the height, bearing and clock of 12 real cameras, 15 December 2026 11:12 UT to 16 December 12:12 UT. The panel shows each camera's picture of Orion and its local time.
+The celestial sphere turns east to west round a still ball, once every 23 h 56 min. Under the three stars of Orion's belt their ground points travel round the ball. Coloured dots show where 12 real cameras put the stars, from their pictures and clocks (each camera is aimed with other stars), 15 December 2026 11:12 UT to 16 December 12:12 UT. The panel shows each camera's picture of Orion and its local time.
 
 - The circuit closes after 360 degrees, 23 h 56 min after the start, at 16 December 11:08 UT. The first camera, Mortlake in Australia, has Orion again on its second night from 11:00 UT.
 - 3,616 measurements of Alnitak, Alnilam and Mintaka, median miss 8 km from the ground points that the sim computes from the star catalogue. `selftest()` in the browser console repeats the comparison.

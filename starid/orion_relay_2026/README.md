@@ -32,9 +32,10 @@ Eight of the cameras were found on the public Allsky map, https://www.thomasjacq
 
 ## Results
 
-- 10,415 measurements. Median miss of the ground point 8 km, 90 percent within 25 km.
-- Height against distance: on the globe all cameras and stars lie on one line. At 30 degrees the 173 measurements from 12 cameras are 6,599 to 6,747 km from the ground point. On the presenter's sheet the same measurements are 6,415 to 38,644 km away.
+- 10,415 measurements. Orion and Sirius against the rest of the sky: median 8 km on the ground, 90 percent within 25 km. The direction of each camera is set with the other stars at its known position. The figure therefore shows that the left-out stars keep step with the rest of the sky; it is not an independent measurement of the ground points.
+- Height against distance, with the lens axis of each camera taken as straight up so that no map position sets the vertical (tilts of 0.3 to 6.0 degrees): on the globe all cameras and stars lie on one line, half within 0.9 degrees, the largest difference 6.1 degrees. At 30 degrees the 190 measurements from 12 cameras are 6,007 to 7,356 km from the ground point on the globe and 6,415 to 38,518 km on the presenter's sheet.
+- Circumference: one turn takes 23 h 55.6 min at Mortlake. Bouguer and La Condamine (Ecuador, 1736 to 1743) used the same star, Alnilam, over 344.9 km measured with rods and triangles: 56,753 toises for one degree, 39,821 km for 360. Page images: La Condamine (1751), p. 130; Bouguer (1749), p. 272. Chart: `orion_belt_to_earth_belt.jpg`. 170 flights (speed times time over the angle between the airports): median 40,700 km, `scripts/planes.py`.
 
 The search window for each star is 4 pixels round its expected place (about 0.5 to 0.7 degrees), so a miss cannot be larger than about 80 km. Clock check on nine cameras: at the right time Alnilam is detected in 1,340 of 1,581 frames over all twelve cameras; with the clock moved by 40 minutes a spot is found at its expected place in 4 of 264. With the clock moved by 10 minutes the number of matched stars in the lens fits falls from between 669 and 1,353 to between 2 and 55.
 
-Files: `orion_relay_2026.json`, `orion_relay.jpg`, `relay_height_distance.jpg`, `scripts/` (cam, clock, fit, meas, dense, count, crop, relay, fig). The scripts read a local folder `data/`.
+Files: `orion_relay_2026.json`, `orion_relay.jpg`, `relay_height_distance.jpg`, `scripts/` (cam, clock, fit, meas, dense, count, crop, relay, level, fig2, planes, circ). The scripts read a local folder `data/`.

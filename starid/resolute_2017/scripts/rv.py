@@ -36,15 +36,15 @@ for i, t_ in enumerate(("Globe: one height, one distance", "Presenter's map: man
     for h in (30, 60): d0_.line([pxy(i, 0, h), pxy(i, XM, h)], fill=(215, 215, 210) if INV else (32, 42, 56)); d0_.text((PXS[i]-5, pxy(i, 0, h)[1]), f"{h}°", font=F14, fill=SUB, anchor="rm")
     for km in (0, 5000, 10000): d0_.text((pxy(i, km, 0)[0], PY+PH+4), f"{km:,}", font=F14, fill=SUB, anchor="ma" if km else "la")
     d0_.text((PXS[i]+PW, PY+PH+4), "km to star's ground point", font=F14, fill=SUB, anchor="ra") if False else None
-d0_.text((1130, PY+PH+23), "Across: km from camera to the star's ground point. Up: measured height.", font=F14, fill=SUB)
-P0 = proj(LAT, LON); DOT = []
+d0_.text((1130, PY+PH+23), "Across: km from camera to the star's ground point. Up: height, lens axis as straight up.", font=F14, fill=SUB)
+BARE = json.load(open("bare.json")); BARE = {(a, b): c for a, b, c in BARE}; P0 = proj(LAT, LON); DOT = []
 for n in COL:
     if n not in ST: continue
-    for p in ST[n]["pts"]: DOT.append(((p[0]-T00.timestamp())/60, n, p[2], p[3], p[4], float(gc(LAT, LON, SD[n][1], p[5]))*111.195, math.dist(P0, proj(SD[n][1], p[5]))))
+    for p in ST[n]["pts"]: DOT.append(((p[0]-T00.timestamp())/60, n, BARE[(n, round(p[5], 3))], p[3], p[4], float(gc(LAT, LON, SD[n][1], p[5]))*111.195, math.dist(P0, proj(SD[n][1], p[5]))))
 DOT.sort(); CA = {}
 def frame(i):
     if i not in CA:
-        z = load("data/f/"+(T00+dt.timedelta(minutes=3*i)).strftime("%Y%m%d_%H%M.npz")) if 0 <= i <= 500 and os.path.exists("data/f/"+(T00+dt.timedelta(minutes=3*i)).strftime("%Y%m%d_%H%M.npz")) else None; CA[i] = None if z is None else z[1]-cv2.medianBlur(np.clip(z[1], 0, 65535).astype(np.uint16), 5).astype(np.float32)*.0-np.median(z[1])
+        z = load("data/"+(T00+dt.timedelta(minutes=3*i)).strftime("%Y%m%d_%H%M.npz")) if 0 <= i <= 500 and os.path.exists("data/"+(T00+dt.timedelta(minutes=3*i)).strftime("%Y%m%d_%H%M.npz")) else None; CA[i] = None if z is None else z[1]-cv2.medianBlur(np.clip(z[1], 0, 65535).astype(np.uint16), 5).astype(np.float32)*.0-np.median(z[1])
         for q in [q for q in CA if q < i-4]: del CA[q]
     return CA[i]
 def lab(d, x, y, n, col, u, dist=40, font=F20):
@@ -74,7 +74,7 @@ def draw(k):
     for a, n in ((0, "N"), (90, "E"), (180, "S"), (270, "W")): x, y = sc(*[q[0] for q in fwd([a], [1.5])]); u = np.array([540-x, 540-y]); u = u/np.hypot(*u); d.text((x+u[0]*14, y+u[1]*14), n, font=F20, fill=AC, anchor="mm", stroke_width=3, stroke_fill=SK)
     x, y, _ = ortho(LAT, LON); d.line([(x-6, y), (x+6, y)], fill=(230, 40, 40), width=3); d.line([(x, y-6), (x, y+6)], fill=(230, 40, 40), width=3); d.text((1130, 14), "Stars that never set: 25 hours at 74.7° N", font=F40 if d.textlength("Stars that never set: 25 hours at 74.7° N", font=F40) < 780 else ft(33), fill=TX); d.text((1130, 66), "Resolute, Arctic Canada. Fixed all-sky camera, red filter.", font=ft(19, False), fill=SUB)
     d.text((1130, 98), t.strftime("%d Dec 2017  %H:%M UT"), font=ft(34), fill=AC); d.text((1130, 144), f"{k//60} h {k%60:02d} min", font=F24, fill=TX); d.text((1130, 172), f"sky turned {k*.250684:.0f}°", font=F20, fill=AC); tx = 1585
-    for i, q in enumerate(("Ground point of each star,", "worked out from its measured", "height, bearing and clock.", "", "Seen from above the North Pole.")): d.text((tx, 250+i*25), q, font=ft(18, i < 3), fill=TX if i < 3 else SUB)
+    for i, q in enumerate(("Ground point of each star,", "from the picture and clock.", "Camera aimed with other stars.", "", "Seen from above the North Pole.")): d.text((tx, 250+i*25), q, font=ft(18, i < 3), fill=TX if i < 3 else SUB)
     d.line([(tx, 407), (tx+12, 407)], fill=(230, 40, 40), width=3); d.line([(tx+6, 401), (tx+6, 413)], fill=(230, 40, 40), width=3); d.text((tx+22, 396), "the camera", font=ft(18, False), fill=SUB)
     for i, (n, c) in enumerate((("Big Dipper", G), ("Cassiopeia", B_), ("Capella", O_), ("Vega", V_), ("Deneb", N_))): d.ellipse([tx+1, 438+i*25, tx+11, 448+i*25], fill=c); d.text((tx+22, 432+i*25), n, font=ft(18), fill=c)
     d.text((1130, 1047), "Data: University of Calgary, REGO, doi.org/10.11575/Z7X6-5C42. Map: the presenter's sheet.", font=F14, fill=SUB); return im

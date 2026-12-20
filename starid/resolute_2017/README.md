@@ -15,9 +15,9 @@ Videos: [dark](https://github.com/alanspaceaudits/dual-pole/releases/download/st
 ## Results
 
 - The sky turns 376 degrees. Capella, Vega and Deneb are detected in 501 of 501 files. The Big Dipper, Cassiopeia, Capella, Vega and Deneb stay above the horizon at their lowest point.
-- Ground points of the stars left out of the fit: median 11 km from the catalogue ground point. With the published calibration and no refinement: 134 km over all stars.
+- Stars left out of the fit against the rest of the sky: median 11 km on the ground. The direction of the camera is set with the other stars at its known position. The figure therefore shows that the left-out stars keep step with the rest of the sky; it is not an independent measurement of the ground points.
 - Clock check, every tenth file: 412 images of the left-out stars fall within 0.3 degrees of their place at the right time, 0 with the clock moved by 4 minutes or more.
-- Height against distance, 9,150 heights of 23 stars: on the globe all lie on one line (median miss 6 km, largest 63 km). On the presenter's sheet, stars at 30 degrees are 6,025 to 12,742 km from the camera (globe: 6,602 to 6,763 km).
+- Height against distance, 9,150 heights of 23 stars, with the lens axis taken as straight up so that no map position sets the vertical (the camera is 1.3 degrees from level): on the globe all lie on one line, half within 0.9 degrees, the largest difference 1.65 degrees. At 30 degrees the stars are 6,472 to 6,838 km from the camera on the globe and 6,017 to 11,972 km on the presenter's sheet.
 
 Not used: Megrez is detected in 32 files only. Arcturus, Aldebaran, Regulus and Betelgeuse are lost in the glow near the horizon before their lowest point.
 
