@@ -36,6 +36,14 @@ def section(base, starid_dir):
         out.append(f'<h3 id="sid-iss-teide">{E(sec.get("title", "ISS passing Jupiter, Teide, 9 December 2021"))}</h3><p>{E(sec.get("summary", ""))} '
                    f'<a href="{base}iss_teide/README.md">method and values</a></p><div class=g2>'
                    + "".join(fig("../iss_teide/" + im, E(cap)) for im, cap in sec.get("figures", [])) + f'</div><p class=m>Credit: {E(sec.get("credit", ""))}</p>')
+    if os.path.exists(os.path.join(starid_dir, "orion_southpole", "orion_southpole.json")):
+        out.append('<h3 id="sid-orion-southpole">Orion for 25 hours, geographic South Pole, 2019</h3><p>A fixed fisheye points straight up at the geographic South Pole. The sky turns 376° about one point in 25.0 hours '
+                   '(3,916 star matches, 0.43 px rms; at most 152 with the sky angle set wrong). Rigel circles 8° above the horizon and never sets: it is detected in 578 of 636 frames, in every direction. '
+                   'With 508 frames lined up on the sky and averaged, two stars of Orion\'s belt show just above the horizon: Alnitak (2.2°) at 17 times the noise and Alnilam (1.5°) at 6.7 times; random spots at the same altitude reach 2.4 and 1.6. Mintaka (0.7°) is not detected. '
+                   f'<a href="{base}orion_southpole/README.md">method and values</a></p>'
+                   '<div style="position:relative;padding-top:56.25%"><iframe loading="lazy" src="https://player.vimeo.com/video/347774393" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="fullscreen; picture-in-picture" allowfullscreen title="24h fisheye footage, Robert Schwarz"></iframe></div><div class=g2>'
+                   + fig("../orion_southpole/orion_25h_frame.jpg", "Analysis frame: fitted star places, the path of Rigel (gold), the horizon (blue), and the stack on Orion") + fig("../orion_southpole/orion_stack.jpg", "Orion, 508 frames lined up on the sky and averaged; horizon below")
+                   + '</div><p class=m>Footage: Robert Schwarz, "24h fisheye footage" (2019), played from Vimeo. <a href="https://vimeo.com/347774393">https://vimeo.com/347774393</a></p>')
     if d.get("not_solved"):
         out.append('<p class=m><b>Not identified</b> (no match above the chance level): ' + "; ".join(f'{E(n["source"]["title"])} ({E(n["reason"])})' for n in d["not_solved"]) + '.</p>')
     out.append('</section>')
@@ -53,6 +61,8 @@ def inject(page, base, starid_dir):
         page = page.replace('<nav class=legend><b>Jump to</b>', '<nav class=legend><b>Jump to</b>' + nav, 1)
     if 'id="sid-iss-teide"' in page and 'href="#sid-iss-teide"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
         page = page.replace('<span><a href="#starid">Star identification (Stellarium)</a></span>', '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sid-iss-teide">ISS passing Jupiter (Teide)</a></span>', 1)
+    if 'id="sid-orion-southpole"' in page and 'href="#sid-orion-southpole"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
+        page = page.replace('<span><a href="#starid">Star identification (Stellarium)</a></span>', '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sid-orion-southpole">Orion for 25 hours (South Pole)</a></span>', 1)
     for card, cid in CARD.items():
         m = re.search(rf'<h3><span class=anc id="{cid}"></span>.*?</h3>', page, re.S)
         link = f'<p class="sidlink"><a href="#sid-{card.replace(".", "p")}">Star identification: this frame next to Stellarium</a></p>'

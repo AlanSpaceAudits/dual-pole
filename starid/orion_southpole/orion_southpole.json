@@ -1,0 +1,64 @@
+{
+ "footage": {
+  "title": "24h fisheye footage",
+  "author": "Robert Schwarz",
+  "url": "https://vimeo.com/347774393",
+  "posted": "2019-07-12",
+  "site": "geographic South Pole",
+  "copyright": "Robert Schwarz"
+ },
+ "camera_fit": {
+  "params_cx_cy_f_k_tiltx_tilty_theta0_rate": [
+   632.4081180799774,
+   349.5739482876232,
+   244.30806299447636,
+   -0.25675465218118626,
+   -0.008322712234614758,
+   -0.08433540189362747,
+   46.82487978462716,
+   2.219393016660612
+  ],
+  "pairs": 3916,
+  "frames": 49,
+  "rms_px": 0.43,
+  "chance_pairs_max": 152,
+  "chance_trials": 40
+ },
+ "time_lapse": {
+  "video_s": [
+   5.9,
+   175.4
+  ],
+  "sky_turn_deg": 376.2,
+  "hours": 25.0
+ },
+ "rigel": {
+  "altitude_deg": 8.3,
+  "frames_detected": 578,
+  "frames_checked": 636
+ },
+ "stack": {
+  "frames": 508,
+  "snr": {
+   "Rigel": 43.6,
+   "Saiph": 42.2,
+   "Alnitak": 17.4,
+   "Alnilam": 6.7,
+   "Mintaka": 0.7
+  },
+  "largest_snr_of_random_spots_same_altitude": {
+   "Rigel": 6.5,
+   "Saiph": 5.0,
+   "Alnitak": 2.4,
+   "Alnilam": 1.6,
+   "Mintaka": 2.5
+  },
+  "altitude_deg_with_refraction": {
+   "Rigel": 8.3,
+   "Saiph": 9.8,
+   "Alnitak": 2.2,
+   "Alnilam": 1.5,
+   "Mintaka": 0.7
+  }
+ }
+}
