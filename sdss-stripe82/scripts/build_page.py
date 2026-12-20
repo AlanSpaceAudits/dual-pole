@@ -468,5 +468,6 @@ The presenter-sheet divergence predicts streaks of {Ld_min:.0f} to {Ld_max:.0f} 
 
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SDSS Stripe 82: drift-scan test of parallel star trails at the celestial equator</title><style>{CSS}{HYP_CSS}.grid{{border-collapse:collapse;font-size:.85em;margin:.6em 0}}.grid th,.grid td{{border:1px solid #8b95a3;padding:.25em .45em;vertical-align:top;text-align:left}}.grid th{{background:#222b38}}.grid .badge{{white-space:nowrap;margin-left:0}}</style></head><body><main>{body}</main></body></html>"""
+page = page.replace("</body>", '<script src="../shared/claims_data.js"></script><script src="../shared/claim_panel.js" data-key="sdss"></script>' + "</body>", 1)  # Claim and test panel (shared/)
 open(OUT, "w").write(page)
 print(OUT, len(page) // 1024, "KB")

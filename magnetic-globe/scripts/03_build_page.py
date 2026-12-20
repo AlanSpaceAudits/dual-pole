@@ -288,6 +288,7 @@ txt = re.sub(r"<[^>]+>", " ", txt)
 for w in (r"load.bearing", r"honest", r"\brotat", r"\bspin", r"\bappears? to\b", r"\bmay suggest", r"\barguabl", r"\bcould imply"):
     for m_ in re.finditer(w, txt, re.I):
         print("WORD HIT", w, repr(txt[max(0, m_.start() - 60):m_.end() + 40]))
+page = page.replace("</body>", '<script src="../shared/claims_data.js"></script><script src="../shared/claim_panel.js" data-key="magnetic"></script>' + "</body>", 1)  # Claim and test panel (shared/)
 open(os.path.join(HERE, "Magnetic_Field_Globe.html"), "w").write(page)
 open(os.path.join(HERE, page_extra.JSON_NAME), "w").write(PX["json"])
 print(round(len(page) / 1e6, 2), "MB")

@@ -357,6 +357,7 @@ def main():
     page = "\n".join(H)
     size = len(page.encode()) / 1e6
     page = page.replace("PAGESIZE", f"{size:.1f}")
+    page = page.replace("</body>", '<script src="../shared/claims_data.js"></script><script src="../shared/claim_panel.js" data-key="hawaii"></script>' + "</body>", 1)  # Claim and test panel (shared/)
     open(os.path.join(OUT, "Hawaii_Southern_Stars_Identification.html"), "w").write(page)
     print("ok")
 

@@ -402,6 +402,7 @@ page = f"""<!DOCTYPE html>
 <div id="lb"><div class="in"><div class="bar"><b id="lbt"></b><button class="btn" id="lbx">Close (Esc)</button></div><div class="imgwrap"><img id="lbimg" alt=""></div><div class="lcap" id="lbc"></div></div></div>
 {blk}<script>{(H / 'page.js').read_text()}</script></body></html>"""
 out = FL / "Pacific_Equator_Flights_ADSB.html"
+page = page.replace("</body>", '<script src="../shared/claims_data.js"></script><script src="../shared/claim_panel.js" data-key="flights" data-tabbar="#tabs"></script>' + "</body>", 1)  # Claim and test panel (shared/)
 out.write_text(page, encoding="utf-8")
 shutil.rmtree(TMP, ignore_errors=True)
 print(out.name, round(out.stat().st_size / 1e6, 2), "MB; worked fix", wi)

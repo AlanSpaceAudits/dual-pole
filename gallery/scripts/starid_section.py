@@ -58,4 +58,6 @@ def inject(page, base, starid_dir):
         link = f'<p class="sidlink"><a href="#sid-{card.replace(".", "p")}">Star identification: this frame next to Stellarium</a></p>'
         if m and link not in page:
             page = page[:m.end()] + link + page[m.end():]
+    if "claim_panel.js" not in page:  # Claim and test panel (shared/)
+        page = page.replace("</body>", '<script src="../shared/claims_data.js"></script><script src="../shared/claim_panel.js" data-key="gallery"></script>' + "</body>", 1)
     return page
