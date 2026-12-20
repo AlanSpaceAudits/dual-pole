@@ -19,6 +19,8 @@ Video: [Orion never sets, 12 cameras, 25 hours](https://github.com/alanspaceaudi
 | Haleakala, Hawaii, USA | ATLAS, University of Hawaii | https://fallingstar.com/weather/hko/ | 0.05 | 886 | 4 |
 | Mauna Loa, Hawaii, USA | ATLAS, University of Hawaii | https://fallingstar.com/weather/mlo/ | 0.10 | 968 | 11 |
 
+The video and the [Orion Circuit Sim](../../orion-circuit/README.md) add the second night of Mortlake: from 16 December 11:00 UT the first camera has Orion again, which closes the circuit (Alnilam detected in 113 of 147 frames to 13:20 UT, 904 measurements of Orion and Sirius, median 20 km). The table and the results use the first night only.
+
 Eight of the cameras were found on the public Allsky map, https://www.thomasjacquin.com/allsky-map/.
 
 ## Method

@@ -1,7 +1,7 @@
 import cv2, sys, re, subprocess, json, numpy as np, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 C = {  # clock box x0 y0 x1 y1 in fractions, tz hours
- "mortlake": (.79, .07, .95, .145, 11), "mtburnett": (.02, .235, .14, .262, 11), "ankara": (0, .005, .28, .04, 3), "garandie": (0, 0, .17, .045, 1), "serramanna": (.86, .03, 1, .10, 1), "teide": (.36, 0, .62, .045, 0), "hobbs": (0, 0, .16, .022, -6), "landers": (0, 0, .16, .03, -8), "pacifica": (0, 0, .2, .03, -8), "sedona": (0, 0, .42, .075, -7), "lipje": (0, 0, .3, .04, 1)}
+ "mortlake16": (.79, .07, .95, .145, 11-24), "mortlake": (.79, .07, .95, .145, 11), "mtburnett": (.02, .235, .14, .262, 11), "ankara": (0, .005, .28, .04, 3), "garandie": (0, 0, .17, .045, 1), "serramanna": (.86, .03, 1, .10, 1), "teide": (.36, 0, .62, .045, 0), "hobbs": (0, 0, .16, .022, -6), "landers": (0, 0, .16, .03, -8), "pacifica": (0, 0, .2, .03, -8), "sedona": (0, 0, .42, .075, -7), "lipje": (0, 0, .3, .04, 1)}
 n = sys.argv[1]; x0, y0, x1, y1, tz = C[n]; c = cv2.VideoCapture(f"data/{n}_15.mp4"); N = int(c.get(7)); P = []
 def ocr(im):
     o = []

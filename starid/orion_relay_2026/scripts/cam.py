@@ -2,7 +2,7 @@ import cv2, numpy as np, json, re, glob, sys, os, datetime as dt
 from scipy.ndimage import maximum_filter; from scipy.optimize import least_squares; from scipy.spatial import cKDTree
 D = np.pi/180; EP = dt.datetime(2026, 12, 15); HB = "data/"; AT = "data/"
 # lat, lon, circle centre x y and radius in source pixels, window in hours from 15 Dec 0 UT
-C = {"mortlake": (-38.07, 142.68, 478, 419, 318, 11.2, 18.0), "mtburnett": (-37.97, 145.49, 1920, 1060, 1150, 11.2, 17.8), "ankara": (40.1682, 31.9204, 922, 895, 734, 16.3, 27.8), "garandie": (45.6658, 2.9445, 932, 575, 877, 17.8, 29.5),
+C = {"mortlake16": (-38.07, 142.68, 478, 419, 318, 34.9, 37.3), "mortlake": (-38.07, 142.68, 478, 419, 318, 11.2, 18.0), "mtburnett": (-37.97, 145.49, 1920, 1060, 1150, 11.2, 17.8), "ankara": (40.1682, 31.9204, 922, 895, 734, 16.3, 27.8), "garandie": (45.6658, 2.9445, 932, 575, 877, 17.8, 29.5),
  "serramanna": (39.4228, 8.9217, 701, 552, 581, 18, 29), "teide": (28.2503, -16.8293, 1958, 1590, 1400, 19.8, 30.5), "hobbs": (44.8157, -91.2723, 1572, 1045, 1380, 24.5, 36), "landers": (34.29, -116.38, 1926, 1584, 1445, 26, 37), "pacifica": (37.63, -122.49, 1916, 1608, 1343, 26.5, 38), "sedona": (34.86, -111.82, 1020, 808, 713, 26, 37), "lipje": (45.8045, 14.9242, 1014, 760, 700, 17.5, 29),
  "sth": (-32.378, 20.81, 0, 0, 0, 18.8, 26), "chl": (-30.471, -70.765, 0, 0, 0, 24.6, 32.2), "mlo": (19.536, -155.576, 0, 0, 0, 29, 39.6), "hko": (20.707, -156.257, 0, 0, 0, 29, 39.6)}
 S = np.array([s[:6] for s in json.loads(re.search(r"window\.STARS=(\[.*?\]);", open("../../../sky-ground-scaling/data/sky.js").read(), re.S)[1])], float); V = S[:, 5]; HIP = S[:, 0].astype(int)
