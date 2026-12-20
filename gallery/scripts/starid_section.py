@@ -45,6 +45,24 @@ def section(base, starid_dir):
                    + fig("../orion_southpole/orion_25h_dark.jpg", "Hour 8: the sky with noise averaged and glow removed; right, Orion at its clearest and Orion live") + fig("../orion_southpole/orion_25h_inverted.jpg", "The same moment inverted")
                    + '</div>' + fig("../orion_southpole/orion_alignment.jpg", "The footage (left) against the star catalogue (right), same scale and lines: 35 of 43 stars match; slid sideways, at most 4 do; angles between stars agree to 0.07°") + fig("../orion_southpole/ground_paths.jpg", "Each star holds one height for 25 hours, so its ground point keeps one distance from the South Pole. Sirius: 8,155 km on the globe, steady to 12 km; on the presenter's map 8,720 to 16,871 km")
                    + '<p class=m>Footage: Robert Schwarz, "24h fisheye footage" (2019), played from Vimeo. <a href="https://vimeo.com/347774393">https://vimeo.com/347774393</a></p>')
+    REL = "https://github.com/alanspaceaudits/dual-pole/releases/download/star-films-v1/"
+    vid = lambda f, poster, cap: f'<figure><video controls preload="none" playsinline style="width:100%;display:block" poster="{base}{poster}" src="{REL}{f}"></video><figcaption>{cap} <a href="{REL}{f}">download</a></figcaption></figure>'
+    if os.path.exists(os.path.join(starid_dir, "orion_southpole_2018_2015", "README.md")):
+        o = "orion_southpole_2018_2015/"
+        out.append('<h3 id="sid-orion-films">Orion at the South Pole: the analysis films, 2019, 2018 and 2015</h3><p>Three fixed fisheye films by Robert Schwarz, each a full turn of the sky: 376°, 404° and 366°. '
+                   "Two stars of Orion's belt, Alnitak and Alnilam, are detected just above the horizon in all three; in 2018 both stand out live in the film. Sirius keeps one height all the way round in each film: 16.66°, 16.74° and 16.72° (its catalogue latitude is 16.73° S), in all twelve directions. "
+                   f'<a href="{base}{o}README.md">method and values</a></p>' + vid("Orion_26_Hours_South_Pole_2018_Dark.mp4", o + "orion_2018_dark.jpg", "South Pole, about 11 July 2018, 26 hours") + '<div class=g2>'
+                   + vid("Orion_26_Hours_South_Pole_2018_Inverted.mp4", o + "orion_2018_inverted.jpg", "2018, inverted") + vid("Orion_24_Hours_South_Pole_2015_Dark.mp4", o + "orion_2015_dark.jpg", "South Pole, 17 to 18 May 2015, 24 hours") + '</div><div class=g2>'
+                   + vid("Orion_25_Hours_South_Pole_Stars_Dark.mp4", "orion_southpole/orion_25h_dark.jpg", "South Pole, 2019, 25 hours") + vid("Orion_25_Hours_South_Pole_Stars_Inverted.mp4", "orion_southpole/orion_25h_inverted.jpg", "2019, inverted")
+                   + f'</div><p class=m><a href="{REL}Orion_24_Hours_South_Pole_2015_Inverted.mp4">2015, inverted</a>. Footage: Robert Schwarz, <a href="https://vimeo.com/283200445">A day at the South Pole</a> (2018), <a href="https://vimeo.com/128852321">24h star trails</a> (2015), <a href="https://vimeo.com/347774393">24h fisheye footage</a> (2019).</p>')
+    if os.path.exists(os.path.join(starid_dir, "resolute_2017", "README.md")):
+        r = "resolute_2017/"
+        out.append('<h3 id="sid-resolute">Stars that never set: 25 hours at Resolute, Arctic Canada, 74.7° N, December 2017</h3><p>A fixed all-sky camera with the time in every frame. The Big Dipper, Cassiopeia, Capella, Vega and Deneb circle Polaris and stay above the horizon for the whole turn. '
+                   'The measured height, bearing and time of each star give its ground point: for stars kept out of the lens calibration it lies a median of 11 km from the catalogue ground point. With the clock moved by 4 minutes no star of that group falls on its place (412 at the right time). '
+                   "On the globe every star at the same height is at the same distance: at 30°, 6,602 to 6,763 km. On the presenter's sheet the same stars are 6,025 to 12,742 km away. "
+                   f'<a href="{base}{r}README.md">method and values</a></p>' + vid("Stars_That_Never_Set_Resolute_25_Hours_Dark.mp4", r + "resolute_dark.jpg", "Left: the sky. Right: the ground point of each star, worked out from the film; height against distance on the globe and on the presenter's map")
+                   + '<div class=g2>' + vid("Stars_That_Never_Set_Resolute_25_Hours_Inverted.mp4", r + "resolute_inverted.jpg", "The same film, inverted") + fig("../" + r + "two_poles.jpg", "Star trails over a full turn, Arctic and South Pole: the two skies turn in opposite directions, each with its own stars that never set") + '</div>'
+                   + fig("../" + r + "height_distance.jpg", "9,150 measured heights of 23 stars against the distance to each star's ground point") + '<p class=m>Data: University of Calgary, REGO, <a href="https://doi.org/10.11575/Z7X6-5C42">doi.org/10.11575/Z7X6-5C42</a></p>')
     if d.get("not_solved"):
         out.append('<p class=m><b>Not identified</b> (no match above the chance level): ' + "; ".join(f'{E(n["source"]["title"])} ({E(n["reason"])})' for n in d["not_solved"]) + '.</p>')
     out.append('</section>')
@@ -64,6 +82,8 @@ def inject(page, base, starid_dir):
         page = page.replace('<span><a href="#starid">Star identification (Stellarium)</a></span>', '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sid-iss-teide">ISS passing Jupiter (Teide)</a></span>', 1)
     if 'id="sid-orion-southpole"' in page and 'href="#sid-orion-southpole"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
         page = page.replace('<span><a href="#starid">Star identification (Stellarium)</a></span>', '<span><a href="#starid">Star identification (Stellarium)</a></span><span><a href="#sid-orion-southpole">Orion for 25 hours (South Pole)</a></span>', 1)
+    if 'id="sid-resolute"' in page and 'href="#sid-resolute"' not in page.split('<nav class=legend>')[1].split('</nav>')[0]:
+        page = page.replace('<span><a href="#sid-orion-southpole">Orion for 25 hours (South Pole)</a></span>', '<span><a href="#sid-orion-southpole">Orion for 25 hours (South Pole)</a></span><span><a href="#sid-orion-films">Orion films 2015, 2018, 2019</a></span><span><a href="#sid-resolute">Stars that never set (Arctic)</a></span>', 1)
     for card, cid in CARD.items():
         m = re.search(rf'<h3><span class=anc id="{cid}"></span>.*?</h3>', page, re.S)
         link = f'<p class="sidlink"><a href="#sid-{card.replace(".", "p")}">Star identification: this frame next to Stellarium</a></p>'

@@ -1,0 +1,51 @@
+\clearpage
+\section{Stars that never set: 25 hours in the Arctic}\label{M-sec:resolute}
+\begin{anabox}
+\ahead{\thesection.1 The footage}
+The University of Calgary runs a fixed all-sky camera (REGO, 630~nm) at Resolute, Canada, $74.733°$~N $94.900°$~W. The run used here goes from 20~December 2017 20:00~UT to 21~December 21:00~UT, one file every 3~minutes, 501 files, with the time in each file (\url{https://doi.org/10.11575/Z7X6-5C42}).
+\ahead{\thesection.2 Stars that circle the pole}
+The sky turns $376°$ in 25~hours. Capella, Vega and Deneb are detected in all 501 files. The Big Dipper, Cassiopeia, Capella, Vega and Deneb are all seen at their lowest point and stay above the horizon: Dubhe comes down to $46.4°$, Cassiopeia to $41.3°$, Capella to $30.6°$, Deneb to $29.9°$ and Vega to $23.4°$.
+\fig{two_poles.jpg}{1.0}{Star trails over a full turn in the Arctic and at the South Pole. Each pole of the sky has its own stars that never set, and the two skies turn in opposite directions for a viewer who looks up.}{M-fig:twopoles}
+\ahead{\thesection.3 The ground point of each star}
+The height and bearing of a star at a known time give its ground point: $90°$ minus the height, at 111.195~km per degree, is the distance from the camera, along the measured bearing. The lens calibration is refined only with other stars: the Big Dipper, Capella, Vega and Deneb take no part in it. The result is compared with the catalogue position of each star and the clock.
+\begin{tbl}{Latitude of the ground path, and the median distance between the measured and the catalogue ground point. Stars not used in the lens calibration.}{tab:resgp}
+\begin{tabularx}{\linewidth}{@{}LRRRRR@{}}\toprule
+Star & Files & Catalogue & Measured & Scatter & Ground point off by\\\midrule
+Dubhe & 490 & 61.65°~N & 61.67°~N & 0.09° & 11~km\\
+Merak & 375 & 56.29°~N & 56.30°~N & 0.09° & 12~km\\
+Phecda & 393 & 53.59°~N & 53.61°~N & 0.11° & 13~km\\
+Alioth & 455 & 55.86°~N & 55.88°~N & 0.09° & 11~km\\
+Mizar & 447 & 54.83°~N & 54.86°~N & 0.09° & 12~km\\
+Alkaid & 441 & 49.22°~N & 49.22°~N & 0.10° & 11~km\\
+Capella & 501 & 46.02°~N & 45.98°~N & 0.08° & 10~km\\
+Deneb & 501 & 45.35°~N & 45.33°~N & 0.08° & 10~km\\
+Vega & 501 & 38.80°~N & 38.79°~N & 0.07° & 8~km\\\bottomrule
+\end{tabularx}\end{tbl}
+The median over these stars is $\hbx{11~\mathrm{km}}$. With the calibration file published by the university and no refinement the median over all stars is 134~km. Clock check on every tenth file: at the right time 412 star images of this group fall on their place; with the clock moved by 4~minutes none does. Megrez, the faintest star of the Dipper, is detected in 32 files.
+\fig{resolute_dark.jpg}{1.0}{The end of the run. Left: the sky. Right: the ground point of each star from its measured height, bearing and time, seen from above the North Pole; below, height against distance on the globe and on the presenter's sheet. Film: \pg{gallery/Star_Trails_Before_After_Gallery.html\#sid-resolute}{gallery}; \pg{starid/resolute_2017/README.md}{method and values}.}{M-fig:resolute}
+\fig{resolute_inverted.jpg}{0.86}{21~December 2017, 14:20~UT, inverted.}{M-fig:resoluteinv}
+\ahead{\thesection.4 One height, one distance}
+On a globe, all stars measured at one height have their ground points at one distance from the camera, whatever the star and the hour. This is tested with 9,150 measured heights of 23 stars. The distance runs from the camera to the catalogue ground point of the star at that time, once on the globe and once on the presenter's sheet (section~\ref{M-sec:dist}).
+\begin{tbl}{Distances of all stars measured within 0.5° of each height. One degree is 111~km, so a spread of about 111~km is expected from the width of the band.}{tab:resheight}
+\begin{tabularx}{\linewidth}{@{}LRRRR@{}}\toprule
+Height & Stars & Measurements & Globe, km & Sheet, km\\\midrule
+20° & 6 & 84 & 7,710 to 7,843 & \sh{6,765 to 14,884}\\
+30° & 6 & 105 & 6,602 to 6,763 & \sh{6,025 to 12,742}\\
+40° & 9 & 170 & 5,484 to 5,620 & \sh{4,777 to 9,620}\\
+50° & 14 & 167 & 4,389 to 4,522 & \sh{4,154 to 6,572}\\
+60° & 15 & 216 & 3,269 to 3,410 & \sh{2,980 to 5,680}\\\bottomrule
+\end{tabularx}\end{tbl}
+On the globe all measurements lie on one line, with a median miss of $\hbx{6~\mathrm{km}}$ and a largest miss of 63~km. On the sheet one height goes with distances that differ by thousands of kilometres.
+\fig{height_distance.jpg}{1.0}{Measured height against the distance to the ground point, on the globe and on the presenter's sheet.}{M-fig:heightdist}
+\ahead{\thesection.5 Distance from the North Pole}
+\begin{tbl}{Distance from the North Pole to the ground path of each star, at the catalogue latitude.}{tab:resnp}
+\begin{tabularx}{\linewidth}{@{}LRRR@{}}\toprule
+Star & Globe, km & Scatter of the measurement, km & Sheet, km\\\midrule
+Dubhe & 3,152 & 10 & \sh{2,778 to 5,184}\\
+Alkaid & 4,534 & 11 & \sh{4,265 to 7,898}\\
+Capella & 4,891 & 9 & \sh{4,657 to 8,651}\\
+Deneb & 4,965 & 9 & \sh{4,739 to 8,815}\\
+Vega & 5,693 & 7 & \sh{5,289 to 10,136}\\\bottomrule
+\end{tabularx}\end{tbl}
+With section~\ref{M-sec:orion} this covers both ends of the Earth: round the North Pole and round the South Pole each star keeps its ground point at one distance from the pole.
+\end{anabox}

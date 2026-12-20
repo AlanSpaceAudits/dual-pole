@@ -1,6 +1,6 @@
 # Orion for 25 hours at the geographic South Pole
 
-Footage: Robert Schwarz, "24h fisheye footage" (posted 12 July 2019), https://vimeo.com/347774393. Copyright Robert Schwarz. The film is not copied here.
+Footage: Robert Schwarz, "24h fisheye footage" (posted 12 July 2019), https://vimeo.com/347774393. Copyright Robert Schwarz. The original film is not copied here. Analysis videos: [dark](https://github.com/alanspaceaudits/dual-pole/releases/download/star-films-v1/Orion_25_Hours_South_Pole_Stars_Dark.mp4), [inverted](https://github.com/alanspaceaudits/dual-pole/releases/download/star-films-v1/Orion_25_Hours_South_Pole_Stars_Inverted.mp4).
 
 Method: stars found in 49 frames are matched to the Hipparcos catalogue with one camera (centre, scale, radial term, tilt) and one steady turn of the sky: 3,916 matches, 0.43 px rms. With the sky angle set wrong (40 trials) at most 152 match.
 
