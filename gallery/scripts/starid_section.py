@@ -75,6 +75,26 @@ def section(base, starid_dir):
     return "".join(out)
 
 
+def sizes(page, page_dir):
+    """Give every local picture its size, so that the page keeps its length while pictures load and links to a section land on it."""
+    import re
+    from PIL import Image
+    seen = {}
+    def f(m):
+        tag = re.sub(r' (width|height)="\d+"', "", m[0]); src = re.search(r'src="([^"]+)"', tag)
+        if not src or "//" in src[1]: return tag
+        q = os.path.join(page_dir, html.unescape(src[1]))
+        if q not in seen: seen[q] = Image.open(q).size if os.path.exists(q) else None
+        return tag if not seen[q] else tag.replace("<img", f'<img width="{seen[q][0]}" height="{seen[q][1]}"', 1)
+    page = re.sub(r"<img\b[^>]*>", f, page)
+    css = '<style id="sizecss">img{height:auto}video{aspect-ratio:16/9}</style>'
+    js = ('<script id="hashfix">(()=>{let go=true;["wheel","touchstart","keydown","mousedown"].forEach(e=>addEventListener(e,()=>go=false,{once:true,passive:true}));'
+          'const f=()=>{const e=go&&location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e&&Math.abs(e.getBoundingClientRect().top)>40)e.scrollIntoView()};'
+          'addEventListener("hashchange",()=>go=true);[100,400,900,1600,2600,4000,6000].forEach(t=>setTimeout(f,t))})()</script>')
+    page = re.sub(r'<style id="sizecss">.*?</style>|<script id="hashfix">.*?</script>', "", page, flags=re.S)
+    return page.replace("</head>", css + "</head>", 1).replace("</body>", js + "</body>", 1)
+
+
 def inject(page, base, starid_dir):
     """Put the section after the SDSS section, a Jump-to link, and a link on each identified card. Rerunnable."""
     import re
@@ -99,4 +119,4 @@ def inject(page, base, starid_dir):
             page = page[:m.end()] + link + page[m.end():]
     if "claim_panel.js" not in page:  # Claim and test panel (shared/)
         page = page.replace("</body>", '<script src="../shared/claims_data.js"></script><script src="../shared/claim_panel.js" data-key="gallery"></script>' + "</body>", 1)
-    return page
+    return sizes(page, os.path.join(os.path.dirname(HERE)))
