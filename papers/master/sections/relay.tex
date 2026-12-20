@@ -37,8 +37,22 @@ Height & Cameras & Measurements & Globe, km & Sheet, km\\\midrule
 On the globe all cameras and all stars lie on one line: half of the heights are within 0.9° of it, the largest difference is 6.1°. On the presenter's sheet (section~\ref{M-sec:dist}) one height goes with distances that differ by more than 30,000~km.
 \fig{relay_height_distance.jpg}{1.0}{Measured height against the distance to the ground point, all twelve cameras, on the globe and on the presenter's sheet.}{M-fig:relayheight}
 \ahead{\thesection.4 From Orion's belt to the Earth's belt}
-The return of the belt to the same place in the Mortlake pictures takes 23~h 55.6~min (208 pairs of frames). That is the time of one turn. A circumference needs a length on the ground as well. Bouguer and La Condamine measured one in Ecuador between 1736 and 1743, with wooden rods and a chain of triangles, and used the same star: ``the star of the second magnitude, which is in the middle of the belt of Orion'' (La~Condamine, 1751, p.~130). At Cochesquí it passed $1°25'48''$ south of overhead, at Tarqui $1°41'13''$ north. The two directions overhead differ by $3°7'1''$ over 176,940~toises, 344.9~km. Bouguer's degree at sea level is 56,753~toises (1749, p.~272), 110.61~km with the toise at 1.949~m:
+The return of the belt to the same place in the Mortlake pictures takes 23~h 55.6~min (208 pairs of frames). That is the time of one turn. A circumference needs a length on the ground as well. Bouguer and La Condamine measured one in Ecuador between 1736 and 1743, with wooden rods and a chain of triangles, and used the same star: ``the star of the second magnitude, which is in the middle of the belt of Orion'' (La~Condamine, 1751, p.~130). At Cochasquí it passed $1°25'48''$ south of overhead, at Tarqui $1°41'13''$ north. The two directions overhead differ by $3°7'1''$ over 176,940~toises, 344.9~km. Bouguer's degree at sea level is 56,753~toises (1749, p.~272), 110.61~km with the toise at 1.949~m:
 \[110.61~\mathrm{km}\times 360=\hbx{39,821~\mathrm{km}}.\]
-Today's value round the poles is 40,008~km. A second check uses the ADS-B flights of this document: broadcast cruise speed times flight time, divided by the angle between the airports, gives a median of 40,700~km over 170 flights (middle half 39,200 to 42,600~km).
+Today's value round the poles is 40,008~km.
 \fig{orion_belt_to_earth_belt.jpg}{1.0}{The star, the measurement and the sum. Page images: La~Condamine, C.-M. de (1751). \emph{Mesure des trois premiers degrés du méridien}, p.~130; Bouguer, P. (1749). \emph{La figure de la terre}, p.~272.}{M-fig:earthbelt}
+\ahead{\thesection.5 The same from aeroplanes}
+A plane flies part of a circle. Its speed and its time in the air give the length of that part, and the angle between the two airports tells what share of the circle it is:
+\[C=\frac{v\,t\times 360°}{\theta}\]
+where $v$ is the median broadcast cruise ground speed, $t$ the time in the air and $\theta$ the angle between the airports from their latitudes and longitudes. Example: Brisbane to Dallas, AAL8, 29~November 2026: $969.7~\mathrm{km/h}\times 14.16~\mathrm{h}=13{,}734~\mathrm{km}$, $\theta=120.19°$, so $C=41{,}135~\mathrm{km}$.
+\begin{tbl}{Circumference from 170 flights across the Pacific, 29~November to 2~December 2026.}{tab:planesize}
+\begin{tabularx}{\linewidth}{@{}LRR@{}}\toprule
+Angle between the airports & Flights & Circumference, median\\\midrule
+60° to 80° & 18 & 41,125~km\\
+80° to 105° & 57 & 40,664~km\\
+105° to 140° & 95 & 40,654~km\\\midrule
+All & 170 & 40,719~km\\
+16 routes flown both ways, mean of the two directions & & 40,680~km\\\bottomrule
+\end{tabularx}\end{tbl}
+Short and long flights give the same size. Climb, descent, wind and detours are not removed; the middle half of the flights lies between 39,200 and 42,600~km. This method uses the coordinates of the airports. The measurement in Ecuador does not. Both can be followed in the \pg{orion-circuit/Orion_Circuit_Sim.html\#size}{Orion Circuit Sim}.
 \end{anabox}
