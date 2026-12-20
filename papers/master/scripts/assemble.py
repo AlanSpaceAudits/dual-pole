@@ -107,7 +107,7 @@ order = [
     ("sf", take("D", "starfinder")),
     ("part2", r"\part{The turning sky}"),
     ("trails", take("R", "claim5")), ("sdss", take("R", "claim5_sdss").replace("\\subsection{Drift scans", "\\clearpage\n\\section{Drift scans", 1)),
-    ("tworot", take("F", "tworotations")), ("past90", take("F", "claim1")), ("hawaii", hawaii(take("F", "claim2"))),
+    ("tworot", take("F", "tworotations")), ("past90", take("F", "claim1")), ("hawaii", hawaii(take("F", "claim2"))), ("orion", (OUT / "orion.tex").read_text()),
     ("part3", r"\part{The Sun}"),
     ("sun", take("R", "claim2")), ("a2", A["A2"]),
     ("part4", r"\part{The compass}"),
@@ -150,6 +150,7 @@ vids = [re.sub(r"^\\item\s*", "", l.strip()) for l in tb.splitlines() if l.strip
 vids += ["New Perspective. (2025, December 25). \\emph{\\vtitle{XM}} [Video]. YouTube. Used: \\yt{XM}{5889}{1:38:09}, \\yt{XM}{6726}{1:52:06}. \\url{https://www.youtube.com/watch?v=FFIblm_mOyk}"]
 vids += ["IAC Astrofísica. (2022, July 11). \\emph{Timelapse del paso de la ISS junto a Júpiter el 9 de diciembre de 2021} [Video]. YouTube. D. López / IAC. \\url{https://www.youtube.com/watch?v=olRBeAxRku8}"]
 data += ["CelesTrak. (2021). \\emph{Active satellites, two-line element sets} (active.txt) [Data set]. Archived 7 December 2021 by the Internet Archive. \\url{https://web.archive.org/web/20211207140727/https://celestrak.com/NORAD/elements/active.txt}"]
+vids += ["Schwarz, R. (2019). \\emph{24h fisheye footage} [Video]. Vimeo. \\url{https://vimeo.com/347774393}"]
 vids += entries(rb, r"\subsection*{Videos and statements tested}", None) + entries(fb, r"\subsection*{Videos}", None)
 key = lambda e: re.sub(r"[^a-z0-9]", "", re.sub(r"\\[a-zA-Z]+", "", e.lower()))[:70]
 def dedup(L):

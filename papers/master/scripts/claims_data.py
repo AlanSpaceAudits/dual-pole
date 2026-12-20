@@ -149,7 +149,7 @@ def section(fname, label, title=None):
         k = reading.end(); rd = t[k:t.index("\\par}", k)] if "\\par}" in t[k:k + 3000] else ""
     num, page = LAB.get(label, ("", ""))
     return {"title": html(title or head.replace("\\FTF", "")), "section": num, "page": page,
-            "pdf": f"{PDF}#page={int(page) + 0}" if page else PDF, "quotes": quotes(env(t, "claimbox") or t[:4000]),
+            "pdf": f"{PDF}#page={int(page) + 1}" if page else PDF, "quotes": quotes(env(t, "claimbox") or t[:4000]),
             "reading": html(rd).strip(), "h1": html(arg(hyp, h1.end() - 1)[0]).strip() if h1 else "", "h0": html(arg(hyp, h0.end() - 1)[0]).strip() if h0 else "",
             "outcome": html(re.split(r"\\begin\{tbl\}|\\par\\smallskip|\\begingroup", conc)[0]).strip()}
 
