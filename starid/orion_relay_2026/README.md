@@ -21,6 +21,8 @@ Video: [Orion never sets, 12 cameras, 25 hours](https://github.com/alanspaceaudi
 
 From 16 December 11:00 UT the first camera, Mortlake, has Orion again on its second night, which closes the circuit. Its two nights are counted together in the table.
 
+Belt shape: in every frame the angles between Alnitak, Alnilam and Mintaka are measured with each lens model (fitted without Orion). Over more than 4,500 frames for each pair the median differs from the catalogue by +0.018, -0.007 and +0.010 degrees; 95 percent of the half-hour medians are within 0.05 degrees. In pixels the end-to-end pair changes by up to 2.6 times. Chart: `belt_angles.jpg`; values in `orion-circuit/belt.js`; scripts `belt_sep.py`, `belt_sum.py`, `belt_fig.py`.
+
 Eight of the cameras were found on the public Allsky map, https://www.thomasjacquin.com/allsky-map/.
 
 ## Method
