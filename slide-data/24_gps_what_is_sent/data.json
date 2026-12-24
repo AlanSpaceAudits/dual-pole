@@ -1,0 +1,8 @@
+{
+ "_about": {"title": "gps what is sent", "content": "What one GPS satellite sends and what a station measures.", "sources": ["Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au"]},
+ "_fields": {"speed_of_light": {"unit": "m/s", "kind": "definition", "definition": "Speed of light in vacuum."}, "satellite": {"unit": "", "kind": "source", "definition": "GPS satellite number."}, "satellite_clock_error": {"unit": "microsecond", "kind": "source", "definition": "Clock error the satellite sends."}, "pseudorange": {"unit": "m", "kind": "measured", "definition": "Raw delay at Tarawa x speed_of_light."}},
+ "speed_of_light": 299792458.0,
+ "satellite": "G08",
+ "satellite_clock_error": 300.647,
+ "pseudorange": 22208066.717
+}

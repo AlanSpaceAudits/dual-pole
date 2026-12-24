@@ -1,0 +1,28 @@
+{
+ "_about": {"title": "laser ranging", "content": "Laser distances to satellites next to the broadcast orbit, 1 November 2026.", "sources": ["International Laser Ranging Service, EUROLAS Data Center, normal points, 1 November 2026. Station positions: SLRF2020. https://ilrs.gsfc.nasa.gov", "Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au"]},
+ "_fields": {"speed_of_light": {"unit": "m/s", "kind": "definition", "definition": "Speed of light in vacuum."}, "galileo_chord_m": {"unit": "m", "kind": "computed", "definition": "Straight line Tarawa to Nauru from Galileo only, 18:14."}, "laser_ranges": {"kind": "table", "definition": "One row per laser normal point.", "columns": {"satellite": {"unit": "", "kind": "source", "definition": "Satellite name."}, "sv": {"unit": "", "kind": "source", "definition": "Satellite number in the RINEX file."}, "station": {"unit": "", "kind": "source", "definition": "Laser station code."}, "pad": {"unit": "", "kind": "source", "definition": "Station pad number."}, "utc_seconds": {"unit": "s", "kind": "measured", "definition": "Seconds of the day, UTC."}, "time_of_flight": {"unit": "s", "kind": "measured", "definition": "Laser pulse time, up and back."}, "laser_km": {"unit": "km", "kind": "measured", "definition": "Laser distance after the standard corrections."}, "orbit_km": {"unit": "km", "kind": "computed", "definition": "Distance from the station to the broadcast orbit position."}, "difference_m": {"unit": "m", "kind": "computed", "definition": "laser_km - orbit_km."}, "radius_km": {"unit": "km", "kind": "computed", "definition": "Distance of the satellite from the centre of the coordinates."}, "tarawa_km": {"unit": "km", "kind": "measured", "definition": "Pseudorange at Tarawa at the same time, null if not received."}, "nauru_km": {"unit": "km", "kind": "measured", "definition": "Pseudorange at Nauru, null if not received."}}}},
+ "speed_of_light": 299792458.0,
+ "galileo_chord_m": 699715.4469666675,
+ "laser_ranges": {
+  "columns": ["satellite", "sv", "station", "pad", "utc_seconds", "time_of_flight", "laser_km", "orbit_km", "difference_m", "radius_km", "tarawa_km", "nauru_km"],
+  "rows": [
+   ["galileo103", "E19", "YARL", "7090", 51248.001, 0.160750399532, 24095.87870009016, 24095.8782030002, 0.4970899634063244, 29602.109628302445, null, 26928.302161],
+   ["galileo103", "E19", "YARL", "7090", 51457.501, 0.160737816675, 24093.99257727582, 24093.992142250016, 0.43502580374479294, 29602.07277875848, null, 26832.657483],
+   ["galileo103", "E19", "YARL", "7090", 51721.251, 0.160723622078, 24091.864860713344, 24091.86440148777, 0.4592255763709545, 29602.025244073287, null, 26707.814768],
+   ["galileo103", "E19", "YARL", "7090", 65673.501, 0.175375167874, 26288.076324554546, 26288.072148332056, 4.176222492009401, 29598.473886413474, 22925.060877, 22714.692508],
+   ["galileo103", "E19", "YARL", "7090", 65873.501, 0.175978877347, 26378.570097968823, 26378.56563433137, 4.463637452572584, 29598.428175756202, 22950.152826999998, 22745.736313999998],
+   ["galileo103", "E19", "YARL", "7090", 66141.001, 0.176803800064, 26502.22290246356, 26502.218066804933, 4.835658624768257, 29598.368775586514, 22991.524346000002, 22796.302848],
+   ["galileo103", "E19", "YARL", "7090", 66752.001, 0.178758978515, 26795.29677929052, 26795.29090424151, 5.875049009919167, 29598.241222982506, 23104.399224, 22931.884181],
+   ["galileo208", "E08", "SHA2", "7821", 3534.951, 0.16087883637, 24115.13089777105, 24115.126116212712, 4.781558338552713, 29587.68080303391, null, null],
+   ["galileo208", "E08", "SHA2", "7821", 3738.899, 0.160798234502, 24103.048981707496, 24103.04453049937, 4.451208125799894, 29587.732118006985, null, null],
+   ["galileo208", "E08", "SHA2", "7821", 4055.547, 0.160680061508, 24085.33529553725, 24085.331279357826, 4.0161794275045395, 29587.828568580564, null, null],
+   ["galileo208", "E08", "SHA2", "7821", 4233.675, 0.160617084007, 24075.89520562551, 24075.891395599432, 3.810026079416275, 29587.891749825227, null, null],
+   ["galileo215", "E21", "CHAL", "7237", 38980.279, 0.155728556421, 23343.12335512164, 23343.120465666856, 2.8894547820091248, 29600.249972451853, 27215.916406, 27124.571507],
+   ["galileo215", "E21", "CHAL", "7237", 39042.58, 0.155731094935, 23343.5038687975, 23343.500981352427, 2.8874450735747814, 29600.28253977828, 27185.579404, 27095.099662999997],
+   ["galileo218", "E31", "KUN2", "7819", 63071.704, 0.16336353493, 24487.57784211678, 24487.570467195947, 7.374920833855867, 29605.37322013069, null, 27878.137928],
+   ["galileo220", "E13", "CHAL", "7237", 39485.25, 0.160788355321, 24101.56812972998, 24101.565164864776, 2.964865207672119, 29604.192606927023, 24521.368354, 24439.811123],
+   ["galileo227", "E06", "YARL", "7090", 67355.751, 0.15567151357, 23334.572846865325, 23334.57311886653, -0.2720012031495571, 29614.90430471341, null, 27630.138484000003],
+   ["galileo227", "E06", "YARL", "7090", 67530.751, 0.155573678827, 23319.907787824442, 23319.90810256676, -0.3147423192858696, 29614.662470216343, null, 27573.450031]
+  ]
+ }
+}

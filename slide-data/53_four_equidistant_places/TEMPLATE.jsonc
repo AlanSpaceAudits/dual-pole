@@ -1,0 +1,50 @@
+// four equidistant places
+// Four places on a globe that are all the same distance apart.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Computed. Simulation: four-points/ in this repository.
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // All six distances on a globe of radius 6,371 km.
+  // unit: km   kind: computed
+  "side_globe": 12173,
+
+  // Other sets of four tried on the sheet.
+  // unit: count   kind: definition
+  "sets_tried": 20000,
+
+  // Longest side / shortest side of the best set on the sheet.
+  // unit: none   kind: computed
+  "best_ratio": 1.435,
+
+  // TABLE. The four places. 4 rows. One example row is shown.
+  "places": {
+    "columns": [
+      "i",   // Number of the place. unit: none, kind: definition
+      "lat",   // Latitude. unit: deg, kind: definition
+      "lon",   // Longitude. unit: deg, kind: definition
+    ],
+    "rows": [
+      [0, 90.0, 0.0]
+    ]
+  },
+
+  // TABLE. The six sides on the globe. 6 rows. One example row is shown.
+  "sides": {
+    "columns": [
+      "a",   // First place. unit: none, kind: definition
+      "b",   // Second place. unit: none, kind: definition
+      "globe_km",   // Distance on the globe. unit: km, kind: computed
+    ],
+    "rows": [
+      [0, 1, 12173]
+    ]
+  },
+
+}

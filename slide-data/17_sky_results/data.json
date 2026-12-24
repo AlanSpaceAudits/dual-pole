@@ -1,0 +1,10 @@
+{
+ "_about": {"title": "sky results", "content": "Results of the sky tests, one line each.", "sources": ["Raw frames of twelve fixed cameras, 15 December 2026 11:12 UTC to 16 December 2026 12:12 UTC. Owner and link of each camera: starid/orion_relay_2026/README.md in this repository.", "Sloan Digital Sky Survey DR17, Stripe 82 raw drift-scan frames, runs 125, 1755 and 3360. https://data.sdss.org/sas/dr17/ . Full set: sdss-stripe82/ in this repository.", "Nakagawasai, H. (2014). STARS Time Lapse in Tongatapu [Video]. https://youtu.be/TIcM699eSCQ"]},
+ "_fields": {"camera_angle": {"unit": "deg", "kind": "measured", "definition": "Betelgeuse to Rigel, cameras between 120 E and 120 W."}, "camera_measurements": {"unit": "count", "kind": "measured", "definition": "Frames of those cameras."}, "telescope_change": {"unit": "px", "kind": "measured", "definition": "Largest change of the star separation over three nights."}, "telescope_separation": {"unit": "px", "kind": "measured", "definition": "Star separation on the detector."}, "tonga_median_difference": {"unit": "deg", "kind": "measured", "definition": "Median of |measured minus catalogue angle|."}, "sun_belt_angle": {"unit": "deg", "kind": "computed", "definition": "Sun to Orion's belt on March 21."}},
+ "camera_angle": 18.63,
+ "camera_measurements": 1646,
+ "telescope_change": 0.3,
+ "telescope_separation": 18791,
+ "tonga_median_difference": 0.004,
+ "sun_belt_angle": 84
+}

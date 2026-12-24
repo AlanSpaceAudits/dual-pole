@@ -1,0 +1,46 @@
+// timetable 1961 example
+// One leg worked from the printed times.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Commonwealth Railways. (1961). Trans-Australian line: Working time table No. 14, pp. 8, 26, 29. Scan: comrails.com
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Leaves Port Augusta.
+  // unit: none   kind: source
+  "depart": "18:50",
+
+  // Reaches Hesso.
+  // unit: none   kind: source
+  "arrive": "19:41",
+
+  // Milepost of Port Augusta.
+  // unit: mile   kind: source
+  "mile_a": 56.25,
+
+  // Milepost of Hesso.
+  // unit: mile   kind: source
+  "mile_b": 90.25,
+
+  // mile_b - mile_a.
+  // unit: mile   kind: computed
+  "miles": 34,
+
+  // arrive - depart.
+  // unit: min   kind: computed
+  "minutes": 51,
+
+  // miles / minutes x 60.
+  // unit: mph   kind: computed
+  "mph": 40.0,
+
+  // The same leg on the presenter's sheet.
+  // unit: mile   kind: computed
+  "sheet_miles": 75,
+
+}

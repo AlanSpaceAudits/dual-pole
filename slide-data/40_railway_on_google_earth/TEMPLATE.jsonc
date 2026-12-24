@@ -1,0 +1,29 @@
+// railway on google earth
+// The track as drawn in Google Earth.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   OpenStreetMap contributors. Track of the Trans-Australian Railway, Port Augusta to Kalgoorlie. https://www.openstreetmap.org (ODbL)
+{
+  // Length of the drawn track.
+  // unit: km   kind: measured
+  "track_km": 1692,
+
+  // TABLE. Points along the track, Port Augusta to Kalgoorlie. 324 rows. One example row is shown.
+  "track": {
+    "columns": [
+      "i",   // Point number. unit: none, kind: definition
+      "lat",   // Latitude. unit: deg, kind: source
+      "lon",   // Longitude. unit: deg, kind: source
+    ],
+    "rows": [
+      [0, -32.49357, 137.76708]
+    ]
+  },
+
+}

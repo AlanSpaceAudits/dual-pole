@@ -1,0 +1,53 @@
+// timetables and fuel
+// Tarawa to Tabiteuea North by timetable, and the reach of a Twin Otter.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Air Tungaru. (1982). Amended Schedule No 11, 2 April 1982. Scan: timetableimages.com
+//   Air Kiribati timetable, 2026.
+//   Viking Air. (2018). Twin Otter Series 400, standard tanks.
+//   FlightAware, flight T3AKR. https://www.flightaware.com
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // 11:35 to 12:50.
+  // unit: min   kind: source
+  "timetable_1982": 75,
+
+  // 13:40 to 15:00.
+  // unit: min   kind: source
+  "timetable_2026": 80,
+
+  // Median of the flown times.
+  // unit: min   kind: measured
+  "flown_2026": 73,
+
+  // Top cruise speed.
+  // unit: km/h   kind: source
+  "top_cruise": 337,
+
+  // top_cruise x 80 min.
+  // unit: km   kind: computed
+  "reach_80_min": 449,
+
+  // Range on a full tank.
+  // unit: km   kind: source
+  "full_tank": 1413,
+
+  // Distance on the globe.
+  // unit: km   kind: computed
+  "globe_km": 342,
+
+  // Distance on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39608,
+
+  // sheet_km / full_tank.
+  // unit: count   kind: computed
+  "tanks": 28.0,
+
+}

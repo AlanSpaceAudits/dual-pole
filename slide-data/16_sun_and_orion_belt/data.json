@@ -1,0 +1,9 @@
+{
+ "_about": {"title": "sun and orion belt", "content": "Angle between the Sun and Orion's belt on March 21.", "sources": ["Chart: U.S. Naval Observatory star chart. Angles: Astropy."]},
+ "_fields": {"angle_march_21": {"unit": "deg", "kind": "computed", "definition": "Angle between the Sun and Orion's belt on March 21."}, "shift": {"unit": "deg", "kind": "source", "definition": "Shift of the Sun stated in the claim."}, "remaining": {"unit": "deg", "kind": "computed", "definition": "Smallest angle left after the shift."}, "closest_approach": {"unit": "deg", "kind": "computed", "definition": "Smallest angle between the Sun and the belt in the year (June)."}, "belt_chart_position": {"unit": "deg", "kind": "source", "definition": "Position of the belt on the chart scale."}},
+ "angle_march_21": 84,
+ "shift": 33,
+ "remaining": 51,
+ "closest_approach": 24,
+ "belt_chart_position": 275
+}

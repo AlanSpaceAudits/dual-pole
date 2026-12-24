@@ -1,0 +1,17 @@
+// straight trails push
+// The rule used to push the star trails of one photo.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Patrier, A. Star trails, Quilotoa, Ecuador [Photo]. CC BY 3.0.
+{
+  // Outward push of each star for each degree of sky turn.
+  // unit: deg per deg   kind: definition
+  "push": 0.25,
+
+}

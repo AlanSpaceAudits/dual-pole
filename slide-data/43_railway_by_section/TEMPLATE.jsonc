@@ -1,0 +1,31 @@
+// railway by section
+// Five sections by milepost.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Commonwealth Railways. (1961). Trans-Australian line: Working time table No. 14, pp. 8, 10. Scan: comrails.com
+//   OpenStreetMap contributors. Track of the Trans-Australian Railway, Port Augusta to Kalgoorlie. https://www.openstreetmap.org (ODbL)
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // TABLE. One row per section. 5 rows. One example row is shown.
+  "sections": {
+    "columns": [
+      "section",   // The two stations. unit: none, kind: definition
+      "milepost_a",   // Milepost of the first station, from Port Pirie Junction. unit: mile, kind: source
+      "milepost_b",   // Milepost of the second station. unit: mile, kind: source
+      "rails_km",   // Length by the mileposts. unit: km, kind: source
+      "globe_km",   // Length on the globe. unit: km, kind: computed
+      "sheet_km",   // Length on the presenter's sheet. unit: km, kind: computed
+      "sheet_difference",   // sheet_km / rails_km - 1. unit: %, kind: computed
+    ],
+    "rows": [
+      ["Port Augusta to Ooldea", 56.25, 483.25, 687, 683, 1135, 65]
+    ]
+  },
+
+}

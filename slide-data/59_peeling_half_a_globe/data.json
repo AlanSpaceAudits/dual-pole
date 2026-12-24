@@ -1,0 +1,8 @@
+{
+ "_about": {"title": "peeling half a globe", "content": "Pole to equator arc and equator length on the globe and on a flat circle.", "sources": ["Gauss, C. F. (1828). Disquisitiones generales circa superficies curvas."]},
+ "_fields": {"arc": {"unit": "km", "kind": "source", "definition": "Pole to equator along the ground."}, "equator_globe": {"unit": "km", "kind": "source", "definition": "Length of the equator."}, "equator_flat": {"unit": "km", "kind": "computed", "definition": "2 x pi x arc."}, "missing": {"unit": "km", "kind": "computed", "definition": "equator_flat - equator_globe."}},
+ "arc": 10002,
+ "equator_globe": 40075,
+ "equator_flat": 62844,
+ "missing": 22769
+}

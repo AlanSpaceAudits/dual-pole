@@ -1,0 +1,17 @@
+// definition sunk cost
+// The quoted definition.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Bennett, B. (2012). Logically Fallacious, "Sunk-Cost Fallacy." eBookIt.com.
+{
+  // Quoted definition.
+  // unit: none   kind: source
+  "definition": "Reasoning that further investment is warranted on the fact that the resources already invested will be lost otherwise",
+
+}

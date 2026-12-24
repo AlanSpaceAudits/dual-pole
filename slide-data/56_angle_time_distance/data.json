@@ -1,0 +1,12 @@
+{
+ "_about": {"title": "angle time distance", "content": "Detroit to Duluth, 1871: time to angle to distance.", "sources": ["Comstock, C. B. (1882). Report upon the primary triangulation of the United States Lake Survey (Professional Papers of the Corps of Engineers, No. 24). Washington: Government Printing Office."]},
+ "_fields": {"radius": {"unit": "km", "kind": "definition", "definition": "Radius of the globe used."}, "star": {"unit": "", "kind": "source", "definition": "Star timed at both ends."}, "star_seconds": {"unit": "s", "kind": "measured", "definition": "Star time between the two crossings."}, "seconds_per_degree": {"unit": "s per deg", "kind": "definition", "definition": "24 star hours / 360 degrees."}, "sky_turn": {"unit": "deg", "kind": "computed", "definition": "star_seconds / seconds_per_degree."}, "km_per_degree": {"unit": "km", "kind": "computed", "definition": "One degree on the globe."}, "lat_mid": {"unit": "deg", "kind": "computed", "definition": "Latitude halfway between the cities."}, "distance_km": {"unit": "km", "kind": "computed", "definition": "sky_turn x km_per_degree x cos(lat_mid)."}},
+ "radius": 6371,
+ "star": "61 Cygni",
+ "star_seconds": 2165.96,
+ "seconds_per_degree": 240,
+ "sky_turn": 9.0248,
+ "km_per_degree": 111.19,
+ "lat_mid": 44.546,
+ "distance_km": 715.2
+}

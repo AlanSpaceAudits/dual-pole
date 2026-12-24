@@ -1,0 +1,14 @@
+{
+ "_about": {"title": "railway by section", "content": "Five sections by milepost.", "sources": ["Commonwealth Railways. (1961). Trans-Australian line: Working time table No. 14, pp. 8, 10. Scan: comrails.com", "OpenStreetMap contributors. Track of the Trans-Australian Railway, Port Augusta to Kalgoorlie. https://www.openstreetmap.org (ODbL)", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"sections": {"kind": "table", "definition": "One row per section.", "columns": {"section": {"unit": "", "kind": "definition", "definition": "The two stations."}, "milepost_a": {"unit": "mile", "kind": "source", "definition": "Milepost of the first station, from Port Pirie Junction."}, "milepost_b": {"unit": "mile", "kind": "source", "definition": "Milepost of the second station."}, "rails_km": {"unit": "km", "kind": "source", "definition": "Length by the mileposts."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Length on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Length on the presenter's sheet."}, "sheet_difference": {"unit": "%", "kind": "computed", "definition": "sheet_km / rails_km - 1."}}}},
+ "sections": {
+  "columns": ["section", "milepost_a", "milepost_b", "rails_km", "globe_km", "sheet_km", "sheet_difference"],
+  "rows": [
+   ["Port Augusta to Ooldea", 56.25, 483.25, 687, 683, 1135, 65],
+   ["Ooldea to Cook", 483.25, 569, 138, 137, 101, -27],
+   ["Cook to Deakin", 569, 655.75, 140, 139, 93, -34],
+   ["Deakin to Loongana", 655.75, 771.25, 186, 185, 121, -35],
+   ["Loongana to Kalgoorlie", 771.25, 1107.75, 541, 540, 503, -7]
+  ]
+ }
+}

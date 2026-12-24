@@ -1,0 +1,11 @@
+{
+ "_about": {"title": "railways across australia", "content": "Rail length next to the straight line, both ways across the country.", "sources": ["Commonwealth Bureau of Census and Statistics. (1918). Official Year Book of the Commonwealth of Australia, No. 11, p. 650.", "AustralAsia Railway Corporation. https://www.aarail.com.au", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"routes": {"kind": "table", "definition": "One row per route.", "columns": {"route": {"unit": "", "kind": "definition", "definition": "The two ends."}, "rail_km": {"unit": "km", "kind": "source", "definition": "Length by rail, bends included."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Straight line on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Straight line on the presenter's sheet."}}}},
+ "routes": {
+  "columns": ["route", "rail_km", "globe_km", "sheet_km"],
+  "rows": [
+   ["Perth to Sydney", 4434, 3291, 6132],
+   ["Alice Springs to Darwin", 1420, 1290, 1676]
+  ]
+ }
+}

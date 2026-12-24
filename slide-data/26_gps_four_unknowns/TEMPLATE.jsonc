@@ -1,0 +1,25 @@
+// gps four unknowns
+// The equation solved at each station. The drawing has no scale.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au
+{
+  // One equation for each satellite.
+  // unit: none   kind: definition
+  "equation": "pseudorange = |satellite - (X, Y, Z)| + c x station_clock - c x satellite_clock",
+
+  // Station position and station clock error.
+  // unit: none   kind: definition
+  "unknowns": ["X", "Y", "Z", "station_clock"],
+
+  // Smallest number of satellites.
+  // unit: count   kind: definition
+  "satellites_needed": 4,
+
+}

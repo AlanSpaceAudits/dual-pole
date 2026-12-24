@@ -1,0 +1,19 @@
+{
+ "_about": {"title": "gps upper limit", "content": "Longest possible Tarawa to Nauru distance from two raw distances to one satellite.", "sources": ["Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"speed_of_light": {"unit": "m/s", "kind": "definition", "definition": "Speed of light in vacuum."}, "rule": {"unit": "", "kind": "definition", "definition": "The straight path cannot be longer than the path by way of the satellite."}, "satellite_clock": {"unit": "microsecond", "kind": "source", "definition": "Clock error of R01 from the broadcast message."}, "limit_clock_corrected": {"unit": "km", "kind": "computed", "definition": "Limit after the satellite clock correction."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Distance on the presenter's sheet."}, "limits": {"kind": "table", "definition": "Smallest limit of the day for each satellite system; GLONASS is on the slide.", "columns": {"system": {"unit": "", "kind": "source", "definition": "Satellite system."}, "satellite": {"unit": "", "kind": "source", "definition": "Satellite number."}, "epoch": {"unit": "GPS time", "kind": "source", "definition": "Year month day hour minute second."}, "tarawa_km": {"unit": "km", "kind": "measured", "definition": "Raw distance at Tarawa."}, "nauru_km": {"unit": "km", "kind": "measured", "definition": "Raw distance at Nauru."}, "limit_km": {"unit": "km", "kind": "computed", "definition": "tarawa_km + nauru_km."}}}},
+ "speed_of_light": 299792458.0,
+ "rule": "distance <= tarawa_km + nauru_km",
+ "satellite_clock": 191.67,
+ "limit_clock_corrected": 38331.8,
+ "sheet_km": 39853,
+ "limits": {
+  "columns": ["system", "satellite", "epoch", "tarawa_km", "nauru_km", "limit_km"],
+  "rows": [
+   ["BeiDou", "C12", "2026 11 01 13 25  0", 21372.406291, 21463.017704, 42835.423995000005],
+   ["GLONASS", "R01", "2026 11 01 02 40  0", 19140.013012, 19076.877848, 38216.89086],
+   ["GPS", "G09", "2026 11 01 16 00  0", 20142.717513, 20061.431912, 40204.149424999996],
+   ["QZSS", "J02", "2026 11 01 00 15  0", 34619.993453, 34317.645034, 68937.638487],
+   ["Galileo", "E18", "2026 11 01 14 05  0", 16373.169504000001, 16718.839789999998, 33092.009294]
+  ]
+ }
+}

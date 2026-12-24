@@ -1,0 +1,52 @@
+// distance from celestial equator
+// Distance of Betelgeuse and Rigel from the celestial equator in every frame.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Raw frames of twelve fixed cameras, 15 December 2026 11:12 UTC to 16 December 2026 12:12 UTC. Owner and link of each camera: starid/orion_relay_2026/README.md in this repository.
+{
+  // Number of frames.
+  // unit: count   kind: measured
+  "measurements": 5097,
+
+  // Median distance of Betelgeuse, north positive.
+  // unit: deg   kind: measured
+  "median_betelgeuse": 7.403,
+
+  // Median distance of Rigel, north positive.
+  // unit: deg   kind: measured
+  "median_rigel": -8.194,
+
+  // TABLE. The cameras. 13 rows. One example row is shown.
+  "cameras": {
+    "columns": [
+      "camera",   // Short camera name used in the other tables. unit: none, kind: definition
+      "place",   // Place of the camera. unit: none, kind: source
+      "lat",   // Latitude, north positive. unit: deg, kind: source
+      "lon",   // Longitude, east positive. unit: deg, kind: source
+      "utc_offset",   // Local time minus UTC. unit: h, kind: source
+    ],
+    "rows": [
+      ["mortlake", "Mortlake, Australia", -38.07, 142.68, 11]
+    ]
+  },
+
+  // TABLE. One row per frame. 5,097 rows. One example row is shown.
+  "equator_distance": {
+    "columns": [
+      "hour",   // Time of the frame in hours UTC from 15 December 2026 00:00. unit: h, kind: measured
+      "camera",   // Camera name. unit: none, kind: definition
+      "betelgeuse",   // Angle of Betelgeuse from the celestial equator, north positive. unit: deg, kind: measured
+      "rigel",   // Angle of Rigel from the celestial equator, north positive. unit: deg, kind: measured
+    ],
+    "rows": [
+      [11.20342, "mortlake", 7.3718, -8.2641]
+    ]
+  },
+
+}

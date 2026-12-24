@@ -1,0 +1,32 @@
+{
+ "_about": {"title": "ping from guam", "content": "Round-trip times from Guam and the longest distance light can cover in them.", "sources": ["Globalping, 11 December 2026. https://globalping.io . Targets: Cenpac Net (Nauru), Ocean Link (Kiribati).", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"speed_of_light": {"unit": "m/s", "kind": "definition", "definition": "Speed of light in vacuum."}, "guam": {"unit": "deg", "kind": "source", "definition": "Latitude and longitude of Guam."}, "limit_rule": {"unit": "", "kind": "definition", "definition": "Longest one-way distance; a ping goes there and back."}, "pings": {"kind": "table", "definition": "Raw round-trip times.", "columns": {"target": {"unit": "", "kind": "definition", "definition": "Island of the target host."}, "ms": {"unit": "ms", "kind": "measured", "definition": "Round-trip time."}}}, "limits": {"kind": "table", "definition": "Limit and distances.", "columns": {"route": {"unit": "", "kind": "definition", "definition": "The two ends."}, "limit_km": {"unit": "km", "kind": "computed", "definition": "Longest distance the ping allows."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Distance on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Distance on the presenter's sheet."}}}},
+ "speed_of_light": 299792458.0,
+ "guam": [13.5, 144.85],
+ "limit_rule": "min(ping) x speed_of_light / 2",
+ "pings": {
+  "columns": ["target", "ms"],
+  "rows": [
+   ["Nauru", 35.71],
+   ["Nauru", 35.76],
+   ["Nauru", 35.68],
+   ["Nauru", 35.72],
+   ["Nauru", 35.72],
+   ["Nauru", 35.72],
+   ["Tarawa", 105.49],
+   ["Tarawa", 105.51],
+   ["Tarawa", 105.52],
+   ["Tarawa", 105.49],
+   ["Tarawa", 105.49],
+   ["Tarawa", 105.57]
+  ]
+ },
+ "limits": {
+  "columns": ["route", "limit_km", "globe_km", "sheet_km"],
+  "rows": [
+   ["Guam to Nauru", 5348, 2896, 38434],
+   ["Guam to Tarawa", 15813, 3385, 3734],
+   ["Nauru to Tarawa, via Guam", 21161, 700, 39853]
+  ]
+ }
+}

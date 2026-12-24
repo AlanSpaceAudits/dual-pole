@@ -1,0 +1,30 @@
+// ground under one star hour
+// Ground under one star hour (15 degrees) of sky at each latitude.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Computed.
+{
+  // Radius of the globe used.
+  // unit: km   kind: definition
+  "radius": 6371,
+
+  // TABLE. One row per latitude. 17 rows. One example row is shown.
+  "latitudes": {
+    "columns": [
+      "latitude",   // Latitude, north positive. unit: deg, kind: definition
+      "r",   // Distance from the north pole along the ground. unit: km, kind: computed
+      "globe_km",   // 2 pi R sin(r / R) / 24. unit: km, kind: computed
+      "flat_km",   // 2 pi r / 24, flat circle with the same r. unit: km, kind: computed
+    ],
+    "rows": [
+      [80, 1112, 290, 291]
+    ]
+  },
+
+}

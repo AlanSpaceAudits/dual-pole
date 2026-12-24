@@ -1,0 +1,25 @@
+// sun yearly path
+// Position of the Sun against the celestial equator through one year.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Chart: U.S. Naval Observatory star chart. Sun positions: Astropy.
+{
+  // TABLE. The four turning points on the chart. 4 rows. One example row is shown.
+  "dates": {
+    "columns": [
+      "date",   // Date. unit: none, kind: source
+      "sun_longitude",   // Position along the Sun's path; 0 and 360 are the same line. unit: deg, kind: source
+      "event",   // What the Sun does there. unit: none, kind: definition
+    ],
+    "rows": [
+      ["March 21", 0, "crosses the equator going north"]
+    ]
+  },
+
+}

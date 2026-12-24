@@ -1,0 +1,9 @@
+{
+ "_about": {"title": "parallel summary", "content": "The three measurements shown side by side. The full tables are in the folders of the three slides.", "sources": ["Raw frames of twelve fixed cameras, 15 December 2026 11:12 UTC to 16 December 2026 12:12 UTC. Owner and link of each camera: starid/orion_relay_2026/README.md in this repository.", "Sloan Digital Sky Survey DR17, Stripe 82 raw drift-scan frames, runs 125, 1755 and 3360. https://data.sdss.org/sas/dr17/ . Full set: sdss-stripe82/ in this repository.", "Nakagawasai, H. (2014). STARS Time Lapse in Tongatapu [Video]. https://youtu.be/TIcM699eSCQ"]},
+ "_fields": {"orion_angle": {"unit": "deg", "kind": "measured", "definition": "Angle between Betelgeuse and Rigel."}, "orion_measurements": {"unit": "count", "kind": "measured", "definition": "Frames measured."}, "telescope_separation": {"unit": "px", "kind": "measured", "definition": "Separation of two stars on the telescope detector, three nights."}, "tonga_median_difference": {"unit": "deg", "kind": "measured", "definition": "Median of |measured minus catalogue angle|."}, "tonga_comparisons": {"unit": "count", "kind": "measured", "definition": "North to south star pairs compared."}},
+ "orion_angle": 18.62,
+ "orion_measurements": 5097,
+ "telescope_separation": 18791,
+ "tonga_median_difference": 0.004,
+ "tonga_comparisons": 360072
+}

@@ -1,0 +1,8 @@
+{
+ "_about": {"title": "one longitude two places", "content": "The point 0 latitude, 160 W on a globe and on the presenter's sheet.", "sources": ["The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"point": {"unit": "deg", "kind": "definition", "definition": "Latitude and longitude."}, "places_globe": {"unit": "count", "kind": "computed", "definition": "Places with that address on a globe."}, "places_sheet": {"unit": "count", "kind": "computed", "definition": "Places with that address on the sheet: north and south edge of the equator."}, "gap_sheet": {"unit": "km", "kind": "computed", "definition": "Distance between the two places on the sheet."}},
+ "point": [0, -160],
+ "places_globe": 1,
+ "places_sheet": 2,
+ "gap_sheet": 39616
+}

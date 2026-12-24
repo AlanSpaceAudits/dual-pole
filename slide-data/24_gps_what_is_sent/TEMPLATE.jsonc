@@ -1,0 +1,29 @@
+// gps what is sent
+// What one GPS satellite sends and what a station measures.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au
+{
+  // Speed of light in vacuum.
+  // unit: m/s   kind: definition
+  "speed_of_light": 299792458.0,
+
+  // GPS satellite number.
+  // unit: none   kind: source
+  "satellite": "G08",
+
+  // Clock error the satellite sends.
+  // unit: microsecond   kind: source
+  "satellite_clock_error": 300.647,
+
+  // Raw delay at Tarawa x speed_of_light.
+  // unit: m   kind: measured
+  "pseudorange": 22208066.717,
+
+}

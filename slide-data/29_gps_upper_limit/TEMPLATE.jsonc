@@ -1,0 +1,49 @@
+// gps upper limit
+// Longest possible Tarawa to Nauru distance from two raw distances to one satellite.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Speed of light in vacuum.
+  // unit: m/s   kind: definition
+  "speed_of_light": 299792458.0,
+
+  // The straight path cannot be longer than the path by way of the satellite.
+  // unit: none   kind: definition
+  "rule": "distance <= tarawa_km + nauru_km",
+
+  // Clock error of R01 from the broadcast message.
+  // unit: microsecond   kind: source
+  "satellite_clock": 191.67,
+
+  // Limit after the satellite clock correction.
+  // unit: km   kind: computed
+  "limit_clock_corrected": 38331.8,
+
+  // Distance on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39853,
+
+  // TABLE. Smallest limit of the day for each satellite system; GLONASS is on the slide. 5 rows. One example row is shown.
+  "limits": {
+    "columns": [
+      "system",   // Satellite system. unit: none, kind: source
+      "satellite",   // Satellite number. unit: none, kind: source
+      "epoch",   // Year month day hour minute second. unit: GPS time, kind: source
+      "tarawa_km",   // Raw distance at Tarawa. unit: km, kind: measured
+      "nauru_km",   // Raw distance at Nauru. unit: km, kind: measured
+      "limit_km",   // tarawa_km + nauru_km. unit: km, kind: computed
+    ],
+    "rows": [
+      ["BeiDou", "C12", "2026 11 01 13 25  0", 21372.406291, 21463.017704, 42835.423995000005]
+    ]
+  },
+
+}

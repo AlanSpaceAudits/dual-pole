@@ -1,0 +1,13 @@
+{
+ "_about": {"title": "timetables and fuel", "content": "Tarawa to Tabiteuea North by timetable, and the reach of a Twin Otter.", "sources": ["Air Tungaru. (1982). Amended Schedule No 11, 2 April 1982. Scan: timetableimages.com", "Air Kiribati timetable, 2026.", "Viking Air. (2018). Twin Otter Series 400, standard tanks.", "FlightAware, flight T3AKR. https://www.flightaware.com", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"timetable_1982": {"unit": "min", "kind": "source", "definition": "11:35 to 12:50."}, "timetable_2026": {"unit": "min", "kind": "source", "definition": "13:40 to 15:00."}, "flown_2026": {"unit": "min", "kind": "measured", "definition": "Median of the flown times."}, "top_cruise": {"unit": "km/h", "kind": "source", "definition": "Top cruise speed."}, "reach_80_min": {"unit": "km", "kind": "computed", "definition": "top_cruise x 80 min."}, "full_tank": {"unit": "km", "kind": "source", "definition": "Range on a full tank."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Distance on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Distance on the presenter's sheet."}, "tanks": {"unit": "count", "kind": "computed", "definition": "sheet_km / full_tank."}},
+ "timetable_1982": 75,
+ "timetable_2026": 80,
+ "flown_2026": 73,
+ "top_cruise": 337,
+ "reach_80_min": 449,
+ "full_tank": 1413,
+ "globe_km": 342,
+ "sheet_km": 39608,
+ "tanks": 28.0
+}

@@ -1,0 +1,71 @@
+// flights 170
+// 170 flights across the equator in the Pacific, four days. The full reports are in flights/ in this repository.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   adsb.lol. (2026). globe_history_2026: daily readsb archives, 29 November to 2 December 2026 (ODbL 1.0). https://github.com/adsblol/globe_history_2026
+{
+  // Number of flights.
+  // unit: count   kind: measured
+  "flights": 170,
+
+  // Reports in the full set; the points table holds the ones drawn.
+  // unit: count   kind: measured
+  "position_reports": 153924,
+
+  // Smallest and largest median cruise speed.
+  // unit: km/h   kind: measured
+  "cruise_range": [726, 1055],
+
+  // Smallest and largest speed needed on the presenter's sheet.
+  // unit: km/h   kind: computed
+  "sheet_speed_range": [1752, 4205],
+
+  // TABLE. One row per flight. 170 rows. One example row is shown.
+  "flights": {
+    "columns": [
+      "id",   // Number of the flight in this folder. unit: none, kind: definition
+      "from",   // Latitude and longitude of the first airport. unit: deg, kind: source
+      "to",   // Latitude and longitude of the second airport. unit: deg, kind: source
+      "off_utc",   // Takeoff time. unit: none, kind: measured
+      "on_utc",   // Landing time. unit: none, kind: measured
+    ],
+    "rows": [
+      [0, [-37.01199, 174.786331], [32.896801, -97.038002], "2026-11-29T00:41:55Z", "2026-11-29T14:02:03Z"]
+    ]
+  },
+
+  // TABLE. Positions drawn on the slide. 16,369 rows. One example row is shown.
+  "points": {
+    "columns": [
+      "id",   // Number of the flight. unit: none, kind: definition
+      "time_utc",   // Time of the report. unit: none, kind: measured
+      "lat",   // Latitude. unit: deg, kind: measured
+      "lon",   // Longitude. unit: deg, kind: measured
+    ],
+    "rows": [
+      [0, "2026-11-29T00:41:55Z", -37.0144, 174.7778]
+    ]
+  },
+
+  // TABLE. Raw reports of QF73, Sydney to San Francisco, 29 November 2026. 1,473 rows. One example row is shown.
+  "qf73_reports": {
+    "columns": [
+      "time_utc",   // Time of the report. unit: none, kind: measured
+      "lat",   // Latitude. unit: deg, kind: measured
+      "lon",   // Longitude. unit: deg, kind: measured
+      "altitude",   // Barometric altitude. unit: ft, kind: measured
+      "groundspeed",   // Ground speed. unit: kt, kind: measured
+      "type",   // Receiver type as written in the archive. unit: none, kind: source
+    ],
+    "rows": [
+      ["2026-11-29T10:53:13Z", -33.958647, 151.179199, 100, 161.1, "adsb_icao"]
+    ]
+  },
+
+}

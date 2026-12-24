@@ -1,0 +1,74 @@
+// flight nauru tarawa
+// Two flights of Nauru Airlines RON23, Nauru to Tarawa.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   FlightAware, flight RON23. https://www.flightaware.com
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Latitude and longitude of Tarawa, north and east positive.
+  // unit: deg   kind: source
+  "tarawa": [1.355, 172.92],
+
+  // Latitude and longitude of Nauru.
+  // unit: deg   kind: source
+  "nauru": [-0.547, 166.919],
+
+  // Tarawa to Nauru on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39853,
+
+  // Nauru to the first tracked position of 15 December, globe.
+  // unit: km   kind: computed
+  "first_position_km": 474.1,
+
+  // The same on the presenter's sheet.
+  // unit: km   kind: computed
+  "first_position_sheet_km": 39848,
+
+  // Gate time (timetable) to that position.
+  // unit: h   kind: measured
+  "time_to_first_position": 0.7842,
+
+  // first_position_km / time_to_first_position.
+  // unit: km/h   kind: computed
+  "speed_globe": 605,
+
+  // first_position_sheet_km / time_to_first_position.
+  // unit: km/h   kind: computed
+  "speed_sheet": 50816,
+
+  // TABLE. Positions, 15 December 2026. 55 rows. One example row is shown.
+  "track_2026_12_15": {
+    "columns": [
+      "time_utc",   // Time of the position report. unit: none, kind: measured
+      "lat",   // Latitude. unit: deg, kind: measured
+      "lon",   // Longitude. unit: deg, kind: measured
+      "altitude",   // Altitude. unit: ft, kind: measured
+      "groundspeed",   // Ground speed. unit: km/h, kind: measured
+    ],
+    "rows": [
+      ["2026-12-15T18:02:03Z", 0.7234, 170.9894, 37000, 869]
+    ]
+  },
+
+  // TABLE. Positions, 22 December 2026. 43 rows. One example row is shown.
+  "track_2026_12_22": {
+    "columns": [
+      "time_utc",   // Time of the position report. unit: none, kind: measured
+      "lat",   // Latitude. unit: deg, kind: measured
+      "lon",   // Longitude. unit: deg, kind: measured
+      "altitude",   // Altitude. unit: ft, kind: measured
+      "groundspeed",   // Ground speed. unit: km/h, kind: measured
+    ],
+    "rows": [
+      ["2026-12-22T18:14:13Z", 0.85205, 171.41234, 32300, 850]
+    ]
+  },
+
+}

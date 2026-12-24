@@ -1,0 +1,17 @@
+{
+ "_about": {"title": "rail weight math", "content": "How far the rail goes.", "sources": ["Commonwealth Bureau of Census and Statistics. (1918). Official Year Book of the Commonwealth of Australia, No. 11, p. 664.", "Across Australia by Train. (1935). Railway Wonders of the World.", "East-West Railway: An accomplished fact. (1917, October 26). The Transcontinental, p. 3."]},
+ "_fields": {"built_km": {"unit": "km", "kind": "source", "definition": "Length measured by the builders: 1,051 miles 58 chains."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Length of the track on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Length of the same track on the presenter's sheet."}, "rail_weight": {"unit": "lb per yard", "kind": "source", "definition": "Weight of one rail."}, "tons_per_mile": {"unit": "long ton per mile", "kind": "computed", "definition": "rail_weight x 1760 yards x 2 rails / 2240 lb."}, "tons_used": {"unit": "long ton", "kind": "source", "definition": "Rail used."}, "reach_used_km": {"unit": "km", "kind": "computed", "definition": "tons_used / tons_per_mile x 1.609344."}, "tons_ordered": {"unit": "long ton", "kind": "source", "definition": "Rail ordered."}, "reach_ordered_miles": {"unit": "mile", "kind": "source", "definition": "Miles of railway that tons_ordered represents, as printed in the newspaper."}, "reach_ordered_km": {"unit": "km", "kind": "computed", "definition": "reach_ordered_miles x 1.609344."}, "sheet_shortfall_km": {"unit": "km", "kind": "computed", "definition": "sheet_km - reach_ordered_km."}, "sleepers": {"unit": "count", "kind": "source", "definition": "Sleepers."}, "sleeper_spacing": {"unit": "cm", "kind": "computed", "definition": "built_km / sleepers."}},
+ "built_km": 1693,
+ "globe_km": 1685,
+ "sheet_km": 1953,
+ "rail_weight": 80,
+ "tons_per_mile": 125.71,
+ "tons_used": 140000,
+ "reach_used_km": 1792,
+ "tons_ordered": 146598,
+ "reach_ordered_miles": 1163,
+ "reach_ordered_km": 1872,
+ "sheet_shortfall_km": 81,
+ "sleepers": 2513214,
+ "sleeper_spacing": 67.4
+}

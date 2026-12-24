@@ -1,0 +1,31 @@
+// hypotheses
+// The claim tested in each numbered test, as H1 and H0. Each test tries to falsify H0.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Claim wording: the two linked discussion videos and the comment under test.
+{
+  // Number of numbered claims.
+  // unit: count   kind: definition
+  "tests": 17,
+
+  // TABLE. One row per claim. 17 rows. One example row is shown.
+  "hypotheses": {
+    "columns": [
+      "n",   // Claim number in the film. unit: none, kind: definition
+      "claimed_by",   // Role of the person who made the claim, or the item under test. unit: none, kind: definition
+      "H1",   // The claim is true. unit: none, kind: definition
+      "H0",   // The claim is false: the exact opposite of H1. unit: none, kind: definition
+      "result",   // The measured value that the test gave. unit: none, kind: measured
+    ],
+    "rows": [
+      [1, "commenter", "None of our cameras are between 120° E and 120° W.", "At least one of our cameras is between 120° E and 120° W.", "4 of the 12"]
+    ]
+  },
+
+}

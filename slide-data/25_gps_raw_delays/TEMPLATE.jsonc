@@ -1,0 +1,38 @@
+// gps raw delays
+// Raw delays of the same satellites at both islands, same time stamp.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au
+{
+  // Speed of light in vacuum.
+  // unit: m/s   kind: definition
+  "speed_of_light": 299792458.0,
+
+  // Time stamp of both records.
+  // unit: GPS time   kind: source
+  "epoch": "2026-11-01T12:00:00",
+
+  // TABLE. One row per GPS satellite. 8 rows. One example row is shown.
+  "delays": {
+    "columns": [
+      "satellite",   // GPS satellite number. unit: none, kind: source
+      "tarawa_m",   // Pseudorange at KIRI as written in the RINEX file. unit: m, kind: measured
+      "nauru_m",   // Pseudorange at NAUR. unit: m, kind: measured
+      "tarawa_ms",   // tarawa_m / speed_of_light. unit: ms, kind: computed
+      "nauru_ms",   // nauru_m / speed_of_light. unit: ms, kind: computed
+      "difference_ms",   // nauru_ms - tarawa_ms. unit: ms, kind: computed
+      "difference_km",   // difference_ms x speed_of_light. unit: km, kind: computed
+      "satellite_clock",   // Satellite clock error from the broadcast message. unit: microsecond, kind: source
+    ],
+    "rows": [
+      ["G01", 22734999.335, 22436908.391, 75.835795, 74.84147, -0.994324, -298.091, 136.8275]
+    ]
+  },
+
+}

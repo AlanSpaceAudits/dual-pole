@@ -1,0 +1,8 @@
+{
+ "_about": {"title": "arc to distance", "content": "Degrees of star altitude as distance on the ground.", "sources": ["Bowditch, N. (2019). The American Practical Navigator, chapter 19."]},
+ "_fields": {"arc_minute": {"unit": "nautical mile", "kind": "source", "definition": "Ground distance of one minute of arc."}, "difference": {"unit": "deg", "kind": "source", "definition": "Difference between 70 and 68 degrees in the claim."}, "distance": {"unit": "nautical mile", "kind": "computed", "definition": "difference x 60 x arc_minute."}, "claimed": {"unit": "mile", "kind": "source", "definition": "Distance stated in the claim."}},
+ "arc_minute": 1,
+ "difference": 2,
+ "distance": 120,
+ "claimed": 2
+}

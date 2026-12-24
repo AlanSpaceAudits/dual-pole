@@ -1,0 +1,46 @@
+// ships 1943
+// Ship movements to Tarawa, November 1943.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Crowl, P. A., & Love, E. G. (1955). Seizure of the Gilberts and Marshalls, ch. 9. U.S. Army.
+//   Alexander, J. H. (1993). Across the Reef. U.S. Marine Corps.
+//   Dyer, G. C. (1972). The Amphibians Came to Conquer, ch. 17. U.S. Navy.
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Highest speed of the landing ships.
+  // unit: kt   kind: source
+  "lst_speed": 8.5,
+
+  // 5 to 20 November.
+  // unit: day   kind: source
+  "lst_days": 15,
+
+  // lst_speed x lst_days.
+  // unit: km   kind: computed
+  "lst_reach_km": 5667,
+
+  // Samoa to Tarawa on the sheet / lst_speed.
+  // unit: day   kind: computed
+  "sheet_days": 103,
+
+  // TABLE. One row per movement. 2 rows. One example row is shown.
+  "legs": {
+    "columns": [
+      "route",   // The two ends. unit: none, kind: source
+      "depart",   // Date of departure. unit: none, kind: source
+      "arrive",   // Date of arrival. unit: none, kind: source
+      "globe_km",   // Distance on the globe. unit: km, kind: computed
+      "sheet_km",   // Distance on the presenter's sheet. unit: km, kind: computed
+    ],
+    "rows": [
+      ["Efate to Tarawa", "13 November", "19 November", 2171, 38199]
+    ]
+  },
+
+}

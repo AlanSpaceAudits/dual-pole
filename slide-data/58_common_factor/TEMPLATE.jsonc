@@ -1,0 +1,53 @@
+// common factor
+// Sheet length divided by globe length for the eight pairs.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Comstock, C. B. (1882). Report upon the primary triangulation of the United States Lake Survey (Professional Papers of the Corps of Engineers, No. 24). Washington: Government Printing Office.
+//   Wheeler, G. M., Kampf, F., & Clark, J. H. (1874). Report upon the determination of the astronomical co-ordinates of the primary stations at Cheyenne, Wyoming Territory, and Colorado Springs, Colorado Territory, made during the years 1872 and 1873. Washington: Government Printing Office.
+//   Green, F. M., Davis, C. H., & Norris, J. A. (1880). Telegraphic determination of longitudes on the east coast of South America. Bureau of Navigation, U.S. Navy Department. Government Printing Office.
+//   Christie, W. H. M. (Dir.). (1906). Telegraphic determinations of longitude made in the years 1888 to 1902. Royal Observatory, Greenwich; His Majesty's Stationery Office.
+//   Klotz, O. J. (1907). Report on transpacific longitudes between Canada and Australia and New Zealand, executed during the years 1903 and 1904. In Report of the Chief Astronomer, Sessional Paper No. 25b (Appendix 3). King's Printer.
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Radius of the globe used.
+  // unit: km   kind: definition
+  "radius": 6371,
+
+  // Smallest factor.
+  // unit: none   kind: computed
+  "factor_min": 1.056,
+
+  // Largest factor.
+  // unit: none   kind: computed
+  "factor_max": 2.229,
+
+  // TABLE. One row per pair of cities. 8 rows. One example row is shown.
+  "pairs": {
+    "columns": [
+      "east",   // East station. unit: none, kind: source
+      "west",   // West station. unit: none, kind: source
+      "year",   // Year of the timing. unit: year, kind: source
+      "star",   // Star used on the slide. unit: none, kind: source
+      "star_seconds",   // Star time between the two crossings overhead line to overhead line. unit: s, kind: measured
+      "sky_turn",   // star_seconds / 240: longitude between the stations. unit: deg, kind: computed
+      "lat_east",   // Latitude of the east station. unit: deg, kind: source
+      "lat_west",   // Latitude of the west station. unit: deg, kind: source
+      "lon_east",   // Longitude of the east station. unit: deg, kind: source
+      "lon_west",   // lon_east - sky_turn. unit: deg, kind: computed
+      "lat_mid",   // Mean of the two latitudes. unit: deg, kind: computed
+      "globe_km",   // 6371 x cos(lat_mid) x sky_turn in radians: east to west run. unit: km, kind: computed
+      "sheet_km",   // Length of the same run on the presenter's sheet. unit: km, kind: computed
+      "factor",   // sheet_km / globe_km. unit: none, kind: computed
+    ],
+    "rows": [
+      ["Detroit", "Duluth", 1871, "61 Cygni", 2165.96, 9.02483, 42.33356, 46.75787, -83.051, -92.07583, 44.5457, 715.2, 1207.4, 1.688]
+    ]
+  },
+
+}

@@ -1,0 +1,12 @@
+{
+ "_about": {"title": "qf73 speed", "content": "Average speed QF73 needs on each surface.", "sources": ["adsb.lol. (2026). globe_history_2026: daily readsb archives, 29 November to 2 December 2026 (ODbL 1.0). https://github.com/adsblol/globe_history_2026", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"off_utc": {"unit": "", "kind": "measured", "definition": "Takeoff, 29 November 2026."}, "on_utc": {"unit": "", "kind": "measured", "definition": "Landing."}, "hours": {"unit": "h", "kind": "computed", "definition": "on_utc - off_utc."}, "cruise": {"unit": "km/h", "kind": "measured", "definition": "Median broadcast cruise speed."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Sydney to San Francisco, globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "The same on the presenter's sheet."}, "speed_globe": {"unit": "km/h", "kind": "computed", "definition": "globe_km / hours."}, "speed_sheet": {"unit": "km/h", "kind": "computed", "definition": "sheet_km / hours."}},
+ "off_utc": "10:53",
+ "on_utc": "23:23",
+ "hours": 12.5,
+ "cruise": 915,
+ "globe_km": 11937,
+ "sheet_km": 32433,
+ "speed_globe": 955,
+ "speed_sheet": 2595
+}

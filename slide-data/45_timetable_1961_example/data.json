@@ -1,0 +1,12 @@
+{
+ "_about": {"title": "timetable 1961 example", "content": "One leg worked from the printed times.", "sources": ["Commonwealth Railways. (1961). Trans-Australian line: Working time table No. 14, pp. 8, 26, 29. Scan: comrails.com", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"depart": {"unit": "", "kind": "source", "definition": "Leaves Port Augusta."}, "arrive": {"unit": "", "kind": "source", "definition": "Reaches Hesso."}, "mile_a": {"unit": "mile", "kind": "source", "definition": "Milepost of Port Augusta."}, "mile_b": {"unit": "mile", "kind": "source", "definition": "Milepost of Hesso."}, "miles": {"unit": "mile", "kind": "computed", "definition": "mile_b - mile_a."}, "minutes": {"unit": "min", "kind": "computed", "definition": "arrive - depart."}, "mph": {"unit": "mph", "kind": "computed", "definition": "miles / minutes x 60."}, "sheet_miles": {"unit": "mile", "kind": "computed", "definition": "The same leg on the presenter's sheet."}},
+ "depart": "18:50",
+ "arrive": "19:41",
+ "mile_a": 56.25,
+ "mile_b": 90.25,
+ "miles": 34,
+ "minutes": 51,
+ "mph": 40.0,
+ "sheet_miles": 75
+}

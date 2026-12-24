@@ -1,0 +1,5 @@
+{
+ "_about": {"title": "straight trails push", "content": "The rule used to push the star trails of one photo.", "sources": ["Patrier, A. Star trails, Quilotoa, Ecuador [Photo]. CC BY 3.0."]},
+ "_fields": {"push": {"unit": "deg per deg", "kind": "definition", "definition": "Outward push of each star for each degree of sky turn."}},
+ "push": 0.25
+}

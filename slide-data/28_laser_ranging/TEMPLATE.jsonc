@@ -1,0 +1,43 @@
+// laser ranging
+// Laser distances to satellites next to the broadcast orbit, 1 November 2026.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   International Laser Ranging Service, EUROLAS Data Center, normal points, 1 November 2026. Station positions: SLRF2020. https://ilrs.gsfc.nasa.gov
+//   Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au
+{
+  // Speed of light in vacuum.
+  // unit: m/s   kind: definition
+  "speed_of_light": 299792458.0,
+
+  // Straight line Tarawa to Nauru from Galileo only, 18:14.
+  // unit: m   kind: computed
+  "galileo_chord_m": 699715.4469666675,
+
+  // TABLE. One row per laser normal point. 17 rows. One example row is shown.
+  "laser_ranges": {
+    "columns": [
+      "satellite",   // Satellite name. unit: none, kind: source
+      "sv",   // Satellite number in the RINEX file. unit: none, kind: source
+      "station",   // Laser station code. unit: none, kind: source
+      "pad",   // Station pad number. unit: none, kind: source
+      "utc_seconds",   // Seconds of the day, UTC. unit: s, kind: measured
+      "time_of_flight",   // Laser pulse time, up and back. unit: s, kind: measured
+      "laser_km",   // Laser distance after the standard corrections. unit: km, kind: measured
+      "orbit_km",   // Distance from the station to the broadcast orbit position. unit: km, kind: computed
+      "difference_m",   // laser_km - orbit_km. unit: m, kind: computed
+      "radius_km",   // Distance of the satellite from the centre of the coordinates. unit: km, kind: computed
+      "tarawa_km",   // Pseudorange at Tarawa at the same time, null if not received. unit: km, kind: measured
+      "nauru_km",   // Pseudorange at Nauru, null if not received. unit: km, kind: measured
+    ],
+    "rows": [
+      ["galileo103", "E19", "YARL", "7090", 51248.001, 0.160750399532, 24095.87870009016, 24095.8782030002, 0.4970899634063244, 29602.109628302445, null, 26928.302161]
+    ]
+  },
+
+}

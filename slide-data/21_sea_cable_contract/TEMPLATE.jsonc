@@ -1,0 +1,27 @@
+// sea cable contract
+// The cable length in the contract papers.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   NEC Corporation. (2023, June 6). Press release.
+//   World Bank. (2017). Report PAD2038, paragraph 73.
+//   Japan International Cooperation System. (2026).
+{
+  // Length of the cable NEC signed for.
+  // unit: km   kind: source
+  "signed_km": 2250,
+
+  // Amount paid by Japan, Australia and the United States, about.
+  // unit: million US dollar   kind: source
+  "cost": 95,
+
+  // Tarawa to Nauru alone on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39853,
+
+}

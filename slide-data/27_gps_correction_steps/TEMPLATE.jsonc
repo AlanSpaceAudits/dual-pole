@@ -1,0 +1,43 @@
+// gps correction steps
+// Straight-line distance Tarawa to Nauru after each correction.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au
+//   Nevada Geodetic Laboratory, IGS20 daily positions (txyz2), KIRI and NAUR. https://geodesy.unr.edu
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Nevada Geodetic Laboratory straight-line distance.
+  // unit: km   kind: measured
+  "reference_km": 699.7156,
+
+  // Times solved on 1 November 2026.
+  // unit: count   kind: measured
+  "epochs": 288,
+
+  // Distance on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39853,
+
+  // TABLE. One row per step; each step keeps the ones before it. 6 rows. One example row is shown.
+  "steps": {
+    "columns": [
+      "step",   // Name of the correction. unit: none, kind: definition
+      "at_12h_km",   // Distance solved at 12:00:00. unit: km, kind: computed
+      "median_km",   // Median over all epochs. unit: km, kind: computed
+      "worst_m",   // Largest difference from the reference over the day. unit: m, kind: computed
+      "clock_tarawa",   // Station clock error at KIRI. unit: ms, kind: computed
+      "clock_nauru",   // Station clock error at NAUR. unit: ms, kind: computed
+      "meaning",   // What the step adds. unit: none, kind: definition
+    ],
+    "rows": [
+      ["raw", 751.7358, 699.2617, 94200.1, 0.0, 0.0, "Raw delays and orbit positions only."]
+    ]
+  },
+
+}

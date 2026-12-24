@@ -1,0 +1,29 @@
+// arc to distance
+// Degrees of star altitude as distance on the ground.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Bowditch, N. (2019). The American Practical Navigator, chapter 19.
+{
+  // Ground distance of one minute of arc.
+  // unit: nautical mile   kind: source
+  "arc_minute": 1,
+
+  // Difference between 70 and 68 degrees in the claim.
+  // unit: deg   kind: source
+  "difference": 2,
+
+  // difference x 60 x arc_minute.
+  // unit: nautical mile   kind: computed
+  "distance": 120,
+
+  // Distance stated in the claim.
+  // unit: mile   kind: source
+  "claimed": 2,
+
+}

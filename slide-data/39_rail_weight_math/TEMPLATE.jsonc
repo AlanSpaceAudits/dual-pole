@@ -1,0 +1,67 @@
+// rail weight math
+// How far the rail goes.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Commonwealth Bureau of Census and Statistics. (1918). Official Year Book of the Commonwealth of Australia, No. 11, p. 664.
+//   Across Australia by Train. (1935). Railway Wonders of the World.
+//   East-West Railway: An accomplished fact. (1917, October 26). The Transcontinental, p. 3.
+{
+  // Length measured by the builders: 1,051 miles 58 chains.
+  // unit: km   kind: source
+  "built_km": 1693,
+
+  // Length of the track on the globe.
+  // unit: km   kind: computed
+  "globe_km": 1685,
+
+  // Length of the same track on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 1953,
+
+  // Weight of one rail.
+  // unit: lb per yard   kind: source
+  "rail_weight": 80,
+
+  // rail_weight x 1760 yards x 2 rails / 2240 lb.
+  // unit: long ton per mile   kind: computed
+  "tons_per_mile": 125.71,
+
+  // Rail used.
+  // unit: long ton   kind: source
+  "tons_used": 140000,
+
+  // tons_used / tons_per_mile x 1.609344.
+  // unit: km   kind: computed
+  "reach_used_km": 1792,
+
+  // Rail ordered.
+  // unit: long ton   kind: source
+  "tons_ordered": 146598,
+
+  // Miles of railway that tons_ordered represents, as printed in the newspaper.
+  // unit: mile   kind: source
+  "reach_ordered_miles": 1163,
+
+  // reach_ordered_miles x 1.609344.
+  // unit: km   kind: computed
+  "reach_ordered_km": 1872,
+
+  // sheet_km - reach_ordered_km.
+  // unit: km   kind: computed
+  "sheet_shortfall_km": 81,
+
+  // Sleepers.
+  // unit: count   kind: source
+  "sleepers": 2513214,
+
+  // built_km / sleepers.
+  // unit: cm   kind: computed
+  "sleeper_spacing": 67.4,
+
+}

@@ -1,0 +1,7 @@
+{
+ "_about": {"title": "sea cable contract", "content": "The cable length in the contract papers.", "sources": ["NEC Corporation. (2023, June 6). Press release.", "World Bank. (2017). Report PAD2038, paragraph 73.", "Japan International Cooperation System. (2026)."]},
+ "_fields": {"signed_km": {"unit": "km", "kind": "source", "definition": "Length of the cable NEC signed for."}, "cost": {"unit": "million US dollar", "kind": "source", "definition": "Amount paid by Japan, Australia and the United States, about."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Tarawa to Nauru alone on the presenter's sheet."}},
+ "signed_km": 2250,
+ "cost": 95,
+ "sheet_km": 39853
+}

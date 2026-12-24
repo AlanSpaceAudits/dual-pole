@@ -1,0 +1,17 @@
+// flat map of a flat surface
+// Example: a flat surface in metres and its flat map in centimetres.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Drawn example, no measured data.
+{
+  // Similar figures have one scale.
+  // unit: none   kind: definition
+  "rule": "map length = scale x surface length, same angles",
+
+}

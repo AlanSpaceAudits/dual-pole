@@ -1,0 +1,41 @@
+// orion past 90W
+// The same angle while Orion moves from 90 W to 180, next to the widening the dual-pole map gives.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Raw frames of twelve fixed cameras, 15 December 2026 11:12 UTC to 16 December 2026 12:12 UTC. Owner and link of each camera: starid/orion_relay_2026/README.md in this repository.
+//   Widening on the dual-pole map: separation of the two stars' ground points on the presenter's sheet, divided by the value at 0 longitude.
+{
+  // Catalogue angle; a ratio of 1 means no change.
+  // unit: deg   kind: source
+  "reference_angle": 18.606,
+
+  // TABLE. Widening of the pair on the dual-pole map. 19 rows. One example row is shown.
+  "map_widening": {
+    "columns": [
+      "longitude",   // Longitude under Orion, east positive. unit: deg, kind: definition
+      "map_ratio",   // Separation on the map divided by the separation at 0 longitude. unit: none, kind: computed
+    ],
+    "rows": [
+      [-90, 11.663]
+    ]
+  },
+
+  // TABLE. Measured widening, one row per frame. 1,039 rows. One example row is shown.
+  "measured_ratio": {
+    "columns": [
+      "longitude",   // Longitude under Orion at the time of the frame, east positive. unit: deg, kind: computed
+      "camera",   // Camera name. unit: none, kind: definition
+      "measured_ratio",   // Measured angle divided by the reference angle. unit: none, kind: measured
+    ],
+    "rows": [
+      [-168.13, "mortlake", 1.0046]
+    ]
+  },
+
+}

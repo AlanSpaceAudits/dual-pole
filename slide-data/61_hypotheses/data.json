@@ -1,0 +1,27 @@
+{
+ "_about": {"title": "hypotheses", "content": "The claim tested in each numbered test, as H1 and H0. Each test tries to falsify H0.", "sources": ["Claim wording: the two linked discussion videos and the comment under test."]},
+ "_fields": {"tests": {"unit": "count", "kind": "definition", "definition": "Number of numbered claims."}, "hypotheses": {"kind": "table", "definition": "One row per claim.", "columns": {"n": {"unit": "", "kind": "definition", "definition": "Claim number in the film."}, "claimed_by": {"unit": "", "kind": "definition", "definition": "Role of the person who made the claim, or the item under test."}, "H1": {"unit": "", "kind": "definition", "definition": "The claim is true."}, "H0": {"unit": "", "kind": "definition", "definition": "The claim is false: the exact opposite of H1."}, "result": {"unit": "", "kind": "measured", "definition": "The measured value that the test gave."}}}},
+ "tests": 17,
+ "hypotheses": {
+  "columns": ["n", "claimed_by", "H1", "H0", "result"],
+  "rows": [
+   [1, "commenter", "None of our cameras are between 120° E and 120° W.", "At least one of our cameras is between 120° E and 120° W.", "4 of the 12"],
+   [2, "commenter", "Stars start diverging once they move past 90° W.", "Stars do not start diverging once they move past 90° W.", "0.3 pixels in 18,791"],
+   [3, "commenter", "Stars don't angle off in straight lines. They curve away from each other on either side of the celestial equator.", "Stars do not curve away from each other on either side of the celestial equator.", "one push, one angle: parallel"],
+   [4, "commenter", "Any star trail footage in existence shows the stars converge and diverge.", "There is star trail footage where the stars do not converge and diverge.", "The two linked videos: angles hold"],
+   [5, "presenter", "Between 165° W and 180°, the stars will actually bend.", "Between 165° W and 180°, the stars do not bend.", "Tonga, 175° W: miss 0.004°"],
+   [6, "commenter", "On the dual-pole map, the stars are like a disc that moves all at once.", "On the dual-pole map, the stars are not like a disc that moves all at once.", "it pulls Orion apart"],
+   [7, "commenter", "An electromagnetic field over a flat Earth with two poles is the strongest explanation of the stars.", "An electromagnetic field over a flat Earth with two poles is not the strongest explanation of the stars.", "no splitting pair named"],
+   [8, "commenter", "Northern and southern stars don't stay parallel.", "Northern and southern stars stay parallel.", "5,097 times, all the way round"],
+   [9, "commenter", "A “resonate field” can make the stars look parallel, so filming that doesn't necessarily debunk the model.", "Can't be written. Stars that split fit the model, and stars that stay parallel fit it too.", "not falsifiable"],
+   [10, "presenter", "The compass says 70, the star says 68: you are two miles off.", "The compass says 70, the star says 68: you are not two miles off.", "120 nautical miles"],
+   [11, "presenter", "Move the Sun 33°, and on March 21 it sits at Orion's belt.", "Move the Sun 33°, and on March 21 it does not sit at Orion's belt.", "84° away. 33° leaves 51°"],
+   [12, "presenter", "At the international date line, 1° north and 1° south are “very far away from each other.”", "At the international date line, 1° north and 1° south are not very far away from each other.", "Tarawa to Nauru: 700 km"],
+   [13, "presenter", "You can't go from 180° south up to 180° north across the celestial equator.", "You can go from 180° south up to 180° north across the celestial equator.", "QF73 crosses it at 180°"],
+   [14, "presenter's sheet", "Australia on tthe sheet is its real size: 7.69 million km².", "Australia on tthe sheet is not its real size of 7.69 million km².", "17.38, not 7.69 million km²"],
+   [15, "presenter", "Cross by boat near French Polynesia, and “even the ball has that problem” with distance.", "Cross by boat near French Polynesia, and the ball does not have that problem with distance.", "15 days logged. Their map: 51"],
+   [16, "presenter", "“On the ball and on my map are the exact same distance.”", "On the ball and on the presenter's sheet are not the exact same distance.", "700 km against 39,853"],
+   [17, "dual-pole map", "A flat map can hold the Earth's real distances.", "A flat map CANNOT hold the Earth's real distances.", "8 pairs, 8 different errors"]
+  ]
+ }
+}

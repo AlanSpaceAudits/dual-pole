@@ -1,0 +1,18 @@
+{
+ "_about": {"title": "gps correction steps", "content": "Straight-line distance Tarawa to Nauru after each correction.", "sources": ["Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au", "Nevada Geodetic Laboratory, IGS20 daily positions (txyz2), KIRI and NAUR. https://geodesy.unr.edu", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"reference_km": {"unit": "km", "kind": "measured", "definition": "Nevada Geodetic Laboratory straight-line distance."}, "epochs": {"unit": "count", "kind": "measured", "definition": "Times solved on 1 November 2026."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Distance on the presenter's sheet."}, "steps": {"kind": "table", "definition": "One row per step; each step keeps the ones before it.", "columns": {"step": {"unit": "", "kind": "definition", "definition": "Name of the correction."}, "at_12h_km": {"unit": "km", "kind": "computed", "definition": "Distance solved at 12:00:00."}, "median_km": {"unit": "km", "kind": "computed", "definition": "Median over all epochs."}, "worst_m": {"unit": "m", "kind": "computed", "definition": "Largest difference from the reference over the day."}, "clock_tarawa": {"unit": "ms", "kind": "computed", "definition": "Station clock error at KIRI."}, "clock_nauru": {"unit": "ms", "kind": "computed", "definition": "Station clock error at NAUR."}, "meaning": {"unit": "", "kind": "definition", "definition": "What the step adds."}}}},
+ "reference_km": 699.7156,
+ "epochs": 288,
+ "sheet_km": 39853,
+ "steps": {
+  "columns": ["step", "at_12h_km", "median_km", "worst_m", "clock_tarawa", "clock_nauru", "meaning"],
+  "rows": [
+   ["raw", 751.7358, 699.2617, 94200.1, 0.0, 0.0, "Raw delays and orbit positions only."],
+   ["sat clock", 699.7135, 699.7158, 16.7, 0.0, 0.0, "Adds the satellite clock errors."],
+   ["receiver clock", 699.7187, 699.7181, 8.4, 6.0113016670588526e-05, 5.205866279072198e-05, "Adds the station clocks, solved with X, Y, Z."],
+   ["ionosphere", 699.7167, 699.7169, 4.9, 4.3552485913267555e-05, 2.920809131092717e-05, "Adds the upper air delay from two radio frequencies."],
+   ["sagnac", 699.7157, 699.717, 5.3, 4.599279426377718e-05, 2.8637669888644343e-05, "Adds the change of position during the signal's travel time."],
+   ["troposphere", 699.7153, 699.7159, 4.1, 6.388205887767851e-06, -3.170795514347531e-06, "Adds the lower air delay."]
+  ]
+ }
+}

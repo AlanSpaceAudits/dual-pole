@@ -1,0 +1,40 @@
+// picture length and angle
+// Length on the picture and angle in the sky for the same two stars in the same frames.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Raw frames of twelve fixed cameras, 15 December 2026 11:12 UTC to 16 December 2026 12:12 UTC. Owner and link of each camera: starid/orion_relay_2026/README.md in this repository.
+{
+  // TABLE. The cameras. 13 rows. One example row is shown.
+  "cameras": {
+    "columns": [
+      "camera",   // Short camera name used in the other tables. unit: none, kind: definition
+      "place",   // Place of the camera. unit: none, kind: source
+      "lat",   // Latitude, north positive. unit: deg, kind: source
+      "lon",   // Longitude, east positive. unit: deg, kind: source
+      "utc_offset",   // Local time minus UTC. unit: h, kind: source
+    ],
+    "rows": [
+      ["mortlake", "Mortlake, Australia", -38.07, 142.68, 11]
+    ]
+  },
+
+  // TABLE. One row per frame. 381 rows. One example row is shown.
+  "frames": {
+    "columns": [
+      "camera",   // Camera name. unit: none, kind: definition
+      "hour",   // Time of the frame in hours UTC from 15 December 2026 00:00. unit: h, kind: measured
+      "picture_length",   // Length of the line between Betelgeuse and Rigel on the picture. unit: px, kind: measured
+      "angle",   // Angle between the two star directions. unit: deg, kind: measured
+    ],
+    "rows": [
+      ["mortlake", 12.0057, 70.2, 18.803]
+    ]
+  },
+
+}

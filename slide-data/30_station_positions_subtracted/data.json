@@ -1,0 +1,9 @@
+{
+ "_about": {"title": "station positions subtracted", "content": "Distance from the daily positions of the two stations, 29 July 2018.", "sources": ["Nevada Geodetic Laboratory, IGS20 daily positions (txyz2), KIRI and NAUR. https://geodesy.unr.edu"]},
+ "_fields": {"tarawa_xyz": {"unit": "m", "kind": "measured", "definition": "X, Y, Z of KIRI."}, "nauru_xyz": {"unit": "m", "kind": "measured", "definition": "X, Y, Z of NAUR."}, "difference_xyz": {"unit": "m", "kind": "computed", "definition": "nauru_xyz - tarawa_xyz."}, "distance_km": {"unit": "km", "kind": "computed", "definition": "Square root of the sum of the squared differences."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Distance on the presenter's sheet."}},
+ "tarawa_xyz": [-6327822.33550918, 785605.088241464, 149769.509616805],
+ "nauru_xyz": [-6212554.91296629, 1442787.57636483, -61006.356159726],
+ "difference_xyz": [115267.4225, 657182.4881, -210775.8658],
+ "distance_km": 699.7156,
+ "sheet_km": 39853
+}

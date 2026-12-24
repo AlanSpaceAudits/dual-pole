@@ -1,0 +1,27 @@
+{
+ "_about": {"title": "ground under one star hour", "content": "Ground under one star hour (15 degrees) of sky at each latitude.", "sources": ["Computed."]},
+ "_fields": {"radius": {"unit": "km", "kind": "definition", "definition": "Radius of the globe used."}, "latitudes": {"kind": "table", "definition": "One row per latitude.", "columns": {"latitude": {"unit": "deg", "kind": "definition", "definition": "Latitude, north positive."}, "r": {"unit": "km", "kind": "computed", "definition": "Distance from the north pole along the ground."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "2 pi R sin(r / R) / 24."}, "flat_km": {"unit": "km", "kind": "computed", "definition": "2 pi r / 24, flat circle with the same r."}}}},
+ "radius": 6371,
+ "latitudes": {
+  "columns": ["latitude", "r", "globe_km", "flat_km"],
+  "rows": [
+   [80, 1112, 290, 291],
+   [70, 2224, 570, 582],
+   [60, 3336, 834, 873],
+   [50, 4448, 1072, 1164],
+   [40, 5560, 1278, 1456],
+   [30, 6672, 1444, 1747],
+   [20, 7784, 1567, 2038],
+   [10, 8896, 1643, 2329],
+   [0, 10008, 1668, 2620],
+   [-10, 11119, 1643, 2911],
+   [-20, 12231, 1567, 3202],
+   [-30, 13343, 1444, 3493],
+   [-40, 14455, 1278, 3784],
+   [-50, 15567, 1072, 4076],
+   [-60, 16679, 834, 4367],
+   [-70, 17791, 570, 4658],
+   [-80, 18903, 290, 4949]
+  ]
+ }
+}

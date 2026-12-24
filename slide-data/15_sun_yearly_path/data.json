@@ -1,0 +1,13 @@
+{
+ "_about": {"title": "sun yearly path", "content": "Position of the Sun against the celestial equator through one year.", "sources": ["Chart: U.S. Naval Observatory star chart. Sun positions: Astropy."]},
+ "_fields": {"dates": {"kind": "table", "definition": "The four turning points on the chart.", "columns": {"date": {"unit": "", "kind": "source", "definition": "Date."}, "sun_longitude": {"unit": "deg", "kind": "source", "definition": "Position along the Sun's path; 0 and 360 are the same line."}, "event": {"unit": "", "kind": "definition", "definition": "What the Sun does there."}}}},
+ "dates": {
+  "columns": ["date", "sun_longitude", "event"],
+  "rows": [
+   ["March 21", 0, "crosses the equator going north"],
+   ["June 21", 90, "farthest north"],
+   ["September 22", 180, "crosses the equator going south"],
+   ["December 21", 270, "farthest south"]
+  ]
+ }
+}

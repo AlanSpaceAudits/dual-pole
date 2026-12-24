@@ -1,0 +1,12 @@
+{
+ "_about": {"title": "telescope 105W to 139W", "content": "Two stars measured on three nights with the SDSS telescope camera while the sky point overhead was at three longitudes.", "sources": ["Sloan Digital Sky Survey DR17, Stripe 82 raw drift-scan frames, runs 125, 1755 and 3360. https://data.sdss.org/sas/dr17/ . Full set: sdss-stripe82/ in this repository."]},
+ "_fields": {"nights": {"kind": "table", "definition": "One row per observing run.", "columns": {"run": {"unit": "", "kind": "source", "definition": "SDSS run number."}, "longitude": {"unit": "deg", "kind": "computed", "definition": "Longitude under the stars at the time of the exposure, east positive."}, "altitude": {"unit": "deg", "kind": "source", "definition": "Telescope altitude from the frame header."}, "azimuth": {"unit": "deg", "kind": "source", "definition": "Telescope azimuth from the frame header."}, "separation_px": {"unit": "px", "kind": "measured", "definition": "Distance between the two stars on the detector."}, "separation_deg": {"unit": "deg", "kind": "measured", "definition": "The same distance as an angle."}, "tai": {"unit": "s", "kind": "source", "definition": "Exposure time, TAI seconds from the frame header."}}}},
+ "nights": {
+  "columns": ["run", "longitude", "altitude", "azimuth", "separation_px", "separation_deg", "tai"],
+  "rows": [
+   [125, -105.83852008364312, 57.320637, 180.15935000000002, 18790.841247732318, 2.066992537250555, 4413422753.07],
+   [3360, -125.82236344434348, 52.119753, 213.82342, 18790.83653925464, 2.0669920193180107, 4540519577.94],
+   [1755, -138.8928349162867, 44.725319, 230.20333, 18791.174510436816, 2.06702919614805, 4477192103.55]
+  ]
+ }
+}

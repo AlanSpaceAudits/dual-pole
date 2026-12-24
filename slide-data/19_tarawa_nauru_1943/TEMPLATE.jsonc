@@ -1,0 +1,43 @@
+// tarawa nauru 1943
+// Tarawa to Nauru in the 1943 landing plans.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Shaw, H. I., Nalty, B. C., & Turnbladh, E. T. (1966). Central Pacific Drive. U.S. Marine Corps.
+//   Nevada Geodetic Laboratory, IGS20 daily positions (txyz2), KIRI and NAUR. https://geodesy.unr.edu
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Latitude and longitude of Tarawa, north and east positive.
+  // unit: deg   kind: source
+  "tarawa": [1.355, 172.92],
+
+  // Latitude and longitude of Nauru.
+  // unit: deg   kind: source
+  "nauru": [-0.547, 166.919],
+
+  // Tarawa to Nauru on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39853,
+
+  // Distance given in the 1943 planning history.
+  // unit: mile   kind: source
+  "planners_1943": 380,
+
+  // Distance along the ground from station positions.
+  // unit: km   kind: measured
+  "measured_km": 700.06,
+
+  // measured_km / 1.852.
+  // unit: nautical mile   kind: computed
+  "measured_nm": 378,
+
+  // sheet_km / 1.852.
+  // unit: nautical mile   kind: computed
+  "sheet_nm": 21519,
+
+}

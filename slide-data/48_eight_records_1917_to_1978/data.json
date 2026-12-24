@@ -1,0 +1,18 @@
+{
+ "_about": {"title": "eight records 1917 to 1978", "content": "Average speed on the same 257 miles in eight records.", "sources": ["Commonwealth Railways / Australian National Railways, Trans-Australian Railway public time tables: March 1951, January 1953, 1 February 1960, 1 August 1962, 2 July 1967, 26 February 1972, 1 March 1978. Scans: comrails.com", "Speed limits: Commonwealth Railways, Monthly Notice No. 3 (1914), p. 40; General Appendix (1932), p. 189; Working Time Table No. 14 (1961), pp. 26, 37.", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"miles": {"unit": "mile", "kind": "source", "definition": "Tarcoola to Port Augusta (258 on the 1917 sheet)."}, "records": {"kind": "table", "definition": "One row per record, Tarcoola and Port Augusta.", "columns": {"year": {"unit": "year", "kind": "source", "definition": "Year of the record."}, "minutes": {"unit": "min", "kind": "source", "definition": "Time taken. 1917: running time without stops. Others: stops included."}, "speed_limit": {"unit": "mph", "kind": "source", "definition": "Speed limit in print, null if none was found."}, "mph": {"unit": "mph", "kind": "computed", "definition": "Average speed by the mileposts."}, "sheet_mph": {"unit": "mph", "kind": "computed", "definition": "Average speed needed on the presenter's sheet."}}}},
+ "miles": 257,
+ "records": {
+  "columns": ["year", "minutes", "speed_limit", "mph", "sheet_mph"],
+  "rows": [
+   [1917, 427, 40, 36.3, 71.3],
+   [1951, 540, 45, 28.6, 56.3],
+   [1953, 360, null, 42.8, 84.4],
+   [1960, 397, null, 38.8, 76.6],
+   [1962, 410, 60, 37.6, 74.1],
+   [1967, 383, null, 40.3, 79.4],
+   [1972, 392, null, 39.3, 77.5],
+   [1978, 385, null, 40.1, 79.0]
+  ]
+ }
+}

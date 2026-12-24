@@ -1,0 +1,55 @@
+// rail heads by date
+// Position of the two rail heads by date.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Commonwealth Bureau of Census and Statistics. (1918). Official Year Book of the Commonwealth of Australia, No. 11, p. 664.
+//   OpenStreetMap contributors. Track of the Trans-Australian Railway, Port Augusta to Kalgoorlie. https://www.openstreetmap.org (ODbL)
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Length measured by the builders: 1,051 miles 58 chains.
+  // unit: km   kind: source
+  "built_km": 1693,
+
+  // Length of the track on the globe.
+  // unit: km   kind: computed
+  "globe_km": 1685,
+
+  // Length of the same track on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 1953,
+
+  // TABLE. One row per date. 9 rows. One example row is shown.
+  "rail_heads": {
+    "columns": [
+      "year",   // Date as a decimal year. unit: year, kind: source
+      "port_augusta_miles",   // Rails laid from Port Augusta, whole miles. unit: mile, kind: source
+      "port_augusta_chains",   // Added chains (80 chains = 1 mile). unit: chain, kind: source
+      "kalgoorlie_miles",   // Rails laid from Kalgoorlie, whole miles. unit: mile, kind: source
+      "kalgoorlie_chains",   // Added chains. unit: chain, kind: source
+      "port_augusta_km",   // The same in km. unit: km, kind: computed
+      "kalgoorlie_km",   // The same in km. unit: km, kind: computed
+    ],
+    "rows": [
+      [1913.67, 8, 33, 9, 40, 13.5, 15.3]
+    ]
+  },
+
+  // TABLE. Points along the track, Port Augusta to Kalgoorlie. 324 rows. One example row is shown.
+  "track": {
+    "columns": [
+      "i",   // Point number. unit: none, kind: definition
+      "lat",   // Latitude. unit: deg, kind: source
+      "lon",   // Longitude. unit: deg, kind: source
+    ],
+    "rows": [
+      [0, -32.49357, 137.76708]
+    ]
+  },
+
+}

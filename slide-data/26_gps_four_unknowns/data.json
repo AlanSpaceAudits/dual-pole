@@ -1,0 +1,7 @@
+{
+ "_about": {"title": "gps four unknowns", "content": "The equation solved at each station. The drawing has no scale.", "sources": ["Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au"]},
+ "_fields": {"equation": {"unit": "", "kind": "definition", "definition": "One equation for each satellite."}, "unknowns": {"unit": "", "kind": "definition", "definition": "Station position and station clock error."}, "satellites_needed": {"unit": "count", "kind": "definition", "definition": "Smallest number of satellites."}},
+ "equation": "pseudorange = |satellite - (X, Y, Z)| + c x station_clock - c x satellite_clock",
+ "unknowns": ["X", "Y", "Z", "station_clock"],
+ "satellites_needed": 4
+}

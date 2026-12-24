@@ -1,0 +1,12 @@
+{
+ "_about": {"title": "cargo ship pago pago", "content": "NPDL California, Pago Pago to Los Angeles, November 2026.", "sources": ["MyShipTracking.com, NPDL California, Last Trips, read 23 December 2026.", "Neptune Pacific Direct Line, Our Fleet. https://www.npdlship.com", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"depart_local": {"unit": "", "kind": "source", "definition": "Departure, local time."}, "arrive_local": {"unit": "", "kind": "source", "definition": "Arrival, local time."}, "days": {"unit": "day", "kind": "computed", "definition": "Time at sea with the clock difference taken out."}, "speed": {"unit": "kt", "kind": "source", "definition": "Listed speed of the ship."}, "reach_km": {"unit": "km", "kind": "computed", "definition": "speed x days."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Distance on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Distance on the presenter's sheet."}, "sheet_speed": {"unit": "kt", "kind": "computed", "definition": "sheet_km / time at sea."}},
+ "depart_local": "2026-11-13 14:28",
+ "arrive_local": "2026-11-28 15:44",
+ "days": 14.93,
+ "speed": 15.2,
+ "reach_km": 10085,
+ "globe_km": 7700,
+ "sheet_km": 34742,
+ "sheet_speed": 52
+}

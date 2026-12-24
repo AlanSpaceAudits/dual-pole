@@ -1,0 +1,33 @@
+// station positions subtracted
+// Distance from the daily positions of the two stations, 29 July 2018.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Nevada Geodetic Laboratory, IGS20 daily positions (txyz2), KIRI and NAUR. https://geodesy.unr.edu
+{
+  // X, Y, Z of KIRI.
+  // unit: m   kind: measured
+  "tarawa_xyz": [-6327822.33550918, 785605.088241464, 149769.509616805],
+
+  // X, Y, Z of NAUR.
+  // unit: m   kind: measured
+  "nauru_xyz": [-6212554.91296629, 1442787.57636483, -61006.356159726],
+
+  // nauru_xyz - tarawa_xyz.
+  // unit: m   kind: computed
+  "difference_xyz": [115267.4225, 657182.4881, -210775.8658],
+
+  // Square root of the sum of the squared differences.
+  // unit: km   kind: computed
+  "distance_km": 699.7156,
+
+  // Distance on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39853,
+
+}

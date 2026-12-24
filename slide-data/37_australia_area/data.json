@@ -1,0 +1,7 @@
+{
+ "_about": {"title": "australia area", "content": "Area of Australia on the globe and on the presenter's sheet.", "sources": ["Natural Earth, country outlines. https://www.naturalearthdata.com (public domain)", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"globe_area": {"unit": "million km2", "kind": "source", "definition": "Area of Australia."}, "sheet_area": {"unit": "million km2", "kind": "computed", "definition": "Area of the same outline on the sheet."}, "ratio": {"unit": "", "kind": "computed", "definition": "sheet_area / globe_area."}},
+ "globe_area": 7.69,
+ "sheet_area": 17.38,
+ "ratio": 2.26
+}

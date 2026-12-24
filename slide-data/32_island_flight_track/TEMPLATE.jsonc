@@ -1,0 +1,48 @@
+// island flight track
+// One flight of T3-AKR from Tarawa across the equator, 23 December 2026 (Tarawa time).
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   FlightAware, flight T3AKR. https://www.flightaware.com
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Takeoff 11:18 to landing 12:30.
+  // unit: min   kind: measured
+  "flight_time": 72,
+
+  // Tarawa to Tabiteuea North on the globe.
+  // unit: km   kind: computed
+  "globe_km": 342,
+
+  // The same on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 39608,
+
+  // Distance between the two positions on each side of the equator, globe.
+  // unit: km   kind: computed
+  "crossing_globe_km": 10.2,
+
+  // The same on the presenter's sheet.
+  // unit: km   kind: computed
+  "crossing_sheet_km": 39839,
+
+  // TABLE. Position reports. 36 rows. One example row is shown.
+  "track": {
+    "columns": [
+      "time_utc",   // Time of the position report. unit: none, kind: measured
+      "lat",   // Latitude. unit: deg, kind: measured
+      "lon",   // Longitude. unit: deg, kind: measured
+      "altitude",   // Altitude. unit: ft, kind: measured
+      "groundspeed",   // Ground speed. unit: km/h, kind: measured
+    ],
+    "rows": [
+      ["2026-12-22T23:18:10Z", 1.38097, 173.15157, 200, 150]
+    ]
+  },
+
+}

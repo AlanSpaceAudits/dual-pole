@@ -1,0 +1,54 @@
+// island flights 13 days
+// Island flights of T3-AKR, 12 to 24 December 2026.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   FlightAware, flight T3AKR. https://www.flightaware.com
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Flights between two different islands.
+  // unit: count   kind: measured
+  "flights": 53,
+
+  // Flights that cross the equator.
+  // unit: count   kind: measured
+  "crossings": 18,
+
+  // Flight times Tarawa to Tabiteuea North, both ways.
+  // unit: min   kind: measured
+  "tarawa_tabiteuea_min": [72.6, 72.5, 66.4, 76.3, 70.4, 78.6, 78.7, 74.6, 70.6, 80.2, 72.5, 78.4, 72.5, 74.4, 72.5, 72.3],
+
+  // TABLE. Airfields. 14 rows. One example row is shown.
+  "airfields": {
+    "columns": [
+      "code",   // Airfield code. unit: none, kind: source
+      "name",   // Island. unit: none, kind: source
+      "lat",   // Latitude. unit: deg, kind: source
+      "lon",   // Longitude. unit: deg, kind: source
+    ],
+    "rows": [
+      ["NGTU", "Butaritari", 3.086, 172.811]
+    ]
+  },
+
+  // TABLE. One row per flight. 53 rows. One example row is shown.
+  "flights": {
+    "columns": [
+      "from",   // Airfield of takeoff. If the flight was first tracked in the air, the nearest airfield. unit: none, kind: measured
+      "to",   // Airfield of landing. unit: none, kind: measured
+      "off_utc",   // Takeoff time. unit: none, kind: measured
+      "on_utc",   // Landing time. unit: none, kind: measured
+      "minutes",   // on_utc - off_utc. unit: min, kind: computed
+      "crosses_equator",   // True if the two airfields are on opposite sides of the equator. unit: none, kind: computed
+    ],
+    "rows": [
+      ["NGTA", "NGTE", "2026-12-11T21:38:00Z", "2026-12-11T22:50:34Z", 72.6, true]
+    ]
+  },
+
+}

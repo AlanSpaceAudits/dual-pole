@@ -1,0 +1,27 @@
+// timetables 1951 to 1978
+// The printed times behind the eight-record chart.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Commonwealth Railways / Australian National Railways, Trans-Australian Railway public time tables: March 1951, January 1953, 1 February 1960, 1 August 1962, 2 July 1967, 26 February 1972, 1 March 1978. Scans: comrails.com
+{
+  // TABLE. One row per record, Tarcoola and Port Augusta. 8 rows. One example row is shown.
+  "records": {
+    "columns": [
+      "year",   // Year of the record. unit: year, kind: source
+      "minutes",   // Time taken. 1917: running time without stops. Others: stops included. unit: min, kind: source
+      "speed_limit",   // Speed limit in print, null if none was found. unit: mph, kind: source
+      "mph",   // Average speed by the mileposts. unit: mph, kind: computed
+      "sheet_mph",   // Average speed needed on the presenter's sheet. unit: mph, kind: computed
+    ],
+    "rows": [
+      [1917, 427, 40, 36.3, 71.3]
+    ]
+  },
+
+}

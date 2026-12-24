@@ -1,0 +1,77 @@
+// linked video delicate arch
+// Angles between northern and southern stars in a 360 degree panorama time-lapse from Delicate Arch, Utah (109.5 W).
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Kallberg, R. (2016). Time lapse video of stars diverging at equator [Video]. https://youtu.be/JGY0IHAPZjk
+{
+  // Frames solved.
+  // unit: count   kind: measured
+  "frames": 33,
+
+  // Different stars matched to the catalogue.
+  // unit: count   kind: measured
+  "stars_matched": 271,
+
+  // Pairs of one northern and one southern star, over all frames.
+  // unit: count   kind: measured
+  "comparisons": 207865,
+
+  // Median of |measured angle minus catalogue angle|.
+  // unit: deg   kind: measured
+  "median_difference": 0.14,
+
+  // TABLE. One row per matched star per frame. 6,915 rows. One example row is shown.
+  "star_pixels": {
+    "columns": [
+      "frame",   // Frame number in the video. unit: none, kind: definition
+      "sky_turn",   // Turn of the sky about the celestial pole from the reference frame. unit: deg, kind: measured
+      "star",   // Star name in the catalogue. unit: none, kind: source
+      "x",   // Pixel column of the star. unit: px, kind: measured
+      "y",   // Pixel row of the star. unit: px, kind: measured
+    ],
+    "rows": [
+      [1, 11.3994, "Arcturus", 1322.91, 201.0]
+    ]
+  },
+
+  // TABLE. Camera orientation solved for each frame. 33 rows. One example row is shown.
+  "camera_rotation": {
+    "columns": [
+      "frame",   // Frame number in the video. unit: none, kind: definition
+      "R",   // 3 by 3 rotation matrix from sky directions to camera directions. unit: none, kind: computed
+    ],
+    "rows": [
+      [1, [[-0.40725739, 0.91280434, 0.03049016], [-0.60846645, -0.24627482, -0.75439863], [-0.68110938, -0.32578665, 0.65570806]]]
+    ]
+  },
+
+  // TABLE. Catalogue directions of the matched stars. 271 rows. One example row is shown.
+  "catalogue": {
+    "columns": [
+      "star",   // Star name. unit: none, kind: source
+      "declination",   // Angle from the celestial equator, north positive. unit: deg, kind: source
+      "unit_vector",   // Direction of the star as x, y, z with length 1. unit: none, kind: source
+    ],
+    "rows": [
+      ["", -15.72692, [-0.20683205, -0.94008027, -0.27105275]]
+    ]
+  },
+
+  // TABLE. Lens numbers solved once for the whole video. 2 rows. One example row is shown.
+  "lens": {
+    "columns": [
+      "i",   // Position in the list of lens numbers. unit: none, kind: definition
+      "value",   // Solved lens number (scale first, then distortion terms). unit: none, kind: computed
+    ],
+    "rows": [
+      [0, -0.739305404832302]
+    ]
+  },
+
+}

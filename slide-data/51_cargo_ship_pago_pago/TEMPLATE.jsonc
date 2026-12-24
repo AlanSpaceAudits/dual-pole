@@ -1,0 +1,47 @@
+// cargo ship pago pago
+// NPDL California, Pago Pago to Los Angeles, November 2026.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   MyShipTracking.com, NPDL California, Last Trips, read 23 December 2026.
+//   Neptune Pacific Direct Line, Our Fleet. https://www.npdlship.com
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Departure, local time.
+  // unit: none   kind: source
+  "depart_local": "2026-11-13 14:28",
+
+  // Arrival, local time.
+  // unit: none   kind: source
+  "arrive_local": "2026-11-28 15:44",
+
+  // Time at sea with the clock difference taken out.
+  // unit: day   kind: computed
+  "days": 14.93,
+
+  // Listed speed of the ship.
+  // unit: kt   kind: source
+  "speed": 15.2,
+
+  // speed x days.
+  // unit: km   kind: computed
+  "reach_km": 10085,
+
+  // Distance on the globe.
+  // unit: km   kind: computed
+  "globe_km": 7700,
+
+  // Distance on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 34742,
+
+  // sheet_km / time at sea.
+  // unit: kt   kind: computed
+  "sheet_speed": 52,
+
+}

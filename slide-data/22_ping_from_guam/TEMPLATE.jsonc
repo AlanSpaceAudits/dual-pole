@@ -1,0 +1,50 @@
+// ping from guam
+// Round-trip times from Guam and the longest distance light can cover in them.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Globalping, 11 December 2026. https://globalping.io . Targets: Cenpac Net (Nauru), Ocean Link (Kiribati).
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Speed of light in vacuum.
+  // unit: m/s   kind: definition
+  "speed_of_light": 299792458.0,
+
+  // Latitude and longitude of Guam.
+  // unit: deg   kind: source
+  "guam": [13.5, 144.85],
+
+  // Longest one-way distance; a ping goes there and back.
+  // unit: none   kind: definition
+  "limit_rule": "min(ping) x speed_of_light / 2",
+
+  // TABLE. Raw round-trip times. 12 rows. One example row is shown.
+  "pings": {
+    "columns": [
+      "target",   // Island of the target host. unit: none, kind: definition
+      "ms",   // Round-trip time. unit: ms, kind: measured
+    ],
+    "rows": [
+      ["Nauru", 35.71]
+    ]
+  },
+
+  // TABLE. Limit and distances. 3 rows. One example row is shown.
+  "limits": {
+    "columns": [
+      "route",   // The two ends. unit: none, kind: definition
+      "limit_km",   // Longest distance the ping allows. unit: km, kind: computed
+      "globe_km",   // Distance on the globe. unit: km, kind: computed
+      "sheet_km",   // Distance on the presenter's sheet. unit: km, kind: computed
+    ],
+    "rows": [
+      ["Guam to Nauru", 5348, 2896, 38434]
+    ]
+  },
+
+}

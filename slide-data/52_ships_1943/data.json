@@ -1,0 +1,15 @@
+{
+ "_about": {"title": "ships 1943", "content": "Ship movements to Tarawa, November 1943.", "sources": ["Crowl, P. A., & Love, E. G. (1955). Seizure of the Gilberts and Marshalls, ch. 9. U.S. Army.", "Alexander, J. H. (1993). Across the Reef. U.S. Marine Corps.", "Dyer, G. C. (1972). The Amphibians Came to Conquer, ch. 17. U.S. Navy.", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"lst_speed": {"unit": "kt", "kind": "source", "definition": "Highest speed of the landing ships."}, "lst_days": {"unit": "day", "kind": "source", "definition": "5 to 20 November."}, "lst_reach_km": {"unit": "km", "kind": "computed", "definition": "lst_speed x lst_days."}, "sheet_days": {"unit": "day", "kind": "computed", "definition": "Samoa to Tarawa on the sheet / lst_speed."}, "legs": {"kind": "table", "definition": "One row per movement.", "columns": {"route": {"unit": "", "kind": "source", "definition": "The two ends."}, "depart": {"unit": "", "kind": "source", "definition": "Date of departure."}, "arrive": {"unit": "", "kind": "source", "definition": "Date of arrival."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Distance on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Distance on the presenter's sheet."}}}},
+ "lst_speed": 8.5,
+ "lst_days": 15,
+ "lst_reach_km": 5667,
+ "sheet_days": 103,
+ "legs": {
+  "columns": ["route", "depart", "arrive", "globe_km", "sheet_km"],
+  "rows": [
+   ["Efate to Tarawa", "13 November", "19 November", 2171, 38199],
+   ["Samoa to Tarawa", "5 or 6 November", "20 November", 2509, 38840]
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "_about": {"title": "star pair named", "content": "The star pair, the angle and the longitudes of the camera test.", "sources": ["Raw frames of twelve fixed cameras, 15 December 2026 11:12 UTC to 16 December 2026 12:12 UTC. Owner and link of each camera: starid/orion_relay_2026/README.md in this repository."]},
+ "_fields": {"star_a": {"unit": "", "kind": "definition", "definition": "First star of the pair."}, "star_b": {"unit": "", "kind": "definition", "definition": "Second star of the pair."}, "angle": {"unit": "deg", "kind": "measured", "definition": "Angle between them."}, "cameras": {"unit": "count", "kind": "definition", "definition": "Number of cameras."}, "hours": {"unit": "h", "kind": "measured", "definition": "Time covered."}, "measurements": {"unit": "count", "kind": "measured", "definition": "Frames measured."}},
+ "star_a": "Betelgeuse",
+ "star_b": "Rigel",
+ "angle": 18.62,
+ "cameras": 12,
+ "hours": 25,
+ "measurements": 5097
+}

@@ -1,0 +1,29 @@
+// telescope 105W to 139W
+// Two stars measured on three nights with the SDSS telescope camera while the sky point overhead was at three longitudes.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Sloan Digital Sky Survey DR17, Stripe 82 raw drift-scan frames, runs 125, 1755 and 3360. https://data.sdss.org/sas/dr17/ . Full set: sdss-stripe82/ in this repository.
+{
+  // TABLE. One row per observing run. 3 rows. One example row is shown.
+  "nights": {
+    "columns": [
+      "run",   // SDSS run number. unit: none, kind: source
+      "longitude",   // Longitude under the stars at the time of the exposure, east positive. unit: deg, kind: computed
+      "altitude",   // Telescope altitude from the frame header. unit: deg, kind: source
+      "azimuth",   // Telescope azimuth from the frame header. unit: deg, kind: source
+      "separation_px",   // Distance between the two stars on the detector. unit: px, kind: measured
+      "separation_deg",   // The same distance as an angle. unit: deg, kind: measured
+      "tai",   // Exposure time, TAI seconds from the frame header. unit: s, kind: source
+    ],
+    "rows": [
+      [125, -105.83852008364312, 57.320637, 180.15935000000002, 18790.841247732318, 2.066992537250555, 4413422753.07]
+    ]
+  },
+
+}

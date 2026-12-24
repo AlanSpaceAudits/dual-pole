@@ -1,0 +1,48 @@
+// timetable 1961 all legs
+// Express No. 75, all legs, Port Augusta to Kalgoorlie, 1961.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Commonwealth Railways. (1961). Trans-Australian line: Working time table No. 14, pp. 8, 10, 26, 29. Scan: comrails.com
+//   OpenStreetMap contributors. Track of the Trans-Australian Railway, Port Augusta to Kalgoorlie. https://www.openstreetmap.org (ODbL)
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Tabled maximum speed.
+  // unit: mph   kind: source
+  "speed_limit": 60,
+
+  // TABLE. Printed times, Adelaide clock. 28 rows. One example row is shown.
+  "stations": {
+    "columns": [
+      "station",   // Station. unit: none, kind: source
+      "mile",   // Miles on the sheet. unit: mile, kind: source
+      "arrive",   // Arrival clock time, null at the start. unit: none, kind: source
+      "depart",   // Departure clock time. unit: none, kind: source
+    ],
+    "rows": [
+      ["Port Augusta", 56.25, null, "18:50"]
+    ]
+  },
+
+  // TABLE. One row per leg. 27 rows. One example row is shown.
+  "legs": {
+    "columns": [
+      "from",   // First station. unit: none, kind: source
+      "to",   // Second station. unit: none, kind: source
+      "mile_a",   // Milepost of the first station. unit: mile, kind: source
+      "mile_b",   // Milepost of the second station. unit: mile, kind: source
+      "minutes",   // Departure to arrival. unit: min, kind: source
+      "mph",   // Average speed by the mileposts. unit: mph, kind: computed
+      "sheet_mph",   // Average speed needed on the presenter's sheet. unit: mph, kind: computed
+    ],
+    "rows": [
+      ["Port Augusta", "Hesso", 56.25, 90.25, 51.0, 40.0, 88.7]
+    ]
+  },
+
+}

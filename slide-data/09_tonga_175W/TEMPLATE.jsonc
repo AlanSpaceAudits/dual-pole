@@ -1,0 +1,89 @@
+// tonga 175W
+// Angles between northern and southern stars in a time-lapse from Tongatapu, Tonga (175 W).
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Nakagawasai, H. (2014). STARS Time Lapse in Tongatapu [Video]. https://youtu.be/TIcM699eSCQ
+{
+  // Frames solved.
+  // unit: count   kind: measured
+  "frames": 51,
+
+  // Different stars matched to the catalogue.
+  // unit: count   kind: measured
+  "stars_matched": 295,
+
+  // Pairs of one northern and one southern star, over all frames.
+  // unit: count   kind: measured
+  "comparisons": 360072,
+
+  // Median of |measured angle minus catalogue angle|.
+  // unit: deg   kind: measured
+  "median_difference": 0.004,
+
+  // 95 percent of the differences are below this.
+  // unit: deg   kind: measured
+  "p95_difference": 0.1,
+
+  // Latitude given by the horizon in the video, north positive.
+  // unit: deg   kind: measured
+  "latitude_from_horizon": -20.8,
+
+  // Latitude of Tongatapu.
+  // unit: deg   kind: source
+  "latitude_tongatapu": -21.1,
+
+  // TABLE. One row per matched star per frame. 6,567 rows. One example row is shown.
+  "star_pixels": {
+    "columns": [
+      "time",   // Time in the video. unit: s, kind: measured
+      "sky_turn",   // Turn of the sky about the celestial pole from the reference frame. unit: deg, kind: measured
+      "star",   // Star name in the catalogue. unit: none, kind: source
+      "x",   // Pixel column of the star. unit: px, kind: measured
+      "y",   // Pixel row of the star. unit: px, kind: measured
+    ],
+    "rows": [
+      [1.0, 11.3565, "Arcturus", 1905.42, 667.24]
+    ]
+  },
+
+  // TABLE. Camera orientation solved for each frame. 51 rows. One example row is shown.
+  "camera_rotation": {
+    "columns": [
+      "time",   // Time in the video. unit: s, kind: measured
+      "R",   // 3 by 3 rotation matrix from sky directions to camera directions. unit: none, kind: computed
+    ],
+    "rows": [
+      [1.0, [[-0.61981797, -0.43458422, 0.65342348], [-0.7324316, 0.61929301, -0.28287826], [-0.28172616, -0.65392103, -0.70215216]]]
+    ]
+  },
+
+  // TABLE. Catalogue directions of the matched stars. 167 rows. One example row is shown.
+  "catalogue": {
+    "columns": [
+      "star",   // Star name. unit: none, kind: source
+      "declination",   // Angle from the celestial equator, north positive. unit: deg, kind: source
+      "unit_vector",   // Direction of the star as x, y, z with length 1. unit: none, kind: source
+    ],
+    "rows": [
+      ["", -15.72692, [-0.20683205, -0.94008027, -0.27105275]]
+    ]
+  },
+
+  // TABLE. Lens numbers solved once for the whole video. 6 rows. One example row is shown.
+  "lens": {
+    "columns": [
+      "i",   // Position in the list of lens numbers. unit: none, kind: definition
+      "value",   // Solved lens number (scale first, then distortion terms). unit: none, kind: computed
+    ],
+    "rows": [
+      [0, 1.1632891257264968]
+    ]
+  },
+
+}

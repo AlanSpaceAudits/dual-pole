@@ -1,0 +1,64 @@
+// cameras 120E to 120W
+// Angle between Betelgeuse and Rigel from the four cameras between 120 E and 120 W.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Raw frames of twelve fixed cameras, 15 December 2026 11:12 UTC to 16 December 2026 12:12 UTC. Owner and link of each camera: starid/orion_relay_2026/README.md in this repository.
+{
+  // Angle between the two stars in the star catalogue.
+  // unit: deg   kind: source
+  "catalogue_angle": 18.61,
+
+  // Frames measured by the four cameras.
+  // unit: count   kind: measured
+  "measurements": 1646,
+
+  // Median angle, camera Mortlake, Australia.
+  // unit: deg   kind: measured
+  "median_mortlake": 18.691,
+
+  // Median angle, camera Mount Burnett, Australia.
+  // unit: deg   kind: measured
+  "median_mtburnett": 18.727,
+
+  // Median angle, camera Haleakala, Hawaii.
+  // unit: deg   kind: measured
+  "median_hko": 18.615,
+
+  // Median angle, camera Mauna Loa, Hawaii.
+  // unit: deg   kind: measured
+  "median_mlo": 18.613,
+
+  // TABLE. The cameras. 13 rows. One example row is shown.
+  "cameras": {
+    "columns": [
+      "camera",   // Short camera name used in the other tables. unit: none, kind: definition
+      "place",   // Place of the camera. unit: none, kind: source
+      "lat",   // Latitude, north positive. unit: deg, kind: source
+      "lon",   // Longitude, east positive. unit: deg, kind: source
+      "utc_offset",   // Local time minus UTC. unit: h, kind: source
+    ],
+    "rows": [
+      ["mortlake", "Mortlake, Australia", -38.07, 142.68, 11]
+    ]
+  },
+
+  // TABLE. One row per frame: the measured angle between Betelgeuse and Rigel. 1,646 rows. One example row is shown.
+  "separation": {
+    "columns": [
+      "hour",   // Time of the frame in hours UTC from 15 December 2026 00:00. unit: h, kind: measured
+      "camera",   // Camera name, see the camera table. unit: none, kind: definition
+      "angle",   // Angle between the two star directions. The lens is solved from other stars. unit: deg, kind: measured
+      "picture_length",   // Length of the line between the two stars on the flat picture. unit: px, kind: measured
+    ],
+    "rows": [
+      [11.20342, "mortlake", 18.6908, 68.8]
+    ]
+  },
+
+}

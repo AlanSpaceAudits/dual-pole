@@ -1,0 +1,43 @@
+// long straight
+// The straight section of the track.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Commonwealth Railways. (1961). Trans-Australian line: Working time table No. 14, p. 43. Scan: comrails.com
+//   OpenStreetMap: ends of the straight.
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Milepost where the last curve ends.
+  // unit: mile   kind: source
+  "mile_start": 496,
+
+  // Milepost where the next curve starts.
+  // unit: mile   kind: source
+  "mile_end": 793,
+
+  // 297 miles 8 chains.
+  // unit: km   kind: source
+  "mileposts_km": 478.1,
+
+  // Latitude and longitude of the east end.
+  // unit: deg   kind: source
+  "east_end": [-30.4692223, 131.6298535],
+
+  // Latitude and longitude of the west end.
+  // unit: deg   kind: source
+  "west_end": [-30.9759235, 126.6685491],
+
+  // Straight line on the globe.
+  // unit: km   kind: computed
+  "globe_km": 477.5,
+
+  // Straight line on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 322.5,
+
+}

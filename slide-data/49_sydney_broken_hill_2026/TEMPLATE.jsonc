@@ -1,0 +1,43 @@
+// sydney broken hill 2026
+// The Indian Pacific, Sydney to Broken Hill.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Journey Beyond. Indian Pacific 2026 timetable.
+//   Australian Rail Track Corporation. (2011). Train Operating Conditions Manual, section 10, p. 12.
+//   The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale.
+{
+  // Leaves Sydney, Sydney clock.
+  // unit: none   kind: source
+  "depart": "14:10",
+
+  // Reaches Broken Hill, clock half an hour behind Sydney.
+  // unit: none   kind: source
+  "arrive": "06:30",
+
+  // Time on the way, 16 h 50 min.
+  // unit: min   kind: computed
+  "minutes": 1010,
+
+  // Top speed of the carriages.
+  // unit: km/h   kind: source
+  "top_speed": 115,
+
+  // top_speed x minutes, no stops.
+  // unit: km   kind: computed
+  "reach_km": 1936,
+
+  // Straight line on the globe.
+  // unit: km   kind: computed
+  "globe_km": 933,
+
+  // Straight line on the presenter's sheet.
+  // unit: km   kind: computed
+  "sheet_km": 2339,
+
+}

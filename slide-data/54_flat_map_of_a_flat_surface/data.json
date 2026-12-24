@@ -1,0 +1,5 @@
+{
+ "_about": {"title": "flat map of a flat surface", "content": "Example: a flat surface in metres and its flat map in centimetres.", "sources": ["Drawn example, no measured data."]},
+ "_fields": {"rule": {"unit": "", "kind": "definition", "definition": "Similar figures have one scale."}},
+ "rule": "map length = scale x surface length, same angles"
+}

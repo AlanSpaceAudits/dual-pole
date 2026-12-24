@@ -1,0 +1,29 @@
+// peeling half a globe
+// Pole to equator arc and equator length on the globe and on a flat circle.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Gauss, C. F. (1828). Disquisitiones generales circa superficies curvas.
+{
+  // Pole to equator along the ground.
+  // unit: km   kind: source
+  "arc": 10002,
+
+  // Length of the equator.
+  // unit: km   kind: source
+  "equator_globe": 40075,
+
+  // 2 x pi x arc.
+  // unit: km   kind: computed
+  "equator_flat": 62844,
+
+  // equator_flat - equator_globe.
+  // unit: km   kind: computed
+  "missing": 22769,
+
+}

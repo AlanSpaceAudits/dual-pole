@@ -1,0 +1,19 @@
+{
+ "_about": {"title": "gps raw delays", "content": "Raw delays of the same satellites at both islands, same time stamp.", "sources": ["Geoscience Australia GNSS archive, daily RINEX 3.04, stations KIRI (Tarawa) and NAUR (Nauru), 1 November 2026. https://data.gnss.ga.gov.au"]},
+ "_fields": {"speed_of_light": {"unit": "m/s", "kind": "definition", "definition": "Speed of light in vacuum."}, "epoch": {"unit": "GPS time", "kind": "source", "definition": "Time stamp of both records."}, "delays": {"kind": "table", "definition": "One row per GPS satellite.", "columns": {"satellite": {"unit": "", "kind": "source", "definition": "GPS satellite number."}, "tarawa_m": {"unit": "m", "kind": "measured", "definition": "Pseudorange at KIRI as written in the RINEX file."}, "nauru_m": {"unit": "m", "kind": "measured", "definition": "Pseudorange at NAUR."}, "tarawa_ms": {"unit": "ms", "kind": "computed", "definition": "tarawa_m / speed_of_light."}, "nauru_ms": {"unit": "ms", "kind": "computed", "definition": "nauru_m / speed_of_light."}, "difference_ms": {"unit": "ms", "kind": "computed", "definition": "nauru_ms - tarawa_ms."}, "difference_km": {"unit": "km", "kind": "computed", "definition": "difference_ms x speed_of_light."}, "satellite_clock": {"unit": "microsecond", "kind": "source", "definition": "Satellite clock error from the broadcast message."}}}},
+ "speed_of_light": 299792458.0,
+ "epoch": "2026-11-01T12:00:00",
+ "delays": {
+  "columns": ["satellite", "tarawa_m", "nauru_m", "tarawa_ms", "nauru_ms", "difference_ms", "difference_km", "satellite_clock"],
+  "rows": [
+   ["G01", 22734999.335, 22436908.391, 75.835795, 74.84147, -0.994324, -298.091, 136.8275],
+   ["G02", 23101331.69, 23086515.151, 77.057748, 77.008325, -0.049423, -14.817, 204.1054],
+   ["G03", 21371411.595, 21012797.754, 71.287356, 70.091149, -1.196207, -358.614, 182.998],
+   ["G04", 24373376.567, 23964414.535, 81.300833, 79.936683, -1.364151, -408.962, 64.95],
+   ["G08", 22208066.717, 22436482.285, 74.078137, 74.840049, 0.761912, 228.416, 300.6473],
+   ["G16", 21107473.631, 21201151.246, 70.406953, 70.719428, 0.312475, 93.678, 360.2356],
+   ["G26", 23664282.697, 23801092.805, 78.93555, 79.3919, 0.456349, 136.81, -394.5596],
+   ["G27", 21966479.276, 22495483.526, 73.272288, 75.036856, 1.764568, 529.004, 0.2017]
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+// baseline every day
+// Straight-line distance Tarawa to Nauru for every day with data from both stations.
+//
+// Kinds of value:
+//   measured: read from footage, an instrument or a tracking record
+//   source: given in the cited source
+//   computed: worked out from the other values with the stated rule
+//   definition: a name, a constant or a choice
+//
+// Sources:
+//   Nevada Geodetic Laboratory, IGS20 daily positions (txyz2), KIRI and NAUR. https://geodesy.unr.edu
+{
+  // Number of days.
+  // unit: count   kind: measured
+  "days": 6350,
+
+  // Median distance.
+  // unit: m   kind: measured
+  "median_m": 699715.5644513103,
+
+  // TABLE. One row per day. 6,350 rows. One example row is shown.
+  "days": {
+    "columns": [
+      "year",   // Date as a decimal year. unit: year, kind: source
+      "distance_m",   // Straight-line distance between the two stations. unit: m, kind: computed
+    ],
+    "rows": [
+      [2003.4908, 699715.56468]
+    ]
+  },
+
+}

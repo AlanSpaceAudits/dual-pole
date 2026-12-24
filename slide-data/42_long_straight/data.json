@@ -1,0 +1,11 @@
+{
+ "_about": {"title": "long straight", "content": "The straight section of the track.", "sources": ["Commonwealth Railways. (1961). Trans-Australian line: Working time table No. 14, p. 43. Scan: comrails.com", "OpenStreetMap: ends of the straight.", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository. Lengths on it are straight lines, in km at the sheet's own scale."]},
+ "_fields": {"mile_start": {"unit": "mile", "kind": "source", "definition": "Milepost where the last curve ends."}, "mile_end": {"unit": "mile", "kind": "source", "definition": "Milepost where the next curve starts."}, "mileposts_km": {"unit": "km", "kind": "source", "definition": "297 miles 8 chains."}, "east_end": {"unit": "deg", "kind": "source", "definition": "Latitude and longitude of the east end."}, "west_end": {"unit": "deg", "kind": "source", "definition": "Latitude and longitude of the west end."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Straight line on the globe."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Straight line on the presenter's sheet."}},
+ "mile_start": 496,
+ "mile_end": 793,
+ "mileposts_km": 478.1,
+ "east_end": [-30.4692223, 131.6298535],
+ "west_end": [-30.9759235, 126.6685491],
+ "globe_km": 477.5,
+ "sheet_km": 322.5
+}
