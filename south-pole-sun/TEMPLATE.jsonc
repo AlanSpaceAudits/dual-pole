@@ -1,0 +1,13 @@
+// south pole sun
+{
+  // One row per 15 minutes. Columns in order:
+  //   utc_h: Middle of the 15-minute interval, UTC. unit: h  kind: definition
+  //   sun_height_deg: Median height of the Sun from the sensors: arcsin((total - diffuse) / direct), minutes with direct above 700 W/m2. unit: degree  kind: measured
+  //   sun_height_file_deg: 90 degrees minus the solar zenith angle printed in the NOAA file. unit: degree  kind: source
+  //   direct_w_m2: Median direct sunlight, all minutes with a valid reading. unit: W/m2  kind: measured
+  //   direct_share: direct_w_m2 divided by its highest value of the day. unit: ratio  kind: computed
+  //   sheet_distance_km: Straight line on the presenter's sheet from the South Pole to the Sun's ground point (23.43 S). unit: km  kind: computed
+  //   sheet_light_share: Inverse square of sheet_distance_km, divided by its highest value of the day. unit: ratio  kind: computed
+  "columns": ["utc_h", "sun_height_deg", "sun_height_file_deg", "direct_w_m2", "direct_share", "sheet_distance_km", "sheet_light_share"],
+  "rows": []
+}

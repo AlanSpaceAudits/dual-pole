@@ -1,0 +1,34 @@
+// distance logs
+// Kinds of value: measured, source, computed, definition (see README.md).
+{
+  // Latitude (north positive) and longitude (east positive), degrees.
+  "places": {"NAME": [0.0, 0.0]},
+  "ships": {
+    // One row per trip. Columns in order:
+    //   vessel: Ship or fleet. unit: none  kind: source
+    //   start: Place of departure. unit: none  kind: source
+    //   end: Place of arrival. unit: none  kind: source
+    //   depart: Departure, local date. unit: date  kind: source
+    //   arrive: Arrival, local date, or the elapsed time where the source gives it. unit: date  kind: source
+    //   hours: Time at sea. Fleet: 18 calendar days less one for the date line. Canoe: 31 calendar days. Yacht: published elapsed time. unit: h  kind: computed
+    //   recorded_nmi: Distance printed in the source; null if none is used. unit: nmi  kind: source
+    //   globe_nmi: Shortest distance on a sphere of radius 6371.0088 km. unit: nmi  kind: computed
+    //   sheet_nmi: Straight line on the presenter's sheet. unit: nmi  kind: computed
+    //   globe_kt: globe_nmi / hours. unit: kt  kind: computed
+    //   sheet_kt: sheet_nmi / hours. unit: kt  kind: computed
+    //   source: Number of the source in _about.sources, from 1. unit: none  kind: definition
+    "columns": ["vessel", "start", "end", "depart", "arrive", "hours", "recorded_nmi", "globe_nmi", "sheet_nmi", "globe_kt", "sheet_kt", "source"],
+    "rows": []
+  },
+  "aal73": {
+    // One row per trip. Columns in order:
+    //   date_utc: Day of the archive that holds the record. unit: UTC  kind: measured
+    //   airborne_min: First to last airborne report. unit: min  kind: measured
+    //   globe_km: Shortest distance between the airports, sphere. unit: km  kind: computed
+    //   sheet_km: Straight line between the airports on the presenter's sheet. unit: km  kind: computed
+    //   globe_kmh: globe_km / airborne time. unit: km/h  kind: computed
+    //   sheet_kmh: sheet_km / airborne time. unit: km/h  kind: computed
+    "columns": ["date_utc", "airborne_min", "globe_km", "sheet_km", "globe_kmh", "sheet_kmh"],
+    "rows": []
+  }
+}

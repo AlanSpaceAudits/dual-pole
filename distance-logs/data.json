@@ -1,0 +1,22 @@
+{
+ "_about": {"title": "distance logs", "content": "Logged sea passages and one airline flight across the equator in the Pacific, with the distance and mean speed on the globe and on the presenter's sheet.", "sources": ["Naval History and Heritage Command. Itinerary of the Great White Fleet. https://www.history.navy.mil/research/histories/ship-histories/the-great-white-fleet/itinerary-of-the-great-white-fleet.html", "Finney, B. 1976: Hawai'i to Tahiti and back. Polynesian Voyaging Society. https://archive.hokulea.com/holokai/1976/ben_finney.html", "Transpacific Yacht Club. (2008). Tahiti Race wrap-up. https://transpacyc.com/news/article/tahiti-race-wrap-up", "adsb.lol. (2026). globe_history_2026: daily readsb archives, 29 November to 2 December 2026 (ODbL 1.0). https://github.com/adsblol/globe_history_2026", "The presenter's sheet, digitised: doris-sim/data/presenter_grid.json in this repository."]},
+ "_fields": {"places": {"unit": "degree", "kind": "definition", "definition": "Latitude (north positive) and longitude (east positive) used for each place."}, "ships": {"kind": "table", "definition": "One row per passage.", "columns": {"vessel": {"unit": "", "kind": "source", "definition": "Ship or fleet."}, "start": {"unit": "", "kind": "source", "definition": "Place of departure."}, "end": {"unit": "", "kind": "source", "definition": "Place of arrival."}, "depart": {"unit": "date", "kind": "source", "definition": "Departure, local date."}, "arrive": {"unit": "date", "kind": "source", "definition": "Arrival, local date, or the elapsed time where the source gives it."}, "hours": {"unit": "h", "kind": "computed", "definition": "Time at sea. Fleet: 18 calendar days less one for the date line. Canoe: 31 calendar days. Yacht: published elapsed time."}, "recorded_nmi": {"unit": "nmi", "kind": "source", "definition": "Distance printed in the source; null if none is used."}, "globe_nmi": {"unit": "nmi", "kind": "computed", "definition": "Shortest distance on a sphere of radius 6371.0088 km."}, "sheet_nmi": {"unit": "nmi", "kind": "computed", "definition": "Straight line on the presenter's sheet."}, "globe_kt": {"unit": "kt", "kind": "computed", "definition": "globe_nmi / hours."}, "sheet_kt": {"unit": "kt", "kind": "computed", "definition": "sheet_nmi / hours."}, "source": {"unit": "", "kind": "definition", "definition": "Number of the source in _about.sources, from 1."}}}, "aal73": {"kind": "table", "definition": "American Airlines AAL73, Los Angeles to Sydney, one row per flight.", "columns": {"date_utc": {"unit": "UTC", "kind": "measured", "definition": "Day of the archive that holds the record."}, "airborne_min": {"unit": "min", "kind": "measured", "definition": "First to last airborne report."}, "globe_km": {"unit": "km", "kind": "computed", "definition": "Shortest distance between the airports, sphere."}, "sheet_km": {"unit": "km", "kind": "computed", "definition": "Straight line between the airports on the presenter's sheet."}, "globe_kmh": {"unit": "km/h", "kind": "computed", "definition": "globe_km / airborne time."}, "sheet_kmh": {"unit": "km/h", "kind": "computed", "definition": "sheet_km / airborne time."}}}},
+ "places": {"Honolulu": [21.31, -157.86], "Auckland": [-36.84, 174.77], "Honolua Bay, Maui": [21.01, -156.64], "Mataiva": [-14.88, -148.67], "Los Angeles (harbour)": [33.72, -118.27], "Pointe Venus, Tahiti": [-17.495, -149.495], "LAX": [33.94, -118.41], "SYD": [-33.95, 151.18]},
+ "ships": {
+  "columns": ["vessel", "start", "end", "depart", "arrive", "hours", "recorded_nmi", "globe_nmi", "sheet_nmi", "globe_kt", "sheet_kt", "source"],
+  "rows": [
+   ["U.S. Atlantic Fleet (16 battleships)", "Honolulu", "Auckland", "1908-07-22", "1908-08-09", 408, 3870, 3820, 18354, 9.4, 45.0, 1],
+   ["Hokule'a (sailing canoe)", "Honolua Bay, Maui", "Mataiva", "1976-05-01", "1976-06-01", 744, null, 2205, 19624, 3.0, 26.4, 2],
+   ["Magnitude 80 (racing yacht)", "Los Angeles (harbour)", "Pointe Venus, Tahiti", "2008", "11 d 10 h 13 min 18 s", 274.22, 3571, 3557, 18161, 13.0, 66.2, 3]
+  ]
+ },
+ "aal73": {
+  "columns": ["date_utc", "airborne_min", "globe_km", "sheet_km", "globe_kmh", "sheet_kmh"],
+  "rows": [
+   ["2026-11-29", 871.8, 12061, 32686, 830, 2250],
+   ["2026-11-30", 897.3, 12061, 32686, 806, 2186],
+   ["2026-12-01", 861.9, 12061, 32686, 840, 2275],
+   ["2026-12-02", 847.3, 12061, 32686, 854, 2315]
+  ]
+ }
+}
